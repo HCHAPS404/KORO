@@ -33,7 +33,7 @@ pytestmark = pytest.mark.anyio
 
 BUILDINGS = PACKS_DIR / "buildings"
 PACK = load_pack(BUILDINGS)
-FAST, CAPABLE = "claude-haiku-5-5", "claude-opus-5-6"
+FAST, CAPABLE = "claude-haiku-5-5", "claude-sonnet-5-6"
 
 
 @pytest.fixture(scope="module")
@@ -295,7 +295,7 @@ async def test_request_shape() -> None:
     await collect(eng, turn(model_tier="capable"))
     fast, capable = claude.requests
     assert fast["thinking"] == {"type": "disabled"}
-    assert "thinking" not in capable  # Opus 5.6 rechaza apagarlo.
+    assert "thinking" not in capable  # Sonnet 5.6 rechaza apagarlo.
     assert not {"temperature", "top_p", "top_k", "tools"} & (fast.keys() | capable.keys())
     form = fast["output_config"]["format"]["schema"]
     assert list(form["properties"]) == form["required"] == list(TurnOutput.model_fields)

@@ -40,15 +40,15 @@ Seguridad no pasa por el modelo: dice la frase aprobada del paquete.
 | Nivel | Modelo | Arranca el otro modelo |
 | --- | --- | --- |
 | `fast` | `claude-haiku-5-5`, sin pensamiento previo | A los 650 ms sin primer token |
-| `capable` | `claude-opus-5-6`, esfuerzo `low` | A los 3 s, porque siempre piensa antes de escribir |
+| `capable` | `claude-sonnet-5-6`, esfuerzo `low` | A los 3 s, porque siempre piensa antes de escribir |
 
 - Si arrancan los dos, gana la primera cabecera válida y el otro se corta.
 - Un error, un rechazo o una salida inválida pasan de inmediato al otro modelo, sin reintentos del SDK.
 - Si falla después de sonar una frase, no se repite con otro modelo: termina en `Failed`.
 - A los 8 s sin terminar, `Failed("timeout")`.
-- `claude-opus-5-6` exige que la cuenta de Anthropic conserve los datos 30 días.
 
-Modelos y plazos se cambian con `Settings`.
+Modelos y plazos se cambian con `Settings`. El servidor también lee `KORO_MODEL_FAST` y
+`KORO_MODEL_CAPABLE`.
 
 ## Pruebas
 

@@ -34,7 +34,7 @@ class Settings:
     give_up_after: float = 8.0
 
 
-DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-opus-5-6"})
+DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-sonnet-5-6"})
 _BACKUP_AFTER: dict[Tier, float] = {"fast": 0.65, "capable": 3.0}
 
 

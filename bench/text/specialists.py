@@ -23,7 +23,7 @@ from koro.specialists import Failed, Finished, Header, Sentence, Settings, Speci
 from koro.specialists.engine import DEFAULTS, Tier
 
 # USD por millón de tokens: entrada, salida y lectura de caché. Escribir caché cuesta 1,25.
-PRICES = {"claude-haiku-5-5": (0.10, 0.50, 0.01), "claude-opus-5-6": (4.0, 20.0, 0.20)}
+PRICES = {"claude-haiku-5-5": (0.10, 0.50, 0.01), "claude-sonnet-5-6": (2.0, 10.0, 0.10)}
 NOW = datetime(2027, 1, 5, 2, 30, tzinfo=UTC)  # lunes 4 de enero, 21:30 en Nueva York
 
 LEAK = {
