@@ -7,14 +7,18 @@ license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "anthropic>=2.25,<3",
+    "fastapi>=0.120",
     "mcp>=2.4,<3",
     "numpy>=2",
     "onnxruntime>=1.20",
     "pydantic>=2.10,<3",
+    "python-multipart>=0.0.20",
     "pyyaml>=6,<7",
     "redis>=6",
     "sentencepiece>=0.2",
     "tzdata>=2026.1",
+    "uvicorn>=0.38",
+    "websockets>=15",
 ]
 
 [dependency-groups]

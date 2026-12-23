@@ -1,0 +1,87 @@
+"""Arma lo que necesita el servidor a partir de las variables de entorno."""
+
+import logging
+import os
+from collections.abc import AsyncIterator, Mapping
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from anthropic import AsyncAnthropic
+from redis.asyncio import Redis
+
+from koro.contracts import Pack
+from koro.contracts.common import Role
+from koro.director import Brain
+from koro.director import Settings as DirectorSettings
+from koro.mcp_mocks import Script, World, connect, load_seed
+from koro.packs import PACKS_DIR, load_pack
+from koro.specialists import SpecialistEngine
+from koro.specialists.engine import DEFAULTS, Settings, Tier
+from koro.tools import Ledger, MemoryLedger, RedisLedger
+from koro.understanding import CLASSIFIER_FILE, Classifier, char_ngrams, load_examples
+
+from .app import Services
+
+log = logging.getLogger(__name__)
+
+
+def models(env: Mapping[str, str]) -> Settings:
+    """`KORO_MODEL_FAST` y `KORO_MODEL_CAPABLE` cambian el modelo sin tocar código."""
+    names: dict[Tier, str] = {
+        "fast": env.get("KORO_MODEL_FAST") or DEFAULTS.models["fast"],
+        "capable": env.get("KORO_MODEL_CAPABLE") or DEFAULTS.models["capable"],
+    }
+    return Settings(models=names)
+
+
+def tiers(env: Mapping[str, str], pack: Pack) -> dict[Role, Tier]:
+    """`KORO_CAPABLE_ROLES=reception,dispatch` pasa esos especialistas al modelo capaz."""
+    wanted = {name.strip() for name in env.get("KORO_CAPABLE_ROLES", "").split(",")} - {""}
+    roles = {item.role for item in pack.manifest.specialists if item.role != "safety"}
+    if unknown := wanted - roles:
+        raise ValueError(f"KORO_CAPABLE_ROLES: no existe {', '.join(sorted(unknown))}")
+    return {role: "capable" for role in roles if role in wanted}
+
+
+def load_classifier(pack: Pack, folder: Path, model: str | None) -> Classifier:
+    """Con la carpeta del modelo, los pesos ya entrenados. Sin ella, la base sin modelo."""
+    if model:
+        from koro.understanding.onnx import OnnxEmbedder
+
+        return Classifier.load(pack, folder / CLASSIFIER_FILE, OnnxEmbedder(Path(model)))
+    log.warning("sin KORO_EMBEDDER: se entrena el clasificador básico, solo para desarrollo")
+    return Classifier.train(pack, load_examples(folder, pack), char_ngrams)
+
+
+@asynccontextmanager
+async def open_services(
+    pack_id: str = "buildings",
+    *,
+    brain: Brain | None = None,
+    script: Script | None = None,
+    env: Mapping[str, str] = os.environ,
+) -> AsyncIterator[Services]:
+    """`brain` reemplaza a Claude en el simulador y en las pruebas."""
+    folder = PACKS_DIR / pack_id
+    pack = load_pack(folder)
+    levels = tiers(env, pack)
+    if brain is None:
+        engine = SpecialistEngine(pack, folder, AsyncAnthropic(), models(env))
+        await engine.warm("reception", levels.get("reception", "fast"))
+        brain = engine
+    redis = Redis.from_url(env["REDIS_URL"]) if env.get("REDIS_URL") else None
+    ledger: Ledger = RedisLedger(redis) if redis else MemoryLedger()
+    try:
+        async with connect(World(load_seed(folder), script)) as servers:
+            yield Services(
+                pack=pack,
+                folder=folder,
+                brain=brain,
+                understanding=load_classifier(pack, folder, env.get("KORO_EMBEDDER")),
+                servers=servers,
+                ledger=ledger,
+                settings=DirectorSettings(tiers=levels),
+            )
+    finally:
+        if redis:
+            await redis.aclose()

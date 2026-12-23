@@ -221,12 +221,13 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | --- | --- |
 | Cinco contratos en Pydantic v2 y sus esquemas JSON | Borrador; se congelan el 28 de diciembre de 2026 |
 | Pruebas de contratos, análisis estático y escaneo de secretos en CI | Funciona |
-| Simulador local de Conversation Relay | Pendiente |
-| Servidor, motor y panel | Pendiente |
+| Simulador local de Conversation Relay | Funciona, por texto |
+| Servidor y director | Funcionan en el simulador; falta una llamada real de Twilio |
+| Guardia, memoria y panel | Pendiente |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Clasificador de situaciones | Prototipo; aún no detecta el peligro con suficiente fiabilidad |
-| Especialistas con Claude | Funcionan con un servidor falso; falta probarlos con Claude real y conectarlos al director |
-| Puerta de herramientas y servidores simulados | Funciona con pruebas; falta conectarla al motor y a Twilio |
+| Especialistas con Claude | Funcionan con un servidor falso; conectados al director; falta probarlos con Claude real |
+| Puerta de herramientas y servidores simulados | Conectada al director; falta conectarla a Twilio |
 | Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |
 | Número de teléfono para probar KORO | Pendiente |
@@ -256,6 +257,15 @@ uv run mypy
 uv run pytest
 uv run python -m koro.contracts.export --check
 ```
+
+Para ver una llamada completa por texto, sin cuenta ni llave:
+
+```sh
+uv run python -m koro.relay_sim --demo
+```
+
+Las respuestas de esa llamada son un guion; [`specs/runtime.md`](specs/runtime.md) explica cómo hablar
+con Claude.
 
 ## Contratos
 
@@ -303,9 +313,13 @@ contracts/schema/     contratos en JSON Schema, generados
 packs/buildings/      paquete de edificios de alquiler
 specs/                diseño por componente y dueños
 src/koro/contracts/   los cinco contratos
+src/koro/director/    quién habla y qué se ejecuta
 src/koro/mcp_mocks/   servidores MCP simulados
 src/koro/packs.py     lector de paquetes y detección de frases de peligro
+src/koro/relay_sim/   simulador de llamadas
+src/koro/runtime/     servidor para Twilio
 src/koro/specialists/ especialistas con Claude
+src/koro/telephony/   protocolo de Conversation Relay
 src/koro/tools/       puerta de herramientas
 tests/                pruebas
 CLAUDE.md             reglas del repositorio

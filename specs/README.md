@@ -9,8 +9,8 @@ choquen con otros paquetes de Python.
 | Componente | Carpeta | Dueño |
 | --- | --- | --- |
 | Contratos | `src/koro/contracts` | Ambos |
-| Servidor | `apps/runtime` | Ing. 1 |
-| Simulador | `tools/relay_sim` | Ing. 1 |
+| Servidor | `src/koro/runtime` | Ing. 1 |
+| Simulador | `src/koro/relay_sim` | Ing. 1 |
 | Percepción | `src/koro/perception` | Ing. 1 |
 | Director | `src/koro/director` | Ing. 1 |
 | Voz e idiomas | `src/koro/voice` | Ing. 1 |

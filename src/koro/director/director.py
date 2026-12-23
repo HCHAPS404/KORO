@@ -1,0 +1,695 @@
+"""Decide quién habla y qué se ejecuta. El modelo propone; aquí se aprueba."""
+
+import asyncio
+import logging
+from collections.abc import AsyncGenerator, Callable, Mapping, Sequence
+from contextlib import aclosing
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Literal, Protocol
+from uuid import UUID, uuid4
+
+from pydantic import JsonValue
+
+from koro.contracts import (
+    Branch,
+    CaseFile,
+    FieldValue,
+    Handoff,
+    KoroEvent,
+    Pack,
+    SafetyFlag,
+    ToolOutcome,
+    ToolRequest,
+    ToolResult,
+    TurnInput,
+    TurnOutput,
+    Utterance,
+    idempotency_key,
+)
+from koro.contracts.common import HandoffTarget, Language, Layer, Role
+from koro.contracts.turn import MAX_RECENT_TURNS
+from koro.packs import safety_triggers
+from koro.specialists import Failed, Finished, Header, Sentence, TurnEvent, Waiting
+from koro.specialists.engine import Tier
+from koro.tools import Ledger, ToolGate
+from koro.tools.catalog import Server
+from koro.tools.gate import Connection
+from koro.understanding import NONE, Reading
+from koro.voice import choose_voice
+
+from .manual import read_manuals
+from .phrases import clearly_no, phrase
+
+log = logging.getLogger(__name__)
+
+MIN_WORDS = 3
+"""Con menos palabras (“sí”, “4B”) no se cambia de idioma."""
+MIN_WORDS_TO_PLACE = 5
+"""Una respuesta corta (“sí, está bien”) no describe un problema: no se clasifica."""
+MAX_CHAIN = 6
+"""Turnos seguidos sin que hable quien llama."""
+PIN_LENGTH = range(4, 9)
+
+
+class Line(Protocol):
+    """La llamada, vista desde el director. Con la línea cerrada no hace nada."""
+
+    async def say(self, text: str, *, last: bool, interruptible: bool = True) -> None: ...
+
+    async def speak_as(self, language: Language, voice_id: str) -> None: ...
+
+    async def end(self, handoff: dict[str, str]) -> None: ...
+
+
+class Brain(Protocol):
+    """Lo que el director usa de `SpecialistEngine`."""
+
+    def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]: ...
+
+
+class Understanding(Protocol):
+    """Lo que el director usa de `Classifier`."""
+
+    def read(self, text: str) -> Reading: ...
+
+    def probabilities(self, texts: Sequence[str]) -> list[dict[str, float]]: ...
+
+
+@dataclass(frozen=True)
+class Settings:
+    tiers: Mapping[Role, Tier] = field(default_factory=dict)
+    """Qué nivel de modelo usa cada especialista. Quien no esté usa `fast`."""
+    danger: float = 0.5
+    """Desde esta probabilidad se hace la pregunta de seguridad. No activa sola el protocolo."""
+    pin_pause: float = 2.0
+    """Sin `#`, el PIN se da por terminado tras esta pausa."""
+    hold_after: float = 10.0
+    """Silencio máximo mientras algo sigue en curso."""
+    chars_per_second: float = 14.0
+    """Para calcular cuándo termina de sonar una frase: Twilio no lo avisa por omisión."""
+    check_every: float = 1.0
+    """Cada cuánto se pregunta por una operación pendiente."""
+
+
+class Director:
+    """Los avisos (`heard`, `digit`, `interrupted`) cambian el estado y despiertan a `run`,
+    que es el único que habla con el modelo. Un efecto en curso nunca se cancela.
+    """
+
+    def __init__(
+        self,
+        pack: Pack,
+        folder: Path,
+        case: CaseFile,
+        line: Line,
+        brain: Brain,
+        understanding: Understanding,
+        servers: Mapping[Server, Connection],
+        ledger: Ledger,
+        *,
+        settings: Settings = Settings(),
+        now: Callable[[], datetime] = lambda: datetime.now(UTC),
+        emit: Callable[[KoroEvent], None] | None = None,
+    ) -> None:
+        self.case = case
+        self.step = "greet"
+        self.turns: list[Utterance] = []
+        self.over = False
+        self._pack, self._line, self._brain = pack, line, brain
+        self._understanding, self._settings, self._now = understanding, settings, now
+        self._emit = emit
+        self._gate = ToolGate(pack, servers, ledger, now=now, emit=self._tool_event)
+        self._manuals = read_manuals(pack, folder)
+        self._tools = {item.role: list(item.tools) for item in pack.manifest.specialists}
+        self._moves = {(move.from_role, move.to) for move in pack.transitions}
+        self._leaves = {
+            leaf.id: (category.id, leaf) for category in pack.tree for leaf in category.leaves
+        }
+
+        self._results: dict[str, ToolOutcome] = {}
+        self._action_steps: dict[str, str] = {}
+        self._wake = asyncio.Event()
+        self._speaking: asyncio.Task[TurnOutput | Failed | None] | None = None
+        self._background: set[asyncio.Task[None]] = set()
+        self._pending = 0
+        self._exit: Literal["safety", "human"] | None = None
+        self._transfers = 0
+        self._danger: str | None = None
+        self._cleared: set[str] = set()
+        self._pin = ""
+        self._pin_timer: asyncio.Task[None] | None = None
+        self._failures = 0
+        self._turn = 0
+        self._heard_at: float | None = None
+        self._quiet_at = 0.0
+
+    # Avisos de la línea
+
+    async def start(self) -> None:
+        """Saluda sin pasar por el modelo y, mientras suena, busca el número."""
+        greeting = self._manuals["reception"].lines["greet"][self.case.language]
+        self.step = "understand"
+        self._spawn(self._lookup())
+        await self._say(greeting)
+
+    async def heard(self, said: str, language: str, *, final: bool) -> None:
+        said = said.strip()
+        if self.over or not said:
+            return
+        self._quiet_at = max(self._quiet_at, _clock())
+        if self._exit != "safety" and (found := self._trigger(said, language)):
+            trigger, spoken = found
+            # Antes de la frase aprobada: tiene que sonar en el idioma de quien llama.
+            await self._switch_language(spoken)
+            await self._protect(trigger, source="phrase")
+            if final:
+                self._remember("caller", said)
+            return
+        if not final:
+            return
+
+        self._heard_at = _clock()
+        await self._stop_speaking()
+        if self._exit != "safety" and len(said.split()) >= MIN_WORDS:
+            await self._switch_language(language)
+        self._remember("caller", said)
+        if self._exit is None and await self._understood(said):
+            return
+        self._wake.set()
+
+    async def digit(self, digit: str) -> None:
+        """El PIN solo llega por teclado: no pasa por el modelo ni por los registros."""
+        if self.over or self._exit or self.case.verified:
+            return
+        if self._pin_timer:
+            self._pin_timer.cancel()
+        if digit == "*":
+            self._pin = ""
+        elif digit == "#":
+            await self._submit_pin()
+        elif digit.isdigit():
+            self._pin += digit
+            self._pin_timer = self._spawn(self._pin_paused())
+
+    async def interrupted(self, sounded: str) -> None:
+        """Quien llama habló encima: se recuerda solo lo que alcanzó a sonar."""
+        if self._exit == "safety":
+            return
+        await self._stop_speaking()
+        self._quiet_at = _clock()
+        for index in range(len(self.turns) - 1, -1, -1):
+            if self.turns[index].speaker == "koro":
+                update = {"text": sounded or self.turns[index].text, "interrupted": True}
+                self.turns[index] = self.turns[index].model_copy(update=update)
+                break
+
+    async def close(self) -> None:
+        """La línea se cortó. Lo que ya se pidió a la puerta queda registrado allí."""
+        if self.case.task_status == "open":
+            self._write("director", task_status="abandoned")
+        self.over = True
+        self._event("director", "call_ended", status=self.case.task_status)
+        tasks = [*self._background]
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def run(self) -> None:
+        """El hilo de la conversación. Corre hasta que se cancela o termina la llamada."""
+        self._spawn(self._keep_company())
+        while not self.over:
+            await self._wake.wait()
+            self._wake.clear()
+            try:
+                if self._exit:
+                    await self._transfer()
+                else:
+                    await self._talk()
+            except Exception as error:
+                # Un error nuestro no puede dejar la línea muda. Solo el tipo: puede traer datos.
+                log.error("el turno falló: %s", type(error).__name__)
+                await self._failed()
+
+    # Conversación
+
+    async def _talk(self) -> None:
+        for _ in range(MAX_CHAIN):
+            if self._exit or self.over:
+                return
+            self._wake.clear()
+            self._turn += 1
+            self._speaking = asyncio.create_task(self._speak())
+            try:
+                output = await self._speaking
+            except asyncio.CancelledError:
+                task = asyncio.current_task()
+                if task and task.cancelling():
+                    self._speaking.cancel()
+                    raise
+                return  # Hablaron encima. Si dijeron algo, `heard` ya despertó a `run`.
+            finally:
+                self._speaking = None
+            if isinstance(output, Failed):
+                await self._failed()
+                return
+            if output is None:  # Traspaso negado: ya se pidió el PIN.
+                return
+            self._failures = 0
+            if not await self._apply(output):
+                return
+        log.warning("cadena de turnos sin respuesta de quien llama")
+
+    async def _speak(self) -> TurnOutput | Failed | None:
+        """Un turno del modelo, sonando frase por frase."""
+        role = self.case.active_specialist
+        turn = TurnInput(
+            specialist=role,
+            case=self.case,
+            manual_step=self.step,
+            recent_turns=self.turns[-MAX_RECENT_TURNS:],
+            tool_results=list(self._results.values()),
+            allowed_tools=self._tools[role],
+            model_tier=self._settings.tiers.get(role, "fast"),
+        )
+        spoken: list[str] = []
+        finished = False
+        try:
+            async with aclosing(self._brain.turn(turn)) as events:
+                async for event in events:
+                    match event:
+                        case Waiting():
+                            await self._sound(phrase("waiting", self.case.language))
+                        case Header(handoff_request=to) if to and not self._approved(to):
+                            await self._refuse(to)
+                            return None
+                        case Sentence(text=text):
+                            spoken.append(text)
+                            await self._sound(text)
+                        case Finished():
+                            finished = True
+                            self._event(
+                                "specialist",
+                                "turn_finished",
+                                event.total_ms,
+                                role=role,
+                                model=event.model,
+                                first_token_ms=event.first_token_ms,
+                            )
+                            return event.output
+                        case Failed():
+                            self._event("specialist", "turn_failed", role=role, reason=event.reason)
+                            return event
+            return Failed("no_end")
+        finally:
+            if spoken:
+                self._remember("koro", " ".join(spoken), interrupted=not finished)
+                await self._line.say("", last=True)
+
+    async def _apply(self, output: TurnOutput) -> bool:
+        """Guarda, ejecuta y traspasa. Verdadero si KORO debe seguir hablando."""
+        fields = {
+            item.name: FieldValue(value=item.value, source="caller", confirmed=item.confirmed)
+            for item in output.fields_filled
+            # La unidad verificada con el PIN no se cambia hablando.
+            if not (item.name == "unit" and self.case.verified)
+        }
+        if fields:
+            self._write("specialist", fields=self.case.fields | fields)
+        step, self.step = self.step, output.next_step
+
+        if output.handoff_request == "safety":
+            await self._protect(self._likely_danger(), source="specialist")
+            return False
+        result: ToolResult | None = None
+        if output.action:
+            args: dict[str, JsonValue] = {arg.name: arg.value for arg in output.action.args}
+            role = self.case.active_specialist
+            result = await self._execute(output.action.tool, args, role, step)
+        # Mientras la herramienta corría pudo activarse el protocolo: ese manda.
+        if self._exit:
+            return False
+        if output.handoff_request == "human":
+            self._leave_to_human()
+            return False
+        if output.handoff_request:
+            await self._move(output.handoff_request)
+            return True
+        return result is not None and result.status != "pending"
+
+    async def _failed(self) -> None:
+        self._failures += 1
+        if self._exit or self.over:
+            return
+        if self._failures >= 2:
+            await self._say(phrase("to_human", self.case.language))
+            self._leave_to_human()
+        else:
+            await self._say(phrase("repeat", self.case.language))
+
+    # Traspasos
+
+    def _approved(self, to: HandoffTarget) -> bool:
+        """Seguridad y una persona, siempre. Un especialista que actúa exige el PIN."""
+        if (self.case.active_specialist, to) not in self._moves:
+            return False
+        return to in ("safety", "human") or self.case.verified
+
+    async def _refuse(self, to: HandoffTarget) -> None:
+        self._record_handoff(to, approved=False, reason="pin_required")
+        if "verify" in self._manuals[self.case.active_specialist].steps:
+            self.step = "verify"
+        await self._say(phrase("ask_pin", self.case.language))
+
+    async def _move(self, to: Literal["dispatch", "agenda", "registry"]) -> None:
+        self._record_handoff(to, approved=True, reason=self.step)
+        self._write("director", active_specialist=to)
+        self.step = self._manuals[to].steps[0]
+        await self._use_voice()
+
+    def _record_handoff(self, to: HandoffTarget, *, approved: bool, reason: str) -> None:
+        role = self.case.active_specialist
+        move = Handoff(from_role=role, to=to, approved=approved, reason=reason, at=self._now())
+        self._write("director", handoffs=[*self.case.handoffs, move])
+        self._event("director", "handoff", from_role=role, to=to, approved=approved, reason=reason)
+
+    def _leave_to_human(self) -> None:
+        self._record_handoff("human", approved=True, reason="requested")
+        self._exit = "human"
+        self._wake.set()
+
+    async def _transfer(self) -> None:
+        """Busca a una persona. Nunca cuelga: si nadie contesta, KORO sigue en la línea."""
+        mode = self._exit
+        self._transfers += 1
+        result = await self._execute(
+            "traspasar_humano", {}, "safety", "transfer", item=str(self._transfers), watch=False
+        )
+        if result.status == "pending" and result.operation_id:
+            self._pending += 1
+            try:
+                done = await self._gate.wait(
+                    self.case.case_id, result.operation_id, self._settings.check_every
+                )
+            finally:
+                self._pending -= 1
+            result = done.result
+            await self._sync_actions()
+        if self._exit != mode:  # Pidió una persona y en la espera apareció un peligro.
+            self._wake.set()
+        elif result.verified:
+            self._write("director", task_status="handed_to_human")
+            await asyncio.sleep(max(0.0, self._quiet_at - _clock()))
+            self.over = True
+            flag = self.case.safety_flag
+            await self._line.end(
+                {
+                    "case_id": str(self.case.case_id),
+                    "reason": flag.trigger_id if flag else "requested",
+                    "language": self.case.language,
+                }
+            )
+        elif mode == "safety":
+            await self._say_approved()
+        else:
+            self._exit = None
+            self._failures = 0
+            await self._say(phrase("no_human", self.case.language))
+
+    # Seguridad
+
+    def _trigger(self, said: str, heard_as: str) -> tuple[str, Language] | None:
+        """El peligro y el idioma en que se nombró. Mira todos los idiomas del paquete:
+        el que detecta Twilio puede estar mal, sobre todo en una frase a medias.
+        """
+        languages = [*self._pack.manifest.languages]
+        languages.sort(key=lambda item: (item != heard_as, item != self.case.language))
+        for language in languages:
+            if triggers := safety_triggers(self._pack, language, said):
+                return triggers[0], language
+        return None
+
+    async def _protect(self, trigger: str, *, source: str) -> None:
+        """Protocolo fijo: calla lo que suene, dice la frase aprobada y busca a una persona."""
+        self._exit = "safety"
+        self._danger = None
+        await self._stop_speaking()
+        self._write("safety", safety_flag=SafetyFlag(trigger_id=trigger, detected_at=self._now()))
+        self._event("safety", "protocol", trigger=trigger, source=source)
+        self._record_handoff("safety", approved=True, reason=trigger)
+        role = self.case.active_specialist
+        self._write("director", active_specialist="safety")
+        # Conserva la voz que está hablando.
+        voice = choose_voice(self._pack, role, self.case.language, "distress")
+        self._write("voice", voice=voice)
+        await self._say_approved()
+        self._wake.set()
+
+    async def _say_approved(self) -> None:
+        flag = self.case.safety_flag
+        assert flag
+        trigger = next(item for item in self._pack.safety if item.id == flag.trigger_id)
+        await self._say(trigger.say[self.case.language], interruptible=False)
+
+    def _likely_danger(self) -> str:
+        """El especialista vio un peligro que ninguna frase nombró: cuál es el más probable."""
+        said = " ".join(t.text for t in self.turns[-MAX_RECENT_TURNS:] if t.speaker == "caller")
+        chances = self._understanding.probabilities([said])[0]
+        return max((item.id for item in self._pack.safety), key=lambda i: chances.get(i, 0.0))
+
+    # Comprensión
+
+    async def _understood(self, said: str) -> bool:
+        """Ubica la llamada. Verdadero si el director ya respondió y no hace falta el modelo."""
+        if leaf := self._danger:
+            self._danger = None
+            if not clearly_no(said):
+                await self._protect(leaf, source="danger_check")
+                return True
+            self._cleared.add(leaf)
+            return False
+        if len(said.split()) < MIN_WORDS_TO_PLACE:
+            return False
+        reading = self._understanding.read(said)
+        branch, urgency = reading.branch, reading.urgency
+        if reading.danger >= self._settings.danger or urgency == "emergency":
+            chances = self._understanding.probabilities([said])[0]
+            leaf = max((item.id for item in self._pack.safety), key=lambda i: chances.get(i, 0.0))
+            # Si dice que no hay peligro, queda la situación común más parecida.
+            usual = {
+                i: p
+                for i, p in chances.items()
+                if i != NONE and self._leaves[i][1].urgency != "emergency"
+            }
+            best = max(usual, key=usual.__getitem__)
+            category, item = self._leaves[best]
+            branch = Branch(category=category, subtype=best, confidence=usual[best])
+            urgency = item.urgency
+            if leaf not in self._cleared:
+                self._danger = leaf
+        known = self.case.branch
+        if branch and (known is None or branch.confidence > known.confidence):
+            self._write("understanding", branch=branch, urgency=urgency)
+            self._event(
+                "understanding", "branch", leaf=branch.subtype, confidence=branch.confidence
+            )
+        if self._danger:
+            self._event("safety", "danger_check", leaf=self._danger)
+            await self._say(phrase("danger_check", self.case.language))
+            return True
+        return False
+
+    async def _switch_language(self, language: str) -> None:
+        known = next((item for item in self._pack.manifest.languages if item == language), None)
+        if known is None or known == self.case.language:
+            return
+        self._write("perception", language=known)
+        self._event("perception", "language", language=known)
+        await self._use_voice()
+
+    async def _use_voice(self) -> None:
+        voice = choose_voice(self._pack, self.case.active_specialist, self.case.language)
+        self._write("voice", voice=voice)
+        self._event("voice", "voice", voice_id=voice.voice_id, reason=voice.reason)
+        await self._line.speak_as(self.case.language, voice.voice_id)
+
+    # Herramientas
+
+    async def _execute(
+        self,
+        tool: str,
+        args: dict[str, JsonValue],
+        role: Role,
+        step: str,
+        *,
+        item: str = "",
+        watch: bool = True,
+    ) -> ToolResult:
+        # El paso de la primera vez: así un reintento desde otro paso no repite el efecto.
+        step = self._action_steps.setdefault(tool, step)
+        request = ToolRequest(
+            case_id=self.case.case_id,
+            tool=tool,
+            args=args,
+            idempotency_key=idempotency_key(self.case.case_id, step, tool, item),
+            requested_by=role,
+        )
+        result = await self._gate.execute(request, self.case)
+        await self._learned(tool, result)
+        if watch and result.status == "pending" and result.operation_id:
+            self._spawn(self._follow(tool, result.operation_id))
+        return result
+
+    async def _follow(self, tool: str, operation_id: UUID) -> None:
+        """Espera el desenlace y despierta la conversación para contarlo."""
+        self._pending += 1
+        try:
+            done = await self._gate.wait(
+                self.case.case_id, operation_id, self._settings.check_every
+            )
+        finally:
+            self._pending -= 1
+        await self._learned(tool, done.result)
+        if self._exit is None:
+            self._wake.set()
+
+    async def _learned(self, tool: str, result: ToolResult) -> None:
+        self._results.pop(tool, None)
+        self._results[tool] = ToolOutcome(tool=tool, result=result)
+        await self._sync_actions()
+
+    async def _sync_actions(self) -> None:
+        actions = await self._gate.actions(self.case.case_id)
+        if self.case.task_status == "verified_done":  # Puede haber empezado otra acción.
+            self._write("director", task_status="open")
+        self._write("tools", actions=actions)
+        branch = self.case.branch
+        found = self._leaves.get(branch.subtype or "") if branch else None
+        if found is None or self.case.task_status != "open":
+            return
+        verified = {action.tool for action in actions if action.verified}
+        required = set(found[1].required_actions)
+        if required <= verified and not any(action.status == "pending" for action in actions):
+            self._write("director", task_status="verified_done")
+            self._event("director", "verified_done", leaf=found[1].id)
+
+    async def _lookup(self) -> None:
+        await self._execute("buscar_cliente", {}, "reception", "greet")
+
+    # PIN
+
+    async def _pin_paused(self) -> None:
+        await asyncio.sleep(self._settings.pin_pause)
+        await self._submit_pin()
+
+    async def _submit_pin(self) -> None:
+        pin, self._pin = self._pin, ""
+        if len(pin) in PIN_LENGTH:
+            self._spawn(self._check_pin(pin))
+        else:
+            await self._say(phrase("ask_pin", self.case.language))
+
+    async def _check_pin(self, pin: str) -> None:
+        result = await self._execute("verificar_pin", {"pin": pin}, "reception", "verify")
+        if self._exit or self.over:
+            return
+        if result.verified:
+            self._write("telephony", verified=True)
+            unit = FieldValue(value=str(result.data["unit"]), source="tool", confirmed=True)
+            self._write("specialist", fields=self.case.fields | {"unit": unit})
+            if self.step == "verify":
+                self.step = "handoff"
+        elif result.data.get("attempts_left") == 0:
+            await self._stop_speaking()
+            await self._say(phrase("to_human", self.case.language))
+            self._leave_to_human()
+            return
+        self._wake.set()
+
+    # Sonido
+
+    async def _say(self, text: str, *, interruptible: bool = True) -> None:
+        """Una frase completa del director."""
+        self._remember("koro", text)
+        await self._sound(text, last=True, interruptible=interruptible)
+
+    async def _sound(self, text: str, *, last: bool = False, interruptible: bool = True) -> None:
+        if self._heard_at is not None:
+            waited = round((_clock() - self._heard_at) * 1000)
+            self._heard_at = None
+            self._event("runtime", "first_speech", waited)
+        seconds = len(text) / self._settings.chars_per_second
+        self._quiet_at = max(self._quiet_at, _clock()) + seconds
+        await self._line.say(text + " ", last=last, interruptible=interruptible)
+
+    async def _stop_speaking(self) -> None:
+        if self._speaking and not self._speaking.done():
+            self._speaking.cancel()
+            await asyncio.wait({self._speaking})
+
+    async def _keep_company(self) -> None:
+        """Mientras algo sigue en curso, que no haya un silencio largo."""
+        while True:
+            await asyncio.sleep(min(1.0, self._settings.hold_after))
+            silence = _clock() - self._quiet_at
+            if self._pending and self._speaking is None and silence >= self._settings.hold_after:
+                await self._sound(phrase("hold", self.case.language), last=True)
+
+    # Interno
+
+    def _remember(self, speaker: Literal["caller", "koro"], text: str, **more: Any) -> None:
+        role = self.case.active_specialist if speaker == "koro" else None
+        self.turns.append(
+            Utterance(
+                speaker=speaker,
+                role=role,
+                text=text,
+                language=self.case.language,
+                at=self._now(),
+                **more,
+            )
+        )
+
+    def _write(self, layer: Layer, **changes: Any) -> None:
+        self.case = self.case.updated_by(layer, **changes)
+
+    def _spawn(self, work: Any) -> asyncio.Task[None]:
+        task: asyncio.Task[None] = asyncio.create_task(work)
+        self._background.add(task)
+        task.add_done_callback(self._finished)
+        return task
+
+    def _finished(self, task: asyncio.Task[None]) -> None:
+        self._background.discard(task)
+        if not task.cancelled() and (error := task.exception()):
+            log.error("una tarea de la llamada falló: %s", type(error).__name__)
+
+    def _tool_event(
+        self, _: UUID, kind: str, latency_ms: int, payload: dict[str, JsonValue]
+    ) -> None:
+        self._event("tools", kind, latency_ms, **payload)
+
+    def _event(
+        self, layer: Layer, kind: str, latency_ms: int | None = None, **payload: JsonValue
+    ) -> None:
+        if self._emit is None:
+            return
+        self._emit(
+            KoroEvent(
+                event_id=uuid4(),
+                case_id=self.case.case_id,
+                contact_id=self.case.contacts[-1].contact_id if self.case.contacts else None,
+                turn=self._turn,
+                ts=self._now(),
+                layer=layer,
+                kind=kind,
+                latency_ms=latency_ms,
+                payload=payload,
+                pack_version=self.case.pack_version,
+            )
+        )
+
+
+def _clock() -> float:
+    return asyncio.get_running_loop().time()
