@@ -12,7 +12,15 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 
 from pydantic import JsonValue, ValidationError
 
-from koro.contracts import ActionRecord, CaseFile, Pack, ToolCompletion, ToolRequest, ToolResult
+from koro.contracts import (
+    ActionRecord,
+    CaseFile,
+    Pack,
+    ToolCompletion,
+    ToolOutcome,
+    ToolRequest,
+    ToolResult,
+)
 
 from .catalog import CATALOG, Context, Denied, Server, ToolSpec
 from .ledger import Entry, Ledger
@@ -151,6 +159,13 @@ class ToolGate:
                 operation_id=entry.result.operation_id,
                 updated_at=entry.updated_at,
             )
+            for entry in await self._ledger.entries(case_id)
+        ]
+
+    async def outcomes(self, case_id: UUID) -> list[ToolOutcome]:
+        """Lo que va en `tool_results` del turno, en orden: el último resultado es el que vale."""
+        return [
+            ToolOutcome(tool=entry.tool, result=entry.result)
             for entry in await self._ledger.entries(case_id)
         ]
 

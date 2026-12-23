@@ -227,7 +227,9 @@ cost per call will be published here once they exist.
 | Server, engine and dashboard | Pending |
 | Rental buildings pack: tree, manuals, safety rules and 25 scenarios | Draft; listening test pending |
 | Situation classifier | Prototype; not yet reliable enough to detect danger |
-| Specialists with Claude | Tested with real Claude on 18 situations; not yet connected to the director |
+| Specialists with Claude | Tested with real Claude on 79 situations; not yet connected to the director |
+| Quality guard | Working with tests, in Spanish and English; other languages only partly checked |
+| Call and caller memory | Working with tests; not yet connected to the engine |
 | Tool gateway and simulated servers | Working with tests; not yet connected to the engine or Twilio |
 | Other nine packs and test bench | Pending |
 | One-command local setup | Pending |
@@ -300,11 +302,13 @@ questions are in [`specs/contracts.md`](specs/contracts.md) (in Spanish).
 
 ```text
 .github/workflows/    continuous integration
-bench/text/           phrases for measuring danger detection
+bench/text/           danger phrases and specialist situations
 contracts/schema/     contracts as JSON Schema, generated
 packs/buildings/      rental buildings pack
 specs/                design per component, and owners
 src/koro/contracts/   the five contracts
+src/koro/guard/       quality guard
+src/koro/memory/      call and caller memory
 src/koro/mcp_mocks/   simulated MCP servers
 src/koro/packs.py     pack loader and safety phrase matching
 src/koro/specialists/ specialists with Claude

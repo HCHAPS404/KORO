@@ -10,6 +10,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
     result = await gate.execute(request, case)  # primera respuesta, dentro del plazo
     done = await gate.check(case_id, operation_id)  # None si sigue en curso
     actions = await gate.actions(case_id)  # lo que va en case.actions
+    results = await gate.outcomes(case_id)  # lo que va en tool_results del turno, en orden
 ```
 
 `check` se llama al recibir el aviso de Twilio. En el simulador, `gate.wait` pregunta cada segundo.

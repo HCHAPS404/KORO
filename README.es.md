@@ -225,7 +225,9 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Servidor, motor y panel | Pendiente |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Clasificador de situaciones | Prototipo; aún no detecta el peligro con suficiente fiabilidad |
-| Especialistas con Claude | Probados con Claude real en 18 situaciones; falta conectarlos al director |
+| Especialistas con Claude | Probados con Claude real en 79 situaciones; falta conectarlos al director |
+| Guardia de calidad | Funciona con pruebas en español e inglés; en otros idiomas revisa solo una parte |
+| Memoria de la llamada y de quien llama | Funciona con pruebas; falta conectarla al motor |
 | Puerta de herramientas y servidores simulados | Funciona con pruebas; falta conectarla al motor y a Twilio |
 | Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |
@@ -298,11 +300,13 @@ abiertas están en [`specs/contracts.md`](specs/contracts.md).
 
 ```text
 .github/workflows/    integración continua
-bench/text/           frases para medir la detección de peligro
+bench/text/           frases de peligro y situaciones para los especialistas
 contracts/schema/     contratos en JSON Schema, generados
 packs/buildings/      paquete de edificios de alquiler
 specs/                diseño por componente y dueños
 src/koro/contracts/   los cinco contratos
+src/koro/guard/       guardia de calidad
+src/koro/memory/      memoria de la llamada y de quien llama
 src/koro/mcp_mocks/   servidores MCP simulados
 src/koro/packs.py     lector de paquetes y detección de frases de peligro
 src/koro/specialists/ especialistas con Claude

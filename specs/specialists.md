@@ -27,9 +27,10 @@ El último evento es siempre `Finished` o `Failed`.
 - **Parte fija, en caché:** reglas, manual, herramientas, traspasos y datos del paquete. No cambia
   entre turnos ni entre llamadas.
 - **Turno, como JSON:** paso, expediente, resultados de la puerta, resumen, ejemplos, conversación y
-  hora local. Lo que dice quien llama va como dato, no como instrucción.
+  hora local. También lo que el servidor puede deducir: datos que faltan, a quién le toca y fechas en
+  palabras. Lo que dice quien llama va como dato, no como instrucción.
 - **Fuera:** identificadores internos, teléfono y `verificar_pin`. Si alguien dice su PIN en voz alta,
-  sí va en la transcripción; taparlo le toca a la guardia.
+  lo tapa la [guardia](guard.md).
 - **Esquema por especialista:** solo puede nombrar sus herramientas, sus traspasos, los datos del
   paquete y los pasos de su manual. El motor lo vuelve a comprobar.
 
@@ -100,29 +101,55 @@ ruido) y pedir dos Haiku a la vez (igual mediana, 137 ms menos en el p95, el dob
 Con una llave en `.env` (copia de `.env.example`), esto mide decisiones, tiempos y costo con Claude:
 
 ```sh
-uv run --env-file .env python bench/text/specialists.py fast
+uv run --env-file .env python bench/text/specialists.py fast --set dev --guard
 ```
 
-Medido el 23 de diciembre de 2026 desde un computador en casa, con 18 situaciones de edificios:
+Las situaciones están en `bench/text/situations.py`, en tres grupos: `tuned`, con las que se ajustaron
+los manuales; `dev`, para ajustar reglas y filtros; y `final`, que no se mira al ajustar. Si una de
+`final` se usa para corregir algo, pasa a `dev`. Cada acción se valida con los argumentos de la
+puerta, y cada dato, con la memoria.
 
-| Medida | Haiku 5.5 | Opus 5.6 |
+Medido el 23 de diciembre de 2026 desde un computador en casa, con edificios. Situaciones que el
+sistema no había visto, en la primera corrida de cada ronda:
+
+| Ronda | Haiku solo | Haiku con guardia | Opus con guardia |
+| --- | --- | --- | --- |
+| 1: 20 situaciones | 88 de 100 | 85 de 100 | 38 de 40 |
+| 2: otras 20, tras corregir | 95 de 100 | 95 de 100 | 38 de 40 |
+
+- En la ronda 1, la guardia restó: no entendía “nueve y cuarenta y cinco” y bloqueaba la frase buena.
+- La guardia no sube este porcentaje; evita que suenen datos inventados.
+- Tras corregir lo de la ronda 2, las 79 situaciones dan 156 de 158 con Haiku y guardia. Ya no son
+  nuevas: esa cifra solo dice que nada se rompió.
+
+Qué modelo conviene, en las 21 situaciones de `dev` de ese momento, dos veces cada una y con guardia:
+
+| Configuración | Correctos | Costo por turno |
 | --- | --- | --- |
-| Turnos correctos | 89 de 90 | 36 de 36 |
-| Primer token, mediana y p95 | 625 y 861 ms | 593 y 645 ms |
-| Primera frase, mediana y p95 | 859 y 1205 ms | 1336 y 1633 ms |
-| Costo por turno, aproximado | USD 0,00015 | USD 0,005 |
+| Haiku sin pensamiento | 42 de 42 | USD 0,00015 |
+| Haiku con pensamiento | 40 de 42 | USD 0,00026 |
+| Sonnet 5.6, esfuerzo `low` | 41 de 42 | USD 0,0032 |
+| Opus 5.6, esfuerzo `low` | 42 de 42 | USD 0,0049 |
 
-- Las frases modelo de los manuales se ajustaron con estas mismas situaciones: la cifra no dice cómo
-  le irá con frases nuevas. Eso lo mide el banco de texto (RF-21).
-- De una corrida a otra, la mediana del primer token de Haiku fue de 625 a 750 ms, y la de Opus, de
-  593 a 1625 ms.
+Con tan pocos turnos, esas diferencias no prueban que uno acierte más que otro; las de costo sí son
+claras. Por eso Haiku va primero y Opus solo corrige.
+
+Tiempos de Haiku con guardia, 42 turnos por fila:
+
+| Medida | Mediana | p95 |
+| --- | --- | --- |
+| Primer token | 641 ms | 806 ms |
+| Primera frase, sin adelantar | 828 ms | 1251 ms |
+| Primera frase, con 0,6 s de adelanto | 461 ms | 611 ms |
+
 - Haiku corría la hora al pasarla a 24 horas (“diez y cuarto” como 21:15). Ahora la repite como se
   dijo y la convierte el servidor.
-- La cabecera coincidió con la salida completa en todos los turnos: el orden del contrato se cumple.
+- Haiku repetía el expediente en los argumentos de `crear_orden` en 9 de 20 intentos, y la puerta
+  habría negado la orden. El motor quita los argumentos que la herramienta no recibe.
 
 ## Pendiente
 
 - Medir los tiempos desde Render.
-- Conectarlo al director y a la guardia. Haiku llegó a decir “el técnico está en camino” sin que
-  estuviera confirmado: la guardia tiene que bloquearlo.
+- Conectarlo al director.
+- Escribir situaciones nuevas para `final`: las 19 que quedan ya se corrieron.
 - Los plazos de `capable` y de abandono son supuestos hasta medir.

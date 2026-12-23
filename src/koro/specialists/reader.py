@@ -7,7 +7,11 @@ from pydantic_core import from_json
 
 # Corta tras el punto solo si sigue algo que no es minúscula: “9 a. m. del martes” queda entera.
 # El japonés y el chino no dejan espacio después del punto.
-_END = re.compile(r"[.!?…]+[\"”»)]*\s+(?=[^\sa-záéíóúñü])|[。！？]+[」』”]*")
+# “Sr. García” tampoco se corta.
+_END = re.compile(
+    r"(?<!\b[SDJ]r)(?<!\b[SD]ra)(?<!\bM[rs])(?<!\bMrs)(?<!\bSt)"
+    r"[.!?…]+[\"”»)]*\s+(?=[^\sa-záéíóúñü])|[。！？]+[」』”]*"
+)
 
 
 class TurnReader:
