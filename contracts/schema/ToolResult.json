@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "SchemaVersion": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "Timestamp": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ToolStatus": {
+      "enum": [
+        "ok",
+        "pending",
+        "error",
+        "timeout",
+        "denied"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Primera respuesta. Lo que tarda (llamar al técnico) vuelve `pending`.",
+  "properties": {
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion",
+      "default": "1.0"
+    },
+    "status": {
+      "$ref": "#/$defs/ToolStatus"
+    },
+    "data": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Data",
+      "type": "object"
+    },
+    "verified": {
+      "default": false,
+      "description": "La puerta comprobó el efecto real",
+      "title": "Verified",
+      "type": "boolean"
+    },
+    "retry_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Retry Count",
+      "type": "integer"
+    },
+    "filler_phrase_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Filler Phrase Id"
+    },
+    "operation_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operation Id"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "ToolResult",
+  "type": "object"
+}

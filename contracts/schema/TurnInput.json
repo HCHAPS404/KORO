@@ -1,0 +1,597 @@
+{
+  "$defs": {
+    "ActionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/Slug"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "requested_by": {
+          "$ref": "#/$defs/Role"
+        },
+        "status": {
+          "$ref": "#/$defs/ToolStatus"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "required": [
+        "tool",
+        "idempotency_key",
+        "requested_by",
+        "status",
+        "updated_at"
+      ],
+      "title": "ActionRecord",
+      "type": "object"
+    },
+    "Branch": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/Slug"
+        },
+        "subtype": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slug"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "category",
+        "confidence"
+      ],
+      "title": "Branch",
+      "type": "object"
+    },
+    "CallerRef": {
+      "additionalProperties": false,
+      "properties": {
+        "caller_id": {
+          "$ref": "#/$defs/NonEmpty",
+          "description": "Id interno, nunca el teléfono"
+        },
+        "phone_masked": {
+          "anyOf": [
+            {
+              "pattern": "^\\*+\\d{0,4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone Masked"
+        }
+      },
+      "required": [
+        "caller_id"
+      ],
+      "title": "CallerRef",
+      "type": "object"
+    },
+    "CaseFile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/SchemaVersion",
+          "default": "1.0"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "pack_id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "pack_version": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/Contact"
+          },
+          "title": "Contacts",
+          "type": "array"
+        },
+        "caller": {
+          "$ref": "#/$defs/CallerRef"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "verified": {
+          "default": false,
+          "description": "Verdadero solo tras el PIN",
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "branch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Branch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "urgency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Urgency"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "safety_flag": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SafetyFlag"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FieldValue"
+          },
+          "title": "Fields",
+          "type": "object"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionRecord"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "active_specialist": {
+          "$ref": "#/$defs/Role",
+          "default": "reception"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceChoice"
+        },
+        "handoffs": {
+          "items": {
+            "$ref": "#/$defs/Handoff"
+          },
+          "title": "Handoffs",
+          "type": "array"
+        },
+        "task_status": {
+          "$ref": "#/$defs/TaskStatus",
+          "default": "open"
+        }
+      },
+      "required": [
+        "case_id",
+        "pack_id",
+        "pack_version",
+        "caller",
+        "language",
+        "voice"
+      ],
+      "title": "CaseFile",
+      "type": "object"
+    },
+    "Confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Contact": {
+      "additionalProperties": false,
+      "description": "Una llamada, un hilo de SMS o una petición MCP. Un caso puede tener varios.",
+      "properties": {
+        "contact_id": {
+          "format": "uuid",
+          "title": "Contact Id",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "voice_inbound",
+            "voice_outbound",
+            "sms",
+            "mcp"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "provider_sid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CallSid o MessageSid de Twilio",
+          "title": "Provider Sid"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contact_id",
+        "channel",
+        "started_at"
+      ],
+      "title": "Contact",
+      "type": "object"
+    },
+    "FieldValue": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Scalar"
+        },
+        "source": {
+          "enum": [
+            "caller",
+            "tool",
+            "history"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "source"
+      ],
+      "title": "FieldValue",
+      "type": "object"
+    },
+    "Handoff": {
+      "additionalProperties": false,
+      "properties": {
+        "from_role": {
+          "$ref": "#/$defs/Role"
+        },
+        "to": {
+          "$ref": "#/$defs/HandoffTarget"
+        },
+        "approved": {
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "reason": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "required": [
+        "from_role",
+        "to",
+        "approved",
+        "reason",
+        "at"
+      ],
+      "title": "Handoff",
+      "type": "object"
+    },
+    "HandoffTarget": {
+      "enum": [
+        "dispatch",
+        "agenda",
+        "registry",
+        "safety",
+        "human"
+      ],
+      "type": "string"
+    },
+    "Language": {
+      "enum": [
+        "es",
+        "en",
+        "fr",
+        "de",
+        "ja",
+        "ru",
+        "ko",
+        "pl",
+        "no",
+        "zh"
+      ],
+      "type": "string"
+    },
+    "NonEmpty": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Pace": {
+      "enum": [
+        "slow",
+        "medium",
+        "fast"
+      ],
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "reception",
+        "dispatch",
+        "agenda",
+        "registry",
+        "safety",
+        "technician_outbound"
+      ],
+      "type": "string"
+    },
+    "SafetyFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "trigger_id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "detected_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "required": [
+        "trigger_id",
+        "detected_at"
+      ],
+      "title": "SafetyFlag",
+      "type": "object"
+    },
+    "Scalar": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "SchemaVersion": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "Slug": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+    },
+    "TaskStatus": {
+      "enum": [
+        "open",
+        "verified_done",
+        "handed_to_human",
+        "abandoned"
+      ],
+      "type": "string"
+    },
+    "Timestamp": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ToolStatus": {
+      "enum": [
+        "ok",
+        "pending",
+        "error",
+        "timeout",
+        "denied"
+      ],
+      "type": "string"
+    },
+    "Urgency": {
+      "enum": [
+        "emergency",
+        "urgent",
+        "routine"
+      ],
+      "type": "string"
+    },
+    "Utterance": {
+      "additionalProperties": false,
+      "properties": {
+        "speaker": {
+          "enum": [
+            "caller",
+            "koro"
+          ],
+          "title": "Speaker",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Especialista, si habló KORO"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "interrupted": {
+          "default": false,
+          "description": "text trae solo lo que sí sonó",
+          "title": "Interrupted",
+          "type": "boolean"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "speaker",
+        "text",
+        "language"
+      ],
+      "title": "Utterance",
+      "type": "object"
+    },
+    "VoiceChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "voice_id": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "pace": {
+          "$ref": "#/$defs/Pace",
+          "default": "medium"
+        },
+        "reason": {
+          "$ref": "#/$defs/NonEmpty",
+          "description": "Motivo visible en el panel"
+        }
+      },
+      "required": [
+        "voice_id",
+        "reason"
+      ],
+      "title": "VoiceChoice",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion",
+      "default": "1.0"
+    },
+    "specialist": {
+      "$ref": "#/$defs/Role"
+    },
+    "case": {
+      "$ref": "#/$defs/CaseFile"
+    },
+    "manual_step": {
+      "$ref": "#/$defs/NonEmpty"
+    },
+    "recent_turns": {
+      "items": {
+        "$ref": "#/$defs/Utterance"
+      },
+      "maxItems": 6,
+      "title": "Recent Turns",
+      "type": "array"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "examples": {
+      "items": {
+        "$ref": "#/$defs/Utterance"
+      },
+      "title": "Examples",
+      "type": "array"
+    },
+    "allowed_tools": {
+      "items": {
+        "$ref": "#/$defs/Slug"
+      },
+      "title": "Allowed Tools",
+      "type": "array"
+    },
+    "model_tier": {
+      "default": "fast",
+      "enum": [
+        "fast",
+        "capable"
+      ],
+      "title": "Model Tier",
+      "type": "string"
+    }
+  },
+  "required": [
+    "specialist",
+    "case",
+    "manual_step",
+    "recent_turns",
+    "allowed_tools"
+  ],
+  "title": "TurnInput",
+  "type": "object"
+}

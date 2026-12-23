@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "ActionProposal": {
+      "additionalProperties": false,
+      "description": "El director la convierte en ToolRequest y pone llave, permisos y plazo.",
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/Slug"
+        },
+        "args": {
+          "items": {
+            "$ref": "#/$defs/NamedValue"
+          },
+          "title": "Args",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tool",
+        "args"
+      ],
+      "title": "ActionProposal",
+      "type": "object"
+    },
+    "Confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "FieldUpdate": {
+      "additionalProperties": false,
+      "description": "Dato oído en la llamada. El servidor le pone source='caller'.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Slug"
+        },
+        "value": {
+          "$ref": "#/$defs/Scalar"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "confirmed"
+      ],
+      "title": "FieldUpdate",
+      "type": "object"
+    },
+    "HandoffTarget": {
+      "enum": [
+        "dispatch",
+        "agenda",
+        "registry",
+        "safety",
+        "human"
+      ],
+      "type": "string"
+    },
+    "NamedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Slug"
+        },
+        "value": {
+          "$ref": "#/$defs/Scalar"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "NamedValue",
+      "type": "object"
+    },
+    "NonEmpty": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Scalar": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "Slug": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lo que escribe el modelo, en streaming y en este orden.\n\nEl director valida la cabecera (confidence, handoff_request, action) antes de que\nsuene `say`. Todos los campos son obligatorios para que el orden no cambie, y no hay\n`dict` libres porque la salida estructurada los devuelve vacíos sin avisar.",
+  "properties": {
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "handoff_request": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HandoffTarget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ActionProposal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "say": {
+      "title": "Say",
+      "type": "string"
+    },
+    "fields_filled": {
+      "items": {
+        "$ref": "#/$defs/FieldUpdate"
+      },
+      "title": "Fields Filled",
+      "type": "array"
+    },
+    "next_step": {
+      "$ref": "#/$defs/NonEmpty"
+    }
+  },
+  "required": [
+    "confidence",
+    "handoff_request",
+    "action",
+    "say",
+    "fields_filled",
+    "next_step"
+  ],
+  "title": "TurnOutput",
+  "type": "object"
+}

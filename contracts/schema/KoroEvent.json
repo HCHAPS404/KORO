@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "Layer": {
+      "enum": [
+        "runtime",
+        "perception",
+        "safety",
+        "understanding",
+        "director",
+        "specialist",
+        "guard",
+        "memory",
+        "tools",
+        "voice",
+        "telephony"
+      ],
+      "type": "string"
+    },
+    "NonEmpty": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "SchemaVersion": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "Slug": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+    },
+    "Timestamp": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion",
+      "default": "1.0"
+    },
+    "event_id": {
+      "format": "uuid",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "contact_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contact Id"
+    },
+    "turn": {
+      "minimum": 0,
+      "title": "Turn",
+      "type": "integer"
+    },
+    "ts": {
+      "$ref": "#/$defs/Timestamp"
+    },
+    "layer": {
+      "$ref": "#/$defs/Layer"
+    },
+    "kind": {
+      "$ref": "#/$defs/Slug"
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    },
+    "payload": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Payload",
+      "type": "object"
+    },
+    "pack_version": {
+      "$ref": "#/$defs/NonEmpty"
+    }
+  },
+  "required": [
+    "event_id",
+    "case_id",
+    "turn",
+    "ts",
+    "layer",
+    "kind",
+    "pack_version"
+  ],
+  "title": "KoroEvent",
+  "type": "object"
+}

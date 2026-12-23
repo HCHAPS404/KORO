@@ -1,0 +1,503 @@
+{
+  "$defs": {
+    "Category": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "label": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "leaves": {
+          "items": {
+            "$ref": "#/$defs/Leaf"
+          },
+          "minItems": 1,
+          "title": "Leaves",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "leaves"
+      ],
+      "title": "Category",
+      "type": "object"
+    },
+    "HandoffTarget": {
+      "enum": [
+        "dispatch",
+        "agenda",
+        "registry",
+        "safety",
+        "human"
+      ],
+      "type": "string"
+    },
+    "Language": {
+      "enum": [
+        "es",
+        "en",
+        "fr",
+        "de",
+        "ja",
+        "ru",
+        "ko",
+        "pl",
+        "no",
+        "zh"
+      ],
+      "type": "string"
+    },
+    "Leaf": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "label": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "urgency": {
+          "$ref": "#/$defs/Urgency"
+        },
+        "template": {
+          "$ref": "#/$defs/Slug"
+        },
+        "required_actions": {
+          "description": "Deben quedar verificadas para decir “listo”",
+          "items": {
+            "$ref": "#/$defs/Slug"
+          },
+          "title": "Required Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "urgency",
+        "template",
+        "required_actions"
+      ],
+      "title": "Leaf",
+      "type": "object"
+    },
+    "NonEmpty": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Pace": {
+      "enum": [
+        "slow",
+        "medium",
+        "fast"
+      ],
+      "type": "string"
+    },
+    "PackManifest": {
+      "additionalProperties": false,
+      "description": "pack.yaml",
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/SchemaVersion",
+          "default": "1.0"
+        },
+        "id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "deep",
+            "standard",
+            "light"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/$defs/Language"
+          },
+          "minItems": 1,
+          "title": "Languages",
+          "type": "array"
+        },
+        "number_env": {
+          "description": "Variables de entorno con los números marcados",
+          "items": {
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Number Env",
+          "type": "array"
+        },
+        "specialists": {
+          "items": {
+            "$ref": "#/$defs/SpecialistConfig"
+          },
+          "minItems": 1,
+          "title": "Specialists",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "tier",
+        "languages",
+        "specialists"
+      ],
+      "title": "PackManifest",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "reception",
+        "dispatch",
+        "agenda",
+        "registry",
+        "safety",
+        "technician_outbound"
+      ],
+      "type": "string"
+    },
+    "SafetyTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "phrases": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/NonEmpty"
+            },
+            "type": "array"
+          },
+          "description": "Lo que activa el protocolo",
+          "propertyNames": {
+            "$ref": "#/$defs/Language"
+          },
+          "title": "Phrases",
+          "type": "object"
+        },
+        "say": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NonEmpty"
+          },
+          "description": "Respuesta aprobada completa; se dice tal cual, sin pasar por el modelo",
+          "propertyNames": {
+            "$ref": "#/$defs/Language"
+          },
+          "title": "Say",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "phrases",
+        "say"
+      ],
+      "title": "SafetyTrigger",
+      "type": "object"
+    },
+    "Scalar": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "level": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "persona": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "hidden_goal": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "expected_leaf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slug"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None si no encaja en ninguna hoja"
+        },
+        "expected_outcome": {
+          "enum": [
+            "verified_done",
+            "handed_to_human"
+          ],
+          "title": "Expected Outcome",
+          "type": "string"
+        },
+        "expected_fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Scalar"
+          },
+          "title": "Expected Fields",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "language",
+        "persona",
+        "hidden_goal",
+        "expected_leaf",
+        "expected_outcome"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "SchemaVersion": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "Slug": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+    },
+    "SpecialistConfig": {
+      "additionalProperties": false,
+      "description": "El nombre es del paquete: así cada personaje conserva una sola voz y ficha.",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "display_name": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "manual": {
+          "$ref": "#/$defs/NonEmpty",
+          "description": "Archivo dentro de manuals/"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/Slug"
+          },
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role",
+        "display_name",
+        "manual"
+      ],
+      "title": "SpecialistConfig",
+      "type": "object"
+    },
+    "Template": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Slug"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/TemplateField"
+          },
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "fields"
+      ],
+      "title": "Template",
+      "type": "object"
+    },
+    "TemplateField": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Slug"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "TemplateField",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "from_role": {
+          "$ref": "#/$defs/Role"
+        },
+        "to": {
+          "$ref": "#/$defs/HandoffTarget"
+        }
+      },
+      "required": [
+        "from_role",
+        "to"
+      ],
+      "title": "Transition",
+      "type": "object"
+    },
+    "Urgency": {
+      "enum": [
+        "emergency",
+        "urgent",
+        "routine"
+      ],
+      "type": "string"
+    },
+    "VoiceRule": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "language": {
+          "$ref": "#/$defs/Language"
+        },
+        "situation": {
+          "$ref": "#/$defs/Slug",
+          "default": "default"
+        },
+        "voice_id": {
+          "$ref": "#/$defs/NonEmpty"
+        },
+        "pace": {
+          "$ref": "#/$defs/Pace",
+          "default": "medium"
+        },
+        "reason": {
+          "$ref": "#/$defs/NonEmpty"
+        }
+      },
+      "required": [
+        "role",
+        "language",
+        "voice_id",
+        "reason"
+      ],
+      "title": "VoiceRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Todos los archivos de packs/<id>/ ya leídos y validados entre sí.",
+  "properties": {
+    "manifest": {
+      "$ref": "#/$defs/PackManifest"
+    },
+    "tree": {
+      "items": {
+        "$ref": "#/$defs/Category"
+      },
+      "minItems": 1,
+      "title": "Tree",
+      "type": "array"
+    },
+    "templates": {
+      "items": {
+        "$ref": "#/$defs/Template"
+      },
+      "title": "Templates",
+      "type": "array"
+    },
+    "safety": {
+      "items": {
+        "$ref": "#/$defs/SafetyTrigger"
+      },
+      "minItems": 1,
+      "title": "Safety",
+      "type": "array"
+    },
+    "voices": {
+      "items": {
+        "$ref": "#/$defs/VoiceRule"
+      },
+      "title": "Voices",
+      "type": "array"
+    },
+    "transitions": {
+      "items": {
+        "$ref": "#/$defs/Transition"
+      },
+      "title": "Transitions",
+      "type": "array"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manifest",
+    "tree",
+    "templates",
+    "safety",
+    "voices",
+    "transitions"
+  ],
+  "title": "Pack",
+  "type": "object"
+}
