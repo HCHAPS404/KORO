@@ -4,7 +4,7 @@
 confianza, la urgencia y la probabilidad de peligro. Cubre RF-03 y ayuda a CA-05.
 
 - **Entrenamiento:** `packs/<id>/examples.yaml` tiene frases por hoja e idioma, y `none` para lo que
-  no encaja en ninguna. Se entrena en segundos al arrancar.
+  no encaja en ninguna. `examples_generated.yaml`, opcional, agrega frases escritas por un modelo.
 - **Modelo:** una regresión logística sobre embeddings. El embedding se puede cambiar.
 - **Confianza:** se calibra con frases que cada modelo parcial no vio.
 - **Peligro:** suma la probabilidad de todas las hojas de peligro.
@@ -14,7 +14,9 @@ confianza, la urgencia y la probabilidad de peligro. Cubre RF-03 y ayuda a CA-05
 El spec proponía vecinos más cercanos y un clasificador por nivel. Aquí hay uno solo por hoja, y la
 categoría sale de la hoja: es más simple y basta para 21 etiquetas.
 
-## Medición del 22 de diciembre de 2026
+## Elección del modelo, 22 de diciembre de 2026
+
+Medido solo con los 456 ejemplos escritos a mano.
 
 Frases que no se usaron para entrenar. Peligros y falsas alarmas con umbral 0,5, sumando las frases
 de `safety.yaml`.
@@ -33,6 +35,33 @@ de `safety.yaml`.
 - **Un modelo más grande casi no ayuda en el examen 2.** Faltan ejemplos, sobre todo de llamadas
   tranquilas con palabras de peligro, como cambiar la pila del detector de humo.
 - **Ninguna cifra viene de llamadas reales.**
+
+## Ejemplos generados
+
+Qwen3-30B escribió 3.739 frases en Modal y Phi-4 las clasificó a ciegas. Quedaron 1.290: aquellas en
+que los dos coinciden, y 145 tranquilas que además se leyeron una por una. El examen nuevo se hizo
+al revés: lo escribió Phi-4 y lo revisó Qwen. Todo costó unos USD 0,53.
+
+MiniLM con umbral 0,5, sumando las frases de `safety.yaml`:
+
+| Examen | Medida | Antes | Con generados |
+| --- | --- | --- | --- |
+| A mano | Hoja correcta | 39/48 | 38/48 |
+| 1, a mano | Peligros | 39/39 | 38/39 |
+| 1, a mano | Falsas alarmas | 5/72 | 9/72 |
+| 2, a mano | Peligros | 21/30 | 24/30 |
+| 2, a mano | Falsas alarmas | 15/24 | 11/24 |
+| Generado | Hoja correcta | 539/739 | 580/739 |
+| Generado | Peligros | 336/368 | 343/368 |
+| Generado | Falsas alarmas | 104/660 | 49/660 |
+
+- **Mejora, pero no alcanza.** Baja a la mitad las falsas alarmas del examen generado y empeora un
+  poco el examen 1. Aún se escapa 1 de cada 5 peligros del examen 2.
+- **El examen generado es más fácil que una llamada real.** Solo tiene frases en que coinciden los
+  dos modelos, y los mismos dos revisaron los ejemplos.
+- **Huecos:** hay pocos ejemplos nuevos de `none` y `order_status`, y el examen generado no tiene
+  `self_harm` en español.
+- **Una frase fija falla:** "agua cayendo del techo" activa el protocolo de derrumbe.
 
 Por eso, por ahora el clasificador no debe activar solo el protocolo. Con un peligro probable, el
 director debe hacer una pregunta de seguridad; las frases de `safety.yaml` sí lo activan.
@@ -56,5 +85,7 @@ uv run python bench/text/understanding.py --export textos.json  # para el modelo
 modal run bench/text/modal_embed.py --source textos.json --target vectores.json
 uv run python bench/text/understanding.py --vectors vectores.json
 ```
+
+Para generar más frases: `bench/text/modal_generate.py`. Lo que sale se filtra y se lee antes de usarlo.
 
 `e5` necesita además `--prefix "query: "`. El CI no prueba `OnnxEmbedder`, porque no tiene el modelo.

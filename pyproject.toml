@@ -11,6 +11,7 @@ dependencies = [
     "pydantic>=2.10,<3",
     "pyyaml>=6,<7",
     "scikit-learn>=1.10",
+    "threadpoolctl>=3",
     "tokenizers>=1,<2",
 ]
 
@@ -51,5 +52,5 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime.*", "sklearn.*"]
+module = ["onnxruntime.*", "sklearn.*", "threadpoolctl.*"]
 ignore_missing_imports = true

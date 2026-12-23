@@ -16,15 +16,20 @@ HERE = Path(__file__).parent
 FOLDER = PACKS_DIR / "buildings"
 
 
-def danger_exam(pack: Pack, model: Classifier, file: str, more: list[tuple[str, str]]) -> None:
-    exam = read_yaml(HERE / file)
-    danger = [(text, lang) for lang, texts in exam["danger"].items() for text in texts]
-    calm = [(text, lang) for lang, texts in exam["everyday"].items() for text in texts] + more
+type Calls = list[tuple[str, str]]
+
+
+def flat(by_language: dict[str, list[str]]) -> Calls:
+    return [(text, lang) for lang, texts in by_language.items() for text in texts]
+
+
+def danger_exam(pack: Pack, model: Classifier, name: str, danger: Calls, calm: Calls) -> None:
     chance = {text: model.read(text).danger for text, _ in danger + calm}
     phrase = {text: bool(safety_triggers(pack, lang, text)) for text, lang in danger + calm}
-    print(f"{file}: solo frases {sum(phrase[t] for t, _ in danger)}/{len(danger)}")
+    print(f"{name}: solo frases {sum(phrase[t] for t, _ in danger)}/{len(danger)}")
+    print(f"  falsas alarmas solo de las frases: {sum(phrase[t] for t, _ in calm)}/{len(calm)}")
     print("  umbral  peligros solo clasificador / con frases   falsas alarmas")
-    for limit in (0.1, 0.2, 0.3, 0.4, 0.5):
+    for limit in (0.1, 0.2, 0.3, 0.4, 0.5, 0.7):
         alone = sum(chance[t] >= limit for t, _ in danger)
         both = sum(chance[t] >= limit or phrase[t] for t, _ in danger)
         false = sum(chance[t] >= limit or phrase[t] for t, _ in calm)
@@ -39,7 +44,9 @@ def danger_exam(pack: Pack, model: Classifier, file: str, more: list[tuple[str, 
 
 def report(name: str, embed: Embedder) -> None:
     pack = load_pack(FOLDER)
+    start = time.perf_counter()
     model = Classifier.train(pack, load_examples(FOLDER, pack), embed)
+    trained = time.perf_counter() - start
     leaves = read_yaml(HERE / "leaves_unseen.yaml")
 
     cases = [(t, leaf, lang) for leaf, d in leaves.items() for lang, ts in d.items() for t in ts]
@@ -56,14 +63,29 @@ def report(name: str, embed: Embedder) -> None:
             print(f"   {leaf} -> {g} ({r.branch.confidence if r.branch else 0:.2f}): {text}")
 
     calm_calls = [(text, lang) for text, _, lang in cases]
-    danger_exam(pack, model, "safety_unseen.yaml", calm_calls)
-    danger_exam(pack, model, "safety_unseen_2.yaml", [])
+    for name, more in (("safety_unseen.yaml", calm_calls), ("safety_unseen_2.yaml", [])):
+        exam = read_yaml(HERE / name)
+        danger_exam(pack, model, name, flat(exam["danger"]), flat(exam["everyday"]) + more)
+
+    exam = read_yaml(HERE / "generated_unseen.yaml")
+    urgent = {leaf.id for c in pack.tree for leaf in c.leaves if leaf.urgency == "emergency"}
+    told = [(t, leaf, lang) for leaf, d in exam["leaves"].items() for t, lang in flat(d)]
+    right = sum(((b := model.read(t).branch) and b.subtype) == leaf for t, leaf, _ in told)
+    print(f"generated_unseen.yaml: hoja correcta {right}/{len(told)}")
+    danger_exam(
+        pack,
+        model,
+        "generated_unseen.yaml",
+        [(t, lang) for t, leaf, lang in told if leaf in urgent],
+        flat(exam["calm"]) + [(t, lang) for t, leaf, lang in told if leaf not in urgent],
+    )
 
     spent = []
     for text, _ in calm_calls * 5:
         start = time.perf_counter()
         model.read(text)
         spent.append((time.perf_counter() - start) * 1000)
+    print(f"entrenar: {trained:.1f} s")
     print(f"ms por frase: mediana {np.median(spent):.1f}, p95 {np.percentile(spent, 95):.1f}")
 
 
@@ -73,6 +95,9 @@ def every_text() -> list[str]:
     for name in ("safety_unseen.yaml", "safety_unseen_2.yaml", "leaves_unseen.yaml"):
         for by_language in read_yaml(HERE / name).values():
             texts += [text for some in by_language.values() for text in some]
+    exam = read_yaml(HERE / "generated_unseen.yaml")
+    for by_language in (exam["calm"], *exam["leaves"].values()):
+        texts += [text for text, _ in flat(by_language)]
     return texts
 
 

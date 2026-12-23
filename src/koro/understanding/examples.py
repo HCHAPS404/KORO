@@ -17,25 +17,39 @@ class _Examples(RootModel[dict[str, dict[Language, list[NonEmpty]]]]):
 
 
 def load_examples(folder: Path, pack: Pack) -> list[tuple[str, str]]:
-    """Pares (frase, hoja). Exige ejemplos de cada hoja en cada idioma del paquete."""
-    try:
-        examples = _Examples.model_validate(read_yaml(folder / "examples.yaml")).root
-    except ValidationError as error:
-        raise PackError(f"examples.yaml: {error}") from error
+    """Pares (frase, hoja), de examples.yaml y, si existe, examples_generated.yaml.
 
+    El primero, escrito a mano, debe cubrir cada hoja en cada idioma del paquete.
+    """
     labels = {leaf.id for category in pack.tree for leaf in category.leaves} | {NONE}
-    problems = [f"no existe la hoja {label}" for label in sorted(examples.keys() - labels)]
-    problems += [
+    written = _read(folder / "examples.yaml", labels)
+    missing = [
         f"{label}: sin ejemplos en {language}"
         for label in sorted(labels)
         for language in pack.manifest.languages
-        if not examples.get(label, {}).get(language)
+        if not written.get(label, {}).get(language)
     ]
-    if problems:
-        raise PackError("examples.yaml: " + "; ".join(problems))
-    return [
+    if missing:
+        raise PackError("examples.yaml: " + "; ".join(missing))
+
+    generated = folder / "examples_generated.yaml"
+    files = [written, _read(generated, labels)] if generated.exists() else [written]
+    pairs = [
         (text, label)
+        for examples in files
         for label, by_language in examples.items()
         for texts in by_language.values()
         for text in texts
     ]
+    return list(dict.fromkeys(pairs))
+
+
+def _read(path: Path, labels: set[str]) -> dict[str, dict[Language, list[str]]]:
+    try:
+        examples = _Examples.model_validate(read_yaml(path)).root
+    except ValidationError as error:
+        raise PackError(f"{path.name}: {error}") from error
+    unknown = [f"no existe la hoja {label}" for label in sorted(examples.keys() - labels)]
+    if unknown:
+        raise PackError(f"{path.name}: " + "; ".join(unknown))
+    return examples

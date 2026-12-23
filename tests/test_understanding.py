@@ -52,6 +52,25 @@ def test_exam_phrases_are_not_in_training(pack: Pack) -> None:
         for by_language in read_yaml(bench / name).values():
             for texts in by_language.values():
                 assert not seen & {text.lower() for text in texts}
+    generated = read_yaml(bench / "generated_unseen.yaml")
+    for by_language in (generated["calm"], *generated["leaves"].values()):
+        for texts in by_language.values():
+            assert not seen & {text.lower() for text in texts}
+
+
+def test_generated_examples_are_added_once(pack: Pack, tmp_path: Path) -> None:
+    shutil.copy(BUILDINGS / "examples.yaml", tmp_path)
+    written = load_examples(tmp_path, pack)
+    extra = tmp_path / "examples_generated.yaml"
+    extra.write_text(
+        "no_heat:\n  en:\n    - my place is an icebox\n    - my place is an icebox\n",
+        encoding="utf-8",
+    )
+    assert load_examples(tmp_path, pack) == [*written, ("my place is an icebox", "no_heat")]
+
+    extra.write_text("no_heet:\n  en:\n    - my place is an icebox\n", encoding="utf-8")
+    with pytest.raises(PackError, match=r"examples_generated\.yaml: no existe la hoja no_heet"):
+        load_examples(tmp_path, pack)
 
 
 @pytest.mark.parametrize(

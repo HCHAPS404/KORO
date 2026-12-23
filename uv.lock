@@ -246,6 +246,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "scikit-learn" },
+    { name = "threadpoolctl" },
     { name = "tokenizers" },
 ]
 
@@ -264,6 +265,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "scikit-learn", specifier = ">=1.10" },
+    { name = "threadpoolctl", specifier = ">=3" },
     { name = "tokenizers", specifier = ">=1,<2" },
 ]
 

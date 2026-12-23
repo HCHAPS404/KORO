@@ -9,6 +9,7 @@ from numpy.typing import NDArray
 from sklearn.feature_extraction.text import HashingVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from threadpoolctl import threadpool_limits
 
 from ..contracts import Branch, Pack
 from ..contracts.common import Urgency
@@ -72,8 +73,12 @@ class Classifier:
         model = LogisticRegression(alpha=0.1, max_iter=2000)
         folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
         # La calibración usa frases que cada modelo parcial no vio.
-        unseen = cross_val_predict(model, features, labels, cv=folds, method="decision_function")
-        model.fit(features, labels)
+        # Un hilo: con varios procesos a la vez, los hilos se estorban y tarda minutos.
+        with threadpool_limits(1):
+            unseen = cross_val_predict(
+                model, features, labels, cv=folds, method="decision_function"
+            )
+            model.fit(features, labels)
         truth = np.searchsorted(model.classes_, labels)
         return cls(pack, embed, model, _temperature(np.asarray(unseen), truth))
 
