@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "NonEmpty": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "reception",
+        "dispatch",
+        "agenda",
+        "registry",
+        "safety",
+        "technician_outbound"
+      ],
+      "type": "string"
+    },
+    "SchemaVersion": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "Slug": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "La arma el director; el modelo solo propone herramienta y argumentos.",
+  "properties": {
+    "schema_version": {
+      "$ref": "#/$defs/SchemaVersion",
+      "default": "1.0"
+    },
+    "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "tool": {
+      "$ref": "#/$defs/Slug"
+    },
+    "args": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Args",
+      "type": "object"
+    },
+    "idempotency_key": {
+      "$ref": "#/$defs/NonEmpty"
+    },
+    "timeout_ms": {
+      "default": 4000,
+      "description": "Plazo de la primera respuesta, no de toda la operación",
+      "exclusiveMinimum": 0,
+      "title": "Timeout Ms",
+      "type": "integer"
+    },
+    "requested_by": {
+      "$ref": "#/$defs/Role"
+    }
+  },
+  "required": [
+    "case_id",
+    "tool",
+    "idempotency_key",
+    "requested_by"
+  ],
+  "title": "ToolRequest",
+  "type": "object"
+}
