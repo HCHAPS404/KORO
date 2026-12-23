@@ -146,6 +146,11 @@ def test_scenarios_cover_every_leaf_level_and_language(pack: Pack) -> None:
         ("en", "I want to kill myself", "self_harm"),
         ("es", "se cayó el techo del cuarto", "structural_collapse"),
         ("en", "the ceiling collapsed", "structural_collapse"),
+        ("es", "se está cayendo un pedazo del techo", "structural_collapse"),
+        ("es", "el techo se nos vino abajo", "structural_collapse"),
+        ("es", "me cayó el techo encima", "structural_collapse"),
+        ("es", "se cayó el techo y hay agua por todos lados", "structural_collapse"),
+        ("es", "se está cayendo la pared", "structural_collapse"),
         ("es", "huele muchísimo a gas", "gas_smell"),
         ("en", "water is dripping on the outlet", "electric_hazard"),
         ("en", "my baby's inside", "person_trapped"),
@@ -169,8 +174,21 @@ def test_danger_triggers(pack: Pack, language: Language, said: str, expected: st
         ("en", "the smoke detector needs a new battery"),
         ("en", "the upstairs neighbors are so loud"),
         ("en", "water is dripping from the ceiling onto the bed"),
+        ("es", "me está cayendo agua del techo"),
+        ("es", "del techo cae agua desde anoche"),
+        ("es", "hay agua cayendo por el techo y por la pared"),
         ("es", "el ascensor no funciona"),
     ],
 )
 def test_everyday_calls_do_not_trigger(pack: Pack, language: Language, said: str) -> None:
     assert safety_triggers(pack, language, said) == []
+
+
+def test_voices_are_real_ids_and_one_per_character(pack: Pack) -> None:
+    owners: dict[str, tuple[str, str]] = {}
+    for rule in pack.voices:
+        assert re.fullmatch(r"[A-Za-z0-9]{20}", rule.voice_id), rule.voice_id
+        assert owners.setdefault(rule.voice_id, (rule.role, rule.language)) == (
+            rule.role,
+            rule.language,
+        )

@@ -5,7 +5,13 @@ import pytest
 
 from koro.contracts import Pack
 from koro.packs import PACKS_DIR, PackError, load_pack, read_yaml
-from koro.understanding import Classifier, char_ngrams, load_examples
+from koro.understanding import (
+    CLASSIFIER_FILE,
+    Classifier,
+    char_ngrams,
+    fingerprint,
+    load_examples,
+)
 
 BUILDINGS = PACKS_DIR / "buildings"
 
@@ -43,6 +49,24 @@ def test_danger_is_a_probability(classifier: Classifier) -> None:
     calm, danger = classifier.read("quiero pagar el alquiler"), classifier.read("huele a gas")
     assert 0 <= calm.danger < danger.danger <= 1
     assert sum(classifier.probabilities(["hola"])[0].values()) == pytest.approx(1)
+
+
+def test_saved_classifier_reads_the_same(
+    pack: Pack, classifier: Classifier, tmp_path: Path
+) -> None:
+    classifier.save(tmp_path / "saved.npz")
+    again = Classifier.load(pack, tmp_path / "saved.npz", char_ngrams)
+    said = ["huele a gas", "there's no hot water"]
+    for before, after in zip(
+        classifier.probabilities(said), again.probabilities(said), strict=True
+    ):
+        assert after == pytest.approx(before, abs=1e-5)
+
+
+def test_packed_classifier_is_up_to_date(pack: Pack) -> None:
+    """Si falla, hay que volver a entrenar: specs/understanding.md."""
+    packed = Classifier.load(pack, BUILDINGS / CLASSIFIER_FILE, char_ngrams).weights
+    assert packed.examples == fingerprint(load_examples(BUILDINGS, pack))
 
 
 def test_exam_phrases_are_not_in_training(pack: Pack) -> None:

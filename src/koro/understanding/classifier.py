@@ -1,15 +1,16 @@
-"""Regresión logística sobre embeddings, con confianza calibrada."""
+"""Regresión logística sobre embeddings, con confianza calibrada.
+
+scikit-learn solo se carga al entrenar: el servidor usa los pesos guardados.
+"""
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from hashlib import sha256
+from pathlib import Path
 from typing import Self
 
 import numpy as np
 from numpy.typing import NDArray
-from sklearn.feature_extraction.text import HashingVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
-from threadpoolctl import threadpool_limits
 
 from ..contracts import Branch, Pack
 from ..contracts.common import Urgency
@@ -33,6 +34,8 @@ class Reading:
 
 def char_ngrams(texts: Sequence[str]) -> Matrix:
     """Base sin modelo: pedazos de palabra de 2 a 4 letras."""
+    from sklearn.feature_extraction.text import HashingVectorizer
+
     vectorizer = HashingVectorizer(
         analyzer="char_wb", ngram_range=(2, 4), n_features=2**10, strip_accents="unicode"
     )
@@ -52,14 +55,26 @@ def _temperature(logits: Matrix, truth: NDArray[np.intp]) -> float:
     return float(grid[int(np.argmin(losses))])
 
 
+def fingerprint(examples: Sequence[tuple[str, str]]) -> str:
+    """Cambia si cambia algún ejemplo: así se nota un clasificador viejo."""
+    return sha256(repr(sorted(examples)).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class Weights:
+    labels: list[str]
+    coef: Matrix
+    bias: Matrix
+    """Ya divididos por la temperatura de la calibración."""
+    examples: str
+    """Huella de los ejemplos con que se entrenó."""
+
+
 class Classifier:
-    def __init__(
-        self, pack: Pack, embed: Embedder, model: LogisticRegression, temperature: float
-    ) -> None:
+    def __init__(self, pack: Pack, embed: Embedder, weights: Weights) -> None:
         self._embed = embed
-        self._model = model
-        self._temperature = temperature
-        self._labels = [str(label) for label in model.classes_]
+        self.weights = weights
+        self._labels = weights.labels
         category = {leaf.id: c.id for c in pack.tree for leaf in c.leaves}
         urgency: dict[str, Urgency] = {
             leaf.id: leaf.urgency for c in pack.tree for leaf in c.leaves
@@ -68,6 +83,10 @@ class Classifier:
 
     @classmethod
     def train(cls, pack: Pack, examples: Sequence[tuple[str, str]], embed: Embedder) -> Self:
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.model_selection import StratifiedKFold, cross_val_predict
+        from threadpoolctl import threadpool_limits
+
         texts, labels = zip(*examples, strict=True)
         features = embed(texts)
         model = LogisticRegression(alpha=0.1, max_iter=2000)
@@ -80,14 +99,39 @@ class Classifier:
             )
             model.fit(features, labels)
         truth = np.searchsorted(model.classes_, labels)
-        return cls(pack, embed, model, _temperature(np.asarray(unseen), truth))
+        temperature = _temperature(np.asarray(unseen), truth)
+        weights = Weights(
+            labels=[str(label) for label in model.classes_],
+            coef=np.asarray(model.coef_ / temperature, dtype=np.float64),
+            bias=np.asarray(model.intercept_ / temperature, dtype=np.float64),
+            examples=fingerprint(examples),
+        )
+        return cls(pack, embed, weights)
+
+    def save(self, path: Path) -> None:
+        w = self.weights
+        np.savez_compressed(
+            path,
+            labels=np.array(w.labels),
+            coef=w.coef.astype(np.float32),
+            bias=w.bias.astype(np.float32),
+            examples=np.array(w.examples),
+        )
+
+    @classmethod
+    def load(cls, pack: Pack, path: Path, embed: Embedder) -> Self:
+        with np.load(path, allow_pickle=False) as data:
+            weights = Weights(
+                labels=[str(label) for label in data["labels"]],
+                coef=data["coef"].astype(np.float64),
+                bias=data["bias"].astype(np.float64),
+                examples=str(data["examples"]),
+            )
+        return cls(pack, embed, weights)
 
     def probabilities(self, texts: Sequence[str]) -> list[dict[str, float]]:
-        logits = np.asarray(self._model.decision_function(self._embed(texts)))
-        return [
-            dict(zip(self._labels, map(float, row), strict=True))
-            for row in _softmax(logits / self._temperature)
-        ]
+        logits = self._embed(texts) @ self.weights.coef.T + self.weights.bias
+        return [dict(zip(self._labels, map(float, row), strict=True)) for row in _softmax(logits)]
 
     def read(self, text: str) -> Reading:
         chances = self.probabilities([text])[0]

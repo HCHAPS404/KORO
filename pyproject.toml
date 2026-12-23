@@ -10,13 +10,17 @@ dependencies = [
     "onnxruntime>=1.20",
     "pydantic>=2.10,<3",
     "pyyaml>=6,<7",
-    "scikit-learn>=1.10",
-    "threadpoolctl>=3",
-    "tokenizers>=1,<2",
+    "sentencepiece>=0.2",
 ]
 
 [dependency-groups]
+# Solo para entrenar el clasificador; el servidor se instala con --no-dev.
+train = [
+    "scikit-learn>=1.10",
+    "threadpoolctl>=3",
+]
 dev = [
+    { include-group = "train" },
     "mypy>=1.13",
     "pytest>=8.3",
     "ruff>=0.8",
@@ -52,5 +56,5 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime.*", "sklearn.*", "threadpoolctl.*"]
+module = ["onnxruntime.*", "sentencepiece.*", "sklearn.*", "threadpoolctl.*"]
 ignore_missing_imports = true

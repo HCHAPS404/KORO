@@ -1,6 +1,17 @@
 """Ubica una frase en el árbol del paquete. Diseño: specs/understanding.md."""
 
-from .classifier import Classifier, Embedder, Reading, char_ngrams
+from .classifier import Classifier, Embedder, Reading, char_ngrams, fingerprint
 from .examples import NONE, load_examples
 
-__all__ = ["NONE", "Classifier", "Embedder", "Reading", "char_ngrams", "load_examples"]
+CLASSIFIER_FILE = "classifier.npz"
+
+__all__ = [
+    "CLASSIFIER_FILE",
+    "NONE",
+    "Classifier",
+    "Embedder",
+    "Reading",
+    "char_ngrams",
+    "fingerprint",
+    "load_examples",
+]

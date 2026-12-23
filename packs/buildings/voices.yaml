@@ -1,122 +1,123 @@
-# Los voice_id que empiezan por pending_ se cambian por los de ElevenLabs tras la prueba de
-# escucha (CA-22). Seguridad no tiene voz propia: conserva la que está hablando, más despacio.
+# Voces de ElevenLabs, elegidas en el catálogo de Twilio por su descripción. La prueba de escucha
+# (CA-22) puede cambiarlas. Seguridad no tiene voz propia: conserva la que está hablando, más despacio.
+# El motor agrega el modelo al id: `<voice_id>-v4`. En v4 no hay ajuste de velocidad.
 - role: reception
   language: es
   situation: default
-  voice_id: pending_sol_es
+  voice_id: Hv5w94RZ3rshZu6xuFBE  # Cristina
   pace: medium
   reason: "Voz femenina adulta, tono medio: es la primera voz de este paquete"
 - role: reception
   language: es
   situation: distress
-  voice_id: pending_sol_es
+  voice_id: Hv5w94RZ3rshZu6xuFBE  # Cristina
   pace: slow
   reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
 - role: reception
   language: es
   situation: hard_of_hearing
-  voice_id: pending_sol_es_low
+  voice_id: 4kaLaTbziI05Jwh8zWad  # AMAF
   pace: slow
   reason: "Quien llama dice que oye mal: registro más grave y pausas"
 - role: reception
   language: en
   situation: default
-  voice_id: pending_sol_en
+  voice_id: DXFkLCBUTmvXpp2QwZjA  # Eryn
   pace: medium
   reason: "Voz femenina adulta, tono medio: es la primera voz de este paquete"
 - role: reception
   language: en
   situation: distress
-  voice_id: pending_sol_en
+  voice_id: DXFkLCBUTmvXpp2QwZjA  # Eryn
   pace: slow
   reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
 - role: reception
   language: en
   situation: hard_of_hearing
-  voice_id: pending_sol_en_low
+  voice_id: vXdn3dxpDdZHARskOYfz  # Matilda
   pace: slow
   reason: "Quien llama dice que oye mal: registro más grave y pausas"
 - role: dispatch
   language: es
   situation: default
-  voice_id: pending_marco_es
+  voice_id: MWXF5l2gMPzYdfnzWbHM  # Rodrigo
   pace: medium
   reason: "Voz masculina adulta: el cambio de especialista se oye"
 - role: dispatch
   language: es
   situation: distress
-  voice_id: pending_marco_es
+  voice_id: MWXF5l2gMPzYdfnzWbHM  # Rodrigo
   pace: slow
   reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
 - role: dispatch
   language: es
   situation: hard_of_hearing
-  voice_id: pending_marco_es_low
+  voice_id: X1Mty9qeYaEDFZxXV0qH  # Mauricio
   pace: slow
   reason: "Quien llama dice que oye mal: registro más grave y pausas"
 - role: dispatch
   language: en
   situation: default
-  voice_id: pending_marco_en
+  voice_id: 00tGUzBRmRfOLjJILbRC  # Jake
   pace: medium
   reason: "Voz masculina adulta: el cambio de especialista se oye"
 - role: dispatch
   language: en
   situation: distress
-  voice_id: pending_marco_en
+  voice_id: 00tGUzBRmRfOLjJILbRC  # Jake
   pace: slow
   reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
 - role: dispatch
   language: en
   situation: hard_of_hearing
-  voice_id: pending_marco_en_low
+  voice_id: lZtucxLlxRTm0qWZ3pI2  # Corey
   pace: slow
   reason: "Quien llama dice que oye mal: registro más grave y pausas"
 - role: agenda
   language: es
   situation: default
-  voice_id: pending_lia_es
+  voice_id: 3ttovAt5bt3Kk38UGIob  # Alma
   pace: medium
   reason: "Voz femenina adulta, distinta de la de Sol"
 - role: agenda
   language: es
   situation: distress
-  voice_id: pending_lia_es
+  voice_id: 3ttovAt5bt3Kk38UGIob  # Alma
   pace: slow
   reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
 - role: agenda
   language: es
   situation: hard_of_hearing
-  voice_id: pending_lia_es_low
+  voice_id: Wuv1s5YTNCjL9mFJTqo4  # Karolina
   pace: slow
   reason: "Quien llama dice que oye mal: registro más grave y pausas"
 - role: agenda
   language: en
   situation: default
-  voice_id: pending_lia_en
+  voice_id: cuTixVvCOWFxeH3oGE9m  # Clara
   pace: medium
   reason: "Voz femenina adulta, distinta de la de Sol"
 - role: agenda
   language: en
   situation: distress
-  voice_id: pending_lia_en
+  voice_id: cuTixVvCOWFxeH3oGE9m  # Clara
   pace: slow
   reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
 - role: agenda
   language: en
   situation: hard_of_hearing
-  voice_id: pending_lia_en_low
+  voice_id: Jx2DcubqtuDwtMXY7odW  # Kerrigan
   pace: slow
   reason: "Quien llama dice que oye mal: registro más grave y pausas"
 - role: technician_outbound
   language: es
   situation: default
-  voice_id: pending_nora_es
+  voice_id: SplyIQAjgy4DKGAnOrHi  # Clau
   pace: medium
   reason: "Voz femenina adulta, solo para llamar al técnico"
 - role: technician_outbound
   language: en
   situation: default
-  voice_id: pending_nora_en
+  voice_id: kfGEdprt9Oe4pbdP8VTo  # Katie
   pace: medium
   reason: "Voz femenina adulta, solo para llamar al técnico"

@@ -147,12 +147,18 @@
       I'm connecting you to a person. If we get cut off, call 911.
 - id: structural_collapse
   phrases:
-    es: [cay* techo, cae el techo, techo cay*, techo cae, techo caerse, cay* pared, pared cay*,
-      pared caerse, cay* balcon, balcon cay*, balcon caerse, techo hundi*, techo abajo,
+    # `se cae` es de cosas; el agua solo `cae`. Así una gotera no activa el derrumbe.
+    es: [se_cay* techo, se_cae techo, se_esta_cayendo techo, se_me_cay* techo, se_nos_cay* techo,
+      techo se_cay*, techo se_cae, techo se_esta_cayendo, techo se_me, techo se_nos, cay*_el_techo,
+      cae_el_techo, techo_cayo_encima, techo caerse, cay* pedazo* techo, cae* pedazo* techo,
+      cay* trozo* techo, cae* trozo* techo, techo cay* pedazo*, techo cay* trozo*,
+      se_cay* pared, se_cae pared, se_esta_cayendo pared, pared se_cay*, pared se_cae,
+      pared se_esta_cayendo, cay*_la_pared, pared caerse,
+      cay* balcon, balcon cay*, balcon caerse, techo hundi*, techo abajo,
       techo colaps*, desplom*, derrumb*, vino abajo, colapso, techo pand*, techo va a caer,
       techo agriet*]
-    en: [ceiling fall*, ceiling fell, ceiling collaps*, ceiling cav*, ceiling came down,
-      ceiling coming down, ceiling sag*, ceiling bulg*, wall collaps*, wall fell, wall falling,
+    en: [ceiling fall*, ceiling fell, ceiling collaps*, ceiling cav*, ceiling_came_down,
+      ceiling_coming_down, ceiling_is_coming_down, ceiling sag*, ceiling bulg*, wall collaps*, wall fell, wall falling,
       balcony collaps*, balcony fall*, balcony fell, floor collaps*, floor cav*, ceiling crack*]
   say:
     es: >-

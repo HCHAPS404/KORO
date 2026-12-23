@@ -53,7 +53,7 @@ MiniLM con umbral 0,5, sumando las frases de `safety.yaml`:
 | 2, a mano | Falsas alarmas | 15/24 | 11/24 |
 | Generado | Hoja correcta | 539/739 | 580/739 |
 | Generado | Peligros | 336/368 | 343/368 |
-| Generado | Falsas alarmas | 104/660 | 49/660 |
+| Generado | Falsas alarmas | 104/660 | 47/660 |
 
 - **Mejora, pero no alcanza.** Baja a la mitad las falsas alarmas del examen generado y empeora un
   poco el examen 1. Aún se escapa 1 de cada 5 peligros del examen 2.
@@ -61,7 +61,6 @@ MiniLM con umbral 0,5, sumando las frases de `safety.yaml`:
   dos modelos, y los mismos dos revisaron los ejemplos.
 - **Huecos:** hay pocos ejemplos nuevos de `none` y `order_status`, y el examen generado no tiene
   `self_harm` en español.
-- **Una frase fija falla:** "agua cayendo del techo" activa el protocolo de derrumbe.
 
 Por eso, por ahora el clasificador no debe activar solo el protocolo. Con un peligro probable, el
 director debe hacer una pregunta de seguridad; las frases de `safety.yaml` sí lo activan.
@@ -71,12 +70,26 @@ director debe hacer una pregunta de seguridad; las frases de `safety.yaml` sí l
 En un portátil con Ryzen 5 7535HS y un hilo: mediana de 9 ms y p95 de 13 ms, contra una meta de
 30 ms. Falta medirlo en Render, que tiene menos CPU.
 
-La memoria es el problema: unos 620 MB, y el servidor más barato de Render tiene 512 MB. Unos 300 MB
-son del tokenizador. Queda por hacer: usar SentencePiece y entrenar fuera del servidor.
+El servidor carga los pesos ya entrenados: está listo en unos 2 segundos y ocupa 243 MB, con un pico
+de 297 MB, medido en Windows. Antes eran 620 MB. Cabe en los 512 MB del plan más barato de Render,
+pero falta sumar el resto del servidor. Se logró con SentencePiece, que da los mismos números que el
+tokenizador anterior en 2.948 frases, y sin cargar scikit-learn.
+
+## Entrenar
+
+Después de cambiar `examples.yaml` o `examples_generated.yaml`:
+
+```sh
+uv run python -m koro.understanding.train buildings CARPETA_DEL_MODELO
+```
+
+Tarda unos 25 segundos y guarda `packs/buildings/classifier.npz`. Una prueba falla si ese archivo no
+corresponde a los ejemplos. El servidor se instala con `uv sync --no-dev`, sin scikit-learn.
 
 ## Repetir la medición
 
-El modelo no va en el repositorio. Se guarda en una carpeta como `model.onnx` y `tokenizer.json`.
+El modelo no va en el repositorio. Se guarda en una carpeta como `model.onnx` y
+`sentencepiece.bpe.model`.
 
 ```sh
 uv run python bench/text/understanding.py                       # base, sin modelo

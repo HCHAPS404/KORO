@@ -11,6 +11,7 @@ RF-04 y RF-29.
 | `templates/*.yaml` | Datos del expediente por tipo de caso |
 | `manuals/*.md` | Personaje, pasos, prohibiciones y criterio de tarea cumplida |
 | `examples.yaml` | Cómo lo diría quien llama, por hoja; entrena el clasificador |
+| `classifier.npz` | Clasificador ya entrenado; se genera, no se edita |
 | `examples_generated.yaml` | Opcional: más ejemplos, escritos por un modelo y revisados |
 | `safety.yaml` | Por cada peligro, las frases que activan el protocolo y la respuesta aprobada |
 | `voices.yaml` | Voz, ritmo y motivo por especialista, idioma y situación |
@@ -32,7 +33,7 @@ Las herramientas van en `pack.yaml`, junto a cada especialista; no hay `tools.ya
 `koro.packs.safety_triggers(pack, language, said)` devuelve los peligros que nombra una frase. Sirve
 para cada transcripción parcial.
 
-Cada patrón son palabras en orden, con hasta cuatro en medio; `*` acepta cualquier final. Así
+Cada patrón son palabras en orden, con hasta cuatro en medio; `*` acepta cualquier final y `_` pide palabras seguidas (`se_cay* techo`). Así
 `huel* gas` detecta “huele muchísimo a gas”. No importan mayúsculas, tildes ni signos. “No huele a
 gas” también activa el protocolo, a propósito: es mejor un traspaso de más que una emergencia
 perdida.

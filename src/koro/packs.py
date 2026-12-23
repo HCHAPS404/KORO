@@ -131,9 +131,12 @@ def _normalize(text: str) -> str:
 
 @cache
 def _compiled(phrase: str) -> re.Pattern[str]:
-    """`huel* gas`: palabras en orden, con pocas en medio; `*` acepta cualquier final."""
+    """`huel* gas`: palabras en orden, con pocas en medio.
+
+    `*` acepta cualquier final y `_` pide palabras seguidas: `se_cay* techo`.
+    """
     words = [r"\w+" if word == "*" else re.escape(word) for word in _split(phrase)]
-    words = [word.replace(r"\*", r"\w*") for word in words]
+    words = [word.replace(r"\*", r"\w*").replace("_", " ") for word in words]
     return re.compile(r"\b" + rf"(?: \w+){{0,{MAX_WORDS_BETWEEN}}} ".join(words) + r"\b")
 
 

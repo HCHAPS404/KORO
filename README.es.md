@@ -223,7 +223,7 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Pruebas de contratos, análisis estático y escaneo de secretos en CI | Funciona |
 | Simulador local de Conversation Relay | Pendiente |
 | Servidor, motor y panel | Pendiente |
-| Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; faltan las voces definitivas |
+| Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Clasificador de situaciones | Prototipo; aún no detecta el peligro con suficiente fiabilidad |
 | Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |
