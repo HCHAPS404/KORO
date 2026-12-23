@@ -16,7 +16,6 @@ dist/
 # Node (panel)
 node_modules/
 .next/
-.vercel/
 
 # Audio: KORO no guarda llamadas
 *.wav

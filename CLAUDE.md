@@ -1,7 +1,8 @@
 # KORO: reglas del repositorio
 
 Motor de voz sobre Twilio Conversation Relay. Python 3.12 en el backend,
-TypeScript solo en el panel. Mapa de carpetas y dueños: `specs/README.md`.
+TypeScript solo en el panel. Todo se despliega en Render, panel incluido; la base de
+datos es Neon. No se usa Vercel. Mapa de carpetas y dueños: `specs/README.md`.
 
 ## Comandos
 
