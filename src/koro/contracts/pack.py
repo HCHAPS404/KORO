@@ -68,7 +68,10 @@ class Template(Contract):
 
 class SafetyTrigger(Contract):
     id: Slug
-    phrases: dict[Language, list[NonEmpty]]
+    phrases: dict[Language, list[NonEmpty]] = Field(description="Lo que activa el protocolo")
+    say: dict[Language, NonEmpty] = Field(
+        description="Respuesta aprobada completa; se dice tal cual, sin pasar por el modelo"
+    )
 
 
 class VoiceRule(Contract):
@@ -126,6 +129,13 @@ class Pack(Contract):
             ]
 
         errors += [f"falta el especialista {r}" for r in ("reception", "safety") if r not in roles]
+
+        errors += [
+            f"seguridad {trigger.id}: falta qué decir en {language}"
+            for trigger in self.safety
+            for language in self.manifest.languages
+            if language not in trigger.say
+        ]
 
         templates = {template.id for template in self.templates}
         tools = {tool for item in self.manifest.specialists for tool in item.tools}

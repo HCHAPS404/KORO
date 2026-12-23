@@ -15,6 +15,7 @@ deben aprobarlos antes de congelar.
 | C3 | Se agregan la capa `runtime` y `contact_id`; se rechazan teléfonos en claro | Red de seguridad para RNF-08 |
 | C4 | El nombre del personaje es del paquete, no del rol | “Marco” tenía voz masculina en edificios y femenina en carretera (RF-29) |
 | C4 | Cada hoja declara `required_actions` | Define qué hay que comprobar para decir “listo” |
+| C4 | `SafetyTrigger` incluye `say`: la respuesta aprobada en cada idioma del paquete | El protocolo dice una frase fija; el motor no debe sacarla de un manual |
 | C5 | Estado `pending` y mensaje `ToolCompletion` | Llamar al técnico tarda más que los 4 s de plazo (RF-12) |
 
 ## Por decidir o comprobar

@@ -182,16 +182,29 @@
             },
             "type": "array"
           },
+          "description": "Lo que activa el protocolo",
           "propertyNames": {
             "$ref": "#/$defs/Language"
           },
           "title": "Phrases",
           "type": "object"
+        },
+        "say": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NonEmpty"
+          },
+          "description": "Respuesta aprobada completa; se dice tal cual, sin pasar por el modelo",
+          "propertyNames": {
+            "$ref": "#/$defs/Language"
+          },
+          "title": "Say",
+          "type": "object"
         }
       },
       "required": [
         "id",
-        "phrases"
+        "phrases",
+        "say"
       ],
       "title": "SafetyTrigger",
       "type": "object"
