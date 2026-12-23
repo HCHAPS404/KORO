@@ -14,8 +14,8 @@ happened.
 Built on Twilio Conversation Relay for the Twilio Voice AI Hackathon, Track 1 (The Voice AI Agent).
 
 > [!NOTE]
-> **Work in progress.** Today the repository contains the contracts between components, their tests
-> and continuous integration; it does not answer calls yet. What follows describes the design, and
+> **Work in progress.** Today the repository contains the contracts between components, the first
+> industry pack, their tests and continuous integration; it does not answer calls yet. What follows describes the design, and
 > [Status](#status) says what already exists. Targets are goals, not measured results.
 
 ## Contents
@@ -225,7 +225,8 @@ cost per call will be published here once they exist.
 | Contract tests, static analysis and secret scanning in CI | Working |
 | Local Conversation Relay simulator | Pending |
 | Server, engine and dashboard | Pending |
-| Industry packs and test bench | Pending |
+| Rental buildings pack: tree, manuals, safety rules and first 5 of 25 scenarios | Draft; final voices pending |
+| Other nine packs and test bench | Pending |
 | One-command local setup | Pending |
 | Phone number to try KORO | Pending |
 
@@ -296,9 +297,12 @@ questions are in [`specs/contracts.md`](specs/contracts.md) (in Spanish).
 
 ```text
 .github/workflows/    continuous integration
+bench/text/           phrases for measuring danger detection
 contracts/schema/     contracts as JSON Schema, generated
+packs/buildings/      rental buildings pack
 specs/                design per component, and owners
 src/koro/contracts/   the five contracts
+src/koro/packs.py     pack loader and safety phrase matching
 tests/                tests
 CLAUDE.md             repository rules
 ```

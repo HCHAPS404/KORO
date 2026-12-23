@@ -1,0 +1,9 @@
+# Para una llamada que no encaja en ninguna hoja.
+id: generic
+fields:
+  - {name: who, type: string}
+  - {name: location, type: string}
+  - {name: problem, type: string}
+  - {name: started_at, type: string, required: false}
+  - {name: risk, type: boolean}
+  - {name: callback_allowed, type: boolean, required: false}

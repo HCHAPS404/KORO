@@ -1,0 +1,122 @@
+# Los voice_id que empiezan por pending_ se cambian por los de ElevenLabs tras la prueba de
+# escucha (CA-22). Seguridad no tiene voz propia: conserva la que está hablando, más despacio.
+- role: reception
+  language: es
+  situation: default
+  voice_id: pending_sol_es
+  pace: medium
+  reason: "Voz femenina adulta, tono medio: es la primera voz de este paquete"
+- role: reception
+  language: es
+  situation: distress
+  voice_id: pending_sol_es
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: reception
+  language: es
+  situation: hard_of_hearing
+  voice_id: pending_sol_es_low
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: reception
+  language: en
+  situation: default
+  voice_id: pending_sol_en
+  pace: medium
+  reason: "Voz femenina adulta, tono medio: es la primera voz de este paquete"
+- role: reception
+  language: en
+  situation: distress
+  voice_id: pending_sol_en
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: reception
+  language: en
+  situation: hard_of_hearing
+  voice_id: pending_sol_en_low
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: dispatch
+  language: es
+  situation: default
+  voice_id: pending_marco_es
+  pace: medium
+  reason: "Voz masculina adulta: el cambio de especialista se oye"
+- role: dispatch
+  language: es
+  situation: distress
+  voice_id: pending_marco_es
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: dispatch
+  language: es
+  situation: hard_of_hearing
+  voice_id: pending_marco_es_low
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: dispatch
+  language: en
+  situation: default
+  voice_id: pending_marco_en
+  pace: medium
+  reason: "Voz masculina adulta: el cambio de especialista se oye"
+- role: dispatch
+  language: en
+  situation: distress
+  voice_id: pending_marco_en
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: dispatch
+  language: en
+  situation: hard_of_hearing
+  voice_id: pending_marco_en_low
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: agenda
+  language: es
+  situation: default
+  voice_id: pending_lia_es
+  pace: medium
+  reason: "Voz femenina adulta, distinta de la de Sol"
+- role: agenda
+  language: es
+  situation: distress
+  voice_id: pending_lia_es
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: agenda
+  language: es
+  situation: hard_of_hearing
+  voice_id: pending_lia_es_low
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: agenda
+  language: en
+  situation: default
+  voice_id: pending_lia_en
+  pace: medium
+  reason: "Voz femenina adulta, distinta de la de Sol"
+- role: agenda
+  language: en
+  situation: distress
+  voice_id: pending_lia_en
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: agenda
+  language: en
+  situation: hard_of_hearing
+  voice_id: pending_lia_en_low
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: technician_outbound
+  language: es
+  situation: default
+  voice_id: pending_nora_es
+  pace: medium
+  reason: "Voz femenina adulta, solo para llamar al técnico"
+- role: technician_outbound
+  language: en
+  situation: default
+  voice_id: pending_nora_en
+  pace: medium
+  reason: "Voz femenina adulta, solo para llamar al técnico"

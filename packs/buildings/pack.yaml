@@ -1,0 +1,28 @@
+# Edificios de alquiler, fuera de horario.
+id: buildings
+version: 0.1.0
+tier: deep
+# Los otros ocho idiomas se suman cuando un hablante nativo revise sus frases de seguridad.
+languages: [es, en]
+number_env: [TWILIO_NUMBER_BUILDINGS]
+specialists:
+  - role: reception
+    display_name: Sol
+    manual: reception.md
+    tools: [buscar_cliente, verificar_pin]
+  - role: dispatch
+    display_name: Marco
+    manual: dispatch.md
+    tools: [crear_orden, llamar_tecnico, enviar_sms, estado_sms]
+  - role: agenda
+    display_name: Lía
+    manual: agenda.md
+    tools: [ver_horarios, reservar_visita, consultar_estado, enviar_sms]
+  - role: safety
+    display_name: Protocolo de seguridad
+    manual: safety.md
+    tools: [traspasar_humano]
+  - role: technician_outbound
+    display_name: Nora
+    manual: technician_outbound.md
+    tools: [confirmar_asignacion]

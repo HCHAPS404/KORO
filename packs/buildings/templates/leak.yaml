@@ -1,0 +1,9 @@
+id: leak
+fields:
+  - {name: unit, type: string}
+  - {name: leak_source, type: string}
+  - {name: near_electricity, type: boolean}
+  - {name: still_flowing, type: boolean}
+  - {name: started_at, type: string, required: false}
+  - {name: valve_closed, type: boolean, required: false}
+  - {name: entry_allowed, type: boolean}

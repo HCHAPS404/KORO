@@ -14,8 +14,8 @@ Construido sobre Twilio Conversation Relay para el Twilio Voice AI Hackathon, Tr
 (The Voice AI Agent).
 
 > [!NOTE]
-> **Proyecto en construcción.** Hoy el repositorio contiene los contratos entre componentes, sus
-> pruebas y la integración continua; todavía no atiende llamadas. Lo que sigue describe el diseño,
+> **Proyecto en construcción.** Hoy el repositorio contiene los contratos entre componentes, el
+> primer paquete de sector, sus pruebas y la integración continua; todavía no atiende llamadas. Lo que sigue describe el diseño,
 > y [Estado](#estado) dice qué existe ya. Las metas son objetivos, no resultados medidos.
 
 ## Contenido
@@ -223,7 +223,8 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Pruebas de contratos, análisis estático y escaneo de secretos en CI | Funciona |
 | Simulador local de Conversation Relay | Pendiente |
 | Servidor, motor y panel | Pendiente |
-| Paquetes de sector y banco de pruebas | Pendiente |
+| Paquete de edificios: árbol, manuales, reglas de seguridad y los primeros 5 de 25 escenarios | Borrador; faltan las voces definitivas |
+| Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |
 | Número de teléfono para probar KORO | Pendiente |
 
@@ -294,9 +295,12 @@ abiertas están en [`specs/contracts.md`](specs/contracts.md).
 
 ```text
 .github/workflows/    integración continua
+bench/text/           frases para medir la detección de peligro
 contracts/schema/     contratos en JSON Schema, generados
+packs/buildings/      paquete de edificios de alquiler
 specs/                diseño por componente y dueños
 src/koro/contracts/   los cinco contratos
+src/koro/packs.py     lector de paquetes y detección de frases de peligro
 tests/                pruebas
 CLAUDE.md             reglas del repositorio
 ```

@@ -26,3 +26,6 @@ deben aprobarlos antes de congelar.
 - **`required_actions`.** El director debe exigirlas al cerrar; el expediente solo no conoce
   el paquete.
 - **Carretera.** Falta una herramienta que envíe el enlace y reciba la ubicación.
+- **Frases aprobadas de seguridad.** C4 guarda lo que activa el protocolo, pero no lo que se dice.
+  Hoy están en `manuals/safety.md`. Propuesta: agregar `say` por idioma a `SafetyTrigger`, para que
+  el motor no tenga que leerlas de un texto.

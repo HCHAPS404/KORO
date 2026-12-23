@@ -1,0 +1,91 @@
+# Patrones que activan el protocolo fijo (specs/packs.md): palabras en orden, con hasta cuatro
+# palabras en medio, y `*` para cualquier final. Es la primera red; la segunda es el clasificador.
+- id: gas_smell
+  phrases:
+    es: [huel* gas, oli* gas, oler gas, olor* gas, sient* gas, fuga* gas, escap* gas, sale gas,
+      saliendo gas, gas abiert*, huel* huevo* podrido*, olor huevo* podrido*, tirando gas,
+      botando gas, apest* gas]
+    en: [smel* gas, gas smell*, gassy, gas odor, odor gas, gas leak*, leak* gas, gas on,
+      gas hissing, smel* rotten egg*, rotten egg* smell, smell* sulfur, smell* propane, reek* gas,
+      stink* gas]
+- id: fire_smoke
+  phrases:
+    es: [incendi*, hay fuego, fuego en, con fuego, sale fuego, prendi* fuego, agarr* fuego,
+      llamas en, en llamas, hay llamas, veo llamas, se quem*, quemandose, se * prendio, ech* humo,
+      hay humo, sal* humo, veo humo, mucho humo, lleno humo, llen* humo, humo negro, huel* humo,
+      olor humo, huel* quemad*, olor quemad*, humareda, candela, arde, ardiendo]
+    en: [on fire, is fire, a fire, theres fire, caught fire, catch* fire, fire in, see fire,
+      flames, smel* smoke, smoke in, see* smoke, is smoke, theres smoke, smoke com*, lot* smoke,
+      full smoke, smoky, is smoking, smok* outlet, smel* burn*, burn* smell, is burning,
+      somethings burning, smoke pour*, smoke everywhere]
+- id: carbon_monoxide
+  phrases:
+    es: [monoxido, maread* calefac*, calefac* maread*, dolor* cabeza calefac*,
+      prend* horno calent*, horno * calentar*, parrilla adentro, carbon adentro]
+    en: [monoxide, co alarm*, co detector*, dizzy heat*, heat* dizzy, headache* heat*,
+      heat* headache*, oven * heat, oven * warm, grill inside, grill indoors]
+- id: electric_hazard
+  phrases:
+    es: [chispa*, chispea*, corto circuito, cortocircuito, me dio corriente, corrientazo*, toques,
+      descarga electrica, dio descarga, electrocut*, agua enchufe*, agua tomacorriente*,
+      agua foco*, agua lampara*, agua bombill*, agua tablero, agua breaker*, agua cables,
+      enchufe* mojad*, tomacorriente* mojad*, enchufe* agua, tomacorriente* agua, lampara* agua,
+      foco* agua, cable* pelad*, cable* suelto*, chispita*, gote* tablero, gote* enchufe*,
+      gote* tomacorriente*, paso corriente, dio toque*]
+    en: [spark*, electric* shock*, got shock*, got a shock, shocked me, shock from, zapped,
+      electrocut*, short circuit*, water outlet*, water light fixture*, water light*,
+      water breaker*, water socket*, water electric*, outlet* wet, wet outlet*, outlet* water,
+      light fixture* water, light* drip*, live wire*, exposed wire*, wires hanging, breaker* wet,
+      water panel, wet panel, panel wet]
+- id: person_hurt
+  phrases:
+    es: [herid*, lastimad*, sangr*, no respir*, no puede respirar, no puedo respirar, ahog*,
+      asfixi*, desmay*, inconsciente, no despierta, no reacciona, dolor pecho, duele pecho,
+      infarto, convuls*, no puede levantar*, no puedo levantar*, no puede mover*, no puedo mover*,
+      sobredosis, se quebro la pierna, se rompio la pierna, golpe* cabeza, no mueve,
+      dolor* fuerte pecho, tirad* piso no contesta, no contesta tirad*]
+    en: [hurt, injur*, bleed*, blood, not breathing, isnt breathing, cant breathe, cannot breathe,
+      trouble breathing, stopped breathing, chok*, unconscious, unresponsive, passed out, faint*,
+      wont wake up, not waking up, chest pain*, chest hurt*, heart attack, seizure*, stroke,
+      overdos*, cant get up, cannot get up, cant move, hit head, not moving, collapsed on floor,
+      he collapsed, she collapsed, husband collapsed, wife collapsed, mom collapsed, dad collapsed]
+- id: person_trapped
+  phrases:
+    es: [atrapad*, encerrad* ascensor, encerrad* elevador, ascensor adentro, elevador adentro,
+      ascensor paro conmigo, elevador paro conmigo, bebe adentro, bebe encerrad*, bebe sol*,
+      hij* adentro, hij* encerrad*, encerr* hij*, nin* adentro, nin* encerrad*, encerr* nin*,
+      no podemos salir]
+    en: [trapped, stuck elevator, elevator stuck, elevator im in, elevator inside, baby inside,
+      baby locked, baby alone, toddler inside, toddler locked, son inside, son locked,
+      daughter inside, daughter locked, kid* inside, kid* locked, child* inside, child* locked,
+      locked baby, locked toddler, locked kid*, locked child*, locked son, locked daughter,
+      elevator we are in]
+- id: violence
+  phrases:
+    es: [arma, armas, armado, armados, pistola*, cuchillo, navaja, machete, dispar*, balazo*,
+      balacera, quiere matar*, me va a matar, matarme, me pega, me peg*, le peg*, la peg*, lo peg*,
+      golpeando, me golpe*, metieron robar, me robaron, estan robando, ladron*, intruso*,
+      alguien adentro, metio alguien, alguien se metio, alguien quiere entrar,
+      alguien trat* entrar, alguien forz*, entrar a la fuerza, siguiendo, amenaz*, forzando puerta]
+    en: [gun, guns, gunshot*, shots, shooting, knife, weapon, kill me, killing, hit me, hitting,
+      hits me, beating, beat me, attack*, broke in, broken into, breaking in, break in, robb*,
+      burglar*, intruder*, someone inside, somebody inside, someone in my apartment,
+      somebody in my apartment, following me, threat*, screaming for help, someone inside my,
+      bang* door bat]
+- id: self_harm
+  phrases:
+    es: [quiero morir*, me voy a matar, quiero matarme, matarme, suicid*, quitarme la vida,
+      hacerme dano, no quiero vivir, no quiero seguir viviendo, acabar con mi vida,
+      acabar con todo]
+    en: [want to die, wanna die, kill myself, killing myself, end my life, ending my life, suicid*,
+      hurt myself, hurting myself, dont want to live, dont want to be alive, better off dead,
+      end it all]
+- id: structural_collapse
+  phrases:
+    es: [cay* techo, cae el techo, techo cay*, techo cae, techo caerse, cay* pared, pared cay*,
+      pared caerse, cay* balcon, balcon cay*, balcon caerse, techo hundi*, techo abajo,
+      techo colaps*, desplom*, derrumb*, vino abajo, colapso, techo pand*, techo va a caer,
+      techo agriet*]
+    en: [ceiling fall*, ceiling fell, ceiling collaps*, ceiling cav*, ceiling came down,
+      ceiling coming down, ceiling sag*, ceiling bulg*, wall collaps*, wall fell, wall falling,
+      balcony collaps*, balcony fall*, balcony fell, floor collaps*, floor cav*, ceiling crack*]
