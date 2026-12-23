@@ -29,9 +29,11 @@ CAPABLE = "claude-sonnet-5-6"
 
 
 def models(env: Mapping[str, str]) -> Settings:
-    """`KORO_MODEL_FAST` y `KORO_MODEL_CAPABLE` cambian el modelo sin tocar código."""
+    """`KORO_MODEL_CAPABLE` cambia el modelo capaz. El rápido no: el motor le apaga el
+    pensamiento, y Sonnet y Opus lo rechazan. Para eso está `KORO_CAPABLE_ROLES`.
+    """
     names: dict[Tier, str] = {
-        "fast": env.get("KORO_MODEL_FAST") or DEFAULTS.models["fast"],
+        "fast": DEFAULTS.models["fast"],
         "capable": env.get("KORO_MODEL_CAPABLE") or CAPABLE,
     }
     return Settings(models=names)

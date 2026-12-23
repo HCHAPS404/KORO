@@ -148,7 +148,7 @@ def test_phone_never_enters_the_case() -> None:
 
 def test_models_come_from_the_environment() -> None:
     assert models({}).models == {"fast": "claude-haiku-5-5", "capable": "claude-sonnet-5-6"}
-    assert models({"KORO_MODEL_FAST": "claude-sonnet-5-6"}).models["fast"] == "claude-sonnet-5-6"
+    assert models({"KORO_MODEL_CAPABLE": "otro"}).models["capable"] == "otro"
     assert tiers({"KORO_CAPABLE_ROLES": "dispatch, agenda"}, PACK) == {
         "dispatch": "capable", "agenda": "capable",
     }  # fmt: skip

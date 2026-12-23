@@ -25,7 +25,7 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | `KORO_HUMAN_NUMBER` | A quién se pasa la llamada |
 | `REDIS_URL` | Resultados de herramientas. Sin ella, en memoria |
 | `KORO_EMBEDDER` | Carpeta de MiniLM. Sin ella se entrena la base, unos 7 s y solo en desarrollo |
-| `KORO_MODEL_FAST`, `KORO_MODEL_CAPABLE` | Cambiar Haiku 5.5 o Sonnet 5.6 |
+| `KORO_MODEL_CAPABLE` | Cambiar Sonnet 5.6 por otro modelo |
 | `KORO_CAPABLE_ROLES` | Especialistas que hablan con el modelo capaz: `reception,dispatch` |
 
 ## Simulador
@@ -44,7 +44,13 @@ incluyen el reconocimiento ni la voz de Twilio.
 Con `--demo` las respuestas son un guion fijo. Prueba el servidor, el director y las herramientas, no lo
 que decidiría Claude.
 
-Para comparar Haiku y Sonnet en la misma conversación, corre el simulador con y sin
+Para medir Haiku contra Sonnet en los mismos turnos, unas 30 llamadas y nunca más de 40:
+
+```sh
+uv run --env-file .env python bench/voice/models.py
+```
+
+Para conversar con cada uno, corre el simulador con y sin
 `KORO_CAPABLE_ROLES=reception,dispatch,agenda`.
 
 ## Falta comprobar con una llamada real

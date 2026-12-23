@@ -15,7 +15,7 @@ def main() -> None:
     # httpx escribe cada petición; ensucia el registro de la llamada.
     logging.getLogger("httpx2").setLevel(logging.WARNING)
     port = int(os.environ.get("PORT", "8000"))
-    token = os.environ.get("TWILIO_AUTH_TOKEN")
+    token = os.environ.get("TWILIO_AUTH_TOKEN") or None  # Vacío en .env es como no tenerlo.
     # Render publica su dirección en RENDER_EXTERNAL_URL.
     url = os.environ.get("PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL")
     if token and not url:
