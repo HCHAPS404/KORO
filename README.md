@@ -227,6 +227,7 @@ cost per call will be published here once they exist.
 | Server, engine and dashboard | Pending |
 | Rental buildings pack: tree, manuals, safety rules and 25 scenarios | Draft; listening test pending |
 | Situation classifier | Prototype; not yet reliable enough to detect danger |
+| Specialists with Claude | Working against a fake server; not yet tested with real Claude or connected to the director |
 | Tool gateway and simulated servers | Working with tests; not yet connected to the engine or Twilio |
 | Other nine packs and test bench | Pending |
 | One-command local setup | Pending |
@@ -306,6 +307,7 @@ specs/                design per component, and owners
 src/koro/contracts/   the five contracts
 src/koro/mcp_mocks/   simulated MCP servers
 src/koro/packs.py     pack loader and safety phrase matching
+src/koro/specialists/ specialists with Claude
 src/koro/tools/       tool gateway
 tests/                tests
 CLAUDE.md             repository rules

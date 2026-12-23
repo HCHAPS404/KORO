@@ -62,7 +62,8 @@ class Seed(Contract):
 
 
 def load_seed(folder: Path) -> Seed:
-    return Seed.model_validate(read_yaml(folder / "seed.yaml"))
+    timezone = read_yaml(folder / "pack.yaml")["timezone"]
+    return Seed.model_validate({"timezone": timezone} | read_yaml(folder / "seed.yaml"))
 
 
 @dataclass

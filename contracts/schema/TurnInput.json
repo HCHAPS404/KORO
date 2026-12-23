@@ -344,6 +344,7 @@
       ],
       "type": "string"
     },
+    "JsonValue": {},
     "Language": {
       "enum": [
         "es",
@@ -435,6 +436,97 @@
     "Timestamp": {
       "format": "date-time",
       "type": "string"
+    },
+    "ToolOutcome": {
+      "additionalProperties": false,
+      "description": "Un resultado que la puerta ya entregó en este caso.",
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/Slug"
+        },
+        "result": {
+          "$ref": "#/$defs/ToolResult"
+        }
+      },
+      "required": [
+        "tool",
+        "result"
+      ],
+      "title": "ToolOutcome",
+      "type": "object"
+    },
+    "ToolResult": {
+      "additionalProperties": false,
+      "description": "Primera respuesta. Lo que tarda (llamar al técnico) vuelve `pending`.",
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/SchemaVersion",
+          "default": "1.0"
+        },
+        "status": {
+          "$ref": "#/$defs/ToolStatus"
+        },
+        "data": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Data",
+          "type": "object"
+        },
+        "verified": {
+          "default": false,
+          "description": "La puerta comprobó el efecto real",
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "retry_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Retry Count",
+          "type": "integer"
+        },
+        "filler_phrase_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filler Phrase Id"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ToolResult",
+      "type": "object"
     },
     "ToolStatus": {
       "enum": [
@@ -566,6 +658,14 @@
         "$ref": "#/$defs/Utterance"
       },
       "title": "Examples",
+      "type": "array"
+    },
+    "tool_results": {
+      "description": "Única fuente de horas, números y estados que el especialista puede decir",
+      "items": {
+        "$ref": "#/$defs/ToolOutcome"
+      },
+      "title": "Tool Results",
       "type": "array"
     },
     "allowed_tools": {

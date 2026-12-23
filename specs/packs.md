@@ -6,7 +6,7 @@ RF-04 y RF-29.
 
 | Archivo | Contenido |
 | --- | --- |
-| `pack.yaml` | Id, versión, idiomas, variables con los números y especialistas con sus herramientas |
+| `pack.yaml` | Id, versión, idiomas, zona horaria, variables con los números y especialistas con sus herramientas |
 | `tree.yaml` | Categorías y hojas: urgencia, plantilla y acciones que deben quedar verificadas |
 | `templates/*.yaml` | Datos del expediente por tipo de caso |
 | `manuals/*.md` | Personaje, pasos, prohibiciones y criterio de tarea cumplida |

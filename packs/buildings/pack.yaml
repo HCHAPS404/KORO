@@ -4,6 +4,7 @@ version: 0.1.0
 tier: deep
 # Los otros ocho idiomas se suman cuando un hablante nativo revise sus frases de seguridad.
 languages: [es, en]
+timezone: America/New_York
 number_env: [TWILIO_NUMBER_BUILDINGS]
 specialists:
   - role: reception

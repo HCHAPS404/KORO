@@ -130,6 +130,10 @@
           "title": "Languages",
           "type": "array"
         },
+        "timezone": {
+          "$ref": "#/$defs/NonEmpty",
+          "description": "Zona IANA del negocio, como America/New_York"
+        },
         "number_env": {
           "description": "Variables de entorno con los números marcados",
           "items": {
@@ -153,6 +157,7 @@
         "version",
         "tier",
         "languages",
+        "timezone",
         "specialists"
       ],
       "title": "PackManifest",

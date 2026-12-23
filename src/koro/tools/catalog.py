@@ -190,6 +190,8 @@ def _assignment(ctx: Context) -> dict[str, Any]:
 @dataclass(frozen=True)
 class ToolSpec:
     server: Server
+    about: str
+    """Lo que lee el modelo para saber cuándo proponerla y con qué argumentos."""
     args: type[Contract]
     """Lo único que puede proponer el modelo (o el teclado, para el PIN)."""
     fill: Callable[[Context], dict[str, Any]]
@@ -198,21 +200,79 @@ class ToolSpec:
     """Tiene efecto: lleva llave de idempotencia y se comprueba después."""
     retry: bool = True
     secret: bool = False
+    """El modelo nunca la ve: la pide el servidor con lo que se marcó en el teclado."""
     wait: timedelta = timedelta(minutes=1)
     """Cuánto esperar el desenlace si queda `pending`."""
 
 
 CATALOG: dict[str, ToolSpec] = {
-    "buscar_cliente": ToolSpec("operations", NoArgs, _caller),
+    "buscar_cliente": ToolSpec(
+        "operations",
+        "Dice si el número desde el que llaman está registrado. Sin argumentos.",
+        NoArgs,
+        _caller,
+    ),
     # Sin reintento: si se pierde la respuesta, repetirla gastaría un intento de quien llama.
-    "verificar_pin": ToolSpec("operations", PinArgs, _identity, retry=False, secret=True),
-    "crear_orden": ToolSpec("operations", NoArgs, _order, writes=True),
-    "ver_horarios": ToolSpec("operations", SlotArgs, _pin_only),
-    "reservar_visita": ToolSpec("operations", NoArgs, _visit, writes=True),
-    "consultar_estado": ToolSpec("operations", StatusArgs, _customer),
-    "confirmar_asignacion": ToolSpec("operations", AssignmentArgs, _assignment, writes=True),
-    "llamar_tecnico": ToolSpec("telephony", NoArgs, _call, writes=True, wait=timedelta(minutes=2)),
-    "enviar_sms": ToolSpec("telephony", NoArgs, _sms, writes=True),
-    "estado_sms": ToolSpec("telephony", NoArgs, _sms_status),
-    "traspasar_humano": ToolSpec("telephony", NoArgs, _handoff, writes=True),
+    "verificar_pin": ToolSpec(
+        "operations",
+        "Comprueba el PIN marcado en el teclado.",
+        PinArgs,
+        _identity,
+        retry=False,
+        secret=True,
+    ),
+    "crear_orden": ToolSpec(
+        "operations",
+        "Crea la orden con los datos confirmados del expediente. Sin argumentos.",
+        NoArgs,
+        _order,
+        writes=True,
+    ),
+    "ver_horarios": ToolSpec(
+        "operations",
+        "Horarios libres para una visita. `part_of_day` es opcional: morning o afternoon.",
+        SlotArgs,
+        _pin_only,
+    ),
+    "reservar_visita": ToolSpec(
+        "operations",
+        "Reserva el horario confirmado en el dato `visit_slot`. Sin argumentos.",
+        NoArgs,
+        _visit,
+        writes=True,
+    ),
+    "consultar_estado": ToolSpec(
+        "operations",
+        "Órdenes y visitas de quien llama. `order_number` es opcional.",
+        StatusArgs,
+        _customer,
+    ),
+    "confirmar_asignacion": ToolSpec(
+        "operations",
+        "Registra la respuesta del técnico: `accepted` y, si acepta, `eta_time` como 21:30.",
+        AssignmentArgs,
+        _assignment,
+        writes=True,
+    ),
+    "llamar_tecnico": ToolSpec(
+        "telephony",
+        "Llama al técnico de turno por la orden ya creada. Sin argumentos.",
+        NoArgs,
+        _call,
+        writes=True,
+        wait=timedelta(minutes=2),
+    ),
+    "enviar_sms": ToolSpec(
+        "telephony",
+        "Envía por SMS el número y la hora ya comprobados. Sin argumentos.",
+        NoArgs,
+        _sms,
+        writes=True,
+    ),
+    "estado_sms": ToolSpec(
+        "telephony", "Dice si el SMS llegó. Sin argumentos.", NoArgs, _sms_status
+    ),
+    "traspasar_humano": ToolSpec(
+        "telephony", "Pasa la llamada a una persona. Sin argumentos.", NoArgs, _handoff, writes=True
+    ),
 }

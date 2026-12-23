@@ -15,7 +15,7 @@ from .case import (
 )
 from .events import KoroEvent
 from .pack import Pack, PackManifest
-from .tools import ToolCompletion, ToolRequest, ToolResult, idempotency_key
+from .tools import ToolCompletion, ToolOutcome, ToolRequest, ToolResult, idempotency_key
 from .turn import ActionProposal, FieldUpdate, NamedValue, TurnInput, TurnOutput, Utterance
 
 __all__ = [
@@ -35,6 +35,7 @@ __all__ = [
     "PackManifest",
     "SafetyFlag",
     "ToolCompletion",
+    "ToolOutcome",
     "ToolRequest",
     "ToolResult",
     "TurnInput",

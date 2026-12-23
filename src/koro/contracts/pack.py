@@ -35,6 +35,7 @@ class PackManifest(Contract):
     version: Annotated[str, Field(pattern=r"^\d+\.\d+\.\d+$")]
     tier: Literal["deep", "standard", "light"]
     languages: list[Language] = Field(min_length=1)
+    timezone: NonEmpty = Field(description="Zona IANA del negocio, como America/New_York")
     number_env: list[Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9_]*$")]] = Field(
         default_factory=list, description="Variables de entorno con los números marcados"
     )

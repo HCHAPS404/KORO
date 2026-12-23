@@ -17,6 +17,7 @@ from .common import (
     Slug,
     Timestamp,
 )
+from .tools import ToolOutcome
 
 MAX_RECENT_TURNS = 6
 
@@ -38,6 +39,10 @@ class TurnInput(Contract):
     recent_turns: list[Utterance] = Field(max_length=MAX_RECENT_TURNS)
     summary: str = ""
     examples: list[Utterance] = Field(default_factory=list)
+    tool_results: list[ToolOutcome] = Field(
+        default_factory=list,
+        description="Única fuente de horas, números y estados que el especialista puede decir",
+    )
     allowed_tools: list[Slug]
     model_tier: Literal["fast", "capable"] = "fast"
 

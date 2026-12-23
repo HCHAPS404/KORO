@@ -50,6 +50,13 @@ class ToolResult(Contract):
         return self
 
 
+class ToolOutcome(Contract):
+    """Un resultado que la puerta ya entregó en este caso."""
+
+    tool: Slug
+    result: ToolResult
+
+
 class ToolCompletion(Contract):
     """Aviso de que una operación `pending` terminó."""
 

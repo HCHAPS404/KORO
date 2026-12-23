@@ -1,6 +1,5 @@
 # Datos inventados para los servidores simulados: sirven para probar y para la llamada de demostración.
 # Las unidades y los PIN son públicos a propósito. No poner aquí datos de personas reales.
-timezone: America/New_York
 visit_windows: ["09:00-11:00", "11:00-13:00", "14:00-16:00", "16:00-18:00"]
 order_prefix: E
 customers:
