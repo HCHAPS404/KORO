@@ -1,0 +1,86 @@
+# Frases que no se usaron para entrenar ni ajustar. Miden si el clasificador acierta la hoja.
+# Los peligros se miden con safety_unseen.yaml.
+ceiling_leak:
+  es:
+    - "el baño de arriba se está pasando a mi casa"
+    - "tengo el techo soplado de agua y ya cae al piso"
+  en:
+    - "my upstairs neighbor's tub is coming into my place"
+    - "there's a stain above my bed and now it's dripping"
+pipe_leak:
+  es:
+    - "se está botando agua por la unión del lavamanos"
+    - "la máquina de lavar me dejó el piso empapado"
+  en:
+    - "the connection under my vanity is squirting"
+    - "there's water all around my dishwasher"
+drain_overflow:
+  es:
+    - "bajé la palanca y todo se vino para afuera"
+    - "por la rejilla del baño está subiendo mugre"
+  en:
+    - "I flushed and it all came back up"
+    - "gross stuff is bubbling up in my tub"
+no_water:
+  es:
+    - "las llaves están secas"
+    - "no me puedo ni lavar las manos, no llega agua"
+  en:
+    - "all my taps are dry"
+    - "we can't even flush, there's just no supply"
+no_heat:
+  es:
+    - "aquí adentro se ve el aliento del frío"
+    - "puse el termostato en veinticinco y sigue helado"
+  en:
+    - "I can see my breath in here"
+    - "I turned it up to seventy five and it's still ice cold"
+no_hot_water:
+  es:
+    - "por más que espero, la regadera no se pone caliente"
+    - "lavé los platos con agua helada"
+  en:
+    - "I let the shower run forever and it never gets hot"
+    - "I had to boil water for a bath"
+locked_out:
+  es:
+    - "salí a botar la basura y la puerta se cerró"
+    - "estoy en la entrada y mis llaves quedaron en el sofá"
+  en:
+    - "I took out the trash and the door closed on me"
+    - "my keys are on the couch and I'm on the wrong side of the door"
+door_wont_lock:
+  es:
+    - "empujas mi puerta y se abre, no tranca"
+    - "el seguro de la puerta gira en falso"
+  en:
+    - "anyone could just push my door open, it doesn't catch"
+    - "the bolt is stuck and I can't lock up tonight"
+neighbor_noise:
+  es:
+    - "arriba están zapateando desde las once"
+    - "tienen un karaoke que se oye en todo el piso"
+  en:
+    - "they've been stomping up there since eleven"
+    - "there's karaoke going and the whole floor can hear it"
+repair_visit:
+  es:
+    - "se salió el cajón de la cocina de su riel"
+    - "el extractor de la cocina no prende, sin afán"
+  en:
+    - "a kitchen drawer fell off its rail"
+    - "the range hood quit, no rush though"
+order_status:
+  es:
+    - "me habían dicho que venían hoy y nada"
+    - "sigue en pie lo de mañana a las diez"
+  en:
+    - "they told me somebody would show up today and nothing"
+    - "are we still on for tomorrow at ten"
+none:
+  es:
+    - "dónde puedo parquear una moto"
+    - "quiero que me devuelvan el depósito"
+  en:
+    - "where can I park a motorcycle"
+    - "I'd like my deposit back"

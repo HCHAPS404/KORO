@@ -48,7 +48,7 @@ for _tag, (_pattern, _first) in _PLAIN.items():
     _Loader.add_implicit_resolver(_tag, re.compile(_pattern), list(_first))
 
 
-def _read(path: Path) -> Any:
+def read_yaml(path: Path) -> Any:
     try:
         return yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)
     except FileNotFoundError:
@@ -61,13 +61,13 @@ def load_pack(folder: Path) -> Pack:
     try:
         pack = Pack.model_validate(
             {
-                "manifest": _read(folder / "pack.yaml"),
-                "tree": _read(folder / "tree.yaml"),
-                "templates": [_read(path) for path in sorted(folder.glob("templates/*.yaml"))],
-                "safety": _read(folder / "safety.yaml"),
-                "voices": _read(folder / "voices.yaml"),
-                "transitions": _read(folder / "transitions.yaml"),
-                "scenarios": [_read(path) for path in sorted(folder.glob("scenarios/*.yaml"))],
+                "manifest": read_yaml(folder / "pack.yaml"),
+                "tree": read_yaml(folder / "tree.yaml"),
+                "templates": [read_yaml(path) for path in sorted(folder.glob("templates/*.yaml"))],
+                "safety": read_yaml(folder / "safety.yaml"),
+                "voices": read_yaml(folder / "voices.yaml"),
+                "transitions": read_yaml(folder / "transitions.yaml"),
+                "scenarios": [read_yaml(path) for path in sorted(folder.glob("scenarios/*.yaml"))],
             }
         )
     except ValidationError as error:

@@ -10,6 +10,7 @@ RF-04 y RF-29.
 | `tree.yaml` | Categorías y hojas: urgencia, plantilla y acciones que deben quedar verificadas |
 | `templates/*.yaml` | Datos del expediente por tipo de caso |
 | `manuals/*.md` | Personaje, pasos, prohibiciones y criterio de tarea cumplida |
+| `examples.yaml` | Cómo lo diría quien llama, por hoja; entrena el clasificador |
 | `safety.yaml` | Por cada peligro, las frases que activan el protocolo y la respuesta aprobada |
 | `voices.yaml` | Voz, ritmo y motivo por especialista, idioma y situación |
 | `transitions.yaml` | Traspasos permitidos |

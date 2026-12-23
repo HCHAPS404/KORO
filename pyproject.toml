@@ -6,8 +6,10 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "numpy>=2",
     "pydantic>=2.10,<3",
     "pyyaml>=6,<7",
+    "scikit-learn>=1.10",
 ]
 
 [dependency-groups]
@@ -45,3 +47,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[[tool.mypy.overrides]]
+module = "sklearn.*"
+ignore_missing_imports = true

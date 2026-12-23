@@ -1,0 +1,73 @@
+import shutil
+from pathlib import Path
+
+import pytest
+
+from koro.contracts import Pack
+from koro.packs import PACKS_DIR, PackError, load_pack, read_yaml
+from koro.understanding import Classifier, char_ngrams, load_examples
+
+BUILDINGS = PACKS_DIR / "buildings"
+
+
+@pytest.fixture(scope="module")
+def pack() -> Pack:
+    return load_pack(BUILDINGS)
+
+
+@pytest.fixture(scope="module")
+def classifier(pack: Pack) -> Classifier:
+    return Classifier.train(pack, load_examples(BUILDINGS, pack), char_ngrams)
+
+
+@pytest.mark.parametrize(
+    ("said", "leaf", "urgency"),
+    [
+        ("hay una gotera en el cuarto", "ceiling_leak", "urgent"),
+        ("there's no hot water", "no_hot_water", "routine"),
+        ("I smell gas in the kitchen", "gas_smell", "emergency"),
+    ],
+)
+def test_reads_what_it_learned(classifier: Classifier, said: str, leaf: str, urgency: str) -> None:
+    reading = classifier.read(said)
+    assert reading.branch is not None
+    assert (reading.branch.subtype, reading.urgency) == (leaf, urgency)
+
+
+def test_outside_the_tree_has_no_branch(classifier: Classifier) -> None:
+    reading = classifier.read("quiero pagar el alquiler")
+    assert reading.branch is None and reading.urgency is None
+
+
+def test_danger_is_a_probability(classifier: Classifier) -> None:
+    calm, danger = classifier.read("quiero pagar el alquiler"), classifier.read("huele a gas")
+    assert 0 <= calm.danger < danger.danger <= 1
+    assert sum(classifier.probabilities(["hola"])[0].values()) == pytest.approx(1)
+
+
+def test_exam_phrases_are_not_in_training(pack: Pack) -> None:
+    seen = {text.lower() for text, _ in load_examples(BUILDINGS, pack)}
+    bench = Path(__file__).parents[1] / "bench/text"
+    for name in ("safety_unseen.yaml", "leaves_unseen.yaml"):
+        for by_language in read_yaml(bench / name).values():
+            for texts in by_language.values():
+                assert not seen & {text.lower() for text in texts}
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "message"),
+    [
+        ("\nno_heat:", "\nno_heet:", "no existe la hoja no_heet"),
+        ("\nno_heat:\n  es:", "\nno_heat:\n  fr:", "no_heat: sin ejemplos en es"),
+    ],
+)
+def test_bad_examples_are_named(
+    pack: Pack, tmp_path: Path, old: str, new: str, message: str
+) -> None:
+    shutil.copy(BUILDINGS / "examples.yaml", tmp_path)
+    path = tmp_path / "examples.yaml"
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+    with pytest.raises(PackError, match=message):
+        load_examples(tmp_path, pack)
