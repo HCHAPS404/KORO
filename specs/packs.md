@@ -10,7 +10,7 @@ RF-04 y RF-29.
 | `tree.yaml` | Categorías y hojas: urgencia, plantilla y acciones que deben quedar verificadas |
 | `templates/*.yaml` | Datos del expediente por tipo de caso |
 | `manuals/*.md` | Personaje, pasos, prohibiciones y criterio de tarea cumplida |
-| `safety.yaml` | Frases que activan el protocolo fijo |
+| `safety.yaml` | Por cada peligro, las frases que activan el protocolo y la respuesta aprobada |
 | `voices.yaml` | Voz, ritmo y motivo por especialista, idioma y situación |
 | `transitions.yaml` | Traspasos permitidos |
 | `scenarios/*.yaml` | Llamadas de prueba con su resultado esperado |
@@ -20,8 +20,8 @@ Las herramientas van en `pack.yaml`, junto a cada especialista; no hay `tools.ya
 ## Reglas
 
 - **Pasos:** cada `### id` dentro de “Pasos” es un valor de `manual_step` y `next_step`.
-- **Peligro:** cada hoja con urgencia `emergency` tiene un disparador con su mismo id y una frase
-  aprobada en `safety.md`, en todos los idiomas del paquete.
+- **Peligro:** cada hoja con urgencia `emergency` tiene un disparador con su mismo id, con frases
+  y respuesta en todos los idiomas del paquete.
 - **Idiomas:** un idioma entra a `pack.yaml` cuando tiene frases de seguridad y voces revisadas.
 - **YAML:** `no` es texto (el idioma noruego), `21:30` es texto y una clave repetida es un error.
 

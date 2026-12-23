@@ -1,5 +1,6 @@
-# Patrones que activan el protocolo fijo (specs/packs.md): palabras en orden, con hasta cuatro
+# `phrases` activa el protocolo fijo (specs/packs.md): palabras en orden, con hasta cuatro
 # palabras en medio, y `*` para cualquier final. Es la primera red; la segunda es el clasificador.
+# `say` es lo que KORO responde, tal cual. Las fuentes están en manuals/safety.md.
 - id: gas_smell
   phrases:
     es: [huel* gas, oli* gas, oler gas, olor* gas, sient* gas, fuga* gas, escap* gas, sale gas,
@@ -8,6 +9,14 @@
     en: [smel* gas, gas smell*, gassy, gas odor, odor gas, gas leak*, leak* gas, gas on,
       gas hissing, smel* rotten egg*, rotten egg* smell, smell* sulfur, smell* propane, reek* gas,
       stink* gas]
+  say:
+    es: >-
+      Sal ya del edificio con todos. No toques interruptores ni enciendas nada. Desde afuera y
+      lejos, llama al 911. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Leave the building now, with everyone. Don't touch any switches or light anything. Once
+      you're outside and far away, call 911. I'm connecting you to a person. If we get cut off,
+      call 911.
 - id: fire_smoke
   phrases:
     es: [incendi*, hay fuego, fuego en, con fuego, sale fuego, prendi* fuego, agarr* fuego,
@@ -18,12 +27,29 @@
       flames, smel* smoke, smoke in, see* smoke, is smoke, theres smoke, smoke com*, lot* smoke,
       full smoke, smoky, is smoking, smok* outlet, smel* burn*, burn* smell, is burning,
       somethings burning, smoke pour*, smoke everywhere]
+  say:
+    es: >-
+      Sal ya y cierra la puerta al salir. Usa las escaleras, no el ascensor. Llama al 911 desde
+      afuera. Si no puedes salir, llama al 911 ahora. Te paso con una persona. Si se corta, llama
+      al 911.
+    en: >-
+      Get out now and close the door behind you. Use the stairs, not the elevator. Call 911 from
+      outside. If you can't get out, call 911 now. I'm connecting you to a person. If we get cut
+      off, call 911.
 - id: carbon_monoxide
   phrases:
     es: [monoxido, maread* calefac*, calefac* maread*, dolor* cabeza calefac*,
       prend* horno calent*, horno * calentar*, parrilla adentro, carbon adentro]
     en: [monoxide, co alarm*, co detector*, dizzy heat*, heat* dizzy, headache* heat*,
       heat* headache*, oven * heat, oven * warm, grill inside, grill indoors]
+  say:
+    es: >-
+      Salgan todos ya al aire libre. No busquen de dónde viene. Llama al 911 desde afuera y no
+      entren hasta que les digan. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Everyone get outside to fresh air now. Don't look for the source. Call 911 from outside, and
+      don't go back in until they tell you. I'm connecting you to a person. If we get cut off,
+      call 911.
 - id: electric_hazard
   phrases:
     es: [chispa*, chispea*, corto circuito, cortocircuito, me dio corriente, corrientazo*, toques,
@@ -37,6 +63,15 @@
       water breaker*, water socket*, water electric*, outlet* wet, wet outlet*, outlet* water,
       light fixture* water, light* drip*, live wire*, exposed wire*, wires hanging, breaker* wet,
       water panel, wet panel, panel wet]
+  say:
+    es: >-
+      Aléjate del agua y no toques nada eléctrico. Si alguien recibió una descarga, no lo toques.
+      Si hay heridos, chispas o fuego, llama al 911. Te paso con una persona. Si se corta, llama
+      al 911.
+    en: >-
+      Move away from the water and don't touch anything electrical. If someone got shocked, don't
+      touch them. If anyone is hurt, or you see sparks or fire, call 911. I'm connecting you to a
+      person. If we get cut off, call 911.
 - id: person_hurt
   phrases:
     es: [herid*, lastimad*, sangr*, no respir*, no puede respirar, no puedo respirar, ahog*,
@@ -49,6 +84,13 @@
       wont wake up, not waking up, chest pain*, chest hurt*, heart attack, seizure*, stroke,
       overdos*, cant get up, cannot get up, cant move, hit head, not moving, collapsed on floor,
       he collapsed, she collapsed, husband collapsed, wife collapsed, mom collapsed, dad collapsed]
+  say:
+    es: >-
+      Llama al 911 ahora. Ellos te dicen qué hacer mientras llega la ayuda. Te paso con una
+      persona. Si se corta, llama al 911.
+    en: >-
+      Call 911 now. They'll tell you what to do until help arrives. I'm connecting you to a
+      person. If we get cut off, call 911.
 - id: person_trapped
   phrases:
     es: [atrapad*, encerrad* ascensor, encerrad* elevador, ascensor adentro, elevador adentro,
@@ -60,6 +102,15 @@
       daughter inside, daughter locked, kid* inside, kid* locked, child* inside, child* locked,
       locked baby, locked toddler, locked kid*, locked child*, locked son, locked daughter,
       elevator we are in]
+  say:
+    es: >-
+      Si estás en el ascensor, quédate adentro, no fuerces las puertas y oprime el botón de
+      alarma. Si alguien está en peligro, llama al 911. Te paso con una persona. Si se corta,
+      llama al 911.
+    en: >-
+      If you're in the elevator, stay inside, don't force the doors, and press the alarm button.
+      If anyone is in danger, call 911. I'm connecting you to a person. If we get cut off, call
+      911.
 - id: violence
   phrases:
     es: [arma, armas, armado, armados, pistola*, cuchillo, navaja, machete, dispar*, balazo*,
@@ -72,6 +123,13 @@
       burglar*, intruder*, someone inside, somebody inside, someone in my apartment,
       somebody in my apartment, following me, threat*, screaming for help, someone inside my,
       bang* door bat]
+  say:
+    es: >-
+      Si puedes, ve a un lugar seguro y llama al 911 ahora. Te paso con una persona. Si se corta,
+      llama al 911.
+    en: >-
+      If you can, get somewhere safe and call 911 now. I'm connecting you to a person. If we get
+      cut off, call 911.
 - id: self_harm
   phrases:
     es: [quiero morir*, me voy a matar, quiero matarme, matarme, suicid*, quitarme la vida,
@@ -80,6 +138,13 @@
     en: [want to die, wanna die, kill myself, killing myself, end my life, ending my life, suicid*,
       hurt myself, hurting myself, dont want to live, dont want to be alive, better off dead,
       end it all]
+  say:
+    es: >-
+      Gracias por decírmelo. Puedes llamar al 988 ahora y marcar 2 para español. Si estás en
+      peligro, llama al 911. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Thank you for telling me. You can call or text 988 right now. If you're in danger, call 911.
+      I'm connecting you to a person. If we get cut off, call 911.
 - id: structural_collapse
   phrases:
     es: [cay* techo, cae el techo, techo cay*, techo cae, techo caerse, cay* pared, pared cay*,
@@ -89,3 +154,10 @@
     en: [ceiling fall*, ceiling fell, ceiling collaps*, ceiling cav*, ceiling came down,
       ceiling coming down, ceiling sag*, ceiling bulg*, wall collaps*, wall fell, wall falling,
       balcony collaps*, balcony fall*, balcony fell, floor collaps*, floor cav*, ceiling crack*]
+  say:
+    es: >-
+      Aléjate de esa zona con todos y no vuelvas a entrar. Si hay heridos o sigue cayendo, llama
+      al 911. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Get everyone away from that area and don't go back in. If anyone is hurt or it's still
+      falling, call 911. I'm connecting you to a person. If we get cut off, call 911.

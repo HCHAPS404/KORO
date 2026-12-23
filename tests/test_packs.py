@@ -44,7 +44,8 @@ def test_every_pack_loads(folder: Path) -> None:
     [
         ("pack.yaml", "id: buildings", "id: other", "no coincide con la carpeta"),
         ("pack.yaml", "manual: agenda.md", "manual: lia.md", "falta el manual lia.md"),
-        ("pack.yaml", "[es, en]", "[es, en, no]", "sin frases en no"),
+        ("pack.yaml", "[es, en]", "[es, en, no]", "falta qué decir en no"),
+        ("safety.yaml", "en: [smel* gas", "fr: [smel* gas", "gas_smell: sin frases en en"),
         ("pack.yaml", "tier: deep", "tier: deep\ntier: light", "clave repetida: tier"),
         ("voices.yaml", "situation: default", "situation: calm", "falta la voz de reception en es"),
         ("tree.yaml", "template: leak", "template: nada", "no existe la plantilla nada"),
@@ -77,7 +78,7 @@ def test_missing_file_is_named(copy: Path) -> None:
 # Edificios
 
 
-def test_every_danger_has_trigger_and_approved_phrases(pack: Pack) -> None:
+def test_every_danger_has_a_trigger(pack: Pack) -> None:
     dangers = {
         leaf.id: leaf
         for category in pack.tree
@@ -87,12 +88,12 @@ def test_every_danger_has_trigger_and_approved_phrases(pack: Pack) -> None:
     assert dangers.keys() == {trigger.id for trigger in pack.safety}
     assert all(leaf.required_actions == ["traspasar_humano"] for leaf in dangers.values())
 
-    approved = section((BUILDINGS / "manuals/safety.md").read_text("utf-8"), "Frases aprobadas")
-    blocks = dict(re.findall(r"^#### (\w+)\n(.*?)(?=^#### |\Z)", approved, re.M | re.S))
-    assert blocks.keys() == dangers.keys()
-    for name, block in blocks.items():
-        for language in pack.manifest.languages:
-            assert re.search(rf"^- {language}: “.+”$", block, re.M), (name, language)
+
+def test_every_answer_gives_an_emergency_number_and_a_person(pack: Pack) -> None:
+    person = {"es": "Te paso con una persona", "en": "I'm connecting you to a person"}
+    for trigger in pack.safety:
+        for language, answer in trigger.say.items():
+            assert "911" in answer and person[language] in answer, (trigger.id, language)
 
 
 def test_danger_only_leaves_to_a_person(pack: Pack) -> None:
