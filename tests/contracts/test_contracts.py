@@ -205,7 +205,13 @@ def pack_data() -> dict[str, Any]:
         },
         "tree": [{"id": "water", "label": "Agua", "leaves": [leaf]}],
         "templates": [{"id": "leak", "fields": [{"name": "unit", "type": "string"}]}],
-        "safety": [{"id": "gas", "phrases": {"es": ["huele a gas"]}}],
+        "safety": [
+            {
+                "id": "gas",
+                "phrases": {"es": ["huele a gas"]},
+                "say": {"es": "Sal ya del edificio.", "en": "Leave the building now."},
+            }
+        ],
         "voices": [],
         "transitions": [{"from_role": "reception", "to": "dispatch"}],
     }
@@ -225,6 +231,13 @@ def test_pack_reports_broken_references() -> None:
         Pack.model_validate(data)
     message = error.value.errors()[0]["msg"]
     assert all(part in message for part in ("missing", "volar", "agenda"))
+
+
+def test_pack_requires_an_answer_to_danger_in_every_language() -> None:
+    data = pack_data()
+    del data["safety"][0]["say"]["en"]
+    with pytest.raises(ValidationError, match="seguridad gas: falta qué decir en en"):
+        Pack.model_validate(data)
 
 
 def test_pack_requires_safety_role() -> None:
