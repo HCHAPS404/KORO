@@ -1,0 +1,218 @@
+"""Las herramientas que existen: qué propone el modelo y qué completa el servidor."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import timedelta
+from typing import Any, Literal, Self
+
+from pydantic import Field, model_validator
+
+from koro.contracts import CaseFile, Pack
+from koro.contracts.common import Contract
+
+from .ledger import Entry
+
+type Server = Literal["operations", "telephony"]
+
+
+class Denied(Exception):
+    """La puerta no deja pasar la petición."""
+
+    def __init__(self, reason: str, **data: Any) -> None:
+        super().__init__(reason)
+        self.data = {"reason": reason, **data}
+
+
+@dataclass(frozen=True)
+class Context:
+    case: CaseFile
+    pack: Pack
+    entries: list[Entry]
+
+    def last_ok(self, *tools: str) -> Entry | None:
+        """El último resultado comprobado. De aquí salen los datos, no de lo que diga el modelo."""
+        found = [e for e in self.entries if e.tool in tools and e.result.verified]
+        return max(found, key=lambda entry: entry.updated_at, default=None)
+
+    @property
+    def customer_id(self) -> Any:
+        identity = self.last_ok("verificar_pin")
+        if not self.case.verified or identity is None:
+            raise Denied("pin_required")
+        return identity.result.data["customer_id"]
+
+    @property
+    def leaf_id(self) -> str:
+        branch = self.case.branch
+        return (branch.subtype or branch.category) if branch else "generic"
+
+    def confirmed_fields(
+        self, *, also: tuple[str, ...] = (), without: tuple[str, ...] = ()
+    ) -> dict[str, Any]:
+        """Datos que quien llama ya confirmó, o Denied con los que faltan (RF-11)."""
+        leaves = {leaf.id: leaf for category in self.pack.tree for leaf in category.leaves}
+        leaf = leaves.get(self.leaf_id)
+        wanted = leaf.template if leaf else "generic"
+        template = next((item for item in self.pack.templates if item.id == wanted), None)
+        required = {f.name for f in template.fields if f.required} if template else set[str]()
+        # La unidad la da la verificación, no la conversación.
+        required = (required | set(also)) - set(without) - {"unit"}
+        fields = {k: v.value for k, v in self.case.fields.items() if v.confirmed and k != "unit"}
+        missing = sorted(required - fields.keys())
+        if missing:
+            raise Denied("needs_confirmation", fields=missing)
+        return {name: value for name, value in fields.items() if name not in without}
+
+
+class NoArgs(Contract):
+    pass
+
+
+class PinArgs(Contract):
+    pin: str = Field(pattern=r"^\d{4,8}$")
+
+
+class SlotArgs(Contract):
+    part_of_day: Literal["morning", "afternoon"] | None = None
+
+
+class StatusArgs(Contract):
+    order_number: str | None = None
+
+
+class AssignmentArgs(Contract):
+    accepted: bool
+    eta_time: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+
+    @model_validator(mode="after")
+    def _accepted_has_time(self) -> Self:
+        if self.accepted and self.eta_time is None:
+            raise ValueError("si acepta, falta la hora")
+        return self
+
+
+def _caller(ctx: Context) -> dict[str, Any]:
+    return {"caller_id": ctx.case.caller.caller_id}
+
+
+def _identity(ctx: Context) -> dict[str, Any]:
+    unit = ctx.case.fields.get("unit")
+    return {
+        "case_id": str(ctx.case.case_id),
+        "caller_id": ctx.case.caller.caller_id,
+        "unit": str(unit.value) if unit else None,
+    }
+
+
+def _order(ctx: Context) -> dict[str, Any]:
+    return {
+        "customer_id": ctx.customer_id,
+        "category": ctx.leaf_id,
+        "urgency": ctx.case.effective_urgency or "urgent",
+        "details": ctx.confirmed_fields(without=("visit_slot",)),
+    }
+
+
+def _visit(ctx: Context) -> dict[str, Any]:
+    customer_id = ctx.customer_id
+    details = ctx.confirmed_fields(also=("visit_slot",))
+    return {
+        "customer_id": customer_id,
+        "category": ctx.leaf_id,
+        "slot_id": str(details.pop("visit_slot")),
+        "details": details,
+    }
+
+
+def _customer(ctx: Context) -> dict[str, Any]:
+    return {"customer_id": ctx.customer_id}
+
+
+def _pin_only(ctx: Context) -> dict[str, Any]:
+    assert ctx.customer_id
+    return {}
+
+
+def _open_order(ctx: Context) -> Entry:
+    order = ctx.last_ok("crear_orden")
+    if order is None:
+        raise Denied("no_order")
+    return order
+
+
+def _call(ctx: Context) -> dict[str, Any]:
+    assert ctx.customer_id
+    return {
+        "order_number": _open_order(ctx).result.data["order_number"],
+        "category": ctx.leaf_id,
+        "urgency": ctx.case.effective_urgency or "urgent",
+    }
+
+
+def _sms(ctx: Context) -> dict[str, Any]:
+    customer_id = ctx.customer_id
+    done = ctx.last_ok("crear_orden", "reservar_visita")
+    if done is None:
+        raise Denied("nothing_to_notify")
+    call = ctx.last_ok("llamar_tecnico") if done.tool == "crear_orden" else None
+    return {
+        "customer_id": customer_id,
+        "language": ctx.case.language,
+        "kind": "order" if done.tool == "crear_orden" else "visit",
+        "order_number": done.result.data["order_number"],
+        "start": done.result.data.get("start"),
+        "arrival": call.result.data.get("arrival") if call else None,
+    }
+
+
+def _sms_status(ctx: Context) -> dict[str, Any]:
+    assert ctx.customer_id
+    sent = [entry for entry in ctx.entries if entry.tool == "enviar_sms"]
+    if not sent:
+        raise Denied("no_sms")
+    return {"message_key": max(sent, key=lambda entry: entry.updated_at).key}
+
+
+def _handoff(ctx: Context) -> dict[str, Any]:
+    flag = ctx.case.safety_flag
+    return {
+        "reason": flag.trigger_id if flag else "requested",
+        "urgency": ctx.case.effective_urgency or "urgent",
+    }
+
+
+def _assignment(ctx: Context) -> dict[str, Any]:
+    if not any(entry.tool == "llamar_tecnico" for entry in ctx.entries):
+        raise Denied("no_call")
+    return {"order_number": _open_order(ctx).result.data["order_number"]}
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    server: Server
+    args: type[Contract]
+    """Lo único que puede proponer el modelo (o el teclado, para el PIN)."""
+    fill: Callable[[Context], dict[str, Any]]
+    """Lo que completa el servidor. Exige el PIN al pedir `customer_id`."""
+    writes: bool = False
+    """Tiene efecto: lleva llave de idempotencia y se comprueba después."""
+    retry: bool = True
+    secret: bool = False
+    wait: timedelta = timedelta(minutes=1)
+    """Cuánto esperar el desenlace si queda `pending`."""
+
+
+CATALOG: dict[str, ToolSpec] = {
+    "buscar_cliente": ToolSpec("operations", NoArgs, _caller),
+    # Sin reintento: si se pierde la respuesta, repetirla gastaría un intento de quien llama.
+    "verificar_pin": ToolSpec("operations", PinArgs, _identity, retry=False, secret=True),
+    "crear_orden": ToolSpec("operations", NoArgs, _order, writes=True),
+    "ver_horarios": ToolSpec("operations", SlotArgs, _pin_only),
+    "reservar_visita": ToolSpec("operations", NoArgs, _visit, writes=True),
+    "consultar_estado": ToolSpec("operations", StatusArgs, _customer),
+    "confirmar_asignacion": ToolSpec("operations", AssignmentArgs, _assignment, writes=True),
+    "llamar_tecnico": ToolSpec("telephony", NoArgs, _call, writes=True, wait=timedelta(minutes=2)),
+    "enviar_sms": ToolSpec("telephony", NoArgs, _sms, writes=True),
+    "estado_sms": ToolSpec("telephony", NoArgs, _sms_status),
+    "traspasar_humano": ToolSpec("telephony", NoArgs, _handoff, writes=True),
+}

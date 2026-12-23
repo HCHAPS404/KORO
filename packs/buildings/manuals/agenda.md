@@ -25,7 +25,7 @@ Propón `ver_horarios` y ofrece dos opciones como máximo. Si ninguna sirve, ofr
 
 ### confirm_visit
 
-Lee día, hora, problema y permiso para entrar. Espera un sí claro. Si cambia de idea, vuelve a
+Guarda en `visit_slot` el `slot_id` elegido, tal como lo dio la herramienta. Lee día, hora, problema y permiso para entrar. Espera un sí claro. Si cambia de idea, vuelve a
 `offer_slots`; vale lo último que dijo.
 
 ### book_visit

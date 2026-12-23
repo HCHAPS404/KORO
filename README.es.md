@@ -225,6 +225,7 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Servidor, motor y panel | Pendiente |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Clasificador de situaciones | Prototipo; aún no detecta el peligro con suficiente fiabilidad |
+| Puerta de herramientas y servidores simulados | Funciona con pruebas; falta conectarla al motor y a Twilio |
 | Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |
 | Número de teléfono para probar KORO | Pendiente |
@@ -301,7 +302,9 @@ contracts/schema/     contratos en JSON Schema, generados
 packs/buildings/      paquete de edificios de alquiler
 specs/                diseño por componente y dueños
 src/koro/contracts/   los cinco contratos
+src/koro/mcp_mocks/   servidores MCP simulados
 src/koro/packs.py     lector de paquetes y detección de frases de peligro
+src/koro/tools/       puerta de herramientas
 tests/                pruebas
 CLAUDE.md             reglas del repositorio
 ```

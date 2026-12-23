@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 from .contracts import Pack
 from .contracts.common import Language
+from .tools.catalog import CATALOG
 
 PACKS_DIR = Path(__file__).resolve().parents[2] / "packs"
 
@@ -91,6 +92,13 @@ def _problems(pack: Pack, folder: Path) -> list[str]:
         f"falta el manual {item.manual}"
         for item in manifest.specialists
         if item.manual not in manuals
+    ]
+
+    problems += [
+        f"herramienta desconocida: {tool}"
+        for item in manifest.specialists
+        for tool in item.tools
+        if tool not in CATALOG
     ]
 
     for trigger in pack.safety:

@@ -1,0 +1,12 @@
+# Datos inventados para los servidores simulados: sirven para probar y para la llamada de demostración.
+# Las unidades y los PIN son públicos a propósito. No poner aquí datos de personas reales.
+timezone: America/New_York
+visit_windows: ["09:00-11:00", "11:00-13:00", "14:00-16:00", "16:00-18:00"]
+order_prefix: E
+customers:
+  - {customer_id: resident_4b, caller_ids: [caller_4b], unit: 4B, pin: "2468"}
+  - {customer_id: resident_5b, caller_ids: [caller_5b], unit: 5B, pin: "1357"}
+  - {customer_id: resident_2a, caller_ids: [caller_2a], unit: 2A, pin: "8024"}
+orders:
+  - {number: E-1040, customer_id: resident_4b, category: repair_visit, status: scheduled, visit_in_days: 2, window: "09:00-11:00"}
+  - {number: E-1041, customer_id: resident_5b, category: neighbor_noise, status: open}

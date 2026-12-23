@@ -192,3 +192,9 @@ def test_voices_are_real_ids_and_one_per_character(pack: Pack) -> None:
             rule.role,
             rule.language,
         )
+
+
+def test_unknown_tool_is_rejected(copy: Path) -> None:
+    edit(copy / "pack.yaml", "buscar_cliente", "buscar_clientes")
+    with pytest.raises(PackError, match="herramienta desconocida: buscar_clientes"):
+        load_pack(copy)

@@ -30,6 +30,8 @@ Ubica el caso en el árbol.
 
 ### verify
 
+Propón `buscar_cliente`. Si no reconoce el número, pregunta primero la unidad.
+
 Pide marcar el PIN en el teclado. Nunca pidas que lo diga en voz alta.
 
 - Si es correcto, sigue con `handoff`.

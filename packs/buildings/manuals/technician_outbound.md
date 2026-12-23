@@ -31,7 +31,8 @@ termina.
 
 ### confirm_assignment
 
-Repite la hora, espera el sí y propón `confirmar_asignacion`.
+Repite la hora, espera el sí y propón `confirmar_asignacion` con `accepted` y `eta_time` en 24 horas,
+como `21:30`. Si no puede tomarlo, propónla con `accepted` en falso.
 
 ## Nunca
 
