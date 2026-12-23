@@ -53,6 +53,46 @@ Seguridad no pasa por el modelo: dice la frase aprobada del paquete.
 
 Modelos y plazos se cambian con `Settings`.
 
+## Menos espera
+
+**Turno adelantado.** `EarlyTurn`, uno por llamada, empieza a pensar mientras Twilio confirma que la
+persona terminó:
+
+```python
+early = EarlyTurn(engine)
+early.prepare(turn_input)  # con cada prompt de last=false
+early.prepare(turn_input, settle=0)  # si Twilio ya cree que terminó de hablar
+events = early.confirm(turn_input)  # con last=true; mismos eventos que engine.turn
+await early.cancel()  # al colgar
+```
+
+- Hace falta `partialPrompts="true"` en Conversation Relay.
+- Nada suena, se ejecuta ni se guarda antes de `confirm`. Los plazos cuentan desde ahí.
+- Si cambió lo que se oyó o el expediente, el borrador se descarta. No cuentan mayúsculas, comas ni
+  puntos; los signos de pregunta sí. El director debe clasificar también la transcripción parcial:
+  si lo hace solo con la final, ningún borrador coincide.
+- Espera 150 ms de transcripción quieta y hace hasta tres borradores por turno, sin Opus. Cada
+  borrador descartado cuesta como mucho un turno de Haiku.
+
+Primera frase tras confirmar, con 36 turnos por fila (23 de diciembre de 2026):
+
+| Twilio tarda en confirmar | Mediana | p95 |
+| --- | --- | --- |
+| Sin adelantar | 735 ms | 934 ms |
+| 0,3 s | 586 ms | 833 ms |
+| 0,6 s | 289 ms | 484 ms |
+| 0,9 s | 40 ms | 289 ms |
+
+Es una simulación en la que la transcripción parcial ya era la definitiva. Cuántas veces pasa eso, y
+cuánto tarda Twilio en confirmar, se sabrá con llamadas reales. Se repite con `--early 0.6`.
+
+**Frases fijas.** En el manual, bajo `Frase fija:`, una por idioma. Suenan sin llamar a Claude y llegan
+con `model="fixed"`: el saludo, la presentación al técnico y pedir el PIN tras reconocer el número. Si
+la persona dijo algo que falta responder, contesta Claude.
+
+**Lo que no compensa:** cortar en la primera coma, quitar el esquema (unos 50 ms cada uno, dentro del
+ruido) y pedir dos Haiku a la vez (igual mediana, 137 ms menos en el p95, el doble de costo).
+
 ## Pruebas
 
 `tests/specialists` usa el SDK real contra un servidor falso. Prueba el motor, no lo que decide Claude.
@@ -83,5 +123,6 @@ Medido el 23 de diciembre de 2026 desde un computador en casa, con 18 situacione
 ## Pendiente
 
 - Medir los tiempos desde Render.
-- Conectarlo al director y a la guardia.
+- Conectarlo al director y a la guardia. Haiku llegó a decir “el técnico está en camino” sin que
+  estuviera confirmado: la guardia tiene que bloquearlo.
 - Los plazos de `capable` y de abandono son supuestos hasta medir.

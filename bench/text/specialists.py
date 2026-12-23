@@ -20,7 +20,16 @@ from koro.contracts import CaseFile, ToolOutcome, ToolResult, TurnInput, Utteran
 from koro.contracts.case import Branch, CallerRef, FieldValue, VoiceChoice
 from koro.contracts.common import Language, Role
 from koro.packs import PACKS_DIR, load_pack
-from koro.specialists import Failed, Finished, Header, Sentence, Settings, SpecialistEngine, Waiting
+from koro.specialists import (
+    EarlyTurn,
+    Failed,
+    Finished,
+    Header,
+    Sentence,
+    Settings,
+    SpecialistEngine,
+    Waiting,
+)
 from koro.specialists.engine import DEFAULTS, Tier
 from koro.tools.catalog import AssignmentArgs
 
@@ -181,14 +190,23 @@ class Run:
     cost: float = 0.0
 
 
-async def run(engine: SpecialistEngine, case: Case, tier: Tier) -> Run:
+async def run(engine: SpecialistEngine, case: Case, tier: Tier, early: float) -> Run:
     clock = asyncio.get_running_loop().time
     start = clock()
     wrong: list[str] = []
     said: list[str] = []
     result = Run(wrong, "")
+    request = build(case, tier)
+    events = engine.turn(request)
+    if early:
+        # Como si Twilio tardara `early` segundos en confirmar que la persona terminó.
+        ahead = EarlyTurn(engine)
+        ahead.prepare(request)
+        await asyncio.sleep(early)
+        start = clock()
+        events = ahead.confirm(request)
     header: Header | None = None
-    async for event in engine.turn(build(case, tier)):
+    async for event in events:
         match event:
             case Waiting():
                 pass
@@ -204,7 +222,8 @@ async def run(engine: SpecialistEngine, case: Case, tier: Tier) -> Run:
                 if case.handoff != event.handoff_request:
                     wrong.append(f"traspaso {event.handoff_request}")
             case Sentence():
-                result.first_sentence = result.first_sentence or round((clock() - start) * 1000)
+                if result.first_sentence is None:
+                    result.first_sentence = round((clock() - start) * 1000)
                 said.append(event.text)
             case Failed():
                 wrong.append(f"falló: {event.reason}")
@@ -241,7 +260,7 @@ def engine_model(served: str) -> str:
     return next(name for name in PRICES if served.startswith(name))
 
 
-async def main(client: AsyncAnthropic, tiers: list[Tier], repeat: int) -> None:
+async def main(client: AsyncAnthropic, tiers: list[Tier], repeat: int, early: float) -> None:
     alone: dict[Tier, float] = {"fast": 60, "capable": 60}
     settings = Settings(models=DEFAULTS.models, backup_after=alone, give_up_after=30)
     engine = SpecialistEngine(PACK, PACKS_DIR / "buildings", client, settings, lambda: NOW)
@@ -252,7 +271,7 @@ async def main(client: AsyncAnthropic, tiers: list[Tier], repeat: int) -> None:
         runs: list[Run] = []
         for case in CASES:
             # De a una: medir varias a la vez falsearía los tiempos.
-            mine = [await run(engine, case, tier) for _ in range(repeat)]
+            mine = [await run(engine, case, tier, early) for _ in range(repeat)]
             runs += mine
             good = sum(not item.wrong for item in mine)
             print(f"{good}/{repeat} {case.name}: {mine[0].say}")
@@ -262,8 +281,9 @@ async def main(client: AsyncAnthropic, tiers: list[Tier], repeat: int) -> None:
         cost = sum(item.cost for item in runs)
         total += cost
         print(f"\nCorrectos: {sum(not r.wrong for r in runs)}/{len(runs)}. Costo: USD {cost:.4f}")
-        _times("Primer token", [r.first_token for r in runs if r.first_token])
-        _times("Primera frase", [r.first_sentence for r in runs if r.first_sentence])
+        if not early:
+            _times("Primer token", [r.first_token for r in runs if r.first_token is not None])
+        _times("Primera frase", [r.first_sentence for r in runs if r.first_sentence is not None])
     print(f"\nCosto total aproximado: USD {total:.4f}")
 
 
@@ -282,5 +302,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("tiers", nargs="*", default=["fast"])
     parser.add_argument("--repeat", type=int, default=3)
+    parser.add_argument("--early", type=float, default=0, help="segundos de adelanto")
     options = parser.parse_args()
-    asyncio.run(main(AsyncAnthropic(), options.tiers, options.repeat))
+    asyncio.run(main(AsyncAnthropic(), options.tiers, options.repeat, options.early))

@@ -11,6 +11,8 @@ from koro.contracts import Pack, TurnInput, TurnOutput, Utterance
 from koro.contracts.common import Role
 from koro.tools.catalog import CATALOG
 
+from .fixed import fixed_phrases
+
 RULES = """\
 Eres la voz de KORO, un asistente telefónico. Hablas por teléfono con una persona, turno por turno.
 Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido.
@@ -72,6 +74,8 @@ class Brief:
     tools: frozenset[str]
     handoffs: frozenset[str]
     fields: frozenset[str]
+    phrases: dict[str, dict[str, str]]
+    """Frases fijas por paso e idioma."""
 
 
 def build_brief(pack: Pack, folder: Path, role: Role) -> Brief:
@@ -111,6 +115,7 @@ def build_brief(pack: Pack, folder: Path, role: Role) -> Brief:
         tools=frozenset(tools),
         handoffs=frozenset(handoffs),
         fields=frozenset(fields),
+        phrases=fixed_phrases(manual),
     )
 
 

@@ -19,7 +19,8 @@ RF-04 y RF-29.
 | `seed.yaml` | Clientes, PIN y órdenes inventados para los servidores simulados |
 | `scenarios/*.yaml` | Llamadas de prueba con su resultado esperado |
 
-Las herramientas van en `pack.yaml`, junto a cada especialista; no hay `tools.yaml`.
+Las herramientas van en `pack.yaml`, junto a cada especialista; no hay `tools.yaml`. En un manual,
+`Frase fija:` marca lo que se dice sin pasar por Claude, con una línea por idioma.
 
 ## Reglas
 

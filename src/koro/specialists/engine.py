@@ -16,6 +16,7 @@ from pydantic import ValidationError
 from koro.contracts import ActionProposal, Pack, TurnInput, TurnOutput
 from koro.contracts.common import HandoffTarget, Role
 
+from .fixed import fixed_output
 from .prompt import Brief, build_brief, build_turn
 from .reader import TurnReader
 
@@ -33,9 +34,15 @@ class Settings:
     """Cuándo arranca el otro modelo. El capaz piensa antes de escribir y necesita más."""
     give_up_after: float = 8.0
 
+    def backup_for(self, tier: Tier) -> float:
+        return (self.backup_after or _BACKUP_AFTER)[tier]
+
 
 DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-opus-5-6"})
 _BACKUP_AFTER: dict[Tier, float] = {"fast": 1.2, "capable": 3.0}
+
+FIXED = "fixed"
+"""`model` de una frase fija del manual, que no pasa por Claude."""
 
 
 @dataclass(frozen=True)
@@ -100,7 +107,7 @@ class SpecialistEngine:
         # Los reintentos son de este módulo: los del SDK esperan demasiado para una llamada.
         quick = client.with_options(max_retries=0, timeout=settings.give_up_after)
         self._messages: Any = quick.messages  # La petición se arma como dict; mypy no la sigue.
-        self._settings = settings
+        self.settings = settings
         self._now = now
         self._zone = ZoneInfo(pack.manifest.timezone)
         self._briefs: dict[Role, Brief] = {
@@ -117,24 +124,36 @@ class SpecialistEngine:
         except APIError as error:
             log.warning("no se pudo precalentar %s: %s", role, type(error).__name__)
 
-    async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
+    def local_time(self) -> datetime:
+        return self._now().astimezone(self._zone)
+
+    def message(self, turn: TurnInput, now: datetime) -> str:
+        return build_turn(turn, now)
+
+    async def turn(self, turn: TurnInput, *, backup: bool = True) -> AsyncGenerator[TurnEvent]:
         """Termina siempre con Finished o Failed. Cerrarlo antes corta la petición al modelo."""
         brief = self._briefs.get(turn.specialist)
         if brief is None:
             raise ValueError(f"{turn.specialist} no pasa por el modelo")
-        message = build_turn(turn, self._now().astimezone(self._zone))
+        if output := fixed_output(turn, brief.phrases):
+            yield Header(output.confidence, None, None, FIXED)
+            for text in TurnReader().rest(output.say):
+                yield Sentence(text)
+            yield Finished(output, FIXED, 0, 0, 0, 0, 0)
+            return
+        message = self.message(turn, self.local_time())
         order: list[Tier] = ["fast", "capable"]
         order.sort(key=lambda tier: tier != turn.model_tier)
 
         loop = asyncio.get_running_loop()
         start = loop.time()
-        waiting_at = start + self._settings.waiting_after
-        backup_at = start + (self._settings.backup_after or _BACKUP_AFTER)[turn.model_tier]
-        give_up_at = start + self._settings.give_up_after
+        waiting_at = start + self.settings.waiting_after
+        backup_at = start + self.settings.backup_for(turn.model_tier)
+        give_up_at = start + self.settings.give_up_after
 
         events: asyncio.Queue[tuple[Tier, TurnEvent | _FirstToken]] = asyncio.Queue()
         running: dict[Tier, asyncio.Task[None]] = {}
-        pending = list(order)
+        pending = order if backup else order[:1]
         winner: Tier | None = None
         heard = waited = False
         reason = "timeout"
@@ -263,7 +282,7 @@ class SpecialistEngine:
 
     def _request(self, brief: Brief, message: str, tier: Tier) -> dict[str, Any]:
         request: dict[str, Any] = {
-            "model": self._settings.models[tier],
+            "model": self.settings.models[tier],
             # El capaz siempre piensa antes de escribir, y eso cuenta en el tope.
             "max_tokens": 800 if tier == "fast" else 4000,
             "system": [
