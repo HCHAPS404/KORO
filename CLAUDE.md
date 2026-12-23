@@ -2,7 +2,7 @@
 
 Motor de voz sobre Twilio Conversation Relay. Python 3.12 en el backend,
 TypeScript solo en el panel. Todo se despliega en Render, panel incluido; la base de
-datos es Neon. No se usa Vercel. Mapa de carpetas y dueños: `specs/README.md`.
+datos es Neon. No se usan Vercel ni Modal. Mapa de carpetas y dueños: `specs/README.md`.
 
 ## Comandos
 
@@ -30,6 +30,7 @@ uv run python -m koro.contracts.export    # regenerar contracts/schema
 - **Salida estructurada:** no usar `dict` libres en lo que escribe el modelo; vuelven
   vacíos sin error. Usar listas de `{name, value}`.
 - **“Listo”:** solo se dice con el efecto comprobado por la puerta de herramientas.
+- **Costo en Render:** empezar con el plan más barato y subirlo solo si una medición lo pide.
 - **uvloop** no existe en Windows: se instala y se usa solo en Linux.
 - **Git en SHA-256:** este repo usa ese formato de hash. Clónalo con Git 2.42 o posterior; no se
   mezcla con repos SHA-1 (submódulos o remotos), y un hash completo tiene 64 caracteres.
