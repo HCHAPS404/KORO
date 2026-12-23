@@ -24,12 +24,15 @@ from .app import Services
 
 log = logging.getLogger(__name__)
 
+CAPABLE = "claude-sonnet-5-6"
+"""El equipo acordó Sonnet; `DEFAULTS` de los especialistas todavía dice Opus."""
+
 
 def models(env: Mapping[str, str]) -> Settings:
     """`KORO_MODEL_FAST` y `KORO_MODEL_CAPABLE` cambian el modelo sin tocar código."""
     names: dict[Tier, str] = {
         "fast": env.get("KORO_MODEL_FAST") or DEFAULTS.models["fast"],
-        "capable": env.get("KORO_MODEL_CAPABLE") or DEFAULTS.models["capable"],
+        "capable": env.get("KORO_MODEL_CAPABLE") or CAPABLE,
     }
     return Settings(models=names)
 
