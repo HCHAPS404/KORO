@@ -39,9 +39,12 @@ Seguridad no pasa por el modelo: dice la frase aprobada del paquete.
 
 | Nivel | Modelo | Arranca el otro modelo |
 | --- | --- | --- |
-| `fast` | `claude-haiku-5-5`, sin pensamiento previo | A los 650 ms sin primer token |
+| `fast` | `claude-haiku-5-5`, sin pensamiento previo | A los 1,2 s sin primer token |
 | `capable` | `claude-opus-5-6`, esfuerzo `low` | A los 3 s, porque siempre piensa antes de escribir |
 
+- La frase de espera sigue en 650 ms, pero el respaldo arranca a los 1,2 s, no a los 650 ms de
+  RNF-02. A los 650 ms, Haiku no había empezado en 38 de 90 turnos y casi siempre terminaba antes
+  que Opus, que cuesta unas 35 veces más.
 - Si arrancan los dos, gana la primera cabecera válida y el otro se corta.
 - Un error, un rechazo o una salida inválida pasan de inmediato al otro modelo, sin reintentos del SDK.
 - Si falla después de sonar una frase, no se repite con otro modelo: termina en `Failed`.
@@ -79,8 +82,6 @@ Medido el 23 de diciembre de 2026 desde un computador en casa, con 18 situacione
 
 ## Pendiente
 
-- Decidir el plazo del respaldo. A los 650 ms, Haiku no había empezado en 38 de 90 turnos: sonaría
-  la frase de espera y arrancaría Opus, que cuesta unas 35 veces más y casi nunca llega antes.
 - Medir los tiempos desde Render.
 - Conectarlo al director y a la guardia.
 - Los plazos de `capable` y de abandono son supuestos hasta medir.

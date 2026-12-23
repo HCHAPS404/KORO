@@ -35,7 +35,7 @@ class Settings:
 
 
 DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-opus-5-6"})
-_BACKUP_AFTER: dict[Tier, float] = {"fast": 0.65, "capable": 3.0}
+_BACKUP_AFTER: dict[Tier, float] = {"fast": 1.2, "capable": 3.0}
 
 
 @dataclass(frozen=True)

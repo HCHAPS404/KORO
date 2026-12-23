@@ -399,3 +399,15 @@ async def test_sentences_are_the_same_however_the_text_arrives(
     found = [s for i in range(0, len(raw), size) for s in reader.feed(raw[i : i + size])]
     assert found + reader.rest(say) == sentences
     assert reader.header == {"confidence": 0.9, "handoff_request": None, "action": None}
+
+
+async def test_default_deadlines_wait_first_and_call_the_backup_later() -> None:
+    """Con los plazos reales, un primer token a los 0,9 s no gasta el modelo caro."""
+    claude = FakeClaude({FAST: Reply(delay=0.9), CAPABLE: Reply()})
+    client = AsyncAnthropic(
+        api_key="prueba",
+        http_client=DefaultAsyncHttpxClient(transport=httpx2.MockTransport(claude.handle)),
+    )
+    events = await collect(SpecialistEngine(PACK, BUILDINGS, client), turn())
+    assert kinds(events) == [Waiting, Header, Sentence, Sentence, Finished]
+    assert [request["model"] for request in claude.requests] == [FAST]
