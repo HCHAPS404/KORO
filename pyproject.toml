@@ -7,9 +7,11 @@ license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy>=2",
+    "onnxruntime>=1.20",
     "pydantic>=2.10,<3",
     "pyyaml>=6,<7",
     "scikit-learn>=1.10",
+    "tokenizers>=1,<2",
 ]
 
 [dependency-groups]
@@ -49,5 +51,5 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [[tool.mypy.overrides]]
-module = "sklearn.*"
+module = ["onnxruntime.*", "sklearn.*"]
 ignore_missing_imports = true

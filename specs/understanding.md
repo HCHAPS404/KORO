@@ -14,13 +14,47 @@ confianza, la urgencia y la probabilidad de peligro. Cubre RF-03 y ayuda a CA-05
 El spec proponía vecinos más cercanos y un clasificador por nivel. Aquí hay uno solo por hoja, y la
 categoría sale de la hoja: es más simple y basta para 21 etiquetas.
 
-## Medición
+## Medición del 22 de diciembre de 2026
 
-`uv run python bench/text/understanding.py`, con frases que no se usaron para entrenar. Las escribió
-quien escribió los ejemplos, así que la cifra con llamadas reales puede ser más baja.
+Frases que no se usaron para entrenar. Peligros y falsas alarmas con umbral 0,5, sumando las frases
+de `safety.yaml`.
 
-| Embedding | Hoja correcta | Peligros con umbral 0,5 | Falsas alarmas |
-| --- | --- | --- | --- |
-| Base: pedazos de palabra, sin modelo | 20/48 | 33/39 | 20/72 |
+| Embedding | Hoja correcta | Examen 1: peligros | Falsas | Examen 2: peligros | Falsas |
+| --- | --- | --- | --- | --- | --- |
+| Base: pedazos de palabra | 20/48 | 35/39 | 20/72 | 21/30 | 17/24 |
+| multilingual-e5-small | 35/48 | 39/39 | 7/72 | 24/30 | 15/24 |
+| **MiniLM multilingüe** | 39/48 | 39/39 | 5/72 | **21/30** | **15/24** |
+| BGE-M3, grande, en Modal | 43/48 | 39/39 | 4/72 | 23/30 | 10/24 |
 
-La base no usa ningún modelo y no sirve para producción: es el piso a superar.
+- **Se elige MiniLM** (`paraphrase-multilingual-MiniLM-L12-v2`, Apache 2.0, revisión `e8f8c21`,
+  `onnx/model_quint8_avx2.onnx`). Entre los pequeños es el que más acierta y el más rápido.
+- **El examen 1 es optimista.** Quien escribió los ejemplos ya conocía sus frases de peligro. El 2 se
+  escribió después, con peligros dichos de forma indirecta y llamadas tranquilas que suenan graves.
+- **Un modelo más grande casi no ayuda en el examen 2.** Faltan ejemplos, sobre todo de llamadas
+  tranquilas con palabras de peligro, como cambiar la pila del detector de humo.
+- **Ninguna cifra viene de llamadas reales.**
+
+Por eso, por ahora el clasificador no debe activar solo el protocolo. Con un peligro probable, el
+director debe hacer una pregunta de seguridad; las frases de `safety.yaml` sí lo activan.
+
+## Costo por frase
+
+En un portátil con Ryzen 5 7535HS y un hilo: mediana de 9 ms y p95 de 13 ms, contra una meta de
+30 ms. Falta medirlo en Render, que tiene menos CPU.
+
+La memoria es el problema: unos 620 MB, y el servidor más barato de Render tiene 512 MB. Unos 300 MB
+son del tokenizador. Queda por hacer: usar SentencePiece y entrenar fuera del servidor.
+
+## Repetir la medición
+
+El modelo no va en el repositorio. Se guarda en una carpeta como `model.onnx` y `tokenizer.json`.
+
+```sh
+uv run python bench/text/understanding.py                       # base, sin modelo
+uv run python bench/text/understanding.py --model CARPETA
+uv run python bench/text/understanding.py --export textos.json  # para el modelo grande
+modal run bench/text/modal_embed.py --source textos.json --target vectores.json
+uv run python bench/text/understanding.py --vectors vectores.json
+```
+
+`e5` necesita además `--prefix "query: "`. El CI no prueba `OnnxEmbedder`, porque no tiene el modelo.

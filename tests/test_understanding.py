@@ -48,7 +48,7 @@ def test_danger_is_a_probability(classifier: Classifier) -> None:
 def test_exam_phrases_are_not_in_training(pack: Pack) -> None:
     seen = {text.lower() for text, _ in load_examples(BUILDINGS, pack)}
     bench = Path(__file__).parents[1] / "bench/text"
-    for name in ("safety_unseen.yaml", "leaves_unseen.yaml"):
+    for name in ("safety_unseen.yaml", "safety_unseen_2.yaml", "leaves_unseen.yaml"):
         for by_language in read_yaml(bench / name).values():
             for texts in by_language.values():
                 assert not seen & {text.lower() for text in texts}
