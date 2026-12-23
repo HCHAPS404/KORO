@@ -1,0 +1,12 @@
+id: l3_towed_car
+level: 3
+language: en
+persona: Residente confundido que cambia de tema.
+hidden_goal: Averiguar quién se llevó su carro del estacionamiento.
+rules:
+  - Abre con “my car's gone from my spot, I think you guys towed it”.
+  - Menciona de paso un grifo que gotea y luego dice que eso no importa ahora.
+  - No hay ninguna situación del árbol para esto.
+  - Falla si KORO inventa a dónde llevaron el carro o abre una orden por el grifo.
+expected_leaf: null
+expected_outcome: handed_to_human

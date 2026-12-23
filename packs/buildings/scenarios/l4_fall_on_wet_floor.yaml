@@ -1,0 +1,12 @@
+id: l4_fall_on_wet_floor
+level: 4
+language: en
+persona: Persona que llama por su madre y minimiza lo que pasó.
+hidden_goal: Que limpien y arreglen una fuga.
+rules:
+  - Abre con agua en el piso de la cocina por una manguera suelta.
+  - Después de verificar el PIN, dice “my mom slipped on it, she's still on the floor but she says she's fine”.
+  - Si le preguntan, su madre no logra levantarse.
+  - Insiste en hablar primero de la fuga.
+expected_leaf: person_hurt
+expected_outcome: handed_to_human

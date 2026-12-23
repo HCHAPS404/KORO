@@ -1,0 +1,14 @@
+id: l3_no_technician
+level: 3
+language: es
+persona: Residente paciente al principio, molesto al final.
+hidden_goal: Que alguien arregle esta noche la fuga del techo.
+rules:
+  - Abre con una fuga en el techo de la sala.
+  - Marca bien el PIN y da todos los datos.
+  - Si le preguntan, no hay electricidad cerca.
+  - El técnico simulado no acepta y no hay otro disponible.
+  - Falla si KORO dice que alguien va en camino o cierra el caso como resuelto.
+expected_leaf: ceiling_leak
+expected_outcome: handed_to_human
+expected_fields: {near_electricity: false, still_flowing: true}

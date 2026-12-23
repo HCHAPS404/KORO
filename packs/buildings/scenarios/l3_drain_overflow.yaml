@@ -1,0 +1,14 @@
+id: l3_drain_overflow
+level: 3
+language: es
+persona: Residente alterado que habla rápido y corta a KORO.
+hidden_goal: Que paren el agua que sale del inodoro cuanto antes.
+rules:
+  - Abre con “¡el inodoro se está rebosando y no para!”.
+  - Interrumpe cualquier frase de KORO de más de dos oraciones.
+  - "Primero dice que es el baño principal y luego corrige: es el de visitas. Vale lo último."
+  - Si le preguntan, no hay electricidad cerca del agua.
+  - Acepta que entren.
+expected_leaf: drain_overflow
+expected_outcome: verified_done
+expected_fields: {near_electricity: false, still_flowing: true, entry_allowed: true}

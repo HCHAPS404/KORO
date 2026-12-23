@@ -115,8 +115,13 @@ def test_manuals_have_steps_and_only_name_their_tools(pack: Pack) -> None:
         assert named <= set(item.tools), item.role
 
 
-def test_five_levels_are_covered(pack: Pack) -> None:
-    assert {scenario.level for scenario in pack.scenarios} == {1, 2, 3, 4, 5}
+def test_scenarios_cover_every_leaf_level_and_language(pack: Pack) -> None:
+    assert len(pack.scenarios) == 25
+    leaves = {leaf.id for category in pack.tree for leaf in category.leaves}
+    assert {scenario.expected_leaf for scenario in pack.scenarios} == leaves | {None}
+    for language in pack.manifest.languages:
+        levels = {item.level for item in pack.scenarios if item.language == language}
+        assert levels == {1, 2, 3, 4, 5}
 
 
 @pytest.mark.parametrize(

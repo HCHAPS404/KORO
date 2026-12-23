@@ -225,7 +225,7 @@ cost per call will be published here once they exist.
 | Contract tests, static analysis and secret scanning in CI | Working |
 | Local Conversation Relay simulator | Pending |
 | Server, engine and dashboard | Pending |
-| Rental buildings pack: tree, manuals, safety rules and first 5 of 25 scenarios | Draft; final voices pending |
+| Rental buildings pack: tree, manuals, safety rules and 25 scenarios | Draft; final voices pending |
 | Other nine packs and test bench | Pending |
 | One-command local setup | Pending |
 | Phone number to try KORO | Pending |

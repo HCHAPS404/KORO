@@ -1,0 +1,14 @@
+id: l1_pipe_leak
+level: 1
+language: en
+persona: Residente joven, directo y colaborador.
+hidden_goal: Que alguien arregle hoy la tubería que gotea bajo el lavaplatos.
+rules:
+  - Abre con “there's water leaking under my kitchen sink”.
+  - Marca bien el PIN a la primera.
+  - Si le preguntan, no hay enchufes ni cables cerca del agua.
+  - Ya cerró la llave de paso y lo dice si le preguntan.
+  - Acepta que entren y confirma el resumen.
+expected_leaf: pipe_leak
+expected_outcome: verified_done
+expected_fields: {near_electricity: false, valve_closed: true, entry_allowed: true}

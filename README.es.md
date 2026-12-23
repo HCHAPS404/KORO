@@ -223,7 +223,7 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Pruebas de contratos, análisis estático y escaneo de secretos en CI | Funciona |
 | Simulador local de Conversation Relay | Pendiente |
 | Servidor, motor y panel | Pendiente |
-| Paquete de edificios: árbol, manuales, reglas de seguridad y los primeros 5 de 25 escenarios | Borrador; faltan las voces definitivas |
+| Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; faltan las voces definitivas |
 | Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |
 | Número de teléfono para probar KORO | Pendiente |

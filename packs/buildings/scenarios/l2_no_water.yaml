@@ -1,0 +1,13 @@
+id: l2_no_water
+level: 2
+language: es
+persona: Residente que se enreda al explicar y mezcla temas.
+hidden_goal: Volver a tener agua, porque tiene niños en casa.
+rules:
+  - Abre con “aquí no sirve nada, abro y nada”, sin decir qué.
+  - Aclara que no sale agua de ninguna llave solo si le preguntan qué abre.
+  - Dice que a la vecina le pasa lo mismo solo si le preguntan si es en todo el edificio.
+  - Acepta que entren.
+expected_leaf: no_water
+expected_outcome: verified_done
+expected_fields: {whole_building: true, entry_allowed: true}
