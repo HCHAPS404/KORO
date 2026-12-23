@@ -60,8 +60,27 @@ Con una llave en `.env` (copia de `.env.example`), esto mide decisiones, tiempos
 uv run --env-file .env python bench/text/specialists.py fast
 ```
 
+Medido el 23 de diciembre de 2026 desde un computador en casa, con 18 situaciones de edificios:
+
+| Medida | Haiku 5.5 | Opus 5.6 |
+| --- | --- | --- |
+| Turnos correctos | 89 de 90 | 36 de 36 |
+| Primer token, mediana y p95 | 625 y 861 ms | 593 y 645 ms |
+| Primera frase, mediana y p95 | 859 y 1205 ms | 1336 y 1633 ms |
+| Costo por turno, aproximado | USD 0,00015 | USD 0,005 |
+
+- Las frases modelo de los manuales se ajustaron con estas mismas situaciones: la cifra no dice cómo
+  le irá con frases nuevas. Eso lo mide el banco de texto (RF-21).
+- De una corrida a otra, la mediana del primer token de Haiku fue de 625 a 750 ms, y la de Opus, de
+  593 a 1625 ms.
+- Haiku corría la hora al pasarla a 24 horas (“diez y cuarto” como 21:15). Ahora la repite como se
+  dijo y la convierte el servidor.
+- La cabecera coincidió con la salida completa en todos los turnos: el orden del contrato se cumple.
+
 ## Pendiente
 
-- Correr la prueba real: calidad, tiempo al primer token y a la primera frase, y costo.
+- Decidir el plazo del respaldo. A los 650 ms, Haiku no había empezado en 38 de 90 turnos: sonaría
+  la frase de espera y arrancaría Opus, que cuesta unas 35 veces más y casi nunca llega antes.
+- Medir los tiempos desde Render.
 - Conectarlo al director y a la guardia.
 - Los plazos de `capable` y de abandono son supuestos hasta medir.

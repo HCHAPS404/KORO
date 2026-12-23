@@ -225,7 +225,7 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Servidor, motor y panel | Pendiente |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Clasificador de situaciones | Prototipo; aún no detecta el peligro con suficiente fiabilidad |
-| Especialistas con Claude | Funcionan con un servidor falso; falta probarlos con Claude real y conectarlos al director |
+| Especialistas con Claude | Probados con Claude real en 18 situaciones; falta conectarlos al director |
 | Puerta de herramientas y servidores simulados | Funciona con pruebas; falta conectarla al motor y a Twilio |
 | Otros nueve paquetes y banco de pruebas | Pendiente |
 | Arranque local con un solo comando | Pendiente |

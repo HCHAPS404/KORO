@@ -2,10 +2,10 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from koro.contracts import CaseFile, Pack
 from koro.contracts.common import Contract
@@ -83,6 +83,15 @@ class StatusArgs(Contract):
 class AssignmentArgs(Contract):
     accepted: bool
     eta_time: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+
+    @field_validator("eta_time", mode="before")
+    @classmethod
+    def _to_24_hours(cls, value: Any) -> Any:
+        """El modelo repite la hora como se dijo: al convertirla él, a veces la corre una hora."""
+        try:
+            return datetime.strptime(value.strip().upper(), "%I:%M %p").strftime("%H:%M")
+        except (AttributeError, ValueError):
+            return value
 
     @model_validator(mode="after")
     def _accepted_has_time(self) -> Self:
@@ -249,7 +258,7 @@ CATALOG: dict[str, ToolSpec] = {
     ),
     "confirmar_asignacion": ToolSpec(
         "operations",
-        "Registra la respuesta del técnico: `accepted` y, si acepta, `eta_time` como 21:30.",
+        "Registra la respuesta del técnico: `accepted` y, si acepta, `eta_time` como 9:30 PM.",
         AssignmentArgs,
         _assignment,
         writes=True,

@@ -16,7 +16,7 @@ from koro.contracts.common import Role
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.packs import PACKS_DIR, load_pack
 from koro.tools import Ledger, MemoryLedger, RedisLedger, ToolGate
-from koro.tools.catalog import CATALOG
+from koro.tools.catalog import CATALOG, AssignmentArgs
 
 pytestmark = pytest.mark.anyio
 
@@ -476,3 +476,17 @@ async def test_servers_offer_every_tool_in_the_catalog(start: Start) -> None:
     for name, spec in CATALOG.items():
         tools = (await call.gate._servers[spec.server].list_tools()).tools
         assert name in {tool.name for tool in tools}
+
+
+@pytest.mark.parametrize(
+    ("said", "stored"),
+    [("10:15 PM", "22:15"), ("12:20 am", "00:20"), ("12:05 PM", "12:05"), ("21:30", "21:30")],
+)
+def test_the_server_converts_the_hour(said: str, stored: str) -> None:
+    assert AssignmentArgs(accepted=True, eta_time=said).eta_time == stored
+
+
+@pytest.mark.parametrize("said", ["22:15 PM", "diez y cuarto", "25:00", ""])
+def test_an_unclear_hour_is_rejected(said: str) -> None:
+    with pytest.raises(ValueError):
+        AssignmentArgs(accepted=True, eta_time=said)

@@ -22,8 +22,8 @@ deben aprobarlos antes de congelar.
 
 ## Por decidir o comprobar
 
-- **Orden de la salida.** La documentación de Anthropic asegura que los campos obligatorios salen
-  en el orden del esquema. Falta comprobarlo con una llamada real y medir cuánto retrasa la cabecera el primer audio (RNF-02).
+- **Orden de la salida.** Comprobado con Claude real el 23 de diciembre: la cabecera llega antes que
+  `say`. Resultados en `specs/specialists.md`.
 - **Llamar al técnico.** ¿Qué hace KORO mientras espera: acompaña en la línea o cuelga y
   confirma por SMS? Cuenta contra el tope de 6 minutos por llamada.
 - **`required_actions`.** El director debe exigirlas al cerrar; el expediente solo no conoce

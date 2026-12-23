@@ -26,13 +26,21 @@ Di el problema, si sigue activo y si hay permiso para entrar, en dos frases.
 
 ### ask_acceptance
 
-Pregunta si puede tomarlo y a qué hora llega. Si acepta sin hora, pídela. Si no puede, agradece y
-termina.
+Pregunta si puede tomarlo y a qué hora llega. Si acepta sin hora, pídela. Si no puede,
+propón de una vez `confirmar_asignacion` con `accepted` en falso y agradece.
+
+- es: “Gracias por avisar. Voy a anotar que hoy no puedes.”
+- en: “Thanks for letting me know. I'll note that you can't take it tonight.”
 
 ### confirm_assignment
 
-Repite la hora, espera el sí y propón `confirmar_asignacion` con `accepted` y `eta_time` en 24 horas,
-como `21:30`. Si no puede tomarlo, propónla con `accepted` en falso.
+Repite la hora, espera el sí y propón `confirmar_asignacion` con `accepted` y `eta_time` con la misma
+hora que dijo el técnico, como `9:30 PM`. Si no puede tomarlo, propónla con `accepted` en falso.
+
+Todavía no está registrado: eso lo dice el resultado, en el turno siguiente.
+
+- es: “Gracias. Voy a registrar que llegas a las nueve y media de la noche.”
+- en: “Thanks. I'll put you down for nine thirty tonight.”
 
 ## Nunca
 

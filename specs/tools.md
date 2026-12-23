@@ -39,7 +39,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 | `ver_horarios` | `part_of_day`: `morning` o `afternoon` | |
 | `reservar_visita` | Nada: usa el `slot_id` guardado en `visit_slot` | |
 | `consultar_estado` | `order_number`, opcional | |
-| `confirmar_asignacion` | `accepted` y `eta_time` (`21:30`) | |
+| `confirmar_asignacion` | `accepted` y `eta_time` (`9:30 PM`; la puerta la pasa a 24 horas) | |
 | `llamar_tecnico` | | que el técnico conteste, máximo 2 minutos |
 | `enviar_sms` | | que se entregue, máximo 1 minuto |
 | `estado_sms` | | |
