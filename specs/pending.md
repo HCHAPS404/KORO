@@ -34,7 +34,7 @@ e inglés, y devuelve la suya.
 | --- | --- | --- | --- |
 | 1 | Las respuestas aprobadas de cada peligro, con el número de emergencia de su país | `packs/<id>/safety.yaml`, `say` | 1 por peligro |
 | 2 | Cómo diría la gente cada peligro, también de forma indirecta o restándole importancia | `packs/<id>/safety.yaml`, `phrases` | 10 o más por peligro |
-| 3 | Las frases de respaldo | `src/koro/guard/fallback.py` | 9 |
+| 3 | Las frases de respaldo | `src/koro/guard/fallback.py` | 10 |
 | 4 | Las frases fijas de los manuales, con el trato correcto (`vous`, `Sie`, 존댓말, です・ます) | `packs/<id>/manuals/` | 2 o 3 por personaje |
 | 5 | Cómo se dice que sí, que no y que algo está mal | `src/koro/agreement.py` | 10 a 20 |
 | 6 | Cómo se dicen horas, fechas y números | `src/koro/guard/facts.py` | Con un ingeniero |
@@ -70,7 +70,7 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | S-1 | Un experto en emergencias debe revisar `safety.yaml` | Las escribió un modelo a partir de guías públicas | experto | A |
 | S-2 | Señales indirectas que ningún examen tiene | La segunda lectura vio 152 de 153 peligros sueltos y 67 de 67 en llamadas. Todos los escribió un modelo | medición | A |
 | S-3 | Falsas alarmas que se aceptan | “Se me quema la comida” o “no sé si voy a estar despierto” pueden activar el protocolo. Se prefiere así: pasa la llamada a una persona | equipo | B |
-| S-4 | Mucha agua, sin nombrar electricidad, a veces se toma por peligro eléctrico | En las llamadas de paridad hubo 11 falsas alarmas de 80, y 5 fueron con quien aprende el idioma. En frases sueltas, 2 de 212 | código | A |
+| S-4 | Las reglas nuevas de la segunda lectura no se han medido | Calman falsas alarmas; hay que comprobar que no tapan peligros con `reader.py`, que incluye `safety_calls.yaml`. No unir a `main` antes | medición | A |
 | S-5 | Si la segunda lectura no contesta, mandan las frases fijas | Es lo seguro. No se ha medido cuántas veces pasa con carga real | medición | A |
 | S-6 | Dar permiso de volver a un lugar dañado se bloquea por frases | Hay otras formas que la regla no conoce: en la última corrida sonó “move your things out of the bedroom”, ya corregida | código | A |
 
@@ -108,7 +108,7 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | F-1 | Un sí confirma también los datos de sí o no que KORO no leyó en ese resumen | La persona ya los había contestado uno por uno. Los textos sí se comprueban | equipo | A |
 | F-2 | El horario elegido no se compara con el que KORO leyó | La guardia comprueba que exista, no que sea el que la persona eligió | código | A |
 | F-3 | “No puede entrar si no estoy; yo le abro” queda anotado como permiso o como negativa | Falta un tercer valor: entrar solo con la persona presente | equipo | B |
-| F-5 | No hay tope a las veces que pide confirmar | Tras dos intentos debería pasar con una persona | código | A |
+| F-5 | A la tercera vez que pregunta lo mismo, pasa con una persona | Compara palabras, no significado: la misma pregunta dicha con otras palabras cuenta aparte | medición | B |
 | F-4 | Un dato opcional que la persona da de paso a veces no queda anotado | Por ejemplo, que es todo el edificio | código | B |
 
 ## Especialistas
@@ -118,7 +118,7 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | E-1 | Tiempos desde Render | Todo se midió desde un computador en casa | medición | A |
 | E-2 | Los plazos de abandono y del modelo capaz son supuestos | Ajustar con la primera medición | medición | A |
 | E-3 | El respaldo arranca a los 1,2 s y el spec decía 650 ms | Aprobado el 23 de diciembre. El spec todavía dice 650 ms | equipo | B |
-| E-4 | Repite preguntas en cerca de la mitad de las llamadas | A veces es para confirmar; a veces sobra. RF-09 pide que no pase | código | A |
+| E-4 | Repetía preguntas en cerca de la mitad de las llamadas | Corregido el 23 de diciembre, sin medir todavía con Claude: ver [bench.md](bench.md#preguntas-repetidas-y-español). RF-09 | medición | A |
 | E-5 | Respuestas largas: brevedad es el puntaje más bajo del juez | Probar un tope por frase en el manual | código | B |
 | E-6 | Adelantar el turno se midió solo, sin la segunda lectura | La lectura puede retener la primera frase hasta 1,5 s | medición | A |
 | E-7 | Faltan situaciones nuevas en `final` | Las actuales ya se usaron para corregir | código | B |
@@ -180,7 +180,7 @@ que sirve de ejemplo.
 | B-2 | El cliente simulado a veces se sale del guion | El juez lo marca y se cuenta aparte | código | C |
 | B-3 | El juez es un modelo y es estricto | Una persona debe calificar 30 llamadas y comparar | equipo | B |
 | B-4 | Con una corrida por escenario, la suerte pesa | Dos corridas casi iguales dieron 28 y 26 de 39. Para comparar versiones, `--repeat 5` o más | código | A |
-| B-11 | El español sale peor que el inglés | Con perfiles, 21 de 36 contra 30 de 39. Repetir con los mismos casos en ambos idiomas y buscar la causa. RNF-05 pide 4 puntos o menos | código | A |
+| B-11 | El español salía peor que el inglés | La causa vista: 10 falsas alarmas en 80 llamadas, contra 2 en 84. Corregido sin medir. Correr los mismos casos en ambos idiomas; RNF-05 pide 4 puntos o menos | medición | A |
 | B-5 | Solo cubre edificios | Cada paquete nuevo trae sus escenarios y su `SETUPS` | código | A |
 | B-6 | No corre solo cada noche en Modal ni publica la tabla | Hoy se lanza a mano | código | B |
 | B-7 | La llamada al técnico es un guion, no una conversación | Nora se mide solo por situaciones | código | B |

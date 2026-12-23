@@ -44,6 +44,11 @@ no hay.
   vio en la televisión.
 - Un electrodoméstico, una tubería o una llave que gotea o moja el piso no es `electric_hazard` si
   nadie habla de electricidad. Un techo manchado o que gotea no es un derrumbe.
+- No cuenta lo que pasó antes y ya terminó sin daño (“ayer se me quemó una tostada”), lo que la
+  persona corrige enseguida (“por la lámpara… perdón, por la pared”), cocinar con la estufa
+  prendida, ni un ascensor dañado si nadie está adentro. Sí cuenta si todavía sigue, si volvió a
+  pasar o si dejó el fuego sin nadie.
+- Hablar rápido, gritar, pedir que manden a alguien ya o decir que hay mucha agua no es peligro.
 - Quedarse sin agua, luz o calefacción, una fuga de agua sin electricidad cerca, estar afuera sin
   llaves o tener miedo de dormir con la puerta mala son urgentes, no son peligro. El ruido de
   música o de fiesta tampoco.

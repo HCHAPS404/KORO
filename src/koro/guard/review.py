@@ -187,16 +187,14 @@ class Review:
                 reasons.append("handoff_before_pin")
             elif follows and follows.role != self._header.handoff_request:
                 reasons.append("handoff_wrong_role")
-        if needs_person(self._turn) and self._header.handoff_request not in ("human", "safety"):
+        if needs_person(self._pack, self._turn) and self._header.handoff_request not in (
+            "human",
+            "safety",
+        ):
             reasons.append("needs_person")
         if action:
             spec = CATALOG[action.tool]
-            past = [i.result.status for i in self._turn.tool_results if i.tool == action.tool]
-            # `llamar_tecnico` ya probó con todos los de turno.
-            tried = past and action.tool == "llamar_tecnico"
-            if (
-                spec.writes and (tried or (past and past[-1] in ("ok", "pending")))
-            ) or action.tool in spent_tools(self._turn):
+            if action.tool in spent_tools(self._turn):
                 reasons.append("action_repeated")
             left = actions_left(self._pack, self._turn)
             if action.tool in left[1:]:

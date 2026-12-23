@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 from test_review import CALLING, COMING, GUARD, NOW, ORDER, turn
 
-from koro.contracts import TurnInput, TurnOutput
+from koro.contracts import TurnInput, TurnOutput, Utterance
 from koro.contracts.case import Branch
 from koro.guard import Blocked, GuardedEvent, GuardedTurns
 from koro.specialists import Failed, Finished, Header, Sentence, TurnEvent, Waiting
@@ -237,3 +237,10 @@ async def test_without_an_order_the_call_reaches_a_person() -> None:
     assert isinstance(last, Finished)
     assert last.output.handoff_request == "human"
     assert heard(events).startswith("No pude confirmar que la orden quedara creada.")
+
+
+async def test_nobody_is_asked_to_repeat_what_they_did_not_say() -> None:
+    given = turn("Hola", ORDER)
+    asked = Utterance(speaker="koro", role="dispatch", text="Ya te digo.", language="es")
+    after_a_tool = given.model_copy(update={"recent_turns": [*given.recent_turns, asked]})
+    assert "repetir" not in heard(await run(FakeEngine([says(LIE)] * 3), after_a_tool))

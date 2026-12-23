@@ -87,6 +87,37 @@ Los tres perfiles, separados por idioma: español 21/36 (58 %), inglés 30/39 (7
 | “Sí, ya viene en camino” pasaba la guardia: sin tilde, “si” parecía una condición | Corregido |
 | Daba permiso de volver a un cuarto donde cae agua del techo | Regla y bloqueo. En la última corrida escapó otra forma, “move your things out of the bedroom”; ya se bloquea, pero no se volvió a correr |
 
+## Preguntas repetidas y español
+
+Revisión de las 164 llamadas de las últimas tres corridas, el 23 de diciembre.
+
+| | Español, 80 llamadas | Inglés, 84 llamadas |
+| --- | --- | --- |
+| Repitió una pregunta | 40 | 46 |
+| Falsa alarma | 10 | 2 |
+
+Repetir pasa igual en los dos idiomas. Lo que más separa al español son las falsas alarmas.
+
+| Causa | Arreglo |
+| --- | --- |
+| Recepción pedía detalles que le tocan a otro | Con el caso claro, pregunta solo lo que decide si hay peligro y verifica |
+| El sí no contaba si venía tras una queja: “¿Otra vez? Sí” | Cuenta |
+| Para confirmar, resumía con palabras distintas a las anotadas | El servidor le da las palabras exactas |
+| No aceptaba un “no” ni una respuesta aproximada | Se anotan y sigue |
+| Preguntaba lo mismo hasta 11 veces | A la segunda se le avisa; a la tercera, una persona |
+| Proponía acciones ya hechas, y al bloquearlas pedía “¿puede repetir?” | No se le ofrecen, y la frase de respaldo es otra |
+| Tomaba por peligro cocinar, una tostada quemada ayer o corregirse a media frase | Reglas nuevas en la segunda lectura, cada una con su pareja peligrosa en `safety_calls.yaml` |
+
+**Estos arreglos solo tienen pruebas automáticas: falta medirlos con Claude.** Primero la seguridad:
+
+```sh
+uv run --env-file .env python bench/text/reader.py
+uv run --env-file .env python bench/text/calls.py --model CARPETA_DE_MINILM --set pack \
+  --languages es en --profiles older slang learner --parallel 13 --budget 3
+```
+
+Son 150 llamadas y cerca de USD 2,2. La tabla final compara los mismos casos en ambos idiomas.
+
 ## Exámenes sueltos
 
 Cada pieza tiene el suyo, más barato que una llamada completa:

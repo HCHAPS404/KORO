@@ -41,6 +41,10 @@ PHRASES: dict[str, dict[Language, str]] = {
         "es": "Sigo en eso. Te digo cómo quedó apenas lo compruebe.",
         "en": "I'm still working on it. I'll tell you how it went once I've checked.",
     },
+    "more": {
+        "es": "¿Hay algo más que quieras contarme?",
+        "en": "Is there anything else you'd like to tell me?",
+    },
     "virtual": {
         "es": "Soy un asistente virtual, y sigo contigo. ¿Qué necesitas?",
         "en": "I'm a virtual assistant, and I'm still with you. What do you need?",
@@ -90,6 +94,10 @@ def fallback(turn: TurnInput, reasons: tuple[str, ...]) -> tuple[str, HandoffTar
         key = "sms_failed"
     elif "pending" in last.values():
         key = "pending"
+    elif reasons == ("needs_person",):
+        key = "offer"
+    elif turn.recent_turns and turn.recent_turns[-1].speaker == "koro":
+        key = "more"  # Nadie dijo nada nuevo: pedir que repita no tiene sentido.
     else:
         key = "repeat"
     phrases = PHRASES[key]

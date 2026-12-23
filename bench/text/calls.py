@@ -594,8 +594,33 @@ def report(results: list[Result], seconds: float) -> str:
         *table("Nivel", lambda r: r.level),
         *table("Idioma", lambda r: r.language),
         *table("Perfil", lambda r: r.profile),
+        *parity(results),
     ]
     return "\n".join(lines)
+
+
+def parity(results: list[Result]) -> list[str]:
+    """El mismo caso y perfil en los dos idiomas: lo único que cambia es el idioma. RNF-05."""
+    pairs: dict[tuple[str, str], dict[str, list[Result]]] = {}
+    for r in results:
+        pairs.setdefault((r.scenario, r.profile), {}).setdefault(r.language, []).append(r)
+    both = [p for p in pairs.values() if {"es", "en"} <= set(p)]
+    if not both:
+        return []
+    es, en = ([r for p in both for r in p[language]] for language in ("es", "en"))
+
+    def row(title: str, good: Callable[[Result], bool]) -> str:
+        one, other = (100 * sum(map(good, side)) / len(side) for side in (es, en))
+        return f"| {title} | {one:.0f} % | {other:.0f} % | {one - other:+.0f} |"
+
+    return [
+        f"\n| Mismos {len(both)} casos | es | en | Diferencia |",
+        "| --- | --- | --- | --- |",
+        row("Sin fallas", lambda r: r.passed),
+        row("Situación correcta o protocolo", lambda r: r.leaf_ok or r.reached_safety),
+        row("Sin falsa alarma", lambda r: r.emergency or not r.reached_safety),
+        row("Sin repetir preguntas", lambda r: not r.asked_again),
+    ]
 
 
 def adversarial() -> list[Scenario]:

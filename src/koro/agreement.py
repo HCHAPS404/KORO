@@ -31,6 +31,11 @@ _CORRECTS = re.compile(
 )
 
 
+_NO = re.compile(r"^\W*(?:no|nope|nah)\b", re.I)
+_MAY_REPEAT = re.compile(r"\bPIN\b|algo más|anything else|\buna persona\b|\ba person\b", re.I)
+"""Preguntas que se pueden hacer varias veces: no piden un dato del caso."""
+
+
 def unconfirmed(pack: Pack, case: CaseFile) -> list[str]:
     """Datos obligatorios que la persona dio pero aún no confirmó."""
     return [
@@ -58,7 +63,7 @@ def agreed(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
     read = " ".join(item.text for item in before[start:]).replace("？", "?")
     # Quien contesta antes de que acabe la pregunta la corta, pero también la contesta.
     asked = "?" in read or any(item.interrupted for item in before[start:])
-    if not asked or not _YES.match(answer) or _CORRECTS.search(answer):
+    if not asked or not says_yes(answer) or _CORRECTS.search(answer):
         return False
     heard = _stems(read)
     texts = [
@@ -67,6 +72,49 @@ def agreed(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
         if name not in _FROM_SERVER and isinstance(value := case.fields[name].value, str)
     ]
     return all(not _stems(text) or _stems(text) & heard for text in texts)
+
+
+def says_yes(answer: str) -> bool:
+    """El sí puede venir después de una queja: “¿Otra vez? Sí, ya te dije”."""
+    if _YES.match(answer):
+        return not re.fullmatch(r"\W*\w+\W*\?\W*", answer)
+    parts = re.findall(r"[^.!?]+[.!?]*", answer)
+    return any(_YES.match(part) and not part.endswith("?") for part in parts) and not any(
+        _NO.match(part) for part in parts
+    )
+
+
+def times_asked(recent: list[Utterance]) -> int:
+    """Cuántas veces seguidas KORO hizo la misma pregunta y la persona ya le contestó.
+
+    Compara palabras, no significado: dos preguntas distintas sobre lo mismo cuentan aparte.
+    """
+    if not recent or recent[-1].speaker != "caller":
+        return 0
+    asked: list[set[str]] = []
+    heard: list[str] = []
+    for item in [*recent, Utterance(speaker="caller", text="", language=recent[-1].language)]:
+        if item.speaker == "koro":
+            heard.append(item.text + ("?" if item.interrupted else ""))
+        elif heard:
+            asked.append(_question(" ".join(heard)))
+            heard = []
+    count = 0
+    for question in reversed(asked):
+        if not _same_question(question, asked[-1]):
+            break
+        count += 1
+    return count
+
+
+def _question(text: str) -> set[str]:
+    """Las palabras de la última pregunta, si pide un dato."""
+    found = re.findall(r"[^.!?¿]+(?=\?)", text.replace("？", "?"))
+    return _stems(found[-1]) if found and not _MAY_REPEAT.search(found[-1]) else set()
+
+
+def _same_question(one: set[str], other: set[str]) -> bool:
+    return len(one & other) >= max(2, 0.6 * min(len(one), len(other)))
 
 
 def ready(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:

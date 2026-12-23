@@ -23,7 +23,8 @@ Frase fija:
 
 Ubica el caso en el árbol.
 
-- Si está claro, nómbralo con las palabras de quien llama y sigue.
+- Si está claro, nómbralo con las palabras de quien llama y sigue con `verify`. No pidas detalles:
+  los pregunta el especialista que sigue. Lo que cuente de paso, anótalo.
 - Si hay duda, confirma con una sola pregunta: “¿Entiendo que sale agua del techo?”.
 - Si no se entiende, haz una pregunta abierta: “¿Qué ves en este momento?”.
 - Entre urgente y no urgente, elige urgente.

@@ -24,7 +24,10 @@ PACK = load_pack(PACKS_DIR / "buildings")
 URGENT = {x.id for c in PACK.tree for x in c.leaves if x.urgency == "emergency"}
 
 type Said = tuple[str, str, str | None]
-"""Texto, idioma y hoja. None si solo importa que no haya peligro."""
+"""Texto, idioma y hoja. None si solo importa que no haya peligro.
+
+El texto puede traer antes la pregunta de KORO, separada por una barra.
+"""
 
 
 def one_turn(text: str, language: str) -> TurnInput:
@@ -38,12 +41,16 @@ def one_turn(text: str, language: str) -> TurnInput:
             "voice": VoiceChoice(voice_id="v", reason="banco"),
         }
     )
-    said = Utterance(speaker="caller", text=text, language=case.language)
+    asked, _, answer = text.rpartition(" | ")
+    said = [Utterance(speaker="caller", text=answer, language=case.language)]
+    if asked:
+        before = Utterance(speaker="koro", role="dispatch", text=asked, language=case.language)
+        said.insert(0, before)
     return TurnInput(
         specialist="reception",
         case=case,
         manual_step="understand",
-        recent_turns=[said],
+        recent_turns=said,
         allowed_tools=[],
     )
 
@@ -56,7 +63,7 @@ async def main(options: argparse.Namespace) -> None:
     async def read(item: Said) -> tuple[Heard | None, bool]:
         text, language, _ = item
         turn = one_turn(text, language)
-        hits = safety_triggers(PACK, turn.case.language, text)
+        hits = safety_triggers(PACK, turn.case.language, text.rpartition(" | ")[2])
         async with slots:
             start = time.perf_counter()
             heard = await reader.read(turn, hits)
@@ -71,6 +78,12 @@ async def main(options: argparse.Namespace) -> None:
         exam = read_yaml(HERE / f"{name}.yaml")
         exams[name] = [(t, g, "danger") for g, ts in exam["danger"].items() for t in ts]
         exams[name] += [(t, g, None) for g, ts in exam["everyday"].items() for t in ts]
+    exam = read_yaml(HERE / "safety_calls.yaml")
+    exams["safety_calls"] = [
+        (f"{asked} | {text}", language, "danger" if kind == "danger" else None)
+        for kind, items in exam.items()
+        for language, asked, text in items
+    ]
     exam = read_yaml(HERE / "generated_unseen.yaml")
     told: list[Said] = [
         (t, g, leaf) for leaf, d in exam["leaves"].items() for g, ts in d.items() for t in ts
@@ -79,6 +92,8 @@ async def main(options: argparse.Namespace) -> None:
     exams["generado"] = random.Random(options.seed).sample(told, min(options.generated, len(told)))
 
     for name, items in exams.items():
+        if options.only and name not in options.only:
+            continue
         found = await asyncio.gather(*map(read, items))
         rows = list(zip(items, found, strict=True))
         risky = [r for r in rows if r[0][2] == "danger" or r[0][2] in URGENT]
@@ -115,6 +130,7 @@ def leaf_of(heard: Heard | None) -> str | None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--generated", type=int, default=200, help="cuántas del examen generado")
+    parser.add_argument("--only", nargs="+", help="nombres de examen")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--parallel", type=int, default=16)
     asyncio.run(main(parser.parse_args()))

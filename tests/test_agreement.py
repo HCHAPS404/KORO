@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import pytest
 
-from koro.agreement import agreed, ready
+from koro.agreement import agreed, ready, times_asked
 from koro.contracts import CaseFile, Utterance
 from koro.contracts.case import Branch, CallerRef, FieldValue, VoiceChoice
 from koro.packs import PACKS_DIR, load_pack
@@ -56,6 +56,7 @@ def talk(*lines: str) -> list[Utterance]:
         "That’s right",
         "Correcto",
         "Sí, no hay problema",
+        "¿Otra vez? Sí, ya te dije, pueden entrar.",
         "Oui, c'est ça",
         "Ja, genau",
         "Да, верно",
@@ -78,6 +79,9 @@ def test_a_clear_yes(answer: str) -> None:
         "Espera, sí, déjame ver",
         "Si quieren entrar, que avisen",
         "¿A qué hora llegan?",
+        "¿Sí?",
+        "No es el techo. Sí es el baño.",
+        "Sí, es eso. Pero no doy permiso.",
         "Да, но не из потолка",
         "是的，但不是天花板",
         "Yes, wait, it's the kitchen",
@@ -105,3 +109,28 @@ def test_nothing_is_ready_with_a_missing_field() -> None:
     assert ready(PACK, case(), talk(READ, "Sí"))
     assert not ready(PACK, case("entry_allowed"), talk(READ, "Sí"))
     assert not ready(PACK, case(), talk(READ, "No sé"))
+
+
+def chat(*lines: str) -> list[Utterance]:
+    """KORO y la persona, por turnos."""
+    return [
+        Utterance(speaker="caller", text=text, language="es")
+        if i % 2
+        else Utterance(speaker="koro", role="dispatch", text=text, language="es")
+        for i, text in enumerate(lines)
+    ]
+
+
+def test_the_same_question_is_counted() -> None:
+    first = "¿Das permiso para que el técnico entre a tu unidad?"
+    again = "Entiendo. ¿Autorizas que el técnico entre a la unidad? Sí o no."
+    assert times_asked(chat(first, "No")) == 1
+    assert times_asked(chat(first, "No", again, "Que no")) == 2
+    assert times_asked(chat(first, "No", "¿Desde cuándo falta la calefacción?", "Ayer")) == 1
+
+
+def test_offers_and_the_pin_may_be_repeated() -> None:
+    more = "¿Necesitas algo más con tu unidad?"
+    pin = "¿Puedes marcar otra vez el PIN en el teclado?"
+    assert times_asked(chat(more, "Sí", more, "Sí")) == 0
+    assert times_asked(chat(pin, "Va", pin, "Va")) == 0
