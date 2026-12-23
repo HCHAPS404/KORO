@@ -21,7 +21,7 @@ Lo que falta o se puede mejorar, y lo que necesita hablantes nativos o expertos,
 | Seguridad en vivo | `src/koro/safety` | Ing. 1 (reglas: Ing. 2) |
 | Panel | `apps/dashboard` | Ing. 1 |
 | Infraestructura | `infra` | Ing. 1 |
-| Banco de voz | `bench/voice`, pendiente | Ing. 1 |
+| Banco de voz | `bench/voice` | Ing. 1 |
 | Paquetes | `packs` | Ing. 2 |
 | Comprensión | `src/koro/understanding` | Ing. 2 |
 | Especialistas | `src/koro/specialists` | Ing. 2 |

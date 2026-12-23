@@ -11,12 +11,12 @@ from redis.asyncio import Redis
 
 from koro.contracts import Pack
 from koro.contracts.common import Role
-from koro.director import Brain
+from koro.director import Brain, EarlyBrain
 from koro.director import Settings as DirectorSettings
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.packs import PACKS_DIR, load_pack
-from koro.specialists import SpecialistEngine
+from koro.specialists import EarlyTurn, SpecialistEngine
 from koro.specialists.engine import DEFAULTS, Settings, Tier
 from koro.tools import Ledger, MemoryLedger, RedisLedger
 from koro.understanding import CLASSIFIER_FILE, Classifier, Reader, char_ngrams, load_examples
@@ -64,6 +64,7 @@ async def open_services(
     pack_id: str = "buildings",
     *,
     brain: Brain | None = None,
+    client: AsyncAnthropic | None = None,
     script: Script | None = None,
     env: Mapping[str, str] = os.environ,
 ) -> AsyncIterator[Services]:
@@ -71,11 +72,20 @@ async def open_services(
     folder = PACKS_DIR / pack_id
     pack = load_pack(folder)
     levels = tiers(env, pack)
-    if brain is None:
-        client = AsyncAnthropic()
+    if brain:
+        scripted = brain
+
+        def new_brain() -> Brain:
+            return scripted
+    else:
+        client = client or AsyncAnthropic()
         engine = SpecialistEngine(pack, folder, client, models(env))
         await engine.warm("reception", levels.get("reception", "fast"))
-        brain = GuardedTurns(engine, Guard(pack, folder), reader=Reader(pack, client))
+        guarded = GuardedTurns(engine, Guard(pack, folder), reader=Reader(pack, client))
+
+        def new_brain() -> Brain:
+            return EarlyBrain(guarded, EarlyTurn(engine), ahead=env.get("KORO_EARLY") != "0")
+
     redis = Redis.from_url(env["REDIS_URL"]) if env.get("REDIS_URL") else None
     ledger: Ledger = RedisLedger(redis) if redis else MemoryLedger()
     try:
@@ -83,7 +93,7 @@ async def open_services(
             yield Services(
                 pack=pack,
                 folder=folder,
-                brain=brain,
+                new_brain=new_brain,
                 understanding=load_classifier(pack, folder, env.get("KORO_EMBEDDER")),
                 servers=servers,
                 ledger=ledger,

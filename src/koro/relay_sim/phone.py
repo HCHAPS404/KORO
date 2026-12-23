@@ -34,11 +34,17 @@ class Phone:
     voice: str | None = None
     _spoke_at: float | None = None
 
-    async def say(self, text: str) -> None:
-        """Primero parciales que crecen, como los manda Twilio, y al final la frase entera."""
+    async def say(self, text: str, pause: float = 0) -> None:
+        """Primero parciales que crecen, como los manda Twilio, y al final la frase entera.
+
+        `pause`: segundos que tarda Twilio en confirmar que la persona terminó.
+        """
         words = text.split()
         for count in range(2, len(words), 2):
             await self._send(self._prompt(" ".join(words[:count]), last=False))
+        if pause:
+            await self._send(self._prompt(text, last=False))
+            await asyncio.sleep(pause)
         self._spoke_at = perf_counter()
         await self._send(self._prompt(text, last=True))
 

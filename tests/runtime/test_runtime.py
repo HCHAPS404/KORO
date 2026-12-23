@@ -46,7 +46,7 @@ async def services() -> AsyncIterator[Services]:
         yield Services(
             pack=PACK,
             folder=BUILDINGS,
-            brain=ScriptedBrain(REPLIES),
+            new_brain=lambda: ScriptedBrain(REPLIES),
             understanding=AlwaysALeak(),
             servers=servers,
             ledger=MemoryLedger(),

@@ -28,6 +28,9 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
   lo pregunta.
 - **Segunda lectura:** corrige la situación, y si oye un peligro activa el protocolo. También lo activa
   un dato, como agua cerca de un enchufe.
+- **Adelantar:** con cada transcripción parcial, `EarlyBrain` empieza el turno y la segunda lectura como
+  si la frase ya hubiera terminado. Nada suena, se ejecuta ni se guarda hasta la frase final, y si esta
+  cambia, el borrador se descarta. No adelanta si KORO está hablando o si toca la pregunta de seguridad.
 - **Reintentos:** la llave usa el paso donde se pidió la herramienta por primera vez. Pedirla otra vez
   desde otro paso no crea una segunda orden.
 - **Respuestas cortas:** con menos de 5 palabras no se clasifica. “Sí, está bien” parecía un peligro.
@@ -37,7 +40,6 @@ Las frases fijas están en `src/koro/director/phrases.py`. Ningún hablante nati
 
 ## Falta
 
-- Adelantar el turno con `EarlyTurn` y empezar la segunda lectura con `listen` antes de la frase final.
 - El tope de 6 minutos por llamada y de 5 llamadas al día por número.
 - Usar `CallMemory` y guardar el expediente en Redis: hoy vive en memoria y un redespliegue corta la llamada. La puerta sí
   usa Redis.

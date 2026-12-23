@@ -34,6 +34,10 @@ class ScriptedBrain:
         self._replies = iter(replies)
         self.inputs: list[TurnInput] = []
 
+    def prepare(self, turn: TurnInput) -> None: ...
+
+    async def cancel(self) -> None: ...
+
     async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
         self.inputs.append(turn)
         output = next(self._replies, None)

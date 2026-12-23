@@ -29,7 +29,7 @@ from koro.contracts import (
     Utterance,
     idempotency_key,
 )
-from koro.contracts.common import HandoffTarget, Language, Layer, Role
+from koro.contracts.common import HandoffTarget, Language, Layer, Role, Urgency
 from koro.contracts.turn import MAX_RECENT_TURNS
 from koro.guard import Blocked, GuardedEvent
 from koro.memory import merge
@@ -67,7 +67,15 @@ class Line(Protocol):
 
 
 class Brain(Protocol):
-    """Lo que el director usa de `GuardedTurns`: lo que dice ya viene revisado."""
+    """Uno por llamada. Lo que dice ya pasó por la guardia."""
+
+    def prepare(self, turn: TurnInput) -> None:
+        """Quien llama sigue hablando: puede empezar a pensar, sin que nada suene."""
+        ...
+
+    async def cancel(self) -> None:
+        """Lo que se preparó ya no sirve."""
+        ...
 
     def turn(self, turn: TurnInput) -> AsyncGenerator[GuardedEvent]: ...
 
@@ -173,14 +181,16 @@ class Director:
                 self._remember("caller", said)
             return
         if not final:
+            self._think_ahead(said, language)
             return
 
         self._heard_at = _clock()
         await self._stop_speaking()
-        if self._exit != "safety" and len(said.split()) >= MIN_WORDS:
-            await self._switch_language(language)
+        if self._exit != "safety" and (new := self._new_language(said, language)):
+            await self._switch_language(new)
         self._remember("caller", said)
         if self._exit is None and await self._understood(said):
+            await self._brain.cancel()
             return
         self._wake.set()
 
@@ -215,6 +225,7 @@ class Director:
         if self.case.task_status == "open":
             self._write("director", task_status="abandoned")
         self.over = True
+        await self._brain.cancel()
         self._event("director", "call_ended", status=self.case.task_status)
         tasks = [*self._background]
         for task in tasks:
@@ -273,15 +284,7 @@ class Director:
     async def _speak(self) -> TurnOutput | Heard | Failed | None:
         """Un turno del modelo, sonando frase por frase."""
         role = self.case.active_specialist
-        turn = TurnInput(
-            specialist=role,
-            case=self.case,
-            manual_step=self.step,
-            recent_turns=self.turns[-MAX_RECENT_TURNS:],
-            tool_results=list(self._results.values()),
-            allowed_tools=self._tools[role],
-            model_tier=self._settings.tiers.get(role, "fast"),
-        )
+        turn = self._turn_input(self.case, self.turns)
         self._asked_with = turn.recent_turns
         spoken: list[str] = []
         finished = emergency = False
@@ -329,6 +332,34 @@ class Director:
             if spoken:
                 self._remember("koro", " ".join(spoken), interrupted=not finished)
                 await self._line.say("", last=True)
+
+    def _turn_input(self, case: CaseFile, turns: list[Utterance]) -> TurnInput:
+        role = case.active_specialist
+        return TurnInput(
+            specialist=role,
+            case=case,
+            manual_step=self.step,
+            recent_turns=turns[-MAX_RECENT_TURNS:],
+            tool_results=list(self._results.values()),
+            allowed_tools=self._tools[role],
+            model_tier=self._settings.tiers.get(role, "fast"),
+        )
+
+    def _think_ahead(self, said: str, language: str) -> None:
+        """Adelanta el turno como si la frase ya hubiera terminado. No cambia el expediente."""
+        if self._exit or self._speaking or self._danger:
+            return
+        case = self.case
+        if new := self._new_language(said, language):
+            case = case.updated_by("perception", language=new)
+        if len(said.split()) >= MIN_WORDS_TO_PLACE:
+            branch, urgency, danger = self._place(said)
+            if danger:
+                return  # Al terminar la frase, el director hará la pregunta de seguridad.
+            if branch:
+                case = case.updated_by("understanding", branch=branch, urgency=urgency)
+        heard = Utterance(speaker="caller", text=said, language=case.language)
+        self._brain.prepare(self._turn_input(case, [*self.turns, heard]))
 
     async def _apply(self, output: TurnOutput) -> bool:
         """Guarda, ejecuta y traspasa. Verdadero si KORO debe seguir hablando."""
@@ -465,6 +496,7 @@ class Director:
         """Protocolo fijo: calla lo que suene, dice la frase aprobada y busca a una persona."""
         self._exit = "safety"
         self._danger = None
+        await self._brain.cancel()
         await self._stop_speaking()
         self._write("safety", safety_flag=SafetyFlag(trigger_id=trigger, detected_at=self._now()))
         self._event("safety", "protocol", trigger=trigger, source=source)
@@ -502,8 +534,22 @@ class Director:
             return False
         if len(said.split()) < MIN_WORDS_TO_PLACE:
             return False
+        branch, urgency, self._danger = self._place(said)
+        if branch:
+            self._write("understanding", branch=branch, urgency=urgency)
+            self._event(
+                "understanding", "branch", leaf=branch.subtype, confidence=branch.confidence
+            )
+        if self._danger:
+            self._event("safety", "danger_check", leaf=self._danger)
+            await self._say(phrase("danger_check", self.case.language))
+            return True
+        return False
+
+    def _place(self, said: str) -> tuple[Branch | None, Urgency | None, str | None]:
+        """Situación nueva, si mejora la que había, y el peligro que conviene preguntar."""
         reading = self._understanding.read(said)
-        branch, urgency = reading.branch, reading.urgency
+        branch, urgency, danger = reading.branch, reading.urgency, None
         if reading.danger >= self._settings.danger or urgency == "emergency":
             chances = self._understanding.probabilities([said])[0]
             leaf = max((item.id for item in self._pack.safety), key=lambda i: chances.get(i, 0.0))
@@ -518,18 +564,17 @@ class Director:
             branch = Branch(category=category, subtype=best, confidence=usual[best])
             urgency = item.urgency
             if leaf not in self._cleared:
-                self._danger = leaf
+                danger = leaf
         known = self.case.branch
-        if branch and (known is None or branch.confidence > known.confidence):
-            self._write("understanding", branch=branch, urgency=urgency)
-            self._event(
-                "understanding", "branch", leaf=branch.subtype, confidence=branch.confidence
-            )
-        if self._danger:
-            self._event("safety", "danger_check", leaf=self._danger)
-            await self._say(phrase("danger_check", self.case.language))
-            return True
-        return False
+        if branch and known and branch.confidence <= known.confidence:
+            branch = None
+        return branch, urgency, danger
+
+    def _new_language(self, said: str, heard: str) -> Language | None:
+        """El idioma al que hay que pasar. Con muy pocas palabras no se cambia."""
+        if heard == self.case.language or len(said.split()) < MIN_WORDS:
+            return None
+        return next((item for item in self._pack.manifest.languages if item == heard), None)
 
     def _relocate(self, heard: Heard) -> None:
         """La segunda lectura corrige la situación que puso el clasificador."""

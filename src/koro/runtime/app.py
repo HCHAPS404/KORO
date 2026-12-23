@@ -43,7 +43,8 @@ class Services:
 
     pack: Pack
     folder: Path
-    brain: Brain
+    new_brain: Callable[[], Brain]
+    """Uno por llamada."""
     understanding: Understanding
     servers: Mapping[Server, Connection]
     ledger: Ledger
@@ -126,7 +127,7 @@ async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secr
         services.folder,
         new_case(services.pack, setup, secret),
         line,
-        services.brain,
+        services.new_brain(),
         services.understanding,
         services.servers,
         services.ledger,

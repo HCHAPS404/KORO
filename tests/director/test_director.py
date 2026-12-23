@@ -13,13 +13,15 @@ import pytest
 from koro.contracts import Branch, CaseFile, KoroEvent, TurnInput, TurnOutput
 from koro.contracts.case import CallerRef, VoiceChoice
 from koro.contracts.common import Language
-from koro.director import Director, Settings
+from koro.director import Director, EarlyBrain, Settings
 from koro.director.phrases import PHRASES, clearly_no, phrase
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.packs import PACKS_DIR, load_pack
 from koro.relay_sim import Reply, ScriptedBrain
-from koro.specialists import Failed, Sentence, TurnEvent, Waiting
+from koro.specialists import EarlyTurn, Failed, Finished, Header, Sentence, TurnEvent, Waiting
+from koro.specialists.engine import DEFAULTS
+from koro.specialists.prompt import build_turn
 from koro.tools import MemoryLedger
 from koro.understanding import Heard, Reading
 
@@ -243,6 +245,11 @@ class ScriptedEngine(ScriptedBrain):
         return datetime(2027, 1, 4, 21, 30, tzinfo=UTC)
 
 
+def guarded(engine: Any, reader: Any = None) -> EarlyBrain:
+    turns = GuardedTurns(engine, Guard(PACK, BUILDINGS), reader=reader)
+    return EarlyBrain(turns, EarlyTurn(engine))
+
+
 async def test_done_is_not_said_before_it_is(start: Start) -> None:
     engine = ScriptedEngine([
         *ORDER[:3],
@@ -250,7 +257,7 @@ async def test_done_is_not_said_before_it_is(start: Start) -> None:
         Reply("Voy a crear la orden.", "create_order", action="crear_orden"),
         Reply("La orden quedó creada.", "call_technician"),
     ])  # fmt: skip
-    call = await start(brain=GuardedTurns(engine, Guard(PACK, BUILDINGS)))  # type: ignore[arg-type]
+    call = await start(brain=guarded(engine))
     await reach_dispatch(call)
     await call.hears("La orden quedó creada.")
     said = call.line.said
@@ -335,6 +342,80 @@ async def test_a_field_can_be_the_danger(start: Start) -> None:
     await call.press("2468#")
     await call.until(lambda: call.line.handoff)
     assert call.line.handoff["reason"] == "electric_hazard"
+
+
+# Adelantar el turno
+
+
+class ThinkingEngine(ScriptedEngine):
+    """Tarda en contestar, como Claude, y arma la petición que compara `EarlyTurn`."""
+
+    settings = DEFAULTS
+
+    def message(self, turn: TurnInput, now: datetime) -> str:
+        return build_turn(PACK, turn, now)
+
+    async def turn(self, turn: TurnInput, **_: Any) -> AsyncGenerator[TurnEvent]:
+        self.inputs.append(turn)
+        await asyncio.sleep(0.3)
+        for event in (
+            Header(1, None, None, "guion"),
+            Sentence("¿Desde cuándo?"),
+            Finished(Reply("¿Desde cuándo?", "understand"), "guion", 0, 0, 0, 0, 0),
+        ):
+            yield event
+
+
+class SlowReader:
+    def __init__(self, danger: str | None = None) -> None:
+        self.texts: list[str] = []
+        self.danger = danger
+
+    async def read(self, turn: TurnInput, suspected: list[str]) -> Heard:
+        self.texts.append(turn.recent_turns[-1].text)
+        await asyncio.sleep(0.3)
+        return Heard(None, None, self.danger)
+
+
+async def test_the_answer_is_ready_when_the_caller_finishes(start: Start) -> None:
+    engine, reader = ThinkingEngine(()), SlowReader()
+    call = await start(brain=guarded(engine, reader))
+    await call.until(lambda: call.case.actions)  # Ya buscó el número.
+    before = call.case
+    await call.say("me está", final=False)
+    await call.say(PROBLEM, final=False)
+    await asyncio.sleep(0.6)
+    assert len(call.line.said) == 1  # Solo el saludo.
+    assert call.case.branch == before.branch
+    began = asyncio.get_running_loop().time()
+    await call.say(PROBLEM.capitalize() + ".")
+    await call.hears("¿Desde cuándo?")
+    assert asyncio.get_running_loop().time() - began < 0.2
+    assert (len(engine.inputs), len(reader.texts)) == (1, 1)
+
+
+async def test_a_draft_for_other_words_is_never_heard(start: Start) -> None:
+    engine, reader = ThinkingEngine(()), SlowReader()
+    call = await start(brain=guarded(engine, reader))
+    await call.say(PROBLEM, final=False)
+    await asyncio.sleep(0.25)
+    await call.say(PROBLEM + " y no para")
+    await call.hears("¿Desde cuándo?")
+    assert engine.inputs[-1].recent_turns[-1].text.endswith("no para")
+    assert reader.texts[-1].endswith("no para")
+    assert call.line.said.count("¿Desde cuándo?") == 1
+
+
+async def test_danger_heard_ahead_still_wins(start: Start) -> None:
+    call = await start(brain=guarded(ThinkingEngine(()), SlowReader("gas_smell")))
+    said = "la estufa silba desde ayer"
+    await call.say(said, final=False)
+    await asyncio.sleep(0.6)
+    assert call.case.safety_flag is None
+    await call.say(said)
+    await call.until(lambda: call.line.handoff)
+    assert call.line.fixed == [SAY["gas_smell"]["es"]]
+    assert "¿Desde cuándo?" not in call.line.said
 
 
 # PIN
@@ -443,11 +524,8 @@ async def test_danger_wins_while_a_tool_is_running(start: Start) -> None:
 # Interrupciones y fallos
 
 
-class SlowBrain:
+class SlowBrain(ScriptedBrain):
     """Dice una frase y se queda pensando hasta que lo cortan. La segunda vez termina."""
-
-    def __init__(self) -> None:
-        self.inputs: list[TurnInput] = []
 
     async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
         self.inputs.append(turn)
@@ -456,7 +534,7 @@ class SlowBrain:
 
 
 async def test_talking_over_koro_keeps_only_what_sounded(start: Start) -> None:
-    call = await start(brain=SlowBrain())
+    call = await start(brain=SlowBrain(()))
     await call.say(PROBLEM)
     await call.hears("Primera frase.")
     await call.director.interrupted("Primera")
@@ -467,18 +545,18 @@ async def test_talking_over_koro_keeps_only_what_sounded(start: Start) -> None:
     assert turns[-1].text == "espera, es otra cosa"
 
 
-class BrokenBrain:
+class BrokenBrain(ScriptedBrain):
     async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
         yield Failed("timeout")
 
 
-class CrashingBrain:
+class CrashingBrain(ScriptedBrain):
     async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
         raise RuntimeError
         yield
 
 
-@pytest.mark.parametrize("brain", [BrokenBrain(), CrashingBrain()])
+@pytest.mark.parametrize("brain", [BrokenBrain(()), CrashingBrain(())])
 async def test_a_failure_is_never_silence(start: Start, brain: Any) -> None:
     call = await start(brain=brain)
     await call.say(PROBLEM)

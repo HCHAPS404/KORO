@@ -43,7 +43,7 @@ async def play(phone: Phone) -> None:
             return
 
 
-async def talk(phone: Phone) -> None:
+async def talk(phone: Phone, pause: float) -> None:
     async def listen() -> None:
         while heard := await phone.heard.get():
             show(heard)
@@ -55,7 +55,7 @@ async def talk(phone: Phone) -> None:
             if text.startswith("#"):
                 await phone.press(text[1:] + "#")
             elif text:
-                await phone.say(text)
+                await phone.say(text, pause)
 
     tasks = {asyncio.create_task(listen()), asyncio.create_task(speak())}
     _, waiting = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -70,11 +70,14 @@ async def main() -> None:
     parser.add_argument("--caller", default="caller_4b", help="cliente de seed.yaml")
     parser.add_argument("--language", default="es", help="idioma que detectaría Twilio")
     parser.add_argument("--technician", choices=("accepts", "rejects", "no_answer"))
+    parser.add_argument(
+        "--pause", type=float, default=0.6, help="segundos que tarda Twilio en confirmar la frase"
+    )
     args = parser.parse_args()
 
     if args.url:
         async with call(args.url, args.caller, args.language) as phone:
-            await talk(phone)
+            await talk(phone, args.pause)
         return
     if not args.demo and not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Falta ANTHROPIC_API_KEY en .env. Sin llave puedes probar con --demo.")
@@ -86,7 +89,7 @@ async def main() -> None:
         call(url, args.caller, args.language) as phone,
     ):
         async with asyncio.timeout(60 if args.demo else None):
-            await (play(phone) if args.demo else talk(phone))
+            await (play(phone) if args.demo else talk(phone, args.pause))
     # El hilo que lee el teclado no se puede cancelar.
     sys.stdout.flush()
     os._exit(0)
