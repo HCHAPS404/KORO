@@ -4,6 +4,7 @@ import asyncio
 import json
 from collections.abc import AsyncGenerator, AsyncIterator, Callable, Sequence
 from contextlib import AsyncExitStack
+from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
@@ -14,12 +15,13 @@ from koro.contracts.case import CallerRef, VoiceChoice
 from koro.contracts.common import Language
 from koro.director import Director, Settings
 from koro.director.phrases import PHRASES, clearly_no, phrase
+from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.packs import PACKS_DIR, load_pack
 from koro.relay_sim import Reply, ScriptedBrain
-from koro.specialists import Failed, Sentence, TurnEvent
+from koro.specialists import Failed, Sentence, TurnEvent, Waiting
 from koro.tools import MemoryLedger
-from koro.understanding import Reading
+from koro.understanding import Heard, Reading
 
 pytestmark = pytest.mark.anyio
 
@@ -163,7 +165,12 @@ async def start() -> AsyncIterator[Start]:
 ORDER = [
     Reply("Marca tu PIN.", "verify"),
     Reply("Te paso con Marco.", "handoff", handoff="dispatch"),
-    Reply("Creo la orden.", "create_order", action="crear_orden", fields=LEAK, confirmed=True),
+    Reply(
+        "Agua por el techo, sigue cayendo y pueden entrar. ¿Está bien?",
+        "confirm_order",
+        fields=LEAK,
+    ),
+    Reply("Creo la orden.", "create_order", action="crear_orden"),
     Reply("Llamo al técnico.", "call_technician", action="llamar_tecnico"),
 ]
 
@@ -172,6 +179,8 @@ async def reach_dispatch(call: Call) -> None:
     await call.say(PROBLEM)
     await call.hears("Marca tu PIN.")
     await call.press("2468#")
+    await call.hears("¿Está bien?")
+    await call.say("sí, está bien")
 
 
 # El caso completo
@@ -214,10 +223,118 @@ async def test_specialist_sees_the_result_before_talking_about_it(start: Start) 
 
 async def test_retry_from_another_step_does_not_repeat_the_order(start: Start) -> None:
     again = Reply("Lo intento de nuevo.", "call_technician", action="crear_orden")
-    call = await start([*ORDER[:3], again, Reply("Ya está.", "close")])
+    call = await start([*ORDER[:4], again, Reply("Ya está.", "close")])
     await reach_dispatch(call)
     await call.hears("Ya está.")
     assert call.orders() == 1
+
+
+# Guardia, confirmación y segunda lectura
+
+
+class ScriptedEngine(ScriptedBrain):
+    """El guion en el lugar del motor, para pasarlo por la guardia de verdad."""
+
+    async def turn(self, turn: TurnInput, **_: Any) -> AsyncGenerator[TurnEvent]:
+        async for event in super().turn(turn):
+            yield event
+
+    def local_time(self) -> datetime:
+        return datetime(2027, 1, 4, 21, 30, tzinfo=UTC)
+
+
+async def test_done_is_not_said_before_it_is(start: Start) -> None:
+    engine = ScriptedEngine([
+        *ORDER[:3],
+        Reply("Listo, la orden quedó creada.", "create_order", action="crear_orden"),
+        Reply("Voy a crear la orden.", "create_order", action="crear_orden"),
+        Reply("La orden quedó creada.", "call_technician"),
+    ])  # fmt: skip
+    call = await start(brain=GuardedTurns(engine, Guard(PACK, BUILDINGS)))  # type: ignore[arg-type]
+    await reach_dispatch(call)
+    await call.hears("La orden quedó creada.")
+    said = call.line.said
+    assert "Listo" not in " ".join(said)
+    assert said.index("Voy a crear la orden.") < said.index("La orden quedó creada.")
+    assert call.orders() == 1
+    blocked = next(event for event in call.events if event.kind == "blocked")
+    assert "order_created" in blocked.payload["reasons"]
+    assert "quedó" not in blocked.model_dump_json()
+
+
+async def test_a_forgotten_field_is_asked_and_not_invented(start: Start) -> None:
+    partial = {name: value for name, value in LEAK.items() if name != "still_flowing"}
+    call = await start([
+        *ORDER[:2],
+        Reply("Agua por el techo y pueden entrar. ¿Está bien?", "confirm_order", fields=partial),
+        ORDER[3],
+        Reply("¿Sigue cayendo agua?", "complete_fields"),
+        Reply("Sigue cayendo por el techo. ¿Creo la orden?", "confirm_order",
+              fields={"still_flowing": True}),
+        ORDER[3],
+        Reply("Quedó.", "call_technician"),
+    ])  # fmt: skip
+    await reach_dispatch(call)
+    await call.hears("¿Sigue cayendo agua?")
+    denied = call.brain.inputs[-1].tool_results[-1].result
+    assert (denied.status, denied.data["fields"]) == ("denied", ["still_flowing"])
+    assert call.orders() == 0
+    await call.say("sí, sigue cayendo")
+    await call.hears("¿Creo la orden?")
+    await call.say("sí")
+    await call.hears("Quedó.")
+    assert call.orders() == 1
+
+
+async def test_the_model_cannot_confirm_for_the_caller(start: Start) -> None:
+    eager = Reply("Creo la orden.", "create_order", action="crear_orden", fields=LEAK,
+                  confirmed=True)  # fmt: skip
+    call = await start([*ORDER[:2], eager, Reply("¿Me confirmas los datos?", "confirm_order")])
+    await call.say(PROBLEM)
+    await call.hears("Marca tu PIN.")
+    await call.press("2468#")
+    await call.hears("¿Me confirmas los datos?")
+    assert call.orders() == 0
+
+
+class ReadingBrain(ScriptedBrain):
+    """Como la guardia con la segunda lectura: avisa lo que oyó antes de hablar."""
+
+    def __init__(self, heard: Heard) -> None:
+        super().__init__([Reply("Entiendo.", "understand")])
+        self.heard = heard
+
+    async def turn(self, turn: TurnInput) -> AsyncGenerator[Any]:
+        yield Waiting()
+        yield self.heard
+        async for event in super().turn(turn):
+            yield event
+
+
+async def test_second_reading_starts_the_protocol(start: Start) -> None:
+    call = await start(brain=ReadingBrain(Heard(None, None, "gas_smell")))
+    await call.say("la estufa silba desde ayer")
+    await call.until(lambda: call.line.handoff)
+    assert call.line.fixed == [SAY["gas_smell"]["es"]]
+    assert "Entiendo." not in call.line.said
+
+
+async def test_second_reading_corrects_the_situation(start: Start) -> None:
+    lockout = Branch(category="access", subtype="lockout", confidence=0.8)
+    call = await start(brain=ReadingBrain(Heard(lockout, "urgent", None)))
+    await call.say(PROBLEM)
+    await call.hears("Entiendo.")
+    assert call.case.branch == lockout
+
+
+async def test_a_field_can_be_the_danger(start: Start) -> None:
+    wet = Reply("Entiendo.", "protect", fields={"near_electricity": True})
+    call = await start([*ORDER[:2], wet])
+    await call.say(PROBLEM)
+    await call.hears("Marca tu PIN.")
+    await call.press("2468#")
+    await call.until(lambda: call.line.handoff)
+    assert call.line.handoff["reason"] == "electric_hazard"
 
 
 # PIN

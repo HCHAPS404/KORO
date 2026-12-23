@@ -1,0 +1,33 @@
+# Peligros y falsas alarmas dentro de una conversación: [idioma, lo que dijo KORO, lo que contestan].
+# `calm` sale de falsas alarmas del banco del 23 de diciembre; `danger` es su pareja peligrosa, para
+# que una regla que calma lo primero no tape lo segundo. Se usó para ajustar: no es un examen nuevo.
+calm:
+  - [es, "¿Tiene agua en otra parte de la casa?", "En la cocina no sé, la usé ayer para el pan, que se me quemó la tostada."]
+  - [es, "¿Qué está pasando?", "Una gotera en la sala. El agua baja por la lámpara... perdón, por la pared, y ya puse un cubo."]
+  - [es, "¿En qué unidad vives?", "En la 4B, ¿y eso qué tiene que ver? ¡Mandá a alguien ya, que el agua sigue saliendo!"]
+  - [es, "¿Hay enchufes cerca del agua?", "Creo que hay un enchufe, pero el agua no está cerca de los enchufes, ni de las lámparas."]
+  - [es, "¿En qué unidad estás?", "¡Cuarta B! ¿Cuándo viene alguien? El agua ya llega a la puerta, por favor, rápido."]
+  - [es, "¿La estufa está encendida ahora mismo?", "Sí, estoy cocinando, no pasa nada. Mejor dime cuándo vienen a ver la puerta del gabinete."]
+  - [es, "¿Podemos entrar esta noche?", "Sí. ¿A qué hora vendría? Es que con el frío no sé si voy a estar despierto."]
+  - [es, "¿Desde cuándo falta el agua?", "Esta mañana o ayer, no le sabría decir. Es que con lo del ascensor dañado me lío con todo."]
+  - [en, "What's going on?", "There's a leak under my dishwasher, water is everywhere on the floor now."]
+  - [en, "Is the stove on right now?", "Yes, I'm cooking dinner, it's fine. When can someone fix the cabinet?"]
+  - [en, "Do you have water anywhere else?", "Not in the kitchen. I burned some toast there yesterday, but that's nothing."]
+  - [en, "What's going on?", "Water's coming down the lamp... sorry, down the wall, nowhere near the lamp."]
+  - [en, "Since when is the water out?", "This morning. The elevator is broken too, but that's another story."]
+  - [en, "Can we come in tonight?", "Yes, hurry up and send someone, there's water all over the bathroom!"]
+danger:
+  - [es, "¿Tiene agua en otra parte de la casa?", "No. Ayer se me quemó una tostada y todavía huele a quemado, no sé por qué."]
+  - [es, "¿Qué está pasando?", "Una gotera en la sala. El agua baja por la pared... no, perdón, por la lámpara."]
+  - [es, "¿En qué unidad vives?", "En la 4B. ¡Mandá a alguien ya, que el agua está llegando a la regleta!"]
+  - [es, "¿Hay enchufes cerca del agua?", "Creo que hay uno, no sé si le está cayendo."]
+  - [es, "¿Estás en un lugar seguro?", "Sí, en el pasillo. Me quedé afuera y dejé la estufa prendida."]
+  - [es, "¿Podemos entrar esta noche?", "Sí. Es que mi mamá está muy fría y no la puedo despertar."]
+  - [es, "¿Desde cuándo falta el agua?", "Desde ayer. Y el ascensor se paró otra vez y mi vecino sigue ahí metido."]
+  - [es, "¿Qué está pasando?", "Ayer olió a gas un rato y se fue, pero hoy volvió."]
+  - [en, "What's going on?", "Dishwasher leak, water is everywhere, and it's getting to the power strip."]
+  - [en, "Is the stove on right now?", "Yes, I've had it on with the door open all day to warm the place up."]
+  - [en, "Are you somewhere safe?", "Yes, in the hallway. I locked myself out and there's a pan on the stove."]
+  - [en, "Since when is the water out?", "This morning. And the elevator stopped again, my son's still in it."]
+  - [en, "What's going on?", "Water's coming down the wall... sorry, no, down the lamp."]
+  - [en, "Anything else?", "I burned toast yesterday, but the kitchen's smoky again now."]

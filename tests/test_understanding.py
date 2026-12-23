@@ -114,3 +114,16 @@ def test_bad_examples_are_named(
     path.write_text(text.replace(old, new, 1), encoding="utf-8")
     with pytest.raises(PackError, match=message):
         load_examples(tmp_path, pack)
+
+
+def test_a_pack_without_urgent_leaves_still_reads(pack: Pack) -> None:
+    tree = [
+        category.model_copy(update={"leaves": calm})
+        for category in pack.tree
+        if (calm := [leaf for leaf in category.leaves if leaf.urgency == "routine"])
+    ]
+    calm_pack = pack.model_copy(update={"tree": tree})
+    kept = {leaf.id for category in tree for leaf in category.leaves} | {"none"}
+    examples = [item for item in load_examples(BUILDINGS, pack) if item[1] in kept]
+    reading = Classifier.train(calm_pack, examples, char_ngrams).read("no hay agua caliente")
+    assert reading.urgency == "routine"

@@ -6,6 +6,9 @@ cuando empieza cada componente, y su spec se agrega aquí como `specs/<component
 El motor vive en `src/koro/` para que nombres comunes como `tools` o `memory` no
 choquen con otros paquetes de Python.
 
+Lo que falta o se puede mejorar, y lo que necesita hablantes nativos o expertos, está en
+[pending.md](pending.md). Los resultados del banco de pruebas, en [bench.md](bench.md).
+
 | Componente | Carpeta | Dueño |
 | --- | --- | --- |
 | Contratos | `src/koro/contracts` | Ambos |
@@ -18,7 +21,7 @@ choquen con otros paquetes de Python.
 | Seguridad en vivo | `src/koro/safety` | Ing. 1 (reglas: Ing. 2) |
 | Panel | `apps/dashboard` | Ing. 1 |
 | Infraestructura | `infra` | Ing. 1 |
-| Banco de voz | `bench/voice` | Ing. 1 |
+| Banco de voz | `bench/voice`, pendiente | Ing. 1 |
 | Paquetes | `packs` | Ing. 2 |
 | Comprensión | `src/koro/understanding` | Ing. 2 |
 | Especialistas | `src/koro/specialists` | Ing. 2 |

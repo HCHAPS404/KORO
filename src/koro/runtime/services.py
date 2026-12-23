@@ -13,12 +13,13 @@ from koro.contracts import Pack
 from koro.contracts.common import Role
 from koro.director import Brain
 from koro.director import Settings as DirectorSettings
+from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.packs import PACKS_DIR, load_pack
 from koro.specialists import SpecialistEngine
 from koro.specialists.engine import DEFAULTS, Settings, Tier
 from koro.tools import Ledger, MemoryLedger, RedisLedger
-from koro.understanding import CLASSIFIER_FILE, Classifier, char_ngrams, load_examples
+from koro.understanding import CLASSIFIER_FILE, Classifier, Reader, char_ngrams, load_examples
 
 from .app import Services
 
@@ -71,9 +72,10 @@ async def open_services(
     pack = load_pack(folder)
     levels = tiers(env, pack)
     if brain is None:
-        engine = SpecialistEngine(pack, folder, AsyncAnthropic(), models(env))
+        client = AsyncAnthropic()
+        engine = SpecialistEngine(pack, folder, client, models(env))
         await engine.warm("reception", levels.get("reception", "fast"))
-        brain = engine
+        brain = GuardedTurns(engine, Guard(pack, folder), reader=Reader(pack, client))
     redis = Redis.from_url(env["REDIS_URL"]) if env.get("REDIS_URL") else None
     ledger: Ledger = RedisLedger(redis) if redis else MemoryLedger()
     try:

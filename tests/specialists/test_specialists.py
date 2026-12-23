@@ -14,7 +14,7 @@ from anthropic import AsyncAnthropic, DefaultAsyncHttpxClient
 
 from koro.contracts import CaseFile, ToolOutcome, ToolResult, TurnInput, TurnOutput, Utterance
 from koro.contracts.case import CallerRef, FieldValue, VoiceChoice
-from koro.contracts.common import Role
+from koro.contracts.common import Language, Role
 from koro.packs import PACKS_DIR, load_pack
 from koro.specialists import (
     Failed,
@@ -26,6 +26,7 @@ from koro.specialists import (
     TurnEvent,
     Waiting,
 )
+from koro.specialists.clock import in_words
 from koro.specialists.prompt import build_brief
 from koro.specialists.reader import TurnReader
 
@@ -197,6 +198,31 @@ async def test_header_carries_action_and_handoff() -> None:
     assert header.handoff_request == "safety"
 
 
+async def test_arguments_the_tool_does_not_take_are_dropped() -> None:
+    """Haiku a veces repite el expediente en `args`, y la puerta negaría la orden entera."""
+    action = {"tool": "crear_orden", "args": [{"name": "unit", "value": "4B"}]}
+    events = await collect(engine(FakeClaude({FAST: Reply(output(action=action))})), turn())
+    header, last = events[0], events[-1]
+    assert isinstance(header, Header) and header.action
+    assert isinstance(last, Finished) and last.output.action
+    assert header.action.args == last.output.action.args == []
+
+
+@pytest.mark.parametrize(
+    ("value", "language", "words"),
+    [
+        ("2027-01-04T22:15:00-05:00", "es", "hoy lunes 4 de enero, 10:15 PM"),
+        ("2027-01-05T14:00:00Z", "es", "mañana martes 5 de enero, 9:00 AM"),
+        ("2027-01-06T09:00:00-05:00", "en", "Wednesday, January 6, 9:00 AM"),
+        ("E-1042", "es", "E-1042"),
+        ("TBD", "en", "TBD"),
+    ],
+)
+async def test_dates_reach_the_model_in_words(value: str, language: Language, words: str) -> None:
+    now = datetime.fromisoformat("2027-01-04T21:30:00-05:00")
+    assert in_words({"slots": [value]}, now, language) == {"slots": [words]}
+
+
 # Plazos y respaldo
 
 
@@ -325,7 +351,7 @@ async def test_turn_carries_results_and_hides_internal_ids() -> None:
     sent = claude.requests[0]["messages"][0]["content"]
     data = json.loads(sent.split("\n\n", 1)[1])
     assert data["resultados"][1]["datos"] == {"slots": [{"slot_id": "s_1"}]}
-    assert data["ahora"] == "Monday 2027-01-04 21:30 -0500"
+    assert data["ahora"] == "hoy lunes 4 de enero, 9:30 PM"
     assert data["conversacion"] == [{"persona": "Me cae agua del techo"}]
     for secret in ("resident_4b", "caller_4b", "1234"):
         assert secret not in sent
@@ -387,6 +413,8 @@ async def test_warming_uses_the_same_cached_part() -> None:
         ("わかりました。水は出ますか？", ["わかりました。", "水は出ますか？"]),
         ('Dijo "ya voy". Espera.', ['Dijo "ya voy".', "Espera."]),
         ("Sin punto final", ["Sin punto final"]),
+        ("Va el Sr. García. Espera.", ["Va el Sr. García.", "Espera."]),
+        ("Ask Mrs. Lee. Thanks.", ["Ask Mrs. Lee.", "Thanks."]),
     ],
 )
 @pytest.mark.parametrize("ascii_only", [True, False])
@@ -399,3 +427,15 @@ async def test_sentences_are_the_same_however_the_text_arrives(
     found = [s for i in range(0, len(raw), size) for s in reader.feed(raw[i : i + size])]
     assert found + reader.rest(say) == sentences
     assert reader.header == {"confidence": 0.9, "handoff_request": None, "action": None}
+
+
+async def test_default_deadlines_wait_first_and_call_the_backup_later() -> None:
+    """Con los plazos reales, un primer token a los 0,9 s no gasta el modelo caro."""
+    claude = FakeClaude({FAST: Reply(delay=0.9), CAPABLE: Reply()})
+    client = AsyncAnthropic(
+        api_key="prueba",
+        http_client=DefaultAsyncHttpxClient(transport=httpx2.MockTransport(claude.handle)),
+    )
+    events = await collect(SpecialistEngine(PACK, BUILDINGS, client), turn())
+    assert kinds(events) == [Waiting, Header, Sentence, Sentence, Finished]
+    assert [request["model"] for request in claude.requests] == [FAST]

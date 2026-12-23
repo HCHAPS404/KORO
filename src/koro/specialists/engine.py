@@ -15,7 +15,9 @@ from pydantic import ValidationError
 
 from koro.contracts import ActionProposal, Pack, TurnInput, TurnOutput
 from koro.contracts.common import HandoffTarget, Role
+from koro.tools.catalog import CATALOG
 
+from .fixed import fixed_output
 from .prompt import Brief, build_brief, build_turn
 from .reader import TurnReader
 
@@ -33,9 +35,15 @@ class Settings:
     """Cuándo arranca el otro modelo. El capaz piensa antes de escribir y necesita más."""
     give_up_after: float = 8.0
 
+    def backup_for(self, tier: Tier) -> float:
+        return (self.backup_after or _BACKUP_AFTER)[tier]
+
 
 DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-opus-5-6"})
-_BACKUP_AFTER: dict[Tier, float] = {"fast": 0.65, "capable": 3.0}
+_BACKUP_AFTER: dict[Tier, float] = {"fast": 1.2, "capable": 3.0}
+
+FIXED = "fixed"
+"""`model` de una frase fija del manual, que no pasa por Claude."""
 
 
 @dataclass(frozen=True)
@@ -100,7 +108,8 @@ class SpecialistEngine:
         # Los reintentos son de este módulo: los del SDK esperan demasiado para una llamada.
         quick = client.with_options(max_retries=0, timeout=settings.give_up_after)
         self._messages: Any = quick.messages  # La petición se arma como dict; mypy no la sigue.
-        self._settings = settings
+        self._pack = pack
+        self.settings = settings
         self._now = now
         self._zone = ZoneInfo(pack.manifest.timezone)
         self._briefs: dict[Role, Brief] = {
@@ -117,24 +126,41 @@ class SpecialistEngine:
         except APIError as error:
             log.warning("no se pudo precalentar %s: %s", role, type(error).__name__)
 
-    async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
-        """Termina siempre con Finished o Failed. Cerrarlo antes corta la petición al modelo."""
+    def local_time(self) -> datetime:
+        return self._now().astimezone(self._zone)
+
+    def message(self, turn: TurnInput, now: datetime) -> str:
+        return build_turn(self._pack, turn, now)
+
+    async def turn(
+        self, turn: TurnInput, *, backup: bool = True, note: str = ""
+    ) -> AsyncGenerator[TurnEvent]:
+        """Termina siempre con Finished o Failed. Cerrarlo antes corta la petición al modelo.
+
+        `note` dice qué se corrige de un intento anterior que la guardia no dejó sonar.
+        """
         brief = self._briefs.get(turn.specialist)
         if brief is None:
             raise ValueError(f"{turn.specialist} no pasa por el modelo")
-        message = build_turn(turn, self._now().astimezone(self._zone))
+        if not note and (output := fixed_output(turn, brief.phrases)):
+            yield Header(output.confidence, None, None, FIXED)
+            for text in TurnReader().rest(output.say):
+                yield Sentence(text)
+            yield Finished(output, FIXED, 0, 0, 0, 0, 0)
+            return
+        message = build_turn(self._pack, turn, self.local_time(), note)
         order: list[Tier] = ["fast", "capable"]
         order.sort(key=lambda tier: tier != turn.model_tier)
 
         loop = asyncio.get_running_loop()
         start = loop.time()
-        waiting_at = start + self._settings.waiting_after
-        backup_at = start + (self._settings.backup_after or _BACKUP_AFTER)[turn.model_tier]
-        give_up_at = start + self._settings.give_up_after
+        waiting_at = start + self.settings.waiting_after
+        backup_at = start + self.settings.backup_for(turn.model_tier)
+        give_up_at = start + self.settings.give_up_after
 
         events: asyncio.Queue[tuple[Tier, TurnEvent | _FirstToken]] = asyncio.Queue()
         running: dict[Tier, asyncio.Task[None]] = {}
-        pending = list(order)
+        pending = order if backup else order[:1]
         winner: Tier | None = None
         heard = waited = False
         reason = "timeout"
@@ -263,7 +289,7 @@ class SpecialistEngine:
 
     def _request(self, brief: Brief, message: str, tier: Tier) -> dict[str, Any]:
         request: dict[str, Any] = {
-            "model": self._settings.models[tier],
+            "model": self.settings.models[tier],
             # El capaz siempre piensa antes de escribir, y eso cuenta en el tope.
             "max_tokens": 800 if tier == "fast" else 4000,
             "system": [
@@ -295,6 +321,7 @@ def _header(data: dict[str, Any], brief: Brief, turn: TurnInput, model: str) -> 
         )
     except ValidationError:
         raise _Rejected("invalid_output") from None
+    head = _tidy(head)
     if head.handoff_request and head.handoff_request not in brief.handoffs:
         raise _Rejected("handoff_not_allowed")
     if head.action and head.action.tool not in brief.tools & set(turn.allowed_tools):
@@ -310,4 +337,16 @@ def _output(raw: str, brief: Brief) -> TurnOutput:
     unknown = {item.name for item in output.fields_filled} - brief.fields
     if unknown or output.next_step not in brief.steps or not output.say.strip():
         raise _Rejected("invalid_output")
-    return output
+    return _tidy(output)
+
+
+def _tidy(output: TurnOutput) -> TurnOutput:
+    """Quita argumentos que la herramienta no recibe: a veces el modelo repite ahí el expediente.
+
+    La puerta negaría toda la acción por ellos, y esos datos los completa el servidor.
+    """
+    if output.action is None:
+        return output
+    known = CATALOG[output.action.tool].args.model_fields
+    args = [item for item in output.action.args if item.name in known]
+    return output.model_copy(update={"action": output.action.model_copy(update={"args": args})})

@@ -44,12 +44,7 @@ incluyen el reconocimiento ni la voz de Twilio.
 Con `--demo` las respuestas son un guion fijo. Prueba el servidor, el director y las herramientas, no lo
 que decidiría Claude.
 
-Para medir Haiku contra Sonnet en los mismos turnos, unas 30 llamadas y nunca más de 40:
-
-```sh
-uv run --env-file .env python bench/voice/models.py
-```
-
+Medir Haiku contra Sonnet: `bench/text/specialists.py`, en [specialists.md](specialists.md).
 Para conversar con cada uno, corre el simulador con y sin
 `KORO_CAPABLE_ROLES=reception,dispatch,agenda`.
 

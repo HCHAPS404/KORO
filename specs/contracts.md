@@ -18,12 +18,13 @@ deben aprobarlos antes de congelar.
 | C4 | `SafetyTrigger` incluye `say`: la respuesta aprobada en cada idioma del paquete | El protocolo dice una frase fija; el motor no debe sacarla de un manual |
 | C2 | `tool_results` trae lo que devolvió la puerta | El especialista no tenía cómo ver los horarios que debe ofrecer ni la hora del técnico |
 | C4 | `timezone` del negocio | Sin ella no se puede decir “mañana” ni fijar una hora |
+| C4 | `TemplateField.danger`: qué peligro es si la respuesta es sí | Un “sí” a “¿hay agua cerca de un enchufe?” es una emergencia que ninguna frase de peligro nombra |
 | C5 | Estado `pending` y mensaje `ToolCompletion` | Llamar al técnico tarda más que los 4 s de plazo (RF-12) |
 
 ## Por decidir o comprobar
 
-- **Orden de la salida.** La documentación de Anthropic asegura que los campos obligatorios salen
-  en el orden del esquema. Falta comprobarlo con una llamada real y medir cuánto retrasa la cabecera el primer audio (RNF-02).
+- **Orden de la salida.** Comprobado con Claude real el 23 de diciembre: la cabecera llega antes que
+  `say`. Resultados en `specs/specialists.md`.
 - **Llamar al técnico.** ¿Qué hace KORO mientras espera: acompaña en la línea o cuelga y
   confirma por SMS? Cuenta contra el tope de 6 minutos por llamada.
 - **`required_actions`.** El director debe exigirlas al cerrar; el expediente solo no conoce

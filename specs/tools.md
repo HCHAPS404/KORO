@@ -10,6 +10,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
     result = await gate.execute(request, case)  # primera respuesta, dentro del plazo
     done = await gate.check(case_id, operation_id)  # None si sigue en curso
     actions = await gate.actions(case_id)  # lo que va en case.actions
+    results = await gate.outcomes(case_id)  # lo que va en tool_results del turno, en orden
 ```
 
 `check` se llama al recibir el aviso de Twilio. En el simulador, `gate.wait` pregunta cada segundo.
@@ -39,7 +40,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 | `ver_horarios` | `part_of_day`: `morning` o `afternoon` | |
 | `reservar_visita` | Nada: usa el `slot_id` guardado en `visit_slot` | |
 | `consultar_estado` | `order_number`, opcional | |
-| `confirmar_asignacion` | `accepted` y `eta_time` (`21:30`) | |
+| `confirmar_asignacion` | `accepted` y `eta_time` (`9:30 PM`; la puerta la pasa a 24 horas) | |
 | `llamar_tecnico` | | que el técnico conteste, máximo 2 minutos |
 | `enviar_sms` | | que se entregue, máximo 1 minuto |
 | `estado_sms` | | |
@@ -83,8 +84,6 @@ Telefonía ofrece las mismas cinco herramientas de `telephony_server`: `llamar_t
 `failed`, con `reason`. Con la misma `idempotency_key` no debe repetir el efecto. El texto del SMS lo
 escribe telefonía con los datos que recibe.
 
-## Falta
+## Pendiente
 
-- `crear_reporte` y su verificación por ubicación o póliza llegan con los paquetes que usan Registro.
-- Probar con un Redis real; las pruebas usan uno simulado.
-- Los horarios de visita no conocen los días feriados.
+En [pending.md](pending.md#herramientas).

@@ -141,8 +141,8 @@ class Classifier:
             urgent = {
                 k: p for k, p in chances.items() if self._urgency.get(k) not in ("routine", None)
             }
-            rival = max(urgent, key=urgent.__getitem__)
-            if urgent[rival] >= URGENT_TIE * chances[best]:
+            rival = max(urgent, key=urgent.__getitem__, default=best)
+            if chances[rival] >= URGENT_TIE * chances[best]:
                 best = rival
         if best == NONE:
             return Reading(None, None, danger)

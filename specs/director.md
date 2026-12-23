@@ -20,6 +20,14 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
 | Nadie contesta el traspaso | No cuelga: en peligro repite la frase aprobada; si no, sigue con el especialista |
 
 - **“Listo”:** `verified_done` exige verificadas todas las `required_actions` de la hoja y nada pendiente.
+- **Guardia:** cada frase sale de `GuardedTurns`. Un “listo” o “la orden quedó creada” sin comprobar no
+  suena, y el modelo la escribe otra vez. En el evento queda el motivo, nunca el texto.
+- **Confirmar:** cuenta lo que la persona contestó a la lectura de los datos (`koro.agreement`), no lo
+  que diga el modelo.
+- **Dato sin anotar:** si falta uno obligatorio, la puerta niega la orden y dice cuál; el especialista
+  lo pregunta.
+- **Segunda lectura:** corrige la situación, y si oye un peligro activa el protocolo. También lo activa
+  un dato, como agua cerca de un enchufe.
 - **Reintentos:** la llave usa el paso donde se pidió la herramienta por primera vez. Pedirla otra vez
   desde otro paso no crea una segunda orden.
 - **Respuestas cortas:** con menos de 5 palabras no se clasifica. “Sí, está bien” parecía un peligro.
@@ -29,9 +37,9 @@ Las frases fijas están en `src/koro/director/phrases.py`. Ningún hablante nati
 
 ## Falta
 
-- La guardia, que revisa cada frase antes de que suene.
+- Adelantar el turno con `EarlyTurn` y empezar la segunda lectura con `listen` antes de la frase final.
 - El tope de 6 minutos por llamada y de 5 llamadas al día por número.
-- Guardar el expediente en Redis: hoy vive en memoria y un redespliegue corta la llamada. La puerta sí
+- Usar `CallMemory` y guardar el expediente en Redis: hoy vive en memoria y un redespliegue corta la llamada. La puerta sí
   usa Redis.
 - El resumen de lo que pasó antes de los últimos 6 turnos.
 - La llamada saliente al técnico: hoy la contesta el servidor simulado.

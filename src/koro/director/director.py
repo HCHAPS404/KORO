@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 
 from pydantic import JsonValue
 
+from koro.agreement import WRITES, agreed, unconfirmed
 from koro.contracts import (
     Branch,
     CaseFile,
@@ -30,13 +31,15 @@ from koro.contracts import (
 )
 from koro.contracts.common import HandoffTarget, Language, Layer, Role
 from koro.contracts.turn import MAX_RECENT_TURNS
-from koro.packs import safety_triggers
-from koro.specialists import Failed, Finished, Header, Sentence, TurnEvent, Waiting
+from koro.guard import Blocked, GuardedEvent
+from koro.memory import merge
+from koro.packs import field_dangers, safety_triggers
+from koro.specialists import Failed, Finished, Header, Sentence, Waiting
 from koro.specialists.engine import Tier
 from koro.tools import Ledger, ToolGate
 from koro.tools.catalog import Server
 from koro.tools.gate import Connection
-from koro.understanding import NONE, Reading
+from koro.understanding import NONE, Heard, Reading, next_branch
 from koro.voice import choose_voice
 
 from .manual import read_manuals
@@ -64,9 +67,9 @@ class Line(Protocol):
 
 
 class Brain(Protocol):
-    """Lo que el director usa de `SpecialistEngine`."""
+    """Lo que el director usa de `GuardedTurns`: lo que dice ya viene revisado."""
 
-    def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]: ...
+    def turn(self, turn: TurnInput) -> AsyncGenerator[GuardedEvent]: ...
 
 
 class Understanding(Protocol):
@@ -131,7 +134,7 @@ class Director:
         self._results: dict[str, ToolOutcome] = {}
         self._action_steps: dict[str, str] = {}
         self._wake = asyncio.Event()
-        self._speaking: asyncio.Task[TurnOutput | Failed | None] | None = None
+        self._speaking: asyncio.Task[TurnOutput | Heard | Failed | None] | None = None
         self._background: set[asyncio.Task[None]] = set()
         self._pending = 0
         self._exit: Literal["safety", "human"] | None = None
@@ -142,6 +145,8 @@ class Director:
         self._pin_timer: asyncio.Task[None] | None = None
         self._failures = 0
         self._turn = 0
+        self._asked_with: list[Utterance] = []
+        """Lo que se había dicho cuando empezó el último turno del modelo."""
         self._heard_at: float | None = None
         self._quiet_at = 0.0
 
@@ -254,6 +259,10 @@ class Director:
             if isinstance(output, Failed):
                 await self._failed()
                 return
+            if isinstance(output, Heard):
+                assert output.danger
+                await self._protect(output.danger, source="second_reading")
+                return
             if output is None:  # Traspaso negado: ya se pidió el PIN.
                 return
             self._failures = 0
@@ -261,7 +270,7 @@ class Director:
                 return
         log.warning("cadena de turnos sin respuesta de quien llama")
 
-    async def _speak(self) -> TurnOutput | Failed | None:
+    async def _speak(self) -> TurnOutput | Heard | Failed | None:
         """Un turno del modelo, sonando frase por frase."""
         role = self.case.active_specialist
         turn = TurnInput(
@@ -273,8 +282,9 @@ class Director:
             allowed_tools=self._tools[role],
             model_tier=self._settings.tiers.get(role, "fast"),
         )
+        self._asked_with = turn.recent_turns
         spoken: list[str] = []
-        finished = False
+        finished = emergency = False
         try:
             async with aclosing(self._brain.turn(turn)) as events:
                 async for event in events:
@@ -284,6 +294,19 @@ class Director:
                         case Header(handoff_request=to) if to and not self._approved(to):
                             await self._refuse(to)
                             return None
+                        case Header(handoff_request=to):
+                            emergency = to == "safety"
+                        case Heard(danger=danger):
+                            if danger:
+                                return event
+                            self._relocate(event)
+                        case Blocked(reasons=reasons, model=model):
+                            # Sin el texto: puede traer datos personales.
+                            self._event(
+                                "guard", "blocked", role=role, model=model, reasons=[*reasons]
+                            )
+                        case Sentence() if emergency:
+                            pass  # Habla el protocolo, con la frase aprobada.
                         case Sentence(text=text):
                             spoken.append(text)
                             await self._sound(text)
@@ -309,18 +332,14 @@ class Director:
 
     async def _apply(self, output: TurnOutput) -> bool:
         """Guarda, ejecuta y traspasa. Verdadero si KORO debe seguir hablando."""
-        fields = {
-            item.name: FieldValue(value=item.value, source="caller", confirmed=item.confirmed)
-            for item in output.fields_filled
-            # La unidad verificada con el PIN no se cambia hablando.
-            if not (item.name == "unit" and self.case.verified)
-        }
-        if fields:
-            self._write("specialist", fields=self.case.fields | fields)
+        self._take_fields(output)
         step, self.step = self.step, output.next_step
 
         if output.handoff_request == "safety":
             await self._protect(self._likely_danger(), source="specialist")
+            return False
+        if dangers := field_dangers(self._pack, self.case):
+            await self._protect(dangers[0], source="field")
             return False
         result: ToolResult | None = None
         if output.action:
@@ -337,6 +356,18 @@ class Director:
             await self._move(output.handoff_request)
             return True
         return result is not None and result.status != "pending"
+
+    def _take_fields(self, output: TurnOutput) -> None:
+        """Qué dato quedó confirmado lo decide lo que la persona contestó, no el modelo."""
+        heard = self._asked_with
+        fields = merge(self._pack, self.case, output.fields_filled, heard)
+        if output.action and output.action.tool in WRITES and agreed(self._pack, self.case, heard):
+            # El sí fue a lo que ya estaba anotado; un valor nuevo sigue sin confirmar.
+            for name in unconfirmed(self._pack, self.case):
+                if fields[name].value == self.case.fields[name].value:
+                    fields[name] = fields[name].model_copy(update={"confirmed": True})
+        if fields != self.case.fields:
+            self._write("specialist", fields=fields)
 
     async def _failed(self) -> None:
         self._failures += 1
@@ -499,6 +530,15 @@ class Director:
             await self._say(phrase("danger_check", self.case.language))
             return True
         return False
+
+    def _relocate(self, heard: Heard) -> None:
+        """La segunda lectura corrige la situación que puso el clasificador."""
+        branch = next_branch(self.case, heard)
+        if branch and branch != self.case.branch:
+            self._write("understanding", branch=branch, urgency=heard.urgency)
+            self._event(
+                "understanding", "branch", leaf=branch.subtype, confidence=branch.confidence
+            )
 
     async def _switch_language(self, language: str) -> None:
         known = next((item for item in self._pack.manifest.languages if item == language), None)

@@ -22,10 +22,12 @@ Si el problema empeora, hay agua corriendo o se quedó sin calefacción, pide el
 ### offer_slots
 
 Propón `ver_horarios` y ofrece dos opciones como máximo. Si ninguna sirve, ofrece otras dos.
+Apenas elija una, guarda su `slot_id` en `visit_slot`, tal como lo dio la herramienta, aunque
+falten otros datos.
 
 ### confirm_visit
 
-Guarda en `visit_slot` el `slot_id` elegido, tal como lo dio la herramienta. Lee día, hora, problema y permiso para entrar. Espera un sí claro. Si cambia de idea, vuelve a
+Lee día, hora, problema y permiso para entrar. Espera un sí claro. Si cambia de idea, vuelve a
 `offer_slots`; vale lo último que dijo.
 
 ### book_visit

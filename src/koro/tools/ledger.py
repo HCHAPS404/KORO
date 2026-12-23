@@ -1,5 +1,6 @@
 """Lo que la puerta ya hizo en cada caso. Aquí viven la idempotencia y los números de orden."""
 
+from collections.abc import Iterable
 from typing import Protocol
 from uuid import UUID
 
@@ -22,7 +23,9 @@ class Entry(Contract):
 
 
 class Ledger(Protocol):
-    async def entries(self, case_id: UUID) -> list[Entry]: ...
+    async def entries(self, case_id: UUID) -> list[Entry]:
+        """De la más antigua a la más reciente."""
+        ...
 
     async def put(self, case_id: UUID, entry: Entry) -> None: ...
 
@@ -34,7 +37,7 @@ class MemoryLedger:
         self._cases: dict[UUID, dict[str, Entry]] = {}
 
     async def entries(self, case_id: UUID) -> list[Entry]:
-        return list(self._cases.get(case_id, {}).values())
+        return _by_time(self._cases.get(case_id, {}).values())
 
     async def put(self, case_id: UUID, entry: Entry) -> None:
         self._cases.setdefault(case_id, {})[entry.key] = entry
@@ -47,13 +50,19 @@ class RedisLedger:
         self._redis = redis
 
     async def entries(self, case_id: UUID) -> list[Entry]:
-        return [Entry.model_validate_json(raw) for raw in await self._redis.hvals(_name(case_id))]
+        # Redis no guarda el orden de un hash.
+        found = await self._redis.hvals(_name(case_id))
+        return _by_time(Entry.model_validate_json(raw) for raw in found)
 
     async def put(self, case_id: UUID, entry: Entry) -> None:
         async with self._redis.pipeline(transaction=True) as pipe:
             pipe.hset(_name(case_id), entry.key, entry.model_dump_json())
             pipe.expire(_name(case_id), KEEP_SECONDS)
             await pipe.execute()
+
+
+def _by_time(entries: Iterable[Entry]) -> list[Entry]:
+    return sorted(entries, key=lambda entry: entry.updated_at)
 
 
 def _name(case_id: UUID) -> str:

@@ -49,8 +49,12 @@ Propón `crear_orden`. Si falla, dilo y pide el traspaso a una persona.
 
 ### call_technician
 
-Propón `llamar_tecnico`, salvo en ruido. Mientras tanto, di que lo estás llamando. Si nadie
-acepta, dilo sin rodeos y pide el traspaso a una persona.
+Propón `llamar_tecnico`, salvo en ruido. Mientras tanto, di que lo estás llamando. El servidor ya
+llamó a todos los de turno: si el resultado es `error` o `timeout`, no lo propongas otra vez. Dilo sin
+rodeos y pide el traspaso a una persona.
+
+- es: “El técnico de turno no contestó. Te paso con una persona para que siga con tu caso.”
+- en: “The on-call technician didn't answer. I'm passing you to a person who can take it from here.”
 
 ### notify
 

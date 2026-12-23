@@ -65,6 +65,25 @@ MiniLM con umbral 0,5, sumando las frases de `safety.yaml`:
 Por eso, por ahora el clasificador no debe activar solo el protocolo. Con un peligro probable, el
 director debe hacer una pregunta de seguridad; las frases de `safety.yaml` sí lo activan.
 
+## Segunda lectura
+
+`Reader(pack, client).read(turno, sospechas)` le pregunta a Haiku, junto a la respuesta, dos cosas:
+si hay un peligro y cuál es la situación. Devuelve `Heard`, o `None` si no contestó a tiempo.
+
+| Examen | Peligros | Falsas alarmas | Situación correcta |
+| --- | --- | --- | --- |
+| A mano | | 2/48 | 43/48 |
+| 1, a mano | 39/39 | 0/24 | |
+| 2, a mano | 30/30 | 0/24 | |
+| Generado, muestra | 83/84 | 0/116 | 55/56 |
+
+Mediana de 662 ms y p95 de 873 ms, con 16 a la vez. No descartó ningún peligro que las frases fijas
+hubieran visto. Sus reglas se ajustaron mirando el examen a mano, que ya no es nuevo.
+
+- El clasificador local da la primera impresión en 9 ms; la lectura la corrige.
+- `next_branch` decide si la situación cambia: no cambia con una orden en marcha ni con menos de 0,5
+  de confianza.
+
 ## Costo por frase
 
 En un portátil con Ryzen 5 7535HS y un hilo: mediana de 9 ms y p95 de 13 ms, contra una meta de

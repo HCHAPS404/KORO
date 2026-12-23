@@ -10,8 +10,9 @@ from typing import Any
 import yaml
 from pydantic import ValidationError
 
-from .contracts import Pack
-from .contracts.common import Language
+from .contracts import CaseFile, Pack
+from .contracts.common import Language, Role
+from .contracts.pack import Leaf, SpecialistConfig, TemplateField
 from .tools.catalog import CATALOG
 
 PACKS_DIR = Path(__file__).resolve().parents[2] / "packs"
@@ -125,6 +126,56 @@ def _problems(pack: Pack, folder: Path) -> list[str]:
         if leaf.urgency == "emergency" and scenario.expected_outcome != "handed_to_human":
             problems.append(f"{scenario.id}: una emergencia termina con una persona")
     return problems
+
+
+def find_leaf(pack: Pack, case: CaseFile) -> Leaf | None:
+    leaf_id = case.branch.subtype if case.branch else None
+    return next((leaf for c in pack.tree for leaf in c.leaves if leaf.id == leaf_id), None)
+
+
+def case_fields(pack: Pack, case: CaseFile) -> list[TemplateField]:
+    """Los datos de la hoja del caso, o los generales si aún no tiene."""
+    leaf = find_leaf(pack, case)
+    wanted = leaf.template if leaf else "generic"
+    return next((item.fields for item in pack.templates if item.id == wanted), [])
+
+
+def field_dangers(pack: Pack, case: CaseFile) -> list[str]:
+    """Disparadores que activan los datos: agua cerca de la electricidad es una emergencia.
+
+    El director lo mira después de guardar cada turno, diga lo que diga el modelo.
+    """
+    return [
+        item.danger
+        for item in case_fields(pack, case)
+        if item.danger and item.name in case.fields and case.fields[item.name].value is True
+    ]
+
+
+def missing_fields(pack: Pack, case: CaseFile) -> list[str]:
+    """Lo obligatorio que nadie ha dicho todavía."""
+    return [
+        item.name
+        for item in case_fields(pack, case)
+        if item.required and item.name not in case.fields
+    ]
+
+
+def next_specialist(pack: Pack, case: CaseFile, role: Role) -> SpecialistConfig | None:
+    """A quién le toca el caso: al que puede hacer todas las acciones de su hoja.
+
+    None si es el mismo especialista, si no hay hoja o si nadie puede con todo.
+    """
+    leaf = find_leaf(pack, case)
+    if leaf is None or not leaf.required_actions:
+        return None
+    able = [
+        item for item in pack.manifest.specialists if set(leaf.required_actions) <= set(item.tools)
+    ]
+    reachable = {move.to for move in pack.transitions if move.from_role == role}
+    if any(item.role == role for item in able):
+        return None
+    return next((item for item in able if item.role in reachable), None)
 
 
 MAX_WORDS_BETWEEN = 4
