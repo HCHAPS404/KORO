@@ -81,24 +81,24 @@ Twilio habla con un solo servidor en Python, donde corren las siete capas del mo
 pesado queda fuera de la llamada.
 
 ```mermaid
-flowchart LR
+flowchart TB
     caller([Quien llama]) <--> twilio["Twilio<br/>Conversation Relay"]
     twilio <-->|WebSocket| koro
+    claude["API de Claude"] <--> koro
+    mocks["Despacho, agenda<br/>y reportes simulados"] <-->|MCP| koro
 
     subgraph render [Render]
-        koro["Servidor KORO<br/>FastAPI"]
+        koro["Servidor KORO<br/>siete capas"]
         redis[("Redis<br/>estado de la llamada")]
-        pg[("Postgres y pgvector<br/>historial")]
+        pg[("Postgres<br/>historial")]
         panel["Panel en vivo"]
     end
 
     koro <--> redis
     koro -->|al cerrar| pg
     koro -->|SSE| panel
-    koro <--> claude["API de Claude"]
-    koro <-->|MCP| mocks["Despacho, agenda y reportes<br/>simulados"]
     koro -->|trazas| langfuse["Langfuse"]
-    modal["Modal<br/>banco de texto, evaluador, aprendizaje"] -.->|fuera de la llamada| koro
+    modal["Modal<br/>banco de texto, evaluador<br/>y aprendizaje"] -.->|fuera de la llamada| koro
 ```
 
 ### Las siete capas
