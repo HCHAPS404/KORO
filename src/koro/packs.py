@@ -140,6 +140,18 @@ def case_fields(pack: Pack, case: CaseFile) -> list[TemplateField]:
     return next((item.fields for item in pack.templates if item.id == wanted), [])
 
 
+def field_dangers(pack: Pack, case: CaseFile) -> list[str]:
+    """Disparadores que activan los datos: agua cerca de la electricidad es una emergencia.
+
+    El director lo mira después de guardar cada turno, diga lo que diga el modelo.
+    """
+    return [
+        item.danger
+        for item in case_fields(pack, case)
+        if item.danger and item.name in case.fields and case.fields[item.name].value is True
+    ]
+
+
 def missing_fields(pack: Pack, case: CaseFile) -> list[str]:
     """Lo obligatorio que nadie ha dicho todavía."""
     return [

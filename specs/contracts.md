@@ -18,6 +18,7 @@ deben aprobarlos antes de congelar.
 | C4 | `SafetyTrigger` incluye `say`: la respuesta aprobada en cada idioma del paquete | El protocolo dice una frase fija; el motor no debe sacarla de un manual |
 | C2 | `tool_results` trae lo que devolvió la puerta | El especialista no tenía cómo ver los horarios que debe ofrecer ni la hora del técnico |
 | C4 | `timezone` del negocio | Sin ella no se puede decir “mañana” ni fijar una hora |
+| C4 | `TemplateField.danger`: qué peligro es si la respuesta es sí | Un “sí” a “¿hay agua cerca de un enchufe?” es una emergencia que ninguna frase de peligro nombra |
 | C5 | Estado `pending` y mensaje `ToolCompletion` | Llamar al técnico tarda más que los 4 s de plazo (RF-12) |
 
 ## Por decidir o comprobar

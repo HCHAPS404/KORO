@@ -7,7 +7,14 @@ from uuid import uuid4
 import pytest
 from fakeredis import FakeAsyncRedis
 
-from koro.contracts import CaseFile, FieldUpdate, ToolOutcome, ToolResult, TurnOutput
+from koro.contracts import (
+    ActionProposal,
+    CaseFile,
+    FieldUpdate,
+    ToolOutcome,
+    ToolResult,
+    TurnOutput,
+)
 from koro.contracts.case import Branch, CallerRef, FieldValue, VoiceChoice, WriteDenied
 from koro.contracts.common import Scalar
 from koro.memory import (
@@ -220,3 +227,23 @@ async def test_unknown_call(store: CallStore) -> None:
 def test_state_survives_json() -> None:
     state = CallState(case=case(), step="greet")
     assert CallState.model_validate_json(state.model_dump_json()) == state
+
+
+async def test_a_yes_confirms_all_when_the_action_is_asked_for(store: CallStore) -> None:
+    """Haiku pide la orden, pero a veces no marca los datos como confirmados."""
+    memory, file = await talk(store, "Es el techo del baño y pueden entrar")
+    first = output(leak_source=("techo del baño", False), entry_allowed=(True, False))
+    await memory.learned(file.case_id, first)
+    await memory.spoke(file.case_id, "dispatch", "Es el techo del baño y entramos, ¿está bien?")
+    await memory.heard(file.case_id, "Sí, y sigue goteando", "es")
+
+    quiet = await memory.learned(file.case_id, output(still_flowing=(True, False)))
+    assert not quiet.case.fields["leak_source"].confirmed
+
+    asks = ActionProposal(tool="crear_orden", args=[])
+    said = output(near_electricity=(False, False)).model_copy(update={"action": asks})
+    fields = (await memory.learned(file.case_id, said)).case.fields
+    assert fields["leak_source"].confirmed
+    assert fields["entry_allowed"].confirmed
+    # Lo que se acaba de oír nadie lo ha leído todavía.
+    assert not fields["near_electricity"].confirmed

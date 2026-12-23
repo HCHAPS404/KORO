@@ -60,6 +60,9 @@ class TemplateField(Contract):
     name: Slug
     type: Literal["string", "integer", "number", "boolean"]
     required: bool = True
+    danger: Slug | None = Field(
+        default=None, description="Disparador de seguridad que se activa si el dato es verdadero"
+    )
 
 
 class Template(Contract):
@@ -137,6 +140,16 @@ class Pack(Contract):
             for language in self.manifest.languages
             if language not in trigger.say
         ]
+
+        triggers = {trigger.id for trigger in self.safety}
+        for template in self.templates:
+            for field in template.fields:
+                if field.danger is None:
+                    continue
+                if field.danger not in triggers:
+                    errors.append(f"{template.id}.{field.name}: no existe {field.danger}")
+                if field.type != "boolean":
+                    errors.append(f"{template.id}.{field.name}: un peligro es verdadero o falso")
 
         templates = {template.id for template in self.templates}
         tools = {tool for item in self.manifest.specialists for tool in item.tools}

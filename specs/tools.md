@@ -84,8 +84,6 @@ Telefonía ofrece las mismas cinco herramientas de `telephony_server`: `llamar_t
 `failed`, con `reason`. Con la misma `idempotency_key` no debe repetir el efecto. El texto del SMS lo
 escribe telefonía con los datos que recibe.
 
-## Falta
+## Pendiente
 
-- `crear_reporte` y su verificación por ubicación o póliza llegan con los paquetes que usan Registro.
-- Probar con un Redis real; las pruebas usan uno simulado.
-- Los horarios de visita no conocen los días feriados.
+En [pending.md](pending.md#herramientas).

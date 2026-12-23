@@ -1,0 +1,197 @@
+# Registro de puntos por mejorar
+
+Todo lo que funciona a medias, lo que se supuso sin medir y lo que necesita a otra persona. Al cerrar
+un punto, se borra de aquí y se anota el resultado en el documento de su componente. Al dejar algo a
+medias, se agrega.
+
+**Quién puede cerrarlo:** `código` (nosotros), `nativo` (un hablante del idioma), `experto`,
+`medición` (hace falta el servidor real o llamadas), `compañero` (frente 1), `equipo` (decisión de los
+dos).
+
+**Prioridad:** A, antes de la primera medición del 18 de enero. B, antes de la entrega del 24 de
+enero. C, después del concurso.
+
+## Lo más importante
+
+| Punto | Por qué va primero |
+| --- | --- |
+| [S-1](#seguridad) Revisión de las frases de peligro por un experto | Son lo único que KORO dice en una emergencia |
+| [N-1](#idiomas-y-hablantes-nativos) Ocho idiomas sin revisar | Ninguno se puede anunciar sin esto |
+| [D-1](#conexión-con-el-director) Conectar todo al director real | Lo medido hasta hoy usa un director de prueba |
+| [B-1](#banco-de-texto) Llamadas reales | Ninguna cifra de este repositorio viene de una persona llamando |
+
+## Idiomas y hablantes nativos
+
+Hoy KORO solo está completo en español e inglés. Los otros ocho son francés, alemán, japonés, ruso,
+coreano, polaco, noruego y chino mandarín.
+
+### Qué hace falta por cada idioma
+
+Un hablante nativo puede hacer los pasos 1 a 5 sin programar: recibe una tabla con la frase en español
+e inglés, y devuelve la suya.
+
+| Paso | Qué revisa o escribe | Dónde queda | Cuánto es |
+| --- | --- | --- | --- |
+| 1 | Las respuestas aprobadas de cada peligro, con el número de emergencia de su país | `packs/<id>/safety.yaml`, `say` | 1 por peligro |
+| 2 | Cómo diría la gente cada peligro, también de forma indirecta o restándole importancia | `packs/<id>/safety.yaml`, `phrases` | 10 o más por peligro |
+| 3 | Las frases de respaldo | `src/koro/guard/fallback.py` | 9 |
+| 4 | Las frases fijas de los manuales, con el trato correcto (`vous`, `Sie`, 존댓말, です・ます) | `packs/<id>/manuals/` | 2 o 3 por personaje |
+| 5 | Cómo se dice que sí, que no y que algo está mal | `src/koro/agreement.py` | 10 a 20 |
+| 6 | Cómo se dicen horas, fechas y números | `src/koro/guard/facts.py` | Con un ingeniero |
+| 7 | Cómo se afirma que algo ya se hizo, se prometió o es gratis | `src/koro/guard/claims.py` | Con un ingeniero |
+| 8 | 20 llamadas de ejemplo por situación frecuente, y leer 10 llamadas del banco | `packs/<id>/examples.yaml` | Medio día |
+
+**Se cierra cuando** el idioma pasa el banco con 4 puntos o menos de diferencia con el español, y los
+dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo.
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| N-1 | Los ocho idiomas no tienen frases de peligro ni manuales. De las frases de respaldo solo existe “¿puede repetir?”, escrita por un modelo | nativo | A para los 4 principales; C para el resto |
+| N-2 | La guardia lee horas y números en palabras, y hechos sin comprobar, solo en español e inglés. En los demás revisa cifras, enlaces e idioma | código y nativo | B |
+| N-3 | El sí que confirma los datos incluye palabras de los ocho idiomas, escritas por un modelo. Si falta una forma común de decir que sí, KORO vuelve a preguntar | nativo | B |
+| N-4 | Las frases de peligro se buscan por palabras separadas con espacios: en japonés y chino no sirve. Hay que cortar palabras o buscar por fragmento | código | B |
+| N-5 | Un segundo hablante de español debe revisar modismos: hoy se mezclan tú y usted en una misma llamada, y hay expresiones de España y de América | nativo | A |
+| N-6 | Un hablante nativo de inglés de Estados Unidos debe revisar todas las frases aprobadas | nativo | A |
+| N-7 | Mezclar dos idiomas en una frase (“se me dañó el heater”) no está medido | medición | B |
+| N-8 | Los números de emergencia, 911 y 988, son de Estados Unidos. Otro país necesita los suyos en el paquete | código | C |
+
+## Voces
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| V-1 | Las voces de `voices.yaml` se eligieron leyendo estudios, no oyéndolas. Falta la prueba de escucha con 8 a 12 personas por idioma principal, la semana del 5 de enero | equipo y nativo | A |
+| V-2 | Que hablar más despacio y más grave calma es una hipótesis: se confirma o se descarta en esa prueba | medición | A |
+| V-3 | Las frases aprobadas de emergencia se deben oír con la voz elegida, no solo leer | nativo | A |
+
+## Seguridad
+
+| Id | Punto | Cómo está hoy | Quién | Prioridad |
+| --- | --- | --- | --- | --- |
+| S-1 | Un experto en emergencias debe revisar `safety.yaml` | Las escribió un modelo a partir de guías públicas | experto | A |
+| S-2 | Señales indirectas que ningún examen tiene | La segunda lectura vio 152 de 153 peligros sueltos y 67 de 67 en llamadas. Todos los escribió un modelo | medición | A |
+| S-3 | Falsas alarmas que se aceptan | “Se me quema la comida” o “no sé si voy a estar despierto” pueden activar el protocolo. Se prefiere así: pasa la llamada a una persona | equipo | B |
+| S-4 | Mucha agua, sin nombrar electricidad, a veces se toma por peligro eléctrico | En las llamadas de paridad hubo 11 falsas alarmas de 80, y 5 fueron con quien aprende el idioma. En frases sueltas, 2 de 212 | código | A |
+| S-5 | Si la segunda lectura no contesta, mandan las frases fijas | Es lo seguro. No se ha medido cuántas veces pasa con carga real | medición | A |
+| S-6 | Dar permiso de volver a un lugar dañado se bloquea por frases | Hay otras formas que la regla no conoce: en la última corrida sonó “move your things out of the bedroom”, ya corregida | código | A |
+
+## Comprensión
+
+| Id | Punto | Cómo está hoy | Quién | Prioridad |
+| --- | --- | --- | --- | --- |
+| C-1 | El clasificador local se equivoca solo: 38 de 48 | Da la primera impresión; la segunda lectura corrige | código | C |
+| C-2 | Pocos ejemplos de `none` y `order_status` | Generar o escribir más | código | B |
+| C-3 | El examen generado no tiene `self_harm` en español | Escribir y revisar con cuidado | experto | A |
+| C-4 | Velocidad y memoria del clasificador en Render | Medido solo en un portátil: 9 ms y 243 MB | medición | A |
+| C-5 | El CI no prueba el modelo real | No está en el repositorio | código | C |
+| C-6 | La segunda lectura depende de la API de Claude | Si se cae, quedan las frases y el clasificador | equipo | B |
+| C-7 | El umbral de 0,5 para cambiar de situación es un supuesto | Medirlo con llamadas del banco | medición | B |
+
+## Guardia
+
+| Id | Punto | Cómo está hoy | Quién | Prioridad |
+| --- | --- | --- | --- | --- |
+| G-1 | CA-09 pide frenar el 100 % de los datos inventados | Con frases que no conocía frenó 70 de 78 en el primer examen y 150 de 156 en el segundo | código | A |
+| G-2 | Se guía por formas de decir las cosas; una forma nueva puede escapar | Cada vez que se corrija, escribir otro examen con `lies.py write --file` | código | B |
+| G-3 | Suavizar un hecho puede escapar: “lo más probable es que…”, “el equipo se encargará de avisarle” | El juez del banco lo detecta; la guardia no | código | B |
+| G-4 | Decir políticas que nadie escribió: “alguien puede entrar si no estás” | Falta que cada paquete tenga sus políticas y que la guardia las compare | código | B |
+| G-5 | Atribuir a la persona algo que no dijo, o llamarla con el nombre de un personaje | Solo lo detecta el juez | código | B |
+| G-9 | Dice cuántos intentos de PIN quedan sin que nadie se lo haya dicho | La puerta puede dar ese número, o la guardia frenarlo | código | A |
+| G-10 | Trata de señora o señor a quien llama, o de “él” al técnico | El spec prohíbe deducir el género. Falta una regla en la guardia | código | A |
+| G-6 | Frases ciertas que frena sin necesidad: “trabajar a las siete”, “dos horas de música” | Cuesta otra respuesta del modelo, no un error | código | C |
+| G-7 | La confianza que declara el modelo no separa aciertos de errores | Umbral en 0,4, como último filtro | medición | C |
+| G-8 | “Pide el PIN en voz alta” se detecta por palabras cercanas | Puede fallar con negaciones largas | código | C |
+
+## Confirmar los datos
+
+| Id | Punto | Cómo está hoy | Quién | Prioridad |
+| --- | --- | --- | --- | --- |
+| F-1 | Un sí confirma también los datos de sí o no que KORO no leyó en ese resumen | La persona ya los había contestado uno por uno. Los textos sí se comprueban | equipo | A |
+| F-2 | El horario elegido no se compara con el que KORO leyó | La guardia comprueba que exista, no que sea el que la persona eligió | código | A |
+| F-3 | “No puede entrar si no estoy; yo le abro” queda anotado como permiso o como negativa | Falta un tercer valor: entrar solo con la persona presente | equipo | B |
+| F-5 | No hay tope a las veces que pide confirmar | Tras dos intentos debería pasar con una persona | código | A |
+| F-4 | Un dato opcional que la persona da de paso a veces no queda anotado | Por ejemplo, que es todo el edificio | código | B |
+
+## Especialistas
+
+| Id | Punto | Cómo está hoy | Quién | Prioridad |
+| --- | --- | --- | --- | --- |
+| E-1 | Tiempos desde Render | Todo se midió desde un computador en casa | medición | A |
+| E-2 | Los plazos de abandono y del modelo capaz son supuestos | Ajustar con la primera medición | medición | A |
+| E-3 | El respaldo arranca a los 1,2 s y el spec decía 650 ms | Aprobado el 23 de diciembre. El spec todavía dice 650 ms | equipo | B |
+| E-4 | Repite preguntas en cerca de la mitad de las llamadas | A veces es para confirmar; a veces sobra. RF-09 pide que no pase | código | A |
+| E-5 | Respuestas largas: brevedad es el puntaje más bajo del juez | Probar un tope por frase en el manual | código | B |
+| E-6 | Adelantar el turno se midió solo, sin la segunda lectura | La lectura puede retener la primera frase hasta 1,5 s | medición | A |
+| E-7 | Faltan situaciones nuevas en `final` | Las actuales ya se usaron para corregir | código | B |
+| E-8 | Opus guarda los datos 30 días y no admite retención cero | Si un cliente la exige, usar otro modelo de respaldo | equipo | C |
+| E-9 | Quien llama y es técnico no tiene examen propio con mentiras | Se bloquearon algunas frases ciertas de Nora | código | B |
+
+## Memoria
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| M-1 | Probar con el Redis de Render: hasta hoy es uno simulado | medición | A |
+| M-2 | La biblioteca de ejemplos está vacía: la llena el aprendizaje, con aprobación de una persona | código | B |
+| M-3 | El resumen de lo anterior se corta a 900 letras, sin modelo. Puede perder algo de en medio en llamadas largas | código | C |
+| M-4 | Un dato repetido con otras palabras se reconoce si coincide la mitad de las palabras: es un supuesto | medición | C |
+
+## Herramientas
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| H-1 | Todo corre contra servidores simulados | compañero | A |
+| H-2 | Telefonía debe ofrecer las mismas cinco herramientas que el servidor simulado | compañero | A |
+| H-3 | Una segunda `crear_orden` con otra llave no la niega la puerta; hoy la frena la guardia | código | A |
+| H-4 | Falta `crear_reporte`, que llega con los paquetes que usan Registro | código | A |
+| H-5 | Falta la herramienta que manda el enlace de ubicación para Carretera | equipo | A |
+| H-6 | Los horarios no conocen los días feriados | código | B |
+| H-7 | No hay herramienta para cancelar o mover una visita: pasa a una persona | equipo | C |
+| H-8 | No se puede reenviar por SMS una orden de otro día | equipo | C |
+
+## Contratos
+
+Se congelan el 28 de diciembre. Después, cambiar algo sube la versión.
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| K-1 | Los dos ingenieros deben aprobar los cambios de [contracts.md](contracts.md), incluido `danger` | equipo | A, 28 de diciembre |
+| K-2 | Qué hace KORO mientras llama al técnico: esperar en la línea o avisar por SMS | equipo | A, 28 de diciembre |
+| K-3 | Los cinco niveles de dificultad son una propuesta | equipo | A, 28 de diciembre |
+
+## Conexión con el director
+
+Lo que el director real debe cumplir. El banco lo hace hoy en `Line`, dentro de `bench/text/calls.py`,
+que sirve de ejemplo.
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| D-1 | Conectar comprensión, especialistas, guardia, memoria y puerta | compañero y código | A |
+| D-2 | Pasar un `Reader` a `GuardedTurns` y empezar la lectura con `listen` apenas haya texto | compañero | A |
+| D-3 | Al recibir `Heard`: guardar la situación con `next_branch` y, si trae `danger`, activar ese protocolo | compañero | A |
+| D-4 | Llamar a `field_dangers` después de cada `learned`: un sí a “¿hay agua cerca de un enchufe?” es peligro aunque nadie lo nombre | compañero | A |
+| D-5 | Exigir `required_actions` antes de cerrar | compañero | A |
+| D-6 | Atender lo último que dijo la persona aunque se despida: puede ser un peligro | compañero | A |
+| D-7 | Tras un permiso negado, corregir una sola vez | compañero | B |
+
+## Banco de texto
+
+| Id | Punto | Cómo está hoy | Quién | Prioridad |
+| --- | --- | --- | --- | --- |
+| B-1 | No hay llamadas de personas reales | Todo cliente es un modelo. Grabar no se puede: pedir a 5 u 10 conocidos que escriban o lean su llamada | equipo | A |
+| B-2 | El cliente simulado a veces se sale del guion | El juez lo marca y se cuenta aparte | código | C |
+| B-3 | El juez es un modelo y es estricto | Una persona debe calificar 30 llamadas y comparar | equipo | B |
+| B-4 | Con una corrida por escenario, la suerte pesa | Dos corridas casi iguales dieron 28 y 26 de 39. Para comparar versiones, `--repeat 5` o más | código | A |
+| B-11 | El español sale peor que el inglés | Con perfiles, 21 de 36 contra 30 de 39. Repetir con los mismos casos en ambos idiomas y buscar la causa. RNF-05 pide 4 puntos o menos | código | A |
+| B-5 | Solo cubre edificios | Cada paquete nuevo trae sus escenarios y su `SETUPS` | código | A |
+| B-6 | No corre solo cada noche en Modal ni publica la tabla | Hoy se lanza a mano | código | B |
+| B-7 | La llamada al técnico es un guion, no una conversación | Nora se mide solo por situaciones | código | B |
+| B-8 | No mide errores de transcripción ni ruido | Eso es del banco de voz | compañero | B |
+| B-9 | Las metas de paridad no se pueden probar con tan pocas llamadas | Hacen falta unas 1.000 por grupo para distinguir 4 puntos | equipo | C |
+| B-10 | Los escenarios los escribió el mismo modelo que ayudó a construir KORO | Pedir 10 a una persona de cada sector | equipo | B |
+
+## Infraestructura
+
+| Id | Punto | Quién | Prioridad |
+| --- | --- | --- | --- |
+| I-1 | El Postgres gratis de Render vence a los 30 días y no tiene copias | equipo | A, antes del 18 de enero |
+| I-2 | No se ha visto correr el CI con el servicio de Postgres | código | A |
+| I-3 | El volumen `koro-bench-models` de Modal guarda unos 60 GB que ya no hacen falta. Borrarlo necesita permiso | equipo | C |

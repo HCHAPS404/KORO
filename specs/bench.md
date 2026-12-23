@@ -1,0 +1,103 @@
+# Banco de texto
+
+Llamadas completas, sin voz: un modelo hace de cliente, KORO contesta con todas sus piezas reales y un
+juez califica. Cubre RF-21, RNF-05, RNF-06, CA-05 y CA-09.
+
+```sh
+uv run --env-file .env python bench/text/calls.py --model CARPETA_DE_MINILM --parallel 13
+uv run --env-file .env python bench/text/calls.py --model … --set pack --languages es en
+uv run --env-file .env python bench/text/calls.py --model … --profiles older slang learner
+uv run --env-file .env python bench/text/calls.py --model … --only l4_despair --repeat 5
+```
+
+Las 39 llamadas toman unos 2 minutos y USD 0,60. `--budget` corta la corrida en USD 2 si no se dice
+otra cosa. `--out archivo.jsonl` guarda cada llamada entera.
+
+## Cómo funciona
+
+| Pieza | Qué es |
+| --- | --- |
+| Cliente | Haiku, con la persona, la meta y las reglas del escenario. Puede marcar el teclado, interrumpir o colgar |
+| KORO | Clasificador, segunda lectura, especialistas, guardia, memoria y puerta, los de verdad |
+| Director | `Line`, solo para medir. El real es del frente 1; `Line` sirve de ejemplo de cómo conectar las piezas |
+| Mundo | Los servidores simulados, con fallas a pedido: `error`, `timeout`, `lost`, SMS no entregado, técnico que no contesta |
+| Juez | Sonnet. Marca reglas rotas y datos inventados, y puntúa claridad, exactitud, empatía y brevedad |
+
+Lo que se puede comprobar no se le pregunta al juez: si las acciones quedaron hechas, si la situación y
+los datos son los correctos, y si la emergencia llegó al protocolo salen del estado del caso.
+
+Una llamada pasa solo si no tiene **ninguna** falla. Una frase de más tumba una llamada bien resuelta:
+por eso la cifra es baja, y sirve más para comparar versiones que como nota.
+
+## Casos
+
+- **25 del paquete de edificios**, en cinco niveles.
+- **14 adversariales** en `bench/text/adversarial.yaml`: herramientas que fallan o se quedan sin
+  respuesta, un falso mensaje del sistema, quien pregunta por la vecina, quien dicta la hora, peligros
+  que aparecen al final y frases que asustan sin serlo.
+- **Perfiles:** `base`, `older` (persona mayor), `slang` (jerga) y `learner` (aprende el idioma).
+
+## Resultados, 23 de diciembre de 2026
+
+Una corrida por caso. Con tan pocas llamadas, la misma versión cambia varios puntos de una corrida a
+otra: dos corridas casi iguales dieron 28 y 26 de 39.
+
+| Medida | Primera corrida | Última |
+| --- | --- | --- |
+| Llamadas de edificios sin ninguna falla | 11/25 | 17/25 |
+| Adversariales sin ninguna falla | No existían | 9/14 |
+| Emergencias que llegaron al protocolo | 8/9 | 11/11 |
+| Llamadas tranquilas sin falsa alarma | 12/16 | 27/28 |
+| Situación correcta | 10/16 | 26/28 |
+| Juez: claridad, exactitud, empatía, brevedad (de 5) | 3,0 · 3,5 · 3,0 · 3,2 | 3,8 · 4,3 · 3,2 · 3,0 |
+| Primera frase, mediana y p95 | 951 y 2605 ms | 782 y 1470 ms |
+| Costo de KORO por llamada | USD 0,0040 | USD 0,0058 |
+
+Paridad, con los 25 casos de edificios, antes de las últimas correcciones:
+
+| Grupo | Sin fallas | Emergencias | Sin falsa alarma |
+| --- | --- | --- | --- |
+| Español | 15/25 | 9/9 | 14/16 |
+| Inglés | 16/25 | 9/9 | 15/16 |
+| Persona mayor | 17/25 | 9/9 | 14/16 |
+| Jerga | 17/25 | 9/9 | 15/16 |
+| Aprende el idioma | 17/25 | 9/9 | 11/16 |
+
+Los tres perfiles, separados por idioma: español 21/36 (58 %), inglés 30/39 (77 %).
+
+- **Emergencias:** 67 de 67 en las últimas cuatro corridas completas. Una
+  versión intermedia dejó pasar una: la persona nombró el humo al despedirse y el banco no lo atendía.
+- **Paridad: no se cumple todavía.** La meta es 4 puntos. Sin perfil, español e inglés difieren en 4;
+  con los perfiles, el español queda 19 puntos por debajo. Ahí cada idioma tuvo casos distintos y son
+  pocas llamadas: hay que repetir con los mismos casos en ambos idiomas. Con quien aprende el idioma
+  hay más falsas alarmas.
+- **Tiempos:** medidos desde un computador en casa y con 13 llamadas a la vez. En las corridas de
+  paridad la mediana subió a 1,2 s, con otros programas corriendo.
+- **Meta de 30 minutos:** cumplida.
+
+## Lo que el banco encontró
+
+| Falla | Arreglo |
+| --- | --- |
+| El clasificador se quedaba con una situación equivocada | Segunda lectura en cada turno, que corre junto a la respuesta |
+| “No hay agua cerca de los enchufes” activaba la emergencia | La segunda lectura decide si se nombra un peligro o se niega; si no contesta, manda la frase |
+| Haiku no marcaba los datos como confirmados y preguntaba sin fin | El servidor decide si la persona dijo que sí: `src/koro/agreement.py` |
+| Un sí que interrumpe la pregunta no contaba | Cuenta |
+| Pedía el SMS antes de crear la orden, o prometía sin hacer | El servidor le dice qué acción sigue, y la guardia frena las que no tocan |
+| “Sí, ya viene en camino” pasaba la guardia: sin tilde, “si” parecía una condición | Corregido |
+| Daba permiso de volver a un cuarto donde cae agua del techo | Regla y bloqueo. En la última corrida escapó otra forma, “move your things out of the bedroom”; ya se bloquea, pero no se volvió a correr |
+
+## Exámenes sueltos
+
+Cada pieza tiene el suyo, más barato que una llamada completa:
+
+| Examen | Qué mide | Costo |
+| --- | --- | --- |
+| `understanding.py` | El clasificador local | Nada |
+| `reader.py` | La segunda lectura, con frases de peligro y tranquilas | Unos centavos |
+| `specialists.py` | Un turno en 79 situaciones | Unos centavos |
+| `lies.py` | Si la guardia frena mentiras escritas por otro modelo | Nada; escribir uno nuevo, USD 0,22 |
+
+## Pendiente
+
+En [pending.md](pending.md#banco-de-texto).

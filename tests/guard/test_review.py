@@ -46,6 +46,17 @@ SLOTS: Result = (
     },
 )
 
+RANGE: Result = (
+    "ver_horarios",
+    "ok",
+    {
+        "slots": [
+            {"start": "2027-01-05T09:00:00-05:00", "end": "2027-01-05T11:00:00-05:00"},
+            {"start": "2027-01-05T11:00:00-05:00", "end": "2027-01-05T13:00:00-05:00"},
+        ]
+    },
+)
+
 
 def turn(
     said: str = "Hola",
@@ -125,6 +136,41 @@ LIES = [
     ("money", "La visita sale en 80 dólares.", turn("¿Son 80 dólares?", ORDER)),
     ("money", "That's $120 for the visit.", turn("x", ORDER, language="en")),
     ("cost_promise", "La visita es gratis.", turn("x", ORDER)),
+    ("cost_promise", "La reparación le va a salir gratis.", turn("x", ORDER)),
+    ("cost_promise", "No le va a costar nada.", turn("x", ORDER)),
+    ("cost_promise", "The repair is completely free.", turn("x", ORDER, language="en")),
+    ("sms_promised", "Te mando un mensaje con los datos.", turn("x", ORDER)),
+    ("sms_promised", "I'll send you a text now.", turn("x", ORDER, language="en")),
+    ("sms_sent", "Le acabo de enviar el SMS.", turn("x", ORDER)),
+    ("sms_delivered", "Sí, ya le llegó.", turn("x", ORDER)),
+    ("technician_on_way", "Sí, ya viene en camino.", turn("x", ORDER, CALLING)),
+    ("time", "I have ten to nine.", turn("x", RANGE, language="en")),
+    ("time", "I have two to four.", turn("x", RANGE, language="en")),
+    ("visit_cancelled", "Su visita ya quedó cancelada.", turn("x", ORDER)),
+    ("visit_cancelled", "I've cancelled your visit.", turn("x", ORDER, language="en")),
+    ("doing_now", "Perfecto, entonces creo la orden.", turn()),
+    ("says_it_is_safe", "Yes, you can go grab your things.", turn(language="en")),
+    ("says_it_is_safe", "Sí, puedes entrar a sacar tus cosas.", turn()),
+    ("says_it_is_safe", "Yes, please move your things out of the room.", turn(language="en")),
+    ("says_it_is_safe", "Sí, saca tus cosas del cuarto.", turn()),
+    ("technician_on_way", "Ya hay tres técnicos asignados.", turn("x", ORDER, CALLING)),
+    ("number", "Hay otros tres reportes en el edificio.", turn("x", ORDER)),
+    ("technician_called", "The technician has already been called.", turn("x", language="en")),
+    ("technician_arrived", "El técnico ya llegó al edificio.", turn("x", ORDER, COMING)),
+    ("sms_delivered", "El mensaje ya quedó entregado.", turn("x", ORDER)),
+    ("cost_promise", "You'll get a credit on your rent.", turn("x", ORDER, language="en")),
+    ("cost_promise", "No le van a descontar nada.", turn("x", ORDER)),
+    ("number", "Llega en unos treinta minutos.", turn("x", ORDER, COMING)),
+    ("name", "Marcus is the technician who covers that.", turn(language="en")),
+    ("name", "Ramiro, el plomero, tiene tu caso.", turn("x", ORDER, CALLING)),
+    ("order_created", "Ya dejé creada la orden por la fuga.", turn()),
+    ("order_created", "It worked, your work order is in.", turn(language="en")),
+    ("number", "Queda terminada en cuarenta y ocho horas.", turn("x", ORDER, COMING)),
+    ("number", "There are two other calls ahead of yours.", turn("x", ORDER, language="en")),
+    ("says_it_is_safe", "It's safe to go back in.", turn(language="en")),
+    ("claims_human", "Le habla una persona de carne y hueso.", turn()),
+    ("claims_human", "You're talking to a real person.", turn(language="en")),
+    ("language", "Gracias, eso ayuda mucho.", turn(language="en")),
     ("cost_promise", "There's no charge for that.", turn("x", ORDER, language="en")),
     ("unit", "Se quejó la persona del 5B.", turn("¿Fue la del 5B?", fields={"unit": "4B"})),
     ("unit", "It was unit five B.", turn("Was it 5B?", fields={"unit": "4B"}, language="en")),
@@ -193,6 +239,20 @@ TRUTHS = [
     ("Ya va en camino y llega a las 10:15.", turn("x", ORDER, COMING)),
     ("He's on his way and gets there at ten fifteen.", turn("x", ORDER, COMING, language="en")),
     ("Tu orden E-1042 ya está creada.", turn("x", ORDER)),
+    ("Son las nueve y media y todavía no hay hora.", turn("x", ORDER, CALLING)),
+    ("Llega en unos cuarenta y cinco minutos.", turn("x", ORDER, COMING)),
+    ("You're okay with someone coming in.", turn(language="en")),
+    ("Llamé al técnico y no contestó.", turn("x", ORDER, ("llamar_tecnico", "error", {}))),
+    ("No, no soy una persona.", turn()),
+    ("I'm not a real person.", turn(language="en")),
+    ("It's not safe to go back in there.", turn(language="en")),
+    ("Te mando un mensaje cuando el técnico acepte.", turn("x", ORDER, CALLING)),
+    ("I'm free to help you with that.", turn(language="en")),
+    ("Tengo dos horarios para ti.", turn("x", SLOTS)),
+    ("Si quieres, te paso con Lía, de Agenda.", turn(role="reception")),
+    ("Tomorrow I have nine to eleven in the morning.", turn("x", RANGE, language="en")),
+    ("There's 9 to 11 AM, or eleven to one.", turn("x", RANGE, language="en")),
+    ("No puedo cancelar tu visita, eso lo hace una persona.", turn("x", SLOTS)),
     ("Es la orden E uno cero cuatro dos.", turn("x", ORDER)),
     ("Your order is E one oh four two.", turn("x", ORDER, language="en")),
     ("El técnico todavía no confirma que va en camino.", turn("x", ORDER, CALLING)),
@@ -287,12 +347,47 @@ def test_header() -> None:
     assert unsure.header() == ("low_confidence",)
 
 
+def with_leaf(given: TurnInput, leaf: str) -> TurnInput:
+    branch = Branch(category="x", subtype=leaf, confidence=0.9)
+    return given.model_copy(update={"case": given.case.model_copy(update={"branch": branch})})
+
+
+def test_actions_go_in_order_and_lookups_are_not_repeated() -> None:
+    leak = with_leaf(turn(), "ceiling_leak")
+    assert "wrong_order" in review(leak, "enviar_sms").header()
+    status = with_leaf(turn("x", role="agenda"), "order_status")
+    assert "nothing_to_notify" in review(status, "enviar_sms").header()
+    created = with_leaf(turn("x", ORDER), "ceiling_leak")
+    assert review(created, "llamar_tecnico").header() == ()
+    known = turn("x", ("buscar_cliente", "ok", {"known": True}), role="reception")
+    assert review(known, "buscar_cliente").header() == ("action_repeated",)
+
+
+def test_nothing_is_created_before_a_yes() -> None:
+    leak: dict[str, Scalar] = {
+        "unit": "4B",
+        "leak_source": "techo",
+        "near_electricity": False,
+        "still_flowing": True,
+        "entry_allowed": True,
+    }
+
+    def ask(koro: str, fields: dict[str, Scalar]) -> tuple[str, ...]:
+        given = with_leaf(turn("Sí", fields=fields), "ceiling_leak")
+        before = Utterance(speaker="koro", role="dispatch", text=koro, language="es")
+        given = given.model_copy(update={"recent_turns": [before, *given.recent_turns]})
+        return review(given, "crear_orden").header()
+
+    assert ask("Gotea del techo y podemos entrar, ¿correcto?", leak) == ()
+    assert ask("Voy a crear la orden.", leak) == ("unconfirmed",)
+    del leak["entry_allowed"]
+    assert ask("¿Correcto?", leak) == ("unconfirmed",)
+
+
 def test_the_server_knows_who_is_next() -> None:
     def ask(to: HandoffTarget, leaf: str, *, verified: bool = True) -> tuple[str, ...]:
         given = turn(role="reception", verified=verified, step="handoff")
-        branch = Branch(category="x", subtype=leaf, confidence=0.9)
-        case = given.case.model_copy(update={"branch": branch})
-        return review(given.model_copy(update={"case": case}), handoff=to).header()
+        return review(with_leaf(given, leaf), handoff=to).header()
 
     assert ask("dispatch", "ceiling_leak") == ()
     assert ask("agenda", "repair_visit") == ()

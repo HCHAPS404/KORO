@@ -5,6 +5,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
+from koro.agreement import WRITES, agreed, unconfirmed
 from koro.contracts import CaseFile, Pack, ToolOutcome, TurnInput, TurnOutput, Utterance
 from koro.contracts.case import FieldValue
 from koro.contracts.common import Language, Layer, Role, Slug
@@ -93,6 +94,12 @@ class CallMemory:
 
         def change(state: CallState) -> CallState:
             fields = merge(self._pack, state.case, output.fields_filled, state.turns)
+            asks = output.action is not None and output.action.tool in WRITES
+            if asks and agreed(self._pack, state.case, state.turns):
+                # El sí fue a lo que ya estaba anotado; un valor nuevo sigue sin confirmar.
+                for name in unconfirmed(self._pack, state.case):
+                    if fields[name].value == state.case.fields[name].value:
+                        fields[name] = fields[name].model_copy(update={"confirmed": True})
             case = state.case.updated_by("specialist", fields=fields)
             return state.model_copy(update={"case": case, "step": output.next_step})
 

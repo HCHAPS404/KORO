@@ -49,6 +49,13 @@ def test_every_pack_loads(folder: Path) -> None:
         ("pack.yaml", "tier: deep", "tier: deep\ntier: light", "clave repetida: tier"),
         ("voices.yaml", "situation: default", "situation: calm", "falta la voz de reception en es"),
         ("tree.yaml", "template: leak", "template: nada", "no existe la plantilla nada"),
+        ("templates/leak.yaml", "danger: electric_hazard", "danger: nada", "no existe nada"),
+        (
+            "templates/leak.yaml",
+            "type: boolean, danger",
+            "type: string, danger",
+            "un peligro es verdadero o falso",
+        ),
         (
             "scenarios/l1_ceiling_leak.yaml",
             "still_flowing",

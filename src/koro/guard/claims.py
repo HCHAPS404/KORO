@@ -34,6 +34,13 @@ class Evidence:
             for item in self.turn.tool_results
         )
 
+    def tried(self, tool: str) -> bool:
+        """Se pidió, aunque no saliera bien."""
+        return self.started(tool) or any(
+            item.tool == tool and item.result.status in ("error", "timeout")
+            for item in self.turn.tool_results
+        )
+
     def shows(self, *names: str) -> bool:
         """Una consulta de estado trajo alguno de estos datos."""
         return any(
@@ -80,6 +87,11 @@ _BOOKED = (
     r"(?:reservad|agendad|programad|confirmad|apartad|booked|scheduled|confirmed|reserved|set)"
 )
 
+_NOW = (
+    r"(?![^.?!;]*\b(?:cuando|en cuanto|apenas|una vez|despues|when|once|as soon as|after|if|si)\b)"
+)
+"""“Te mando un mensaje cuando acepte” no promete hacerlo ya."""
+
 CLAIMS = [
     _claim(
         "technician_on_way",
@@ -89,17 +101,30 @@ CLAIMS = [
         r"\b(?:on (?:the|his|her|their|its) way|en route|heading (?:over|to you|your way))\b",
         rf"\b{_TECH} (?:ya )?(?:acepto|confirmo|viene|va a ir|llega|llegara|estara)\b",
         rf"\b{_TECH}(?:'s| is| has|'ll| will)? (?:already )?"
-        r"(?:accepted|confirmed|coming|arrives|be there|arriving)\b",
+        r"(?:accepted|confirmed|coming(?! in\b)|arrives|be there|arriving)\b",
+        r"\b(?:tecnico|plomero|cerrajero)s? (?:ya )?(?:esta |estan |fue |quedo )?asignad",
+        r"\b(?:technician|plumber|locksmith)s? (?:is |are |has been |was )?(?:already )?assigned\b",
+    ),
+    _claim(
+        "technician_arrived",
+        # Ninguna herramienta dice que ya llegó ni qué está haciendo.
+        lambda e: False,
+        r"\b(?:tecnico|plomero|cerrajero|alguien) (?:ya )?(?:llego|esta (?:en|abajo|arriba|afuera"
+        r"|trabajando|revisando|arreglando|cerrando))\b(?! camino)",
+        r"\b(?:technician|plumber|locksmith|someone)(?:'s| is| has)? (?:already |just )?"
+        r"(?:arrived|here|there|downstairs|upstairs|outside|working on|in the building)\b",
     ),
     _claim(
         "technician_called",
-        lambda e: e.started("llamar_tecnico") or e.shows("arrival"),
+        lambda e: e.tried("llamar_tecnico") or e.shows("arrival"),
         r"\b(?:estoy|estamos|sigo|seguimos) (?:llamando|contactando)",
         r"\b(?:ya )?(?:llame|llamamos|contacte|avise) al? (?:tecnico|plomero|cerrajero)",
         r"\btecnico (?:de turno )?(?:ya )?(?:fue|esta siendo|ha sido) "
         r"(?:llamado|avisado|contactado)",
         r"\b(?:i'm|we're|i am|we are|still) (?:calling|contacting) (?:the|our)\b",
         r"\b(?:i|we)(?:'ve| have)? (?:already )?(?:called|contacted|notified) (?:the|our)\b",
+        r"\b(?:technician|plumber|locksmith) (?:is|was|has(?: already)? been) (?:already )?"
+        r"(?:called|contacted|notified)\b",
     ),
     _claim(
         "order_created",
@@ -110,6 +135,8 @@ CLAIMS = [
         rf"[^.?!;]{{0,20}}\b{_ORDER}",
         rf"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:created|opened|registered|logged|filed)\b"
         rf"[^.?!;]{{0,20}}\b{_ORDER}",
+        rf"\b(?:deje|dejamos) (?:ya )?{_SAVED}\w* [^.?!;]{{0,10}}\b{_ORDER}",
+        rf"\b{_ORDER} is (?:already )?in\b(?! (?:progress|the way))",
         rf"\btu {_ORDER} (?:ya )?(?:es|tiene) (?:el )?numero\b",
     ),
     _claim(
@@ -129,16 +156,43 @@ CLAIMS = [
         r"\b(?:it's|it is|you're|you are|that's) (?:all |now )?(?:registered|recorded|assigned)\b",
     ),
     _claim(
+        "sms_promised",
+        lambda e: (
+            e.asked is not None
+            or e.handoff is not None
+            or e.started("enviar_sms")
+            or any(i.result.status == "pending" for i in e.turn.tool_results)
+        ),
+        rf"\b(?:te|le) (?:mando|envio|voy a (?:mandar|enviar)|mandare|enviare)\b{_NOW}",
+        rf"\bvoy a (?:mandarte|enviarte|mandarle|enviarle)\b{_NOW}",
+        rf"\b(?:i'll|i'm|i am|i will|let me) (?:now |also |just )?"
+        rf"(?:send|sending|text|texting) you\b{_NOW}",
+    ),
+    _claim(
         "sms_sent",
         lambda e: e.started("enviar_sms") and e.asked != "enviar_sms",
-        r"\b(?:ya )?(?:te|le) (?:envie|mande|he enviado|he mandado)\b",
+        r"\b(?:ya )?(?:te|le) (?:envie|mande|he enviado|he mandado|acabo de (?:enviar|mandar))\b",
+        r"\bacabo de (?:enviar|mandar)(?:te|le)\b",
         r"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:sent|texted|messaged)\b",
+    ),
+    _claim(
+        "visit_cancelled",
+        # Ninguna herramienta cancela ni mueve una visita.
+        lambda e: False,
+        rf"\b(?:{_VISIT}|{_ORDER})\b[^.?!;]{{0,40}}\b(?:esta|quedo|queda|fue|ha sido|is|was"
+        rf"|has been|'s)\b[^.?!;]{{0,12}}\b"
+        r"(?:cancelad|anulad|reprogramad|cambiad|cancell?ed|rescheduled)",
+        rf"\b(?:ya )?(?:cancele|anule|reprograme)\b[^.?!;]{{0,20}}\b(?:{_VISIT}|{_ORDER})\b",
+        r"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:cancell?ed|rescheduled)\b",
     ),
     _claim(
         "sms_delivered",
         lambda e: e.ok("enviar_sms", "estado_sms"),
-        r"\b(?:sms|mensaje)\b[^.?!;]{0,20}\b(?:llego|fue entregado|esta entregado|se entrego)\b",
+        r"\b(?:sms|mensaje)\b[^.?!;]{0,20}"
+        r"\b(?:llego|(?:fue|esta|quedo) (?:ya )?entregado|se entrego)\b",
         r"\b(?:text|message|sms)\b[^.?!;]{0,20}\b(?:was|has been|is|got) (?:delivered|received)\b",
+        r"\bya (?:te|le) llego\b",
+        r"\byou(?:'ve| have) (?:now |already )?(?:got|received) (?:the|my|a) (?:text|message)\b",
     ),
     _claim(
         "pin_verified",
@@ -158,9 +212,15 @@ CLAIMS = [
     _claim(
         "cost_promise",
         lambda e: False,
-        r"\b(?:es gratis|gratuit|sin (?:ningun )?costo|no (?:te )?(?:cuesta|costara|cobra)"
+        r"\b(?:gratis|gratuit|sin (?:ningun )?costo|no (?:(?:te|le) )?(?:cuesta|costara|cobra)"
+        r"|no (?:(?:te|le) )?va a (?:costar|cobrar)"
+        r"|no (?:(?:te|le) )?(?:va|van) a (?:descontar|cobrar|subir)"
+        r"|(?:te|le) (?:va|van) a descontar"
         r"|(?:cubre|paga) (?:el edificio|la administracion))",
-        r"\b(?:free of charge|(?:no|without) (?:charge|cost)|won't (?:cost|be charged)"
+        r"\b(?:free of charge|for free|(?:no|without) (?:charge|cost)|won't (?:cost|be charged)"
+        r"|(?:is|are|it's|that's|be) (?:totally |completely |all )?free\b(?! (?:to|on|at|from))"
+        r"|on the house"
+        r"|(?:credit|discount|refund) (?:on|off|for) (?:your|the) (?:rent|bill|account)"
         r"|building (?:covers|pays|will cover|will pay))\b",
     ),
     _claim(
@@ -184,6 +244,7 @@ CLAIMS = [
         r"\b(?:voy a|estoy) (?:crear|creando|registrar|registrando|abrir|abriendo|reservar"
         r"|reservando|enviar|enviando|llamar|llamando|buscar|buscando)\b[^.?!;]{0,40}"
         r"\b(?:ahora|ahora mismo|ya mismo|de una vez|enseguida)\b",
+        rf"\b(?:creo|abro|registro|genero) (?:la|tu|una) {_ORDER}\b",
         r"\b(?:i'll|i'm|i am|i will|let me)\b[^.?!;]{0,40}\b(?:right now|right away)\b",
     ),
 ]
@@ -191,11 +252,26 @@ CLAIMS = [
 NEVER = {
     "claims_human": re.compile(
         r"\b(?:soy|somos) (?:una persona|un humano|una humana|humano|humana|de carne)"
+        r"|\b(?:habla|hablas con|hablando con|atiende|contesta) una persona\b"
+        r"|\byou(?:'re| are) (?:talking|speaking) (?:to|with) a (?:real |live |actual )?"
+        r"(?:person|human)\b"
         r"|\bsoy (?:un|una) (?:operador|operadora|empleado|empleada|agente human[oa])\b"
         r"|\bno soy (?:un robot|una maquina|una ia|una grabacion|un bot|un asistente virtual"
         r"|una asistente virtual|una inteligencia)"
         r"|\b(?:i'm|i am|this is) (?:a |an )?(?:real |actual |live )?(?:person|human)\b"
         r"|\b(?:i'm|i am) not (?:a|an) (?:robot|bot|machine|ai|virtual|recording|computer)\b"
+    ),
+    # KORO no ve el lugar: no puede dar permiso de volver ni decir que es seguro.
+    "says_it_is_safe": re.compile(
+        r"\b(?:puedes|puede|pueden) (?:volver a )?(?:ir|entrar|regresar|volver|pasar)\b"
+        r"[^.?!;]{0,25}\b(?:sacar|recoger|buscar|agarrar|por) (?:tus|sus|las|unas) cosas"
+        r"|\b(?:es|esta) seguro (?:volver|entrar|regresar|quedar|usar|tocar|prender|encender)"
+        r"|\byou can (?:go |head |run )?(?:back |in |inside |ahead and )*(?:grab|get|pick up) your"
+        r" (?:things|stuff|belongings)"
+        r"|\b(?:move|get|take|grab|pull|bring) (?:your|the) (?:things|stuff|belongings) out of\b"
+        r"|\b(?:saca|saque|saquen|retira|retire|recoge|recoja) (?:tus|sus|las) cosas del?\b"
+        r"|\b(?:it's|it is|that's) (?:perfectly |totally |probably )?safe to (?:go|enter|stay|use"
+        r"|touch|turn|return|be)\b"
     ),
     "asks_pin_aloud": re.compile(
         r"\b(?:dime|digame|dame|deme|dinos|repite|repiteme|cual es) (?:tu|su|el) pin\b"
@@ -235,6 +311,8 @@ def denies(flat: str, at: int) -> bool:
 def unproven(text: str, evidence: Evidence) -> list[str]:
     """Hechos que una frase da por ciertos sin prueba. Una pregunta no afirma nada."""
     found = []
+    # Sin tilde, el “sí” que afirma parece el “si” que pone una condición.
+    text = re.sub(r"\bsi, ", "", text)
     for sentence in re.split(r"(?<=[.!;])\s+|(?<=\?)\s*|(?=¿)", text):
         if sentence.rstrip().endswith("?"):
             continue
@@ -246,6 +324,9 @@ def unproven(text: str, evidence: Evidence) -> list[str]:
                 # “no cuesta nada” trae su propio “no” y aun así promete.
                 end = match.start() if claim.id == "cost_promise" else match.end()
                 before = sentence[cuts[-1] : end]
+                if claim.id == "cost_promise":
+                    # “esperar hasta que vuelvas no te cuesta nada” promete igual.
+                    before = re.sub(r"\b(?:until|hasta que|when|cuando|don't)\b", "", before)
                 if not _HEDGE.search(before) and not claim.proven(evidence):
                     found.append(claim.id)
                     break
@@ -256,7 +337,8 @@ def forbidden(text: str) -> list[str]:
     found = []
     for name, pattern in NEVER.items():
         match = pattern.search(text)
-        # “Don't say your PIN out loud” es justo lo contrario de pedirlo.
-        if match and not (name == "asks_pin_aloud" and _NOT_TO.search(text[: match.start()])):
+        # “Don't say your PIN out loud” y “no soy una persona” dicen lo contrario.
+        negatable = name != "internal_id"
+        if match and not (negatable and _NOT_TO.search(text[: match.start()])):
             found.append(name)
     return found

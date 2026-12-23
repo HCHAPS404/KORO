@@ -376,6 +376,18 @@
           "default": true,
           "title": "Required",
           "type": "boolean"
+        },
+        "danger": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slug"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Disparador de seguridad que se activa si el dato es verdadero"
         }
       },
       "required": [

@@ -28,6 +28,8 @@ await history.remember(case, order_numbers, at)  # al colgar
   con su tipo. Lo que vino de una herramienta no se pisa.
 - **Confirmar exige una pregunta:** `confirmed` solo vale si KORO acababa de preguntar y la persona no
   se negó. Un valor nuevo entra sin confirmar.
+- **El sí lo decide el servidor:** si KORO leyó los datos, la persona dijo que sí y el modelo pide la
+  orden o la visita, todo lo ya anotado queda confirmado (`src/koro/agreement.py`).
 - **Nada se pierde al escribir a la vez:** cada cambio se aplica sobre lo último guardado.
 - **Un redespliegue no corta el caso:** `open` sigue donde estaba.
 - **La historia espera al PIN.** Idioma y voz se usan desde el saludo.
@@ -47,5 +49,4 @@ KORO_TEST_DATABASE_URL=postgresql://postgres@localhost:5432/postgres uv run pyte
 
 ## Pendiente
 
-- Probar con el Redis de Render.
-- Llenar la biblioteca de ejemplos: lo hará el aprendizaje, con ejemplos aprobados por una persona.
+En [pending.md](pending.md#memoria).

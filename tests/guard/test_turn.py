@@ -10,9 +10,11 @@ import pytest
 from test_review import CALLING, COMING, GUARD, NOW, ORDER, turn
 
 from koro.contracts import TurnInput, TurnOutput
+from koro.contracts.case import Branch
 from koro.guard import Blocked, GuardedEvent, GuardedTurns
 from koro.specialists import Failed, Finished, Header, Sentence, TurnEvent, Waiting
 from koro.specialists.reader import TurnReader
+from koro.understanding import Heard
 
 pytestmark = pytest.mark.anyio
 
@@ -134,8 +136,59 @@ async def test_the_model_does_not_improvise_an_emergency() -> None:
 async def test_a_known_danger_costs_nothing() -> None:
     engine = FakeEngine([])
     events = await run(engine, turn("Creo que huele a gas"))
-    assert isinstance(events[0], Header)
-    assert events[0].handoff_request == "safety"
+    assert events[0] == Heard(None, None, "gas_smell")
+    assert isinstance(events[1], Header)
+    assert events[1].handoff_request == "safety"
+    assert engine.asked == []
+
+
+LEAK = Heard(Branch(category="water", subtype="pipe_leak", confidence=0.9), "urgent", None)
+SMOKE = Heard(Branch(category="danger", subtype="fire_smoke", confidence=1), None, "fire_smoke")
+
+
+@dataclass
+class FakeReader:
+    found: Heard | None
+    delay: float = 0
+    suspected: list[str] | None = None
+
+    async def read(self, turn: TurnInput, suspected: list[str]) -> Heard | None:
+        self.suspected = suspected
+        await asyncio.sleep(self.delay)
+        return self.found
+
+
+async def listened(reader: FakeReader, said: str, engine: FakeEngine) -> list[GuardedEvent]:
+    guarded = GuardedTurns(engine, GUARD, reader=reader)  # type: ignore[arg-type]
+    return [event async for event in guarded.turn(turn(said))]
+
+
+async def test_nothing_sounds_before_the_second_reading() -> None:
+    events = await listened(FakeReader(LEAK, 0.05), "Gotea", FakeEngine([says(TRUTH)]))
+    assert events[0] == LEAK
+    assert heard(events) == TRUTH
+
+
+async def test_danger_only_the_second_reading_sees_stops_the_turn() -> None:
+    engine = FakeEngine([says(TRUTH)])
+    events = await listened(FakeReader(SMOKE, 0.05), "Le sale algo gris", engine)
+    assert events[0] == SMOKE
+    assert heard(events) == ""
+    assert isinstance(events[1], Header)
+    assert events[1].handoff_request == "safety"
+
+
+async def test_a_danger_named_only_to_deny_it_goes_on() -> None:
+    reader = FakeReader(LEAK)
+    events = await listened(reader, "No huele a gas", FakeEngine([says(TRUTH)]))
+    assert reader.suspected == ["gas_smell"]
+    assert heard(events) == TRUTH
+
+
+async def test_without_a_second_reading_the_phrases_rule() -> None:
+    engine = FakeEngine([])
+    events = await listened(FakeReader(None), "No huele a gas", engine)
+    assert events[0] == Heard(None, None, "gas_smell")
     assert engine.asked == []
 
 

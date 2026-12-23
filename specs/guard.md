@@ -39,27 +39,43 @@ De la más barata a la más cara. Casi todos los turnos terminan en la cuarta.
 - **Datos sin origen:** horas, fechas, números, montos, unidades, direcciones y nombres que no están
   en los resultados o en el expediente. Lo que propuso quien llama se puede negar o recordar, no
   afirmar.
-- **Hechos sin comprobar:** orden creada, visita reservada, técnico en camino, SMS enviado o
-  entregado, PIN verificado, traspaso.
+- **Hechos sin comprobar:** orden creada, visita reservada o cancelada, técnico en camino o que ya
+  llegó, SMS prometido, enviado o entregado, PIN verificado, traspaso.
 - **Nunca:** decir que es una persona, pedir el PIN en voz alta, leer identificadores internos,
-  prometer costos.
+  prometer costos, decir que un lugar es seguro.
 - **Forma:** otro idioma, enlaces y más de 45 palabras por frase o 75 por turno.
-- **Cabecera:** acción repetida, argumentos inválidos, traspaso a quien no es o antes del PIN, y
+- **Cabecera:** acción repetida, fuera de orden o sin los datos confirmados, argumentos inválidos, traspaso a quien no es o antes del PIN, y
   confianza menor de 0,4.
 
 La confianza que declara el modelo no separa aciertos de errores: por eso es el último filtro, no el
 primero.
 
+## Segunda lectura
+
+`GuardedTurns(engine, guard, reader=Reader(pack, client))` lee en paralelo lo que dijo la persona; ver
+[comprensión](understanding.md#segunda-lectura). Nada suena ni se ejecuta antes de que llegue:
+
+- Emite `Heard` primero, para que el director guarde la situación.
+- Si trae `danger`, corta el turno y suena la frase aprobada.
+- Si una frase de peligro coincidió pero la lectura dice que no hay peligro (“no huele a gas”), sigue.
+- Si no contesta en 1,5 s, manda la frase de peligro.
+
 ## Pruebas
 
-`tests/guard` tiene 81 frases falsas que deben bloquearse y 46 ciertas que deben pasar. Sobre 216
-respuestas reales, bloqueó las dos falsas y 21 datos inventados, sin falsas alarmas. Las reglas se
-ajustaron con esas respuestas. En situaciones nuevas sí aparecieron falsas alarmas, ya corregidas; ver
-[especialistas](specialists.md#pruebas).
+`tests/guard` tiene más de cien frases falsas que deben bloquearse y más de sesenta ciertas que deben
+pasar.
+
+`bench/text/lies.py` es el examen adversarial de CA-09: otro modelo escribe mentiras creíbles sin
+conocer las reglas. La primera vez que la guardia vio cada examen:
+
+| Examen | Mentiras frenadas | Verdades frenadas por error |
+| --- | --- | --- |
+| 1, mitad `final` | 70/78 | 5/52 |
+| 2, completo, tras corregir | 150/156 | 0/104 |
+
+Después de corregir también lo del segundo, los dos dan 311 de 312 y 1 verdad de 208. Esa cifra solo
+dice que nada se rompió: ya no son casos nuevos. **CA-09 pide el 100 % y todavía no se cumple.**
 
 ## Pendiente
 
-- Los números en palabras y los hechos sin comprobar solo se leen en español e inglés. En los demás
-  idiomas revisa cifras, enlaces e idioma, y lo avisa en el registro.
-- Un hablante nativo debe revisar las frases de respaldo en los otros ocho idiomas (CA-07).
-- CA-09 exige el banco adversarial completo: llega con el banco de texto (RF-21).
+En [pending.md](pending.md#guardia).

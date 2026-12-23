@@ -149,7 +149,4 @@ Tiempos de Haiku con guardia, 42 turnos por fila:
 
 ## Pendiente
 
-- Medir los tiempos desde Render.
-- Conectarlo al director.
-- Escribir situaciones nuevas para `final`: las 19 que quedan ya se corrieron.
-- Los plazos de `capable` y de abandono son supuestos hasta medir.
+En [pending.md](pending.md#especialistas).

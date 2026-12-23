@@ -53,7 +53,7 @@ def _answers_a_question(recent: list[Utterance]) -> bool:
     asked = recent[-2]
     return (
         asked.speaker == "koro"
-        and "?" in asked.text.replace("？", "?")
+        and (asked.interrupted or "?" in asked.text.replace("？", "?"))
         and not _REFUSES.match(plain(recent[-1].text))
     )
 

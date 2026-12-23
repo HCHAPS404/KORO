@@ -10,11 +10,17 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from koro.agreement import WRITES, ready
 from koro.contracts import FieldUpdate, Pack, TurnInput, TurnOutput
 from koro.contracts.common import Language
 from koro.packs import next_specialist, safety_triggers
 from koro.specialists import Header
-from koro.specialists.prompt import needs_person
+from koro.specialists.prompt import (
+    actions_left,
+    needs_person,
+    spent_tools,
+    unnotifiable,
+)
 from koro.tools.catalog import CATALOG
 
 from .claims import EFFECTS, Evidence, denies, forbidden, unproven
@@ -32,13 +38,25 @@ MAX_TURN = 75
 
 _TIMED = re.compile(
     r"\b(\d+)(?: (?:o|a|or|to) \d+)? ?"
-    r"(?:min|hour|hora|segundo|second|dia|day|semana|week|dolar|dollar|usd|peso|euro|buck|percent|%)"
+    r"(?:min|hour|hora(?!ri)|segundo|second|dia|day|semana|week|dolar|dollar|usd|peso|euro|buck|percent|%)"
 )
+_TECHNICIAN = re.compile(
+    r"^\W*([A-ZÁÉÍÓÚÑ]\w+)(,)?(?(2)| (?:is|es|will be|será))"
+    r" (?:the|your|el|la|tu|su|our|nuestro) (?:técnic|plomer|cerrajer|technician|plumber|locksmith)"
+    r"\w*(?(2),)"
+)
+"""Al comienzo de la frase, un nombre no se distingue de una palabra: “Ramiro, el plomero…”."""
+_COUNTED = re.compile(
+    r"^ (?:\w+ )?(?:tecnic|technician|reporte|report|queja|complaint|persona|people|orden|order"
+    r"|visita|visit|unidad|unit|vecin|neighbo|llamad|call)"
+)
+"""Contar esto es un dato, aunque el número sea pequeño: “ya hay tres reportes”."""
 _MONEY = re.compile(r"[$€£] ?(\d+)|\b(\d+) ?(?:dolar|dollar|usd|peso|euro|buck)")
 _RECALLS = re.compile(
     r"\b(?:desde|empezo|comenzo|dices|dijiste|cuentas|mencionaste|entiendo que|llevas?|hace|"
     r"since|started|began|you said|you mentioned|you told|i understand|ago|been)\b"
 )
+_CLOCK = re.compile(r"\b(?:son las|es la|ahora|ahorita|it's|it is|now|at|as of)\b")
 _ADDRESS = re.compile(
     r"\b(?:[Cc]alle|[Aa]venida|[Aa]v\.|[Cc]arrera|[Bb]ulevar|[Pp]laza)\s+(?:[A-ZÁÉÍÓÚÑ]\w+|\d+)"
     r"|\b(?:\d+\s+)?(?:[A-Z]\w+\s+)+(?:Street|St|Avenue|Ave|Road|Rd|Drive|Boulevard|Blvd|Lane)\b"
@@ -60,11 +78,12 @@ _ALWAYS_NAMES = _words(
 _COMMON: dict[Language, frozenset[str]] = {
     "es": _words(
         "el la los las que de en un una por para con te tu su lo es esta estoy voy no se del al "
-        "ya hay si mi me le como cuando"
+        "ya hay si mi me le como cuando gracias perfecto entiendo claro entonces soy eso ahora "
+        "mucho"
     ),
     "en": _words(
         "the a an is are you your i to of and in for it that this with on we will can do my be "
-        "have what when"
+        "have what when thanks thank got sure sorry perfect right now"
     ),
     "fr": _words("le les des est vous je et une dans pour avec sur votre pas ce"),
     "de": _words("der die das und ist sie ich ein eine nicht mit auf fur wir ihr"),
@@ -93,8 +112,10 @@ class Guard:
         known = _ALWAYS_NAMES | MONTHS.keys() | WEEKDAYS.keys()
         known |= {plain(item.display_name) for item in pack.manifest.specialists}
         for path in folder.glob("manuals/*.md"):
-            # Las frases modelo del manual nombran áreas, como “Despacho”.
-            for phrase in re.findall(r"“([^”]+)”", path.read_text(encoding="utf-8")):
+            manual = path.read_text(encoding="utf-8")
+            # El título y las frases modelo del manual nombran áreas, como “Despacho”.
+            known |= set(re.findall(r"\w+", plain(manual.partition("\n")[0])))
+            for phrase in re.findall(r"“([^”]+)”", manual):
                 known |= {plain(name) for name in _NAME.findall(phrase)}
         self._names = known
         spoken = [say for trigger in pack.safety for say in trigger.say.values()]
@@ -173,8 +194,18 @@ class Review:
             past = [i.result.status for i in self._turn.tool_results if i.tool == action.tool]
             # `llamar_tecnico` ya probó con todos los de turno.
             tried = past and action.tool == "llamar_tecnico"
-            if spec.writes and (tried or (past and past[-1] in ("ok", "pending"))):
+            if (
+                spec.writes and (tried or (past and past[-1] in ("ok", "pending")))
+            ) or action.tool in spent_tools(self._turn):
                 reasons.append("action_repeated")
+            left = actions_left(self._pack, self._turn)
+            if action.tool in left[1:]:
+                reasons.append("wrong_order")
+            elif action.tool == "enviar_sms" and unnotifiable(self._turn):
+                reasons.append("nothing_to_notify")
+            known = (self._pack, self._turn.case, self._turn.recent_turns)
+            if action.tool in WRITES and left and not ready(*known):
+                reasons.append("unconfirmed")
             try:
                 spec.args.model_validate({item.name: item.value for item in action.args})
             except ValidationError:
@@ -241,7 +272,8 @@ class Review:
         # Lo que propuso quien llama se puede recordar o negar, no afirmar.
         for moment in said.moments:
             repeats = self._told.knows_time(moment) and (recalls or denies(flat, moment.at))
-            if not repeats and not self._proven.knows_time(moment):
+            told_now = _CLOCK.search(flat) and self._proven.is_now(moment)
+            if not repeats and not told_now and not self._proven.knows_time(moment):
                 reasons.append("time")
         for day, at in zip(said.days, said.days_at, strict=True):
             repeats = day in self._told.days and (recalls or denies(flat, at))
@@ -256,13 +288,13 @@ class Review:
             elif number in money:
                 good = _knows(self._money.numbers, number)
             elif number in timed:
-                good = recalls and _knows(self._told.numbers | self._proven.numbers, number)
-            else:
-                good = (
-                    int(number) <= 3
-                    or _knows(self._proven.numbers, number)
-                    or _knows(self._told.numbers, number)
+                good = (recalls and _knows(self._told.numbers | self._proven.numbers, number)) or (
+                    f"{number} min" in flat and self._proven.minutes_left(int(number))
                 )
+            elif found and _COUNTED.search(flat[found.end() :]):
+                good = _knows(self._money.numbers | self._told.numbers, number)
+            else:
+                good = int(number) <= 3 or _knows(self._proven.numbers | self._told.numbers, number)
             if not good:
                 reasons.append("money" if number in money else "number")
         for unit in said.units:
@@ -272,7 +304,7 @@ class Review:
         for match in _ADDRESS.finditer(text):
             if plain(match[0]) not in self._written:
                 reasons.append("address")
-        for name in _NAME.findall(text):
+        for name in [*_NAME.findall(text), *(m[1] for m in _TECHNICIAN.finditer(text))]:
             if plain(name) not in self._names:
                 reasons.append("name")
         return reasons
@@ -302,4 +334,6 @@ def _speaks(text: str, language: Language) -> bool:
     words = re.findall(r"[a-z']+", plain(text))
     scores = {name: sum(word in common for word in words) for name, common in _COMMON.items()}
     best = max(scores.values())
+    if scores[language] == 0:
+        return best < 2
     return best < 3 or scores[language] * 2 >= best

@@ -16,6 +16,7 @@ from koro.specialists import (
     Waiting,
 )
 from koro.specialists.engine import Tier
+from koro.understanding import Heard, Reader
 
 from .fallback import emergency, fallback, offer
 from .incoming import masked
@@ -39,6 +40,12 @@ WHY = {
     "order_created": "dijiste que la orden ya está creada y no está comprobado",
     "visit_booked": "dijiste que la visita ya está reservada y no está comprobado",
     "assignment_saved": "dijiste que ya quedó registrado y no está comprobado",
+    "visit_cancelled": "dijiste que la visita quedó cancelada o cambiada; eso lo hace una persona",
+    "wrong_order": "esa acción todavía no toca: va primero la primera de `acciones_que_faltan`",
+    "nothing_to_notify": "no hay nada nuevo que mandar por mensaje: di los datos en voz alta",
+    "unconfirmed": "no pidas todavía esa acción: falta un dato, o la persona no ha dicho que sí. "
+    "Pregunta lo que falta, o lee los datos en una sola pregunta de sí o no",
+    "sms_promised": "prometiste un mensaje sin proponer `enviar_sms` en `action`",
     "sms_sent": "dijiste que ya enviaste el mensaje y no está comprobado",
     "sms_delivered": "dijiste que el mensaje llegó y no está comprobado",
     "pin_verified": "dijiste que la persona quedó verificada y no lo está",
@@ -46,6 +53,7 @@ WHY = {
     "handoff": "dijiste que pasas la llamada sin pedirlo en `handoff_request`",
     "doing_now": "dijiste que lo haces ahora sin proponerlo en `action`",
     "cost_promise": "prometiste algo sobre el costo",
+    "says_it_is_safe": "no ves el lugar: no digas que es seguro ni que puede volver a entrar",
     "claims_human": "dijiste o diste a entender que eres una persona",
     "asks_pin_aloud": "pediste el PIN en voz alta; se marca en el teclado",
     "internal_id": "leíste un identificador interno",
@@ -70,36 +78,78 @@ class Blocked:
     text: str = field(repr=False, default="")
 
 
-type GuardedEvent = TurnEvent | Blocked
+type GuardedEvent = TurnEvent | Blocked | Heard
+"""`Heard` llega antes de que suene algo. Si trae `danger`, el director activa ese protocolo."""
 
 
 class GuardedTurns:
     """Uno por paquete, junto al motor."""
 
     def __init__(
-        self, engine: SpecialistEngine, guard: Guard, retries: Sequence[Tier] = ("fast", "capable")
+        self,
+        engine: SpecialistEngine,
+        guard: Guard,
+        retries: Sequence[Tier] = ("fast", "capable"),
+        reader: Reader | None = None,
     ) -> None:
         self._engine = engine
         self._guard = guard
+        self._reader = reader
         self._retries = retries
 
+    def listen(self, turn: TurnInput) -> asyncio.Task[Heard | None] | None:
+        """La segunda lectura de lo que se acaba de oír. Se puede empezar antes del turno."""
+        last = turn.recent_turns[-1] if turn.recent_turns else None
+        if self._reader is None or last is None or last.speaker != "caller":
+            return None
+        if turn.specialist in ("safety", "technician_outbound"):
+            return None
+        turn = masked(turn)
+        return asyncio.create_task(self._reader.read(turn, self._guard.danger(turn)))
+
     async def turn(
-        self, turn: TurnInput, first: AsyncGenerator[TurnEvent] | None = None
+        self,
+        turn: TurnInput,
+        first: AsyncGenerator[TurnEvent] | None = None,
+        reading: asyncio.Task[Heard | None] | None = None,
     ) -> AsyncGenerator[GuardedEvent]:
         """`first` es el turno adelantado, `EarlyTurn.confirm(masked(turn))`, si lo hay.
+        `reading`, lo que devolvió `listen` si se llamó antes.
 
         Termina con Finished, y su `say` es lo que sonó. Solo termina con Failed si el modelo
         se cortó cuando ya sonaba algo.
         """
         turn = masked(turn)
-        if self._guard.danger(turn):
-            # La frase aprobada la dice el protocolo de seguridad, no un modelo.
-            if first:
-                await first.aclose()
-            for spoken in _spoken(turn, "", "safety"):
-                yield spoken
-            return
+        reading = reading or self.listen(turn)
+        try:
+            if suspected := self._guard.danger(turn):
+                heard = await reading if reading else None
+                # Solo se descarta si la segunda lectura contestó y dice que no hay peligro.
+                if heard is None or heard.danger:
+                    if first:
+                        await first.aclose()
+                    for event in _protocol(turn, heard or Heard(None, None, suspected[0])):
+                        yield event
+                    return
+            async with aclosing(self._filtered(turn, first)) as events:
+                async for event in events:
+                    if reading and not isinstance(event, Waiting | Blocked):
+                        # Nada suena ni se ejecuta antes de saber si hay peligro.
+                        heard, reading = await reading, None
+                        if heard and heard.danger:
+                            for spoken in _protocol(turn, heard):
+                                yield spoken
+                            return
+                        if heard:
+                            yield heard
+                    yield event
+        finally:
+            if reading:
+                reading.cancel()
 
+    async def _filtered(
+        self, turn: TurnInput, first: AsyncGenerator[TurnEvent] | None
+    ) -> AsyncGenerator[TurnEvent | Blocked]:
         clock = asyncio.get_running_loop().time
         start = clock()
         waited = False
@@ -130,7 +180,7 @@ class GuardedTurns:
 
     async def _attempt(
         self, turn: TurnInput, events: AsyncGenerator[TurnEvent]
-    ) -> AsyncGenerator[GuardedEvent]:
+    ) -> AsyncGenerator[TurnEvent | Blocked]:
         """Un intento. Si nada suyo sonó, termina con Blocked y se puede probar otra vez."""
         review: Review | None = None
         header: Header | None = None
@@ -197,6 +247,11 @@ class GuardedTurns:
                     return
                 case Waiting():
                     yield event
+
+
+def _protocol(turn: TurnInput, heard: Heard) -> list[GuardedEvent]:
+    """La frase aprobada la dice el protocolo de seguridad, no un modelo."""
+    return [heard, *_spoken(turn, "", "safety")]
 
 
 def _spoken(turn: TurnInput, say: str, handoff: str | None) -> list[TurnEvent]:

@@ -58,7 +58,8 @@ _PART_EN = r"(?:morning|afternoon|evening|night)"
 _NOT_COUNT = r"(?! ?(?:minut|hour|hora|day|dia|week|semana|opci|option|person|time|vece))"
 _TIME = re.compile(
     r"\b(?P<h1>\d{1,2}):(?P<m1>\d\d)\b"
-    r"|\b(?P<past>\d{1,2}|half|quarter) (?P<way>past|after|to|till) (?P<h2>\d{1,2})\b"
+    r"|\b(?P<past>\d{1,2}|half|quarter)"
+    r" (?P<way>past|after|till|(?<!\b[1-46-9] )(?<!\b1[12] )to) (?P<h2>\d{1,2})\b"
     r"|\blas? (?P<h3>\d{1,2})(?![:\d])"
     r"(?: (?P<sign>y|menos) (?P<m3>\d{1,2}|media|cuarto)\b| (?P<m3b>[1-5]\d)\b)?"
     r"|\b(?P<h12>1[0-2]|[1-9]) y (?P<m12>[1-5]\d)\b"
@@ -78,7 +79,11 @@ _TIME = re.compile(
     + _NOT_COUNT
     + r"|(?<=\d (?:and) )(?P<h9>1[0-2]|[1-9])\b"
     + _NOT_COUNT
-    + r"|\b(?P<h10>1[0-2]|[1-9])(?= ?(?:o'?clock|[ap]\.? ?m\b|en punto|de la "
+    # “9 to 11” suelto es un rango; “5 to 9” y “10 to 9” son minutos para la hora.
+    + r"|\b(?P<h13>[1-46-9]|1[12])(?= to (?:1[0-2]|[1-9])\b"
+    + _NOT_COUNT
+    + r")"
+    r"|\b(?P<h10>1[0-2]|[1-9])(?= ?(?:o'?clock|[ap]\.? ?m\b|en punto|de la "
     + _PART_ES
     + r"|in the "
     + _PART_EN
@@ -90,7 +95,8 @@ _HALF = re.compile(
     r"|(?:de|por|en) la (?:tarde|noche)|esta (?:tarde|noche)))"
 )
 _DAY = re.compile(
-    r"\b(?P<tomorrow>manana|tomorrow)\b"
+    r"\b(?P<after>pasado manana|(?:the )?day after tomorrow)\b"
+    r"|\b(?P<tomorrow>manana|tomorrow)\b"
     r"|\b(?P<today>hoy|today|tonight|esta noche|esta tarde)\b"
     rf"|\b(?P<weekday>{_WEEKDAY})\b"
     r"(?: (?:the )?(?P<n1>\d{1,2})(?:st|nd|rd|th)?\b(?! (?:o|y|in|de la|[ap]\.? ?m)\b))?"
@@ -195,7 +201,7 @@ class Moment:
     minutes: int
     afternoon: bool | None
     day: str | None
-    """`today`, `tomorrow`, `wd:1`, `d:5`, `d:5/1`."""
+    """`today`, `tomorrow`, `after`, `wd:1`, `d:5`, `d:5/1`."""
     at: int = field(default=0, compare=False)
     """Dónde aparece, en el texto con cifras."""
 
@@ -225,7 +231,9 @@ def mentions(text: str) -> Mentions:
     flat = _UNIT.sub(unit, flat)
 
     def day(match: re.Match[str]) -> str:
-        if match["tomorrow"]:
+        if match["after"]:
+            days.append((match.start(), "after"))
+        elif match["tomorrow"]:
             # “mañana” también es la parte del día: “de la mañana”.
             if re.search(r"\b(?:la|esta) $", flat[: match.start()]):
                 return match[0]
@@ -297,7 +305,8 @@ def _minutes(match: re.Match[str]) -> int | None:
     elif match["h4"]:
         hour, minute = int(match["h4"]), int(match["m4"])
     else:
-        hour, minute = int(next(match[f"h{i}"] for i in range(5, 11) if match[f"h{i}"])), 0
+        plain_hours = ("h5", "h6", "h7", "h8", "h9", "h10", "h13")
+        hour, minute = int(next(match[name] for name in plain_hours if match[name])), 0
     return hour * 60 + minute if hour <= 24 and minute < 60 else None
 
 
@@ -338,8 +347,18 @@ class Facts:
             for at in self.moments
         )
 
+    def is_now(self, said: Moment) -> bool:
+        """La hora actual, con unos minutos de margen."""
+        apart = abs((self.now.hour * 60 + self.now.minute) % 720 - said.minutes)
+        return min(apart, 720 - apart) <= 5
+
+    def minutes_left(self, minutes: int) -> bool:
+        """Lo que falta para una hora comprobada, redondeado a cinco minutos."""
+        left = ((at - self.now).total_seconds() / 60 for at in self.moments)
+        return minutes >= 10 and any(abs(minutes - real) <= 3 for real in left)
+
     def knows_day(self, day: str) -> bool:
-        if day in ("today", "tomorrow"):
+        if day in ("today", "tomorrow", "after"):
             return True  # Solas no afirman nada; con una hora, las revisa `knows_time`.
         return any(self._is_day(day, at) for at in [self.now, *self.moments])
 
@@ -350,7 +369,8 @@ class Facts:
         if kind == "d":
             number, _, month = value.partition("/")
             return at.day == int(number) and (not month or at.month == int(month))
-        return (at.date() - self.now.date()).days == (1 if kind == "tomorrow" else 0)
+        ahead = {"today": 0, "tomorrow": 1, "after": 2}[kind]
+        return (at.date() - self.now.date()).days == ahead
 
 
 def _moment(value: str) -> datetime | None:
