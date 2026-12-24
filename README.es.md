@@ -221,14 +221,15 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | --- | --- |
 | Cinco contratos en Pydantic v2 y sus esquemas JSON | Borrador; se congelan el 28 de diciembre de 2026 |
 | Pruebas de contratos, análisis estático y escaneo de secretos en CI | Funciona |
-| Simulador local de Conversation Relay | Pendiente |
-| Servidor, motor y panel | Pendiente |
+| Simulador local de Conversation Relay | Funciona, por texto |
+| Servidor y director | Funcionan en el simulador; falta una llamada real de Twilio |
+| Panel | Pendiente |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Comprensión: clasificador local y segunda lectura con Claude | Probada con frases escritas por modelos; falta con llamadas reales |
-| Especialistas con Claude | Probados con Claude real en 79 situaciones; falta conectarlos al director |
-| Guardia de calidad | Funciona con pruebas en español e inglés; en otros idiomas revisa solo una parte |
+| Especialistas con Claude | Probados con Claude real en 79 situaciones y conectados al director |
+| Guardia de calidad | Conectada al director; funciona con pruebas en español e inglés; en otros idiomas revisa solo una parte |
 | Memoria de la llamada y de quien llama | Funciona con pruebas; falta conectarla al motor |
-| Puerta de herramientas y servidores simulados | Funciona con pruebas; falta conectarla al motor y a Twilio |
+| Puerta de herramientas y servidores simulados | Funciona con pruebas; conectada al director; falta Twilio |
 | Banco de texto | 39 llamadas simuladas de edificios: 26 sin ninguna falla y 11 de 11 emergencias. [Resultados](specs/bench.md) |
 | Otros nueve paquetes | Pendiente |
 | Todo lo que falta o se puede mejorar | [Registro](specs/pending.md) |
@@ -260,6 +261,15 @@ uv run mypy
 uv run pytest
 uv run python -m koro.contracts.export --check
 ```
+
+Para ver una llamada completa por texto, sin cuenta ni llave:
+
+```sh
+uv run python -m koro.relay_sim --demo
+```
+
+Las respuestas de esa llamada son un guion; [`specs/runtime.md`](specs/runtime.md) explica cómo hablar
+con Claude.
 
 ## Contratos
 
@@ -307,11 +317,15 @@ contracts/schema/     contratos en JSON Schema, generados
 packs/buildings/      paquete de edificios de alquiler
 specs/                diseño por componente y dueños
 src/koro/contracts/   los cinco contratos
+src/koro/director/    quién habla y qué se ejecuta
 src/koro/guard/       guardia de calidad
 src/koro/memory/      memoria de la llamada y de quien llama
 src/koro/mcp_mocks/   servidores MCP simulados
 src/koro/packs.py     lector de paquetes y detección de frases de peligro
+src/koro/relay_sim/   simulador de llamadas
+src/koro/runtime/     servidor para Twilio
 src/koro/specialists/ especialistas con Claude
+src/koro/telephony/   protocolo de Conversation Relay
 src/koro/tools/       puerta de herramientas
 tests/                pruebas
 CLAUDE.md             reglas del repositorio

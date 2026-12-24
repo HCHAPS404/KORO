@@ -1,0 +1,24 @@
+# El servidor de voz en Render. Pasos: specs/runtime.md, “Primera llamada real”.
+services:
+  - type: web
+    name: koro
+    runtime: python
+    # Virginia es la región de Twilio en Estados Unidos.
+    region: virginia
+    # El gratis se duerme a los 15 minutos y la llamada esperaría cerca de un minuto.
+    plan: 0.5c-512mb
+    autoDeployTrigger: checksPass
+    buildCommand: >-
+      pip install uv && uv sync --locked --no-dev &&
+      .venv/bin/python -m koro.runtime.fetch_model models/minilm
+    startCommand: .venv/bin/python -m koro.runtime
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: KORO_EMBEDDER
+        value: models/minilm
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
