@@ -140,10 +140,12 @@ def test_waits_are_measured_from_the_moment_the_caller_stops() -> None:
     at(1).speaker("agentSpeaking", True)  # El saludo no es una respuesta.
     at(4).speaker("clientSpeaking", False)
     at(4.5).prompted()
-    at(4.8).replied()
-    at(4.9).replied()
+    at(4.8).replied(filler=True)
     at(5.0).speaker("agentSpeaking", True)
     at(5.1).speaker("agentSpeaking", True)
+    at(5.3).replied()
+    at(5.9).replied()
+    assert watch.answers == [800]
     assert watch.waits == [Wait(confirm=500, think=300, speak=200)]
     assert "total 1000 ms" in watch.summary()
 

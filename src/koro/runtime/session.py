@@ -15,6 +15,7 @@ from pydantic import ValidationError
 
 from koro.contracts import CallerRef, CaseFile, Contact, Pack
 from koro.contracts.common import Language
+from koro.director.phrases import is_filler
 from koro.telephony import relay
 from koro.telephony.timing import Stopwatch
 from koro.voice import choose_voice
@@ -33,7 +34,7 @@ class TwilioLine:
 
     async def say(self, text: str, *, last: bool, interruptible: bool = True) -> None:
         if text.strip():
-            self._watch.replied()
+            self._watch.replied(filler=is_filler(text))
         await self._send(relay.text(text, last=last, interruptible=interruptible))
 
     async def speak_as(self, language: Language, voice_id: str) -> None:

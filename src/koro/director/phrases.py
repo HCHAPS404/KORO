@@ -8,12 +8,9 @@ from typing import Final, Literal
 
 from koro.contracts.common import Language
 
-type Phrase = Literal[
-    "waiting", "hold", "repeat", "ask_pin", "to_human", "no_human", "danger_check"
-]
+type Phrase = Literal["hold", "repeat", "ask_pin", "to_human", "no_human", "danger_check"]
 
 PHRASES: Final[dict[Phrase, dict[Language, str]]] = {
-    "waiting": {"es": "Un momento.", "en": "One moment."},
     "hold": {
         "es": "Sigo aquí contigo, no cuelgues.",
         "en": "I'm still here with you, please stay on the line.",
@@ -40,6 +37,12 @@ PHRASES: Final[dict[Phrase, dict[Language, str]]] = {
     },
 }
 
+FILLERS: Final[dict[Language, tuple[str, ...]]] = {
+    "es": ("Un momento.", "Déjame revisar.", "Dame un segundo."),
+    "en": ("One moment.", "Let me check.", "Just a second."),
+}
+"""Mientras llega la respuesta. Se turnan para no sonar a máquina."""
+
 _NO = re.compile(r"^\W*(no|nop|nope|nah|para nada|nadie|not at all|nobody|no one)\b", re.I)
 _UNSURE = re.compile(r"\b(no (lo )?s[eé]|no estoy segur\w|not sure|don'?t know|no idea)\b", re.I)
 
@@ -47,6 +50,15 @@ _UNSURE = re.compile(r"\b(no (lo )?s[eé]|no estoy segur\w|not sure|don'?t know|
 def phrase(name: Phrase, language: Language) -> str:
     options = PHRASES[name]
     return options.get(language) or options["en"]
+
+
+def filler(language: Language, count: int) -> str:
+    options = FILLERS.get(language) or FILLERS["en"]
+    return options[count % len(options)]
+
+
+def is_filler(text: str) -> bool:
+    return any(text.strip() in options for options in FILLERS.values())
 
 
 def clearly_no(said: str) -> bool:

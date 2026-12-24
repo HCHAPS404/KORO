@@ -11,6 +11,8 @@ from typing import Any
 from websockets.asyncio.client import ClientConnection, connect
 from websockets.exceptions import ConnectionClosed
 
+from koro.director.phrases import is_filler
+
 
 @dataclass
 class Heard:
@@ -20,6 +22,8 @@ class Heard:
     voice: str | None
     waited_ms: int | None
     """Desde que quien llama terminó de hablar, si es la primera respuesta."""
+    answered_ms: int | None = None
+    """Lo mismo, hasta la primera frase que no es “un momento”."""
 
 
 @dataclass
@@ -33,6 +37,7 @@ class Phone:
     """Lo que KORO entrega al pasar la llamada a una persona."""
     voice: str | None = None
     _spoke_at: float | None = None
+    _asked_at: float | None = None
 
     async def say(self, text: str, pause: float = 0) -> None:
         """Primero parciales que crecen, como los manda Twilio, y al final la frase entera.
@@ -45,13 +50,13 @@ class Phone:
         if pause:
             await self._send(self._prompt(text, last=False))
             await asyncio.sleep(pause)
-        self._spoke_at = perf_counter()
+        self._spoke_at = self._asked_at = perf_counter()
         await self._send(self._prompt(text, last=True))
 
     async def press(self, digits: str) -> None:
         for digit in digits:
             await self._send({"type": "dtmf", "digit": digit})
-        self._spoke_at = perf_counter()
+        self._spoke_at = self._asked_at = perf_counter()
 
     async def interrupt(self, sounded: str) -> None:
         await self._send(
@@ -79,6 +84,7 @@ class Phone:
     async def _listen(self) -> None:
         tokens: list[str] = []
         waited: int | None = None
+        answered: int | None = None
         try:
             async for raw in self.socket:
                 message = json.loads(raw)
@@ -87,10 +93,14 @@ class Phone:
                         if self._spoke_at is not None:
                             waited = round((perf_counter() - self._spoke_at) * 1000)
                             self._spoke_at = None
-                        tokens.append(message["token"])
+                        token = message["token"]
+                        if self._asked_at is not None and token.strip() and not is_filler(token):
+                            answered = round((perf_counter() - self._asked_at) * 1000)
+                            self._asked_at = None
+                        tokens.append(token)
                         if message["last"]:
-                            heard = Heard("".join(tokens).strip(), self.voice, waited)
-                            tokens, waited = [], None
+                            heard = Heard("".join(tokens).strip(), self.voice, waited, answered)
+                            tokens, waited, answered = [], None, None
                             if heard.text:
                                 self.said.append(heard)
                                 self.heard.put_nowait(heard)

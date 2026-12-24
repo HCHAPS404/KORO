@@ -4,6 +4,7 @@ import asyncio
 import json
 from collections.abc import AsyncGenerator, AsyncIterator, Callable, Sequence
 from contextlib import AsyncExitStack
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
@@ -14,7 +15,7 @@ from koro.contracts import Branch, CaseFile, KoroEvent, TurnInput, TurnOutput
 from koro.contracts.case import CallerRef, VoiceChoice
 from koro.contracts.common import Language
 from koro.director import Director, EarlyBrain, Settings
-from koro.director.phrases import PHRASES, clearly_no, phrase
+from koro.director.phrases import FILLERS, PHRASES, clearly_no, is_filler, phrase
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.packs import PACKS_DIR, load_pack
@@ -578,6 +579,37 @@ async def test_nobody_answers_and_the_call_goes_on(start: Start) -> None:
     assert call.line.handoff is None
 
 
+class HesitantBrain(ScriptedBrain):
+    """Avisa que tarda antes de cada respuesta."""
+
+    async def turn(self, turn: TurnInput) -> AsyncGenerator[TurnEvent]:
+        yield Waiting()
+        await asyncio.sleep(0.05)
+        async for event in super().turn(turn):
+            yield event
+
+
+async def test_fillers_do_not_repeat_in_every_turn(start: Start) -> None:
+    call = await start(brain=HesitantBrain([Reply(f"Van {n}.", "understand") for n in range(4)]))
+    for turn in range(4):
+        await call.say("aquí sigo")
+        await call.hears(f"Van {turn}.")
+    fillers = [text for text in call.line.said if is_filler(text)]
+    assert fillers == list(FILLERS["es"][:2])
+
+
+async def test_a_long_wait_is_filled_even_twice_in_a_row(start: Start) -> None:
+    settings = replace(FAST, filler_again=0.01)
+    call = await start(
+        brain=HesitantBrain([Reply(f"Van {n}.", "understand") for n in range(2)]),
+        settings=settings,
+    )
+    for turn in range(2):
+        await call.say("aquí sigo")
+        await call.hears(f"Van {turn}.")
+    assert sum(is_filler(text) for text in call.line.said) == 2
+
+
 async def test_long_waits_are_not_silent(start: Start) -> None:
     settings = Settings(hold_after=0.05, chars_per_second=1e6, check_every=0.02)
     call = await start(ORDER, script=Script(technician="no_answer"), settings=settings)
@@ -614,6 +646,7 @@ def test_phrases_cover_every_pack_language() -> None:
     for folder in PACKS_DIR.glob("*/pack.yaml"):
         for language in load_pack(folder.parent).manifest.languages:
             assert all(language in options for options in PHRASES.values())
+            assert language in FILLERS
 
 
 @pytest.mark.parametrize(

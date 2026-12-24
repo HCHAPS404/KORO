@@ -11,7 +11,7 @@ from redis.asyncio import Redis
 
 from koro.contracts import Pack
 from koro.contracts.common import Role
-from koro.director import Brain, EarlyBrain
+from koro.director import Brain, EarlyBrain, Understanding
 from koro.director import Settings as DirectorSettings
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
@@ -28,6 +28,10 @@ log = logging.getLogger(__name__)
 CAPABLE = "claude-sonnet-5-6"
 """El equipo acordó Sonnet; `DEFAULTS` de los especialistas todavía dice Opus."""
 
+WAITING_AFTER = 1.0
+"""A los 0,65 s la frase de espera sonaba en casi todos los turnos: Haiku con la guardia tarda
+cerca de un segundo en tener su primera frase."""
+
 
 def models(env: Mapping[str, str]) -> Settings:
     """`KORO_MODEL_CAPABLE` cambia el modelo capaz. El rápido no: el motor le apaga el
@@ -37,7 +41,7 @@ def models(env: Mapping[str, str]) -> Settings:
         "fast": DEFAULTS.models["fast"],
         "capable": env.get("KORO_MODEL_CAPABLE") or CAPABLE,
     }
-    return Settings(models=names)
+    return Settings(models=names, waiting_after=WAITING_AFTER)
 
 
 def tiers(env: Mapping[str, str], pack: Pack) -> dict[Role, Tier]:
@@ -65,6 +69,7 @@ async def open_services(
     *,
     brain: Brain | None = None,
     client: AsyncAnthropic | None = None,
+    understanding: Understanding | None = None,
     script: Script | None = None,
     env: Mapping[str, str] = os.environ,
 ) -> AsyncIterator[Services]:
@@ -94,7 +99,8 @@ async def open_services(
                 pack=pack,
                 folder=folder,
                 new_brain=new_brain,
-                understanding=load_classifier(pack, folder, env.get("KORO_EMBEDDER")),
+                understanding=understanding
+                or load_classifier(pack, folder, env.get("KORO_EMBEDDER")),
                 servers=servers,
                 ledger=ledger,
                 settings=DirectorSettings(tiers=levels),

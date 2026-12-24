@@ -43,7 +43,7 @@ from koro.understanding import NONE, Heard, Reading, next_branch
 from koro.voice import choose_voice
 
 from .manual import read_manuals
-from .phrases import clearly_no, phrase
+from .phrases import clearly_no, filler, phrase
 
 log = logging.getLogger(__name__)
 
@@ -100,6 +100,8 @@ class Settings:
     """Silencio máximo mientras algo sigue en curso."""
     chars_per_second: float = 14.0
     """Para calcular cuándo termina de sonar una frase: Twilio no lo avisa por omisión."""
+    filler_again: float = 1.0
+    """Lo que se atrasa la frase de espera si en el turno anterior ya sonó una."""
     check_every: float = 1.0
     """Cada cuánto se pregunta por una operación pendiente."""
 
@@ -153,6 +155,8 @@ class Director:
         self._pin_timer: asyncio.Task[None] | None = None
         self._failures = 0
         self._turn = 0
+        self._fillers = 0
+        self._filler_turn = -1
         self._asked_with: list[Utterance] = []
         """Lo que se había dicho cuando empezó el último turno del modelo."""
         self._heard_at: float | None = None
@@ -288,12 +292,13 @@ class Director:
         self._asked_with = turn.recent_turns
         spoken: list[str] = []
         finished = emergency = False
+        waiting: asyncio.Task[None] | None = None
         try:
             async with aclosing(self._brain.turn(turn)) as events:
                 async for event in events:
                     match event:
                         case Waiting():
-                            await self._sound(phrase("waiting", self.case.language))
+                            waiting = waiting or self._spawn(self._fill())
                         case Header(handoff_request=to) if to and not self._approved(to):
                             await self._refuse(to)
                             return None
@@ -311,6 +316,8 @@ class Director:
                         case Sentence() if emergency:
                             pass  # Habla el protocolo, con la frase aprobada.
                         case Sentence(text=text):
+                            if waiting:
+                                waiting.cancel()
                             spoken.append(text)
                             await self._sound(text)
                         case Finished():
@@ -329,6 +336,8 @@ class Director:
                             return event
             return Failed("no_end")
         finally:
+            if waiting:
+                waiting.cancel()
             if spoken:
                 self._remember("koro", " ".join(spoken), interrupted=not finished)
                 await self._line.say("", last=True)
@@ -707,6 +716,14 @@ class Director:
         seconds = len(text) / self._settings.chars_per_second
         self._quiet_at = max(self._quiet_at, _clock()) + seconds
         await self._line.say(text + " ", last=last, interruptible=interruptible)
+
+    async def _fill(self) -> None:
+        """La frase de espera. En turnos seguidos cansa: ahí solo suena si de verdad tarda."""
+        if self._turn - self._filler_turn <= 1:
+            await asyncio.sleep(self._settings.filler_again)
+        self._filler_turn = self._turn
+        self._fillers += 1
+        await self._sound(filler(self.case.language, self._fillers - 1))
 
     async def _stop_speaking(self) -> None:
         if self._speaking and not self._speaking.done():

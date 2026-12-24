@@ -20,7 +20,7 @@ class Wait:
     confirm: int | None
     """Desde que la persona calla hasta que Twilio da la frase por terminada."""
     think: int
-    """Hasta el primer texto de KORO."""
+    """Hasta el primer texto de KORO, aunque sea “un momento”."""
     speak: int
     """Hasta que empieza a sonar."""
 
@@ -35,6 +35,9 @@ class Stopwatch:
     def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
         self._clock = clock
         self.waits: list[Wait] = []
+        self.answers: list[int] = []
+        """Hasta la primera frase que sí contesta, en milisegundos."""
+        self._asked: float | None = None
         self._silent: float | None = None
         self._prompted: float | None = None
         self._replied: float | None = None
@@ -48,9 +51,13 @@ class Stopwatch:
     def prompted(self) -> None:
         """Llegó la frase final."""
         self._prompted, self._replied = self._clock(), None
+        self._asked = self._prompted
 
-    def replied(self) -> None:
-        """Salió texto hacia Twilio. Solo cuenta el primero."""
+    def replied(self, *, filler: bool = False) -> None:
+        """Salió texto hacia Twilio. Solo cuentan el primero y la primera respuesta de verdad."""
+        if self._asked is not None and not filler:
+            self.answers.append(_ms(self._clock() - self._asked))
+            self._asked = None
         if self._prompted is not None and self._replied is None:
             self._replied = self._clock()
 
@@ -62,6 +69,7 @@ class Stopwatch:
             "total": [wait.total for wait in self.waits if wait.confirm is not None],
             "Twilio confirma": [wait.confirm for wait in self.waits if wait.confirm is not None],
             "KORO piensa": [wait.think for wait in self.waits],
+            "respuesta de verdad": self.answers,
             "la voz arranca": [wait.speak for wait in self.waits],
         }
         found = [

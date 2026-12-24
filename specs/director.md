@@ -31,6 +31,9 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
 - **Adelantar:** con cada transcripción parcial, `EarlyBrain` empieza el turno y la segunda lectura como
   si la frase ya hubiera terminado. Nada suena, se ejecuta ni se guarda hasta la frase final, y si esta
   cambia, el borrador se descarta. No adelanta si KORO está hablando o si toca la pregunta de seguridad.
+- **Relleno:** si la respuesta tarda más de 1 s suena “un momento” o una frase parecida, por turnos. Tras
+  un turno con relleno, el siguiente espera otro segundo antes de usarlo. A los 0,65 s que pide RNF-02
+  sonaba en casi todos los turnos.
 - **Reintentos:** la llave usa el paso donde se pidió la herramienta por primera vez. Pedirla otra vez
   desde otro paso no crea una segunda orden.
 - **Respuestas cortas:** con menos de 5 palabras no se clasifica. “Sí, está bien” parecía un peligro.
