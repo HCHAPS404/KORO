@@ -55,6 +55,27 @@ Medir Haiku contra Sonnet: `bench/text/specialists.py`, en [specialists.md](spec
 Para conversar con cada uno, corre el simulador con y sin
 `KORO_CAPABLE_ROLES=reception,dispatch,agenda`.
 
+## Primera llamada real
+
+`render.yaml` describe el servidor: USD 7 al mes, en Virginia, junto a Twilio. Al construirlo descarga
+MiniLM, porque sin él el servidor no arranca en Render.
+
+1. Render: abrir `https://render.com/deploy?repo=https://github.com/HCHAPS404/KORO/tree/RAMA` y poner
+   `ANTHROPIC_API_KEY` y `TWILIO_AUTH_TOKEN`. Queda listo cuando `/health` responde.
+2. Twilio: aceptar los términos de IA en Voice > Settings > Privacy & Security.
+3. Twilio: en el número, “A call comes in” con `https://DIRECCIÓN/voice` y método POST.
+4. Llamar, y leer los tiempos en los registros de Render.
+
+Los tiempos salen por turno y, al colgar, en mediana:
+
+| Parte | Desde | Hasta |
+| --- | --- | --- |
+| Twilio confirma | La persona calla | Llega la frase final |
+| KORO piensa | Llega la frase final | Sale el primer texto |
+| La voz arranca | Sale el primer texto | Empieza a sonar |
+
+No incluyen el tramo entre Twilio y el teléfono, ni guardan nada de lo que se dijo.
+
 ## Falta comprobar con una llamada real
 
 Está escrito según la documentación de Twilio, sin haberlo probado contra Twilio:
@@ -62,5 +83,8 @@ Está escrito según la documentación de Twilio, sin haberlo probado contra Twi
 - Si las transcripciones parciales traen toda la frase o solo lo nuevo. Si es lo segundo, ningún turno
   adelantado sirve y se paga de más. La documentación no lo dice.
 - La firma del WebSocket, que se calcula sobre la dirección `wss://`.
+- Los avisos de `speaker-events`: Twilio nombra la opción, pero no publica el formato. Se usa el de Telnyx,
+  que imita el protocolo. Si es otro, los tiempos salen vacíos y la llamada sigue igual.
+- `turnDetection` con el idioma `multi`.
 - El idioma `multi` de Deepgram y el cambio de voz con `-v4`.
 - Si `end` corta lo que está sonando. Por si acaso, el director espera un tiempo calculado.

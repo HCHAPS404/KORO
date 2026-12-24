@@ -17,6 +17,7 @@ from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSoc
 from koro.contracts import KoroEvent, Pack
 from koro.director import Brain, Director, Settings, Understanding
 from koro.telephony import relay
+from koro.telephony.timing import Stopwatch
 from koro.tools import Ledger
 from koro.tools.catalog import Server
 from koro.tools.gate import Connection
@@ -121,7 +122,8 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
 
 
 async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secret: str) -> None:
-    line = TwilioLine(socket)
+    watch = Stopwatch()
+    line = TwilioLine(socket, watch)
     director = Director(
         services.pack,
         services.folder,
@@ -141,18 +143,23 @@ async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secr
             message = await receive(socket)
             match message:
                 case relay.Prompt():
+                    if message.last:
+                        watch.prompted()
                     language = relay.language_of(message.lang)
                     await director.heard(message.voicePrompt, language, final=message.last)
                 case relay.Dtmf():
                     await director.digit(message.digit)
                 case relay.Interrupt():
                     await director.interrupted(message.utteranceUntilInterrupt)
+                case relay.Info():
+                    watch.speaker(message.name, message.on)
                 case relay.Problem():
                     log.warning("Twilio avisó de un error: %s", message.description)
                 case _:
                     pass
     finally:
         line.closed()
+        log.info(watch.summary())
         await cancel(running)
         await director.close()
 

@@ -16,6 +16,7 @@ from pydantic import ValidationError
 from koro.contracts import CallerRef, CaseFile, Contact, Pack
 from koro.contracts.common import Language
 from koro.telephony import relay
+from koro.telephony.timing import Stopwatch
 from koro.voice import choose_voice
 
 log = logging.getLogger(__name__)
@@ -26,11 +27,13 @@ _INTERNAL_ID = re.compile(r"^[a-z][a-z0-9_]*$")
 class TwilioLine:
     """La parte de la línea que usa el director. Si la llamada se cortó, no hace nada."""
 
-    def __init__(self, socket: WebSocket) -> None:
-        self._socket = socket
+    def __init__(self, socket: WebSocket, watch: Stopwatch) -> None:
+        self._socket, self._watch = socket, watch
         self._open = True
 
     async def say(self, text: str, *, last: bool, interruptible: bool = True) -> None:
+        if text.strip():
+            self._watch.replied()
         await self._send(relay.text(text, last=last, interruptible=interruptible))
 
     async def speak_as(self, language: Language, voice_id: str) -> None:

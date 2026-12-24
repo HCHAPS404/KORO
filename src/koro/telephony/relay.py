@@ -67,6 +67,12 @@ class Problem(_Message):
 
 class Info(_Message):
     type: Literal["info"]
+    name: str = ""
+    value: Any = None
+
+    @property
+    def on(self) -> bool:
+        return str(self.value).lower() in ("on", "true")
 
 
 type Inbound = Annotated[
@@ -118,6 +124,10 @@ def twiml(pack: Pack, url: str, action: str) -> str:
             "transcriptionLanguage": "multi",
             "dtmfDetection": "true",
             "partialPrompts": "true",
+            # Decide si la persona terminó por lo que dijo, no solo por el silencio.
+            "turnDetection": "true",
+            # Cuándo habla cada uno: con eso se mide la espera.
+            "events": "speaker-events",
             "interruptible": "any",
             # Durante el protocolo de seguridad nadie corta la frase, pero sí se escucha.
             "reportInputDuringAgentSpeech": "any",

@@ -21,6 +21,7 @@ from koro.runtime import Config, Services, create_app
 from koro.runtime.services import models, tiers
 from koro.runtime.session import caller
 from koro.telephony import relay
+from koro.telephony.timing import Stopwatch, Wait
 from koro.tools import MemoryLedger
 from koro.understanding import Reading
 
@@ -126,6 +127,31 @@ def test_twiml_declares_a_voice_per_language() -> None:
     assert found.attrib["url"] == "wss://x/relay"
     assert [item.attrib["code"] for item in found] == ["multi", "es-US", "en-US"]
     assert found.attrib["ttsLanguage"] == "es-US"
+
+
+def test_waits_are_measured_from_the_moment_the_caller_stops() -> None:
+    now = [0.0]
+    watch = Stopwatch(lambda: now[0])
+
+    def at(seconds: float) -> Stopwatch:
+        now[0] = seconds
+        return watch
+
+    at(1).speaker("agentSpeaking", True)  # El saludo no es una respuesta.
+    at(4).speaker("clientSpeaking", False)
+    at(4.5).prompted()
+    at(4.8).replied()
+    at(4.9).replied()
+    at(5.0).speaker("agentSpeaking", True)
+    at(5.1).speaker("agentSpeaking", True)
+    assert watch.waits == [Wait(confirm=500, think=300, speak=200)]
+    assert "total 1000 ms" in watch.summary()
+
+
+def test_twilio_says_who_is_speaking() -> None:
+    message = relay.INBOUND.validate_json('{"type":"info","name":"agentSpeaking","value":"on"}')
+    assert isinstance(message, relay.Info)
+    assert (message.name, message.on) == ("agentSpeaking", True)
 
 
 @pytest.mark.parametrize(
