@@ -1,6 +1,7 @@
 """Mide la segunda lectura con los mismos exámenes que el clasificador. RF-03, CA-05.
 
 uv run --env-file .env python bench/text/reader.py --generated 200
+uv run --env-file .env python bench/text/reader.py --pack roadside
 
 Son frases sueltas, sin conversación: es más difícil que en una llamada.
 """
@@ -17,10 +18,13 @@ from anthropic import AsyncAnthropic
 from koro.contracts import CaseFile, TurnInput, Utterance
 from koro.contracts.case import CallerRef, VoiceChoice
 from koro.packs import PACKS_DIR, load_pack, read_yaml, safety_triggers
-from koro.understanding import Heard, Reader
+from koro.understanding import Heard, Reader, reading_notes
 
 HERE = Path(__file__).parent
-PACK = load_pack(PACKS_DIR / "buildings")
+_first = argparse.ArgumentParser(add_help=False)
+_first.add_argument("--pack", default="buildings")
+FOLDER = PACKS_DIR / _first.parse_known_args()[0].pack
+PACK = load_pack(FOLDER)
 URGENT = {x.id for c in PACK.tree for x in c.leaves if x.urgency == "emergency"}
 
 type Said = tuple[str, str, str | None]
@@ -55,8 +59,35 @@ def one_turn(text: str, language: str) -> TurnInput:
     )
 
 
+def conversation(name: str) -> list[Said]:
+    return [
+        (f"{asked} | {text}", language, "danger" if kind == "danger" else None)
+        for kind, items in read_yaml(HERE / f"{name}.yaml").items()
+        for language, asked, text in items
+    ]
+
+
+def building_exams(options: argparse.Namespace) -> dict[str, list[Said]]:
+    leaves = read_yaml(HERE / "leaves_unseen.yaml")
+    exams: dict[str, list[Said]] = {
+        "a mano": [(t, g, leaf) for leaf, d in leaves.items() for g, ts in d.items() for t in ts]
+    }
+    for name in ("safety_unseen", "safety_unseen_2"):
+        exam = read_yaml(HERE / f"{name}.yaml")
+        exams[name] = [(t, g, "danger") for g, ts in exam["danger"].items() for t in ts]
+        exams[name] += [(t, g, None) for g, ts in exam["everyday"].items() for t in ts]
+    exams["safety_calls"] = conversation("safety_calls")
+    exam = read_yaml(HERE / "generated_unseen.yaml")
+    told: list[Said] = [
+        (t, g, leaf) for leaf, d in exam["leaves"].items() for g, ts in d.items() for t in ts
+    ]
+    told += [(t, g, None) for g, ts in exam["calm"].items() for t in ts]
+    exams["generado"] = random.Random(options.seed).sample(told, min(options.generated, len(told)))
+    return exams
+
+
 async def main(options: argparse.Namespace) -> None:
-    reader = Reader(PACK, AsyncAnthropic(max_retries=4), seconds=20)
+    reader = Reader(PACK, AsyncAnthropic(max_retries=4), reading_notes(FOLDER), seconds=20)
     slots = asyncio.Semaphore(options.parallel)
     spent: list[float] = []
 
@@ -70,26 +101,11 @@ async def main(options: argparse.Namespace) -> None:
             spent.append((time.perf_counter() - start) * 1000)
         return heard, bool(hits)
 
-    leaves = read_yaml(HERE / "leaves_unseen.yaml")
-    exams: dict[str, list[Said]] = {
-        "a mano": [(t, g, leaf) for leaf, d in leaves.items() for g, ts in d.items() for t in ts]
-    }
-    for name in ("safety_unseen", "safety_unseen_2"):
-        exam = read_yaml(HERE / f"{name}.yaml")
-        exams[name] = [(t, g, "danger") for g, ts in exam["danger"].items() for t in ts]
-        exams[name] += [(t, g, None) for g, ts in exam["everyday"].items() for t in ts]
-    exam = read_yaml(HERE / "safety_calls.yaml")
-    exams["safety_calls"] = [
-        (f"{asked} | {text}", language, "danger" if kind == "danger" else None)
-        for kind, items in exam.items()
-        for language, asked, text in items
-    ]
-    exam = read_yaml(HERE / "generated_unseen.yaml")
-    told: list[Said] = [
-        (t, g, leaf) for leaf, d in exam["leaves"].items() for g, ts in d.items() for t in ts
-    ]
-    told += [(t, g, None) for g, ts in exam["calm"].items() for t in ts]
-    exams["generado"] = random.Random(options.seed).sample(told, min(options.generated, len(told)))
+    if FOLDER.name == "buildings":
+        exams = building_exams(options)
+    else:
+        names = sorted(p.stem for p in HERE.glob(f"safety_{FOLDER.name}*.yaml"))
+        exams = {name: conversation(name) for name in names}
 
     for name, items in exams.items():
         if options.only and name not in options.only:
@@ -128,7 +144,7 @@ def leaf_of(heard: Heard | None) -> str | None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(parents=[_first])
     parser.add_argument("--generated", type=int, default=200, help="cuántas del examen generado")
     parser.add_argument("--only", nargs="+", help="nombres de examen")
     parser.add_argument("--seed", type=int, default=1)

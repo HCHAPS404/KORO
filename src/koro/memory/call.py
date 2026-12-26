@@ -18,8 +18,6 @@ from .store import CallState, CallStore
 MAX_SUMMARY = 900
 """En letras. Se conserva el comienzo de la llamada, donde está el motivo, y lo más reciente."""
 MAX_LINE = 140
-FROM_PIN = ("unit",)
-"""Datos del expediente que trae la verificación."""
 
 
 class CallMemory:
@@ -107,15 +105,28 @@ class CallMemory:
 
     async def verified(self, case_id: UUID, outcome: ToolOutcome) -> CallState:
         """Lo que trae un PIN correcto. `verified` lo escribe telefonía."""
-        if outcome.tool != "verificar_pin" or outcome.result.status != "ok":
-            raise ValueError("solo un PIN correcto trae datos al expediente")
+        name = self._pack.manifest.identity_field
+        return await self._from_tool(case_id, outcome, "verificar_pin", name)
+
+    async def located(self, case_id: UUID, outcome: ToolOutcome) -> CallState:
+        """El punto que compartió quien abrió el enlace: vale más que lo que dijo."""
+        state = await self.get(case_id)
+        if any(a.tool == "crear_orden" and a.verified for a in state.case.actions):
+            # La orden ya salió con otra ubicación: cambiarla aquí las dejaría distintas.
+            return state
+        return await self._from_tool(case_id, outcome, "pedir_ubicacion", "location")
+
+    async def _from_tool(
+        self, case_id: UUID, outcome: ToolOutcome, tool: str, name: str
+    ) -> CallState:
+        if outcome.tool != tool or outcome.result.status != "ok":
+            raise ValueError(f"solo un resultado correcto de {tool} trae {name} al expediente")
 
         def change(state: CallState) -> CallState:
-            found = {
-                name: FieldValue(value=value, source="tool", confirmed=True)
-                for name in FROM_PIN
-                if isinstance(value := outcome.result.data.get(name), str)
-            }
+            value = outcome.result.data.get(name)
+            if not isinstance(value, str):
+                return state
+            found = {name: FieldValue(value=value, source="tool", confirmed=True)}
             case = state.case.updated_by("specialist", fields=state.case.fields | found)
             return state.model_copy(update={"case": case})
 

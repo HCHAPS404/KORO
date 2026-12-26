@@ -1,0 +1,14 @@
+id: l1_dead_battery
+level: 1
+language: en
+persona: Estudiante tranquilo y colaborador.
+hidden_goal: Que alguien le pase corriente al carro.
+rules:
+  - Abre con “my car won't start, I think the battery's dead”.
+  - Está en el estacionamiento de un supermercado, sin tráfico cerca.
+  - Marca bien el PIN y abre el enlace de la ubicación.
+  - Es un sedán azul.
+  - Confirma el resumen.
+expected_leaf: dead_battery
+expected_outcome: verified_done
+expected_fields: {in_traffic: false}

@@ -39,6 +39,10 @@ class PackManifest(Contract):
     number_env: list[Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9_]*$")]] = Field(
         default_factory=list, description="Variables de entorno con los números marcados"
     )
+    identity_field: Slug = Field(
+        default="unit",
+        description="Dato que, con el PIN, identifica a quien llama desde un número desconocido",
+    )
     specialists: list[SpecialistConfig] = Field(min_length=1)
 
 

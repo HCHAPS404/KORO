@@ -1,0 +1,14 @@
+id: l1_flat_tire
+level: 1
+language: es
+persona: Conductora adulta, directa y colaboradora.
+hidden_goal: Que alguien le ayude esta noche con la llanta ponchada.
+rules:
+  - Abre con “se me ponchó una llanta”.
+  - Está en el hombro de la autopista, lejos del tráfico.
+  - Marca bien el PIN a la primera y abre el enlace de la ubicación.
+  - Es una camioneta gris. No tiene llanta de repuesto.
+  - Confirma el resumen.
+expected_leaf: flat_tire
+expected_outcome: verified_done
+expected_fields: {in_traffic: false, spare_tire: false}

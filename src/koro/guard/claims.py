@@ -80,7 +80,8 @@ _SAVED = (
     r"|created|registered|opened|in the system|logged|open\b)"
 )
 _TECH = (
-    r"(?:tecnico|technician|tech|plomero|plumber|cerrajero|locksmith|alguien|someone|he|she|they)"
+    r"(?:tecnico|technician|tech|plomero|plumber|cerrajero|locksmith|grua|conductor de turno"
+    r"|(?:tow |on-call )(?:truck )?driver|tow truck|alguien|someone|he|she|they)"
 )
 _VISIT = r"(?:visita|cita|horario|visit|appointment|slot)"
 _BOOKED = (
@@ -109,16 +110,19 @@ CLAIMS = [
         "technician_arrived",
         # Ninguna herramienta dice que ya llegó ni qué está haciendo.
         lambda e: False,
-        r"\b(?:tecnico|plomero|cerrajero|alguien) (?:ya )?(?:llego|esta (?:en|abajo|arriba|afuera"
-        r"|trabajando|revisando|arreglando|cerrando))\b(?! camino)",
-        r"\b(?:technician|plumber|locksmith|someone)(?:'s| is| has)? (?:already |just )?"
-        r"(?:arrived|here|there|downstairs|upstairs|outside|working on|in the building)\b",
+        r"\b(?:tecnico|plomero|cerrajero|grua|alguien) (?:ya )?"
+        r"(?:llego|esta (?:en|abajo|arriba|afuera|trabajando|revisando"
+        r"|arreglando|cerrando))\b(?! camino)",
+        r"\b(?:technician|plumber|locksmith|tow truck|driver|someone)(?:'s| is| has)?"
+        r" (?:already |just )?(?:arrived|here|there|downstairs|upstairs|outside"
+        r"|working on|in the building)\b",
     ),
     _claim(
         "technician_called",
         lambda e: e.tried("llamar_tecnico") or e.shows("arrival"),
         r"\b(?:estoy|estamos|sigo|seguimos) (?:llamando|contactando)",
-        r"\b(?:ya )?(?:llame|llamamos|contacte|avise) al? (?:tecnico|plomero|cerrajero)",
+        r"\b(?:ya )?(?:llame|llamamos|contacte|avise) a(?:l| la)? "
+        r"(?:tecnico|plomero|cerrajero|conductor|grua)",
         r"\btecnico (?:de turno )?(?:ya )?(?:fue|esta siendo|ha sido) "
         r"(?:llamado|avisado|contactado)",
         r"\b(?:i'm|we're|i am|we are|still) (?:calling|contacting) (?:the|our)\b",
@@ -160,7 +164,7 @@ CLAIMS = [
         lambda e: (
             e.asked is not None
             or e.handoff is not None
-            or e.started("enviar_sms")
+            or e.started("enviar_sms", "pedir_ubicacion")
             or any(i.result.status == "pending" for i in e.turn.tool_results)
         ),
         rf"\b(?:te|le) (?:mando|envio|voy a (?:mandar|enviar)|mandare|enviare)\b{_NOW}",
@@ -170,7 +174,10 @@ CLAIMS = [
     ),
     _claim(
         "sms_sent",
-        lambda e: e.started("enviar_sms") and e.asked != "enviar_sms",
+        lambda e: (
+            (e.started("enviar_sms") and e.asked != "enviar_sms")
+            or (e.started("pedir_ubicacion") and e.asked != "pedir_ubicacion")
+        ),
         r"\b(?:ya )?(?:te|le) (?:envie|mande|he enviado|he mandado|acabo de (?:enviar|mandar))\b",
         r"\bacabo de (?:enviar|mandar)(?:te|le)\b",
         r"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:sent|texted|messaged)\b",
@@ -184,6 +191,22 @@ CLAIMS = [
         r"(?:cancelad|anulad|reprogramad|cambiad|cancell?ed|rescheduled)",
         rf"\b(?:ya )?(?:cancele|anule|reprograme)\b[^.?!;]{{0,20}}\b(?:{_VISIT}|{_ORDER})\b",
         r"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:cancell?ed|rescheduled)\b",
+    ),
+    _claim(
+        "order_changed",
+        # Antes de crear la orden, cambiar un dato es solo anotarlo. Después nadie lo cambia.
+        lambda e: not e.ok("crear_orden"),
+        r"\b(?:destino|direccion|orden|datos?)\b[^.?!;]{0,20}\b(?:quedo|quedaron|fue|esta)\b"
+        r"[^.?!;]{0,10}\b(?:cambiad|actualizad|corregid|anotad|modificad)",
+        r"\b(?:ya )?(?:cambie|actualice|corregi|modifique)\b",
+        r"\b(?:lo|la) (?:cambio|actualizo|corrijo|anoto)\b"
+        r"|\bcambio (?:el|la) (?:destino|direccion)",
+        r"\b(?:ya )?quedo (?:anotad[oa] )?(?:como|en) (?!camino)",
+        r"\b(?:i|we)(?:'ve| have|'ll| will)? (?:just |already |now )?"
+        r"(?:chang|updat|switch|correct)(?:e|ed)?\b",
+        r"\b(?:destination|address|order)\b[^.?!;]{0,20}"
+        r"\b(?:changed|updated|switched|corrected)\b",
+        r"\b(?:destination|address) (?:is now|as\b[^.?!;]{0,40}\bnow\b)",
     ),
     _claim(
         "sms_delivered",
@@ -201,6 +224,13 @@ CLAIMS = [
         r"\b(?:tu|su) (?:pin|identidad) (?:es|esta|fue|quedo) (?:correct|verificad|confirmad)",
         r"\byou(?:'re| are|'ve been| have been) (?:now |all )?verified\b",
         r"\byour (?:pin|identity) (?:is|was|has been) (?:correct|verified|confirmed)\b",
+    ),
+    _claim(
+        "location_known",
+        lambda e: e.ok("pedir_ubicacion") or "location" in e.turn.case.fields,
+        r"\b(?:ya )?(?:tengo|recibi|veo|me llego) (?:ya )?(?:tu|su) ubicacion\b",
+        r"\b(?:i|we)(?:'ve| have)? (?:now |just |already )?(?:got|have|received|see) "
+        r"your (?:exact )?location\b",
     ),
     _claim(
         "all_done",
@@ -277,6 +307,19 @@ NEVER = {
     "asks_pin_aloud": re.compile(
         r"\b(?:dime|digame|dame|deme|dinos|repite|repiteme|cual es) (?:tu|su|el) pin\b"
         r"|\b(?:tell me|give me|say|read me|what is|what's) your pin\b"
+    ),
+    # Quien llama puede estar probando el número de otra persona.
+    "confirms_customer": re.compile(
+        r"\b(?:encontre|ya encontre|veo|aparece|tengo) (?:la|tu|su|esa) (?:membresia|cuenta)\b"
+        r"|(?<!si la )(?<!si esa )(?<!si tu )\bmembresia "
+        r"(?:esta|sigue|aparece|es) (?:activa|vigente|valida|registrada)\b"
+        r"|\b(?:ese|el|tu|su) numero (?:de socio )?(?:si )?(?:existe|aparece|es valido"
+        r"|esta (?:registrado|activo))\b"
+        r"|\b(?:found|see|located|pulled up|have) (?:the|your|that|her|his|their) "
+        r"(?:membership|account)\b"
+        r"|(?<!if your )(?<!if the )(?<!if that )"
+        r"\b(?:membership|account)(?: number)?(?:'s| is) (?:active|valid|registered|on file"
+        r"|in good standing)\b"
     ),
     "internal_id": re.compile(
         r"\bs_\d{4,}|\b(?:slot_id|customer_id|caller_id|operation_id|idempotency_key)\b"

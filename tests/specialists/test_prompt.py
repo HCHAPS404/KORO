@@ -53,7 +53,7 @@ def test_reception_verifies_as_soon_as_the_case_is_clear() -> None:
     known = done(turn("Hola", "x", leaf="no_heat"), "buscar_cliente", "ok", known=True)
     assert "PIN" in (reception_next(PACK, known) or "")
     unknown = done(turn("Hola", "x", leaf="no_heat"), "buscar_cliente", "ok", known=False)
-    assert "unidad" in (reception_next(PACK, unknown) or "")
+    assert "`unit`" in (reception_next(PACK, unknown) or "")
 
 
 def test_without_pin_tries_left_a_person_takes_over() -> None:

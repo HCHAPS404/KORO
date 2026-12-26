@@ -19,6 +19,7 @@ deben aprobarlos antes de congelar.
 | C2 | `tool_results` trae lo que devolvió la puerta | El especialista no tenía cómo ver los horarios que debe ofrecer ni la hora del técnico |
 | C4 | `timezone` del negocio | Sin ella no se puede decir “mañana” ni fijar una hora |
 | C4 | `TemplateField.danger`: qué peligro es si la respuesta es sí | Un “sí” a “¿hay agua cerca de un enchufe?” es una emergencia que ninguna frase de peligro nombra |
+| C4 | `identity_field`: con qué dato, además del PIN, se identifica quien llama | Era siempre `unit`, y en carretera es el número de socio |
 | C5 | Estado `pending` y mensaje `ToolCompletion` | Llamar al técnico tarda más que los 4 s de plazo (RF-12) |
 
 ## Por decidir o comprobar
@@ -29,4 +30,7 @@ deben aprobarlos antes de congelar.
   confirma por SMS? Cuenta contra el tope de 6 minutos por llamada.
 - **`required_actions`.** El director debe exigirlas al cerrar; el expediente solo no conoce
   el paquete.
-- **Carretera.** Falta una herramienta que envíe el enlace y reciba la ubicación.
+- **Carretera.** `pedir_ubicacion` manda el enlace y recibe la ubicación. Falta la real en telefonía:
+  una página que pida el permiso de ubicación y la devuelva al servidor.
+- **Municipal.** El spec no pide PIN, y hoy la puerta lo exige para crear algo. Decidirlo antes de
+  congelar.

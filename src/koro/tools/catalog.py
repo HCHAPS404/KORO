@@ -55,9 +55,10 @@ class Context:
         wanted = leaf.template if leaf else "generic"
         template = next((item for item in self.pack.templates if item.id == wanted), None)
         required = {f.name for f in template.fields if f.required} if template else set[str]()
-        # La unidad la da la verificación, no la conversación.
-        required = (required | set(also)) - set(without) - {"unit"}
-        fields = {k: v.value for k, v in self.case.fields.items() if v.confirmed and k != "unit"}
+        # Quién es lo da la verificación, no la conversación.
+        identity = self.pack.manifest.identity_field
+        required = (required | set(also)) - set(without) - {identity}
+        fields = {k: v.value for k, v in self.case.fields.items() if v.confirmed and k != identity}
         missing = sorted(required - fields.keys())
         if missing:
             raise Denied("needs_confirmation", fields=missing)
@@ -105,11 +106,11 @@ def _caller(ctx: Context) -> dict[str, Any]:
 
 
 def _identity(ctx: Context) -> dict[str, Any]:
-    unit = ctx.case.fields.get("unit")
+    said = ctx.case.fields.get(ctx.pack.manifest.identity_field)
     return {
         "case_id": str(ctx.case.case_id),
         "caller_id": ctx.case.caller.caller_id,
-        "unit": str(unit.value) if unit else None,
+        "identity": str(said.value) if said else None,
     }
 
 
@@ -140,6 +141,10 @@ def _customer(ctx: Context) -> dict[str, Any]:
 def _pin_only(ctx: Context) -> dict[str, Any]:
     assert ctx.customer_id
     return {}
+
+
+def _location(ctx: Context) -> dict[str, Any]:
+    return {"customer_id": ctx.customer_id, "language": ctx.case.language}
 
 
 def _open_order(ctx: Context) -> Entry:
@@ -262,6 +267,14 @@ CATALOG: dict[str, ToolSpec] = {
         AssignmentArgs,
         _assignment,
         writes=True,
+    ),
+    "pedir_ubicacion": ToolSpec(
+        "telephony",
+        "Manda por SMS un enlace que, al abrirlo, comparte la ubicación. Sin argumentos.",
+        NoArgs,
+        _location,
+        writes=True,
+        wait=timedelta(minutes=2),
     ),
     "llamar_tecnico": ToolSpec(
         "telephony",

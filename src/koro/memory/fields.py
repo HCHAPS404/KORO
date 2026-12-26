@@ -23,18 +23,20 @@ def merge(
 
     - Solo entran los datos de la plantilla del caso, con su tipo.
     - Lo que vino de una herramienta no lo cambia quien llama.
+    - Con la orden creada, nada de lo anotado cambia: el expediente dice lo que salió en ella.
     - Un valor nuevo queda sin confirmar, aunque el modelo diga otra cosa: para confirmarlo
       KORO tuvo que leerlo antes y la persona tuvo que contestar.
     """
     known = {item.name: item.type for item in case_fields(pack, case)}
     fields = dict(case.fields)
     answered = _answers_a_question(recent)
+    ordered = any(item.tool == "crear_orden" and item.verified for item in case.actions)
     for update in updates:
         if update.name not in known:
             continue
         value = _typed(update.value, known[update.name])
         old = fields.get(update.name)
-        if value is None or (old and old.source == "tool"):
+        if value is None or (old and (old.source == "tool" or ordered)):
             continue
         if old and _same(old.value, value):
             confirmed = old.confirmed or (update.confirmed and answered)

@@ -1,0 +1,14 @@
+id: l2_wont_go
+level: 2
+language: en
+persona: Señor mayor que describe ruidos y no sabe de carros.
+hidden_goal: Que una grúa lleve el carro a su taller.
+rules:
+  - Abre con “it made a clunk and now it just won't go”.
+  - Solo si le preguntan, cuenta que el motor prende pero el carro no avanza.
+  - Está estacionado frente a una farmacia, fuera de la vía.
+  - Marca bien el PIN y abre el enlace.
+  - Es un sedán blanco y quiere que lo lleven a Miller's Garage.
+expected_leaf: breakdown_tow
+expected_outcome: verified_done
+expected_fields: {in_traffic: false}

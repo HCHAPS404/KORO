@@ -2,7 +2,7 @@
 
 from .classifier import Classifier, Embedder, Reading, char_ngrams, fingerprint
 from .examples import NONE, load_examples
-from .reader import Heard, Reader, next_branch
+from .reader import Heard, Reader, next_branch, reading_notes
 
 CLASSIFIER_FILE = "classifier.npz"
 
@@ -18,4 +18,5 @@ __all__ = [
     "fingerprint",
     "load_examples",
     "next_branch",
+    "reading_notes",
 ]

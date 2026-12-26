@@ -224,13 +224,14 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Simulador local de Conversation Relay | Pendiente |
 | Servidor, motor y panel | Pendiente |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
+| Paquete de carretera: árbol, manuales, reglas de seguridad y 15 escenarios | Borrador; falta la prueba de escucha y que un experto revise las frases de seguridad |
 | Comprensión: clasificador local y segunda lectura con Claude | Probada con frases escritas por modelos; falta con llamadas reales |
 | Especialistas con Claude | Probados con Claude real en 79 situaciones; falta conectarlos al director |
 | Guardia de calidad | Funciona con pruebas en español e inglés; en otros idiomas revisa solo una parte |
 | Memoria de la llamada y de quien llama | Funciona con pruebas; falta conectarla al motor |
 | Puerta de herramientas y servidores simulados | Funciona con pruebas; falta conectarla al motor y a Twilio |
-| Banco de texto | 39 llamadas simuladas de edificios: 26 sin ninguna falla y 11 de 11 emergencias. [Resultados](specs/bench.md) |
-| Otros nueve paquetes | Pendiente |
+| Banco de texto | 39 llamadas simuladas de edificios: 26 sin ninguna falla y 11 de 11 emergencias. 30 de carretera: 21 y 8 de 8. [Resultados](specs/bench.md) |
+| Otros ocho paquetes | Pendiente |
 | Todo lo que falta o se puede mejorar | [Registro](specs/pending.md) |
 | Arranque local con un solo comando | Pendiente |
 | Número de teléfono para probar KORO | Pendiente |
@@ -305,6 +306,7 @@ abiertas están en [`specs/contracts.md`](specs/contracts.md).
 bench/text/           frases de peligro y situaciones para los especialistas
 contracts/schema/     contratos en JSON Schema, generados
 packs/buildings/      paquete de edificios de alquiler
+packs/roadside/       paquete de asistencia en carretera
 specs/                diseño por componente y dueños
 src/koro/contracts/   los cinco contratos
 src/koro/guard/       guardia de calidad
@@ -327,7 +329,7 @@ una, está en [`specs/README.md`](specs/README.md).
 | Contratos | Mensajes y paquetes contra su esquema | Cada PR | Funciona |
 | Unitarias | Validadores, clasificador, director, herramientas | Cada PR | Pendiente |
 | Extremo a extremo | Llamadas completas con el simulador | Cada PR | Pendiente |
-| Banco de texto | Todos los escenarios, en 5 niveles de dificultad | Cada noche | Funciona a mano, solo con edificios |
+| Banco de texto | Todos los escenarios, en 5 niveles de dificultad | Cada noche | Funciona a mano, con edificios y carretera |
 | Banco de voz | Llamadas reales: reconocimiento, interrupciones, latencia | Noches del 12 al 23 de enero, de lunes a viernes | Pendiente |
 | Prueba de escucha | Qué voz da más calma, confianza y claridad | Semana del 5 de enero | Pendiente |
 | Prueba en producción | Una llamada al número público, con alerta | Cada día, del 20 de enero al 16 de febrero | Pendiente |

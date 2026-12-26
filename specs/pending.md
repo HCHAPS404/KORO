@@ -73,6 +73,8 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | S-4 | La segunda lectura a veces ve un peligro que nadie dijo | 5 falsas alarmas en 64 llamadas tranquilas; una fue por “No, estoy en casa” a mitad de una fuga. Guardar en la traza qué red activó el protocolo | código | B |
 | S-5 | Si la segunda lectura no contesta, mandan las frases fijas | Es lo seguro. No se ha medido cuántas veces pasa con carga real | medición | A |
 | S-6 | Dar permiso de volver a un lugar dañado se bloquea por frases | Hay otras formas que la regla no conoce: en la última corrida sonó “move your things out of the bedroom”, ya corregida | código | A |
+| S-7 | Las frases de peligro de carretera salen de resultados de búsqueda, sin abrir cada página. Las de heridos, gasolina y violencia no citan fuente. En agua, las fuentes no coinciden en si salir o llamar primero | experto | A |
+| S-8 | Quien está en el hombro de una autopista a veces va al protocolo aunque diga que está lejos del tráfico: 1 de 22 llamadas tranquilas | código | C |
 
 ## Comprensión
 
@@ -124,6 +126,10 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | E-7 | Faltan situaciones nuevas en `final` | Las actuales ya se usaron para corregir | código | B |
 | E-8 | Opus guarda los datos 30 días y no admite retención cero | Si un cliente la exige, usar otro modelo de respaldo | equipo | C |
 | E-9 | Quien llama y es técnico no tiene examen propio con mentiras | Se bloquearon algunas frases ciertas de Nora | código | B |
+| E-10 | Si el carro se fue apagando, a veces pide grúa o batería sin preguntar por la gasolina: 3 de 10 | código | B |
+| E-11 | Al hablar del servicio de otra persona, le atribuye a ella la orden propia. No revela datos ajenos | código | B |
+| E-12 | A veces dice que la grúa llega “al taller” a la hora en que llega al carro | código | B |
+| E-13 | A veces habla de Bruno como si fuera otra persona de la llamada o el cliente | código | C |
 
 ## Memoria
 
@@ -139,10 +145,11 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | Id | Punto | Quién | Prioridad |
 | --- | --- | --- | --- |
 | H-1 | Todo corre contra servidores simulados | compañero | A |
-| H-2 | Telefonía debe ofrecer las mismas cinco herramientas que el servidor simulado | compañero | A |
+| H-2 | Telefonía debe ofrecer las mismas seis herramientas que el servidor simulado | compañero | A |
 | H-3 | Una segunda `crear_orden` con otra llave no la niega la puerta; hoy la frena la guardia | código | A |
 | H-4 | Falta `crear_reporte`, que llega con los paquetes que usan Registro | código | A |
-| H-5 | Falta la herramienta que manda el enlace de ubicación para Carretera | equipo | A |
+| H-5 | `pedir_ubicacion` solo existe simulada. Falta la página que abre el enlace, pide permiso y devuelve el lugar | compañero | A |
+| H-9 | Una orden creada no se puede corregir: el cambio lo hace una persona | equipo | B |
 | H-6 | Los horarios no conocen los días feriados | código | B |
 | H-7 | No hay herramienta para cancelar o mover una visita: pasa a una persona | equipo | C |
 | H-8 | No se puede reenviar por SMS una orden de otro día | equipo | C |
@@ -155,6 +162,8 @@ Se congelan el 28 de diciembre. Después, cambiar algo sube la versión.
 | --- | --- | --- | --- |
 | K-1 | Los dos ingenieros deben aprobar los cambios de [contracts.md](contracts.md), incluido `danger` | equipo | A, 28 de diciembre |
 | K-2 | Qué hace KORO mientras llama al técnico: esperar en la línea o avisar por SMS | equipo | A, 28 de diciembre |
+| K-4 | `identity_field` en el paquete, nuevo | equipo | A, 28 de diciembre |
+| K-5 | Línea municipal sin PIN: la puerta hoy lo exige para crear algo | equipo | A, 28 de diciembre |
 | K-3 | Los cinco niveles de dificultad son una propuesta | equipo | A, 28 de diciembre |
 
 ## Conexión con el director
@@ -168,6 +177,7 @@ que sirve de ejemplo.
 | D-2 | Pasar un `Reader` a `GuardedTurns` y empezar la lectura con `listen` apenas haya texto | compañero | A |
 | D-3 | Al recibir `Heard`: guardar la situación con `next_branch` y, si trae `danger`, activar ese protocolo | compañero | A |
 | D-4 | Llamar a `field_dangers` después de cada `learned`: un sí a “¿hay agua cerca de un enchufe?” es peligro aunque nadie lo nombre | compañero | A |
+| D-8 | Al terminar `pedir_ubicacion`, llamar a `CallMemory.located` | compañero | A |
 | D-5 | Exigir `required_actions` antes de cerrar | compañero | A |
 | D-6 | Atender lo último que dijo la persona aunque se despida: puede ser un peligro | compañero | A |
 | D-7 | Tras un permiso negado, corregir una sola vez | compañero | B |
@@ -181,7 +191,9 @@ que sirve de ejemplo.
 | B-3 | El juez es un modelo y es estricto | Una persona debe calificar 30 llamadas y comparar | equipo | B |
 | B-4 | Con una corrida por escenario, la suerte pesa | Dos corridas casi iguales dieron 28 y 26 de 39. Para comparar versiones, `--repeat 5` o más | código | A |
 | B-11 | Español e inglés todavía difieren 8 puntos en llamadas sin fallas | Mismos 50 casos, dos perfiles. Con tan pocas llamadas puede ser azar. RNF-05 pide 4 puntos o menos: repetir con `--repeat 5` el 18 de enero | medición | A |
-| B-5 | Solo cubre edificios | Cada paquete nuevo trae sus escenarios y su `SETUPS` | código | A |
+| B-5 | Cubre edificios y carretera | Cada paquete nuevo agrega su parte en `setups.yaml` y su examen de peligros | código | A |
+| B-12 | Carretera varía mucho entre corridas: 20, 25 y 21 de 30 | Repetir con `--repeat 5` antes de comparar versiones | medición | A |
+| B-13 | Los 15 escenarios de carretera no incluyen 6 de los 10 peligros ni una llamada fuera del árbol | Los peligros sí están en su examen de lectura | código | B |
 | B-6 | No corre solo cada noche en Modal ni publica la tabla | Hoy se lanza a mano | código | B |
 | B-7 | La llamada al técnico es un guion, no una conversación | Nora se mide solo por situaciones | código | B |
 | B-8 | No mide errores de transcripción ni ruido | Eso es del banco de voz | compañero | B |

@@ -95,6 +95,9 @@ def _problems(pack: Pack, folder: Path) -> list[str]:
         if item.manual not in manuals
     ]
 
+    if not (folder / "reading.md").is_file():
+        problems.append("falta reading.md")
+
     problems += [
         f"herramienta desconocida: {tool}"
         for item in manifest.specialists

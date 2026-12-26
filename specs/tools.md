@@ -23,7 +23,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
   ni `confirmar_asignacion`, que es de la llamada al técnico.
 - **Confirmación:** `crear_orden` y `reservar_visita` exigen los datos obligatorios de la plantilla con
   `confirmed`. Si faltan, dice cuáles.
-- **Origen de los datos:** cliente, unidad, número de orden, hora del técnico y contenido del SMS salen
+- **Origen de los datos:** cliente, unidad o número de socio, número de orden, hora del técnico y contenido del SMS salen
   de resultados comprobados. El modelo no puede enviarlos.
 - **Llave:** repetir la misma llave devuelve el mismo resultado. Con otros datos se niega
   (`key_reused`); para una segunda acción se usa `item`.
@@ -41,6 +41,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 | `reservar_visita` | Nada: usa el `slot_id` guardado en `visit_slot` | |
 | `consultar_estado` | `order_number`, opcional | |
 | `confirmar_asignacion` | `accepted` y `eta_time` (`9:30 PM`; la puerta la pasa a 24 horas) | |
+| `pedir_ubicacion` | | que la persona abra el enlace, máximo 2 minutos |
 | `llamar_tecnico` | | que el técnico conteste, máximo 2 minutos |
 | `enviar_sms` | | que se entregue, máximo 1 minuto |
 | `estado_sms` | | |
@@ -79,8 +80,8 @@ uv run python -m koro.mcp_mocks buildings   # http://127.0.0.1:8100/operations/m
 
 ## Para conectar Twilio
 
-Telefonía ofrece las mismas cinco herramientas de `telephony_server`: `llamar_tecnico`, `enviar_sms`,
-`estado_sms`, `traspasar_humano` y `comprobar`. Toda respuesta trae `state`: `done`, `pending` o
+Telefonía ofrece las mismas seis herramientas de `telephony_server`: `llamar_tecnico`,
+`pedir_ubicacion`, `enviar_sms`, `estado_sms`, `traspasar_humano` y `comprobar`. Toda respuesta trae `state`: `done`, `pending` o
 `failed`, con `reason`. Con la misma `idempotency_key` no debe repetir el efecto. El texto del SMS lo
 escribe telefonía con los datos que recibe.
 

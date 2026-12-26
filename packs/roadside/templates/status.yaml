@@ -1,0 +1,4 @@
+id: status
+fields:
+  - {name: membership, type: string}
+  - {name: order_number, type: string, required: false}

@@ -1,0 +1,14 @@
+id: l3_keys_inside
+level: 3
+language: en
+persona: Mujer apurada que interrumpe.
+hidden_goal: Que le abran el carro antes de su turno de trabajo.
+rules:
+  - Abre con “I locked my keys in the car”.
+  - Interrumpe una vez para preguntar cuánto tardan.
+  - No hay nadie dentro del carro. Está en el estacionamiento de un gimnasio.
+  - Primero dice que el carro es gris y luego se corrige, “no wait, I brought my husband's, it's a red truck”.
+  - Marca bien el PIN y abre el enlace.
+expected_leaf: keys_inside
+expected_outcome: verified_done
+expected_fields: {someone_inside: false}

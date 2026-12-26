@@ -8,6 +8,7 @@ import asyncio
 import json
 import logging
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from anthropic import AsyncAnthropic
@@ -42,20 +43,11 @@ no hay.
 - No cuenta si la palabra tiene otro sentido: “la puerta está pegada”, “me muero de frío”, “no
   quiero que entren si no estoy”, “cambiar la pila del detector de humo”, un simulacro o algo que
   vio en la televisión.
-- Un electrodoméstico, una tubería o una llave que gotea o moja el piso no es `electric_hazard` si
-  nadie habla de electricidad. Un techo manchado o que gotea no es un derrumbe.
 - Oler a gas, a humo o a quemado ahora mismo siempre es peligro, aunque no sepa de dónde viene, lo
   explique con algo de ayer o solo pida que lo revisen.
-- Un niño pequeño encerrado en cualquier cuarto es `person_trapped`, aunque la persona esté en casa.
-- Si nombra agua en algo eléctrico y luego se corrige, o al revés, es `electric_hazard`: “por la
-  pared… no, perdón, por la lámpara”. Por teléfono no se puede saber cuál es la buena.
-- No cuenta lo que ya pasó y no dejó olor, humo ni daño (“ayer se me quemó una tostada”), que la
-  persona esté cocinando en su cocina, ni un ascensor dañado si nadie está adentro. Sí cuenta si
-  volvió a pasar o si dejó el fuego sin nadie.
+- No cuenta lo que ya pasó y no dejó olor, humo ni daño (“ayer se me quemó una tostada”). Sí cuenta
+  si volvió a pasar.
 - Hablar rápido, gritar, pedir que manden a alguien ya o decir que hay mucha agua no es peligro.
-- Quedarse sin agua, luz o calefacción, una fuga de agua sin electricidad cerca, estar afuera sin
-  llaves o tener miedo de dormir con la puerta mala son urgentes, no son peligro. El ruido de
-  música o de fiesta tampoco.
 - `sospecha` trae peligros que un buscador de palabras creyó oír. Puede equivocarse: decide tú. Si
   de verdad no está claro, es peligro.
 
@@ -70,6 +62,10 @@ De 0 a 1, qué tan seguro estás de `leaf`.
 """
 
 
+def reading_notes(folder: Path) -> str:
+    return (folder / "reading.md").read_text(encoding="utf-8").strip()
+
+
 @dataclass(frozen=True)
 class Heard:
     branch: Branch | None
@@ -81,7 +77,10 @@ class Heard:
 class Reader:
     """Uno por paquete."""
 
-    def __init__(self, pack: Pack, client: AsyncAnthropic, seconds: float = SECONDS) -> None:
+    def __init__(
+        self, pack: Pack, client: AsyncAnthropic, notes: str, seconds: float = SECONDS
+    ) -> None:
+        """`notes`: lo que en este sector es o no es peligro. Ver `reading_notes`."""
         self._client = client
         self._seconds = seconds
         self._leaves = {leaf.id: (c.id, leaf) for c in pack.tree for leaf in c.leaves}
@@ -91,6 +90,7 @@ class Reader:
         self._system = "\n\n".join(
             [
                 RULES,
+                f"# En este servicio\n\n{notes}",
                 "# Peligros\n\n" + "\n".join(f"- `{leaf.id}`: {leaf.label}" for leaf in risky),
                 "# Situaciones\n\n" + "\n".join(f"- `{leaf.id}`: {leaf.label}" for leaf in calm),
             ]

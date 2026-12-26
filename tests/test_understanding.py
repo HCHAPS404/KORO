@@ -63,10 +63,13 @@ def test_saved_classifier_reads_the_same(
         assert after == pytest.approx(before, abs=1e-5)
 
 
-def test_packed_classifier_is_up_to_date(pack: Pack) -> None:
+@pytest.mark.parametrize("name", ["buildings", "roadside"])
+def test_packed_classifier_is_up_to_date(name: str) -> None:
     """Si falla, hay que volver a entrenar: specs/understanding.md."""
-    packed = Classifier.load(pack, BUILDINGS / CLASSIFIER_FILE, char_ngrams).weights
-    assert packed.examples == fingerprint(load_examples(BUILDINGS, pack))
+    folder = PACKS_DIR / name
+    pack = load_pack(folder)
+    packed = Classifier.load(pack, folder / CLASSIFIER_FILE, char_ngrams).weights
+    assert packed.examples == fingerprint(load_examples(folder, pack))
 
 
 def test_exam_phrases_are_not_in_training(pack: Pack) -> None:

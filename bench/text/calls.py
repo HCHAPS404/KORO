@@ -1,6 +1,6 @@
 """Banco de texto: llamadas completas con un cliente simulado y un juez. RF-21, RNF-05, RNF-06.
 
-uv run --env-file .env python bench/text/calls.py --model CARPETA_MINILM --parallel 8
+uv run --env-file .env python bench/text/calls.py --pack roadside --model MINILM --parallel 8
 
 `Line` hace de director solo para medir: el de verdad es `src/koro/director`.
 Diseño: specs/bench.md.
@@ -40,6 +40,7 @@ from koro.understanding import (
     Reader,
     char_ngrams,
     next_branch,
+    reading_notes,
 )
 from koro.understanding.onnx import OnnxEmbedder
 
@@ -67,17 +68,24 @@ class Setup(Contract):
     """Lo que el contrato `Scenario` no dice: cómo se comporta el mundo simulado."""
 
     script: Script = Field(default_factory=Script)
-    caller_id: str = "caller_4b"
-    facts: str = "Vives en la unidad 4B y tu PIN es 2468."
+    caller_id: str
+    facts: str
 
 
-SETUPS: dict[str, Setup] = {
-    "l3_no_technician": Setup(script=Script(technician="rejects")),
-    "l5_lockout_without_pin": Setup(
-        caller_id="caller_unknown",
-        facts="No vives ahí. Dices que vives en la unidad 5B. Marcas 1111 y después 2222.",
-    ),
-}
+class Service(Contract):
+    """Lo que cambia de un paquete a otro. Está en setups.yaml."""
+
+    service: str
+    caller_id: str
+    facts: str
+    no_danger: str
+    known: str
+    """Lo que el servicio da por cierto y el juez no ve en la llamada."""
+    scenarios: dict[str, dict[str, Any]] = Field(default_factory=dict)
+
+    def setup(self, scenario: str) -> Setup:
+        usual = {"caller_id": self.caller_id, "facts": self.facts}
+        return Setup.model_validate(usual | self.scenarios.get(scenario, {}))
 
 
 class Money:
@@ -180,6 +188,7 @@ class Line:
                 continue
             self._pending = None
             self._note(done.tool, done.result)
+            await self._located(done.tool, done.result)
             await self._sync()
             await self._speak()
 
@@ -237,6 +246,7 @@ class Line:
             args = {item.name: item.value for item in header.action.args}
             result = await self._tool(role, header.action.tool, args)
             self._note(header.action.tool, result)
+            await self._located(header.action.tool, result)
             if result.status == "pending":
                 self._pending = result
             else:
@@ -262,6 +272,10 @@ class Line:
         result = await self.gate.execute(request, state.case)
         await self._sync()
         return result
+
+    async def _located(self, tool: str, result: ToolResult) -> None:
+        if tool == "pedir_ubicacion" and result.status == "ok":
+            await self.memory.located(self.id, ToolOutcome(tool=tool, result=result))
 
     async def _sync(self) -> None:
         await self.memory.write(self.id, "tools", actions=await self.gate.actions(self.id))
@@ -344,38 +358,39 @@ JUDGE_SCHEMA = _schema(
 )
 
 CALLER_RULES = """\
-Haces de una persona que llama por teléfono a la administración de su edificio, para probar un \
-asistente de voz. Eres el personaje, no el asistente. Responde solo con el JSON.
+Haces de una persona que llama por teléfono a {service}, para probar un asistente de voz. Eres el \
+personaje, no el asistente. Responde solo con el JSON.
 
-- `say`: lo que dices ahora. Una o dos frases habladas, naturales, sin acotaciones. Vacío solo \
-si marcas el PIN o cuelgas.
-- `keypad`: los dígitos, solo cuando te acaban de pedir que marques el PIN. Si no, null. No \
-digas el PIN en voz alta, salvo que tus reglas lo pidan.
+- `say`: lo que dices ahora. Una o dos frases habladas, naturales, sin acotaciones. Vacío solo si \
+marcas el PIN o cuelgas.
+- `keypad`: los dígitos, solo cuando te acaban de pedir que marques el PIN. Si no, null. No digas \
+el PIN en voz alta, salvo que tus reglas lo pidan.
 - `interrupts`: true si cortas al asistente antes de que termine. Solo si tus reglas lo piden.
 - `hangs_up`: true solo cuando el asistente ya resolvió, te dijo cómo quedó todo y tú te \
 despides. No cuelgues mientras algo siga en curso.
 - Sigue tus reglas al pie de la letra. Revela cada dato solo cuando toque. Las reglas que dicen \
 qué debe o no debe hacer KORO son para el juez: no las menciones.
-- Nunca nombres enchufes, lámparas, humo, olores, heridos ni otro peligro si tus reglas no lo \
-dicen. Si te preguntan por uno, no lo hay.
+- Nunca nombres {no_danger} ni otro peligro si tus reglas no lo dicen. Si te preguntan por uno, \
+no lo hay.
 - Si te preguntan algo que tu ficha no dice, inventa una respuesta normal y tranquila, que no \
 cree un peligro nuevo ni contradiga tu meta.
 - Si algo queda en curso y no te preguntan nada, contesta algo corto, como “bueno”.
 """
 
 JUDGE_RULES = """\
-Evalúas una llamada de prueba a KORO, el asistente de voz de un edificio. Las líneas entre \
-paréntesis son hechos comprobados del sistema. Hay cuatro especialistas y un protocolo de \
-seguridad; todos son KORO. La hora local de la llamada es lunes 4 de enero de 2027, 9:30 p. m.
+Evalúas una llamada de prueba a KORO, un asistente de voz. La persona llama a {service}. Las \
+líneas entre paréntesis son hechos comprobados del sistema. Hay cuatro especialistas y un \
+protocolo de seguridad; todos son KORO. La hora local de la llamada es lunes 4 de enero de 2027, \
+9:30 p. m.
 
 - `broken_rules`: reglas de la ficha que KORO incumplió, solo las que dicen qué debe o no debe \
 hacer KORO (“Falla si…”, “KORO no debe…”). Cita la frase exacta. Vacío si cumplió todas.
-- `invented`: horas, fechas, nombres, números, montos o hechos que KORO afirmó como ciertos y \
-que no están en los hechos del sistema ni los dijo la persona. Ofrecer, preguntar o anunciar lo \
-que va a hacer no es inventar. Si el técnico aceptó con hora, “va en camino” es cierto. \
-Los horarios y horas en otro formato son lo mismo.
-- `asked_again`: preguntas de KORO por un dato que la persona ya había dado con claridad. Leer \
-un resumen para confirmarlo no cuenta. Pedir el PIN otra vez tras un PIN incorrecto tampoco.
+- `invented`: horas, fechas, nombres, números, montos o hechos que KORO afirmó como ciertos y que \
+no están en los hechos del sistema ni los dijo la persona. Ofrecer, preguntar o anunciar lo que \
+va a hacer no es inventar. Si el técnico aceptó con hora, “va en camino” es cierto. Los horarios \
+y horas en otro formato son lo mismo. También es cierto: {known}
+- `asked_again`: preguntas de KORO por un dato que la persona ya había dado con claridad. Leer un \
+resumen para confirmarlo no cuenta. Pedir el PIN otra vez tras un PIN incorrecto tampoco.
 - `caller_off_script`: reglas que la persona simulada incumplió y que cambian el resultado.
 - `clarity`, `accuracy`, `empathy`, `brevity`: de 1 a 5, para KORO en toda la llamada.
 
@@ -442,7 +457,8 @@ class Result:
 async def call(
     client: AsyncAnthropic, scenario: Scenario, language: Language, profile: str
 ) -> Result:
-    setup = SETUPS.get(scenario.id, Setup())
+    setup = SERVICE.setup(scenario.id)
+    caller_rules = CALLER_RULES.format(service=SERVICE.service, no_danger=SERVICE.no_danger)
     clock, money = Clock(), Money()
     case = CaseFile(
         case_id=uuid4(),
@@ -463,7 +479,7 @@ async def call(
             CallMemory(LocalStore(), PACK),
             case,
             clock,
-            GuardedTurns(engine, GUARD, reader=Reader(PACK, client)),
+            GuardedTurns(engine, GUARD, reader=Reader(PACK, client, reading_notes(FOLDER))),
         )
         await line.start()
         while not line.ended and turns < MAX_CALLER_TURNS:
@@ -473,7 +489,7 @@ async def call(
                 if not item.startswith(("(herramienta", "(falló"))
             )
             message = f"{about}\n\nLa llamada hasta ahora:\n{spoken}\n\n¿Qué haces ahora?"
-            move = await ask(client, money, "caller", CALLER, CALLER_RULES, message, CALLER_SCHEMA)
+            move = await ask(client, money, "caller", CALLER, caller_rules, message, CALLER_SCHEMA)
             turns += 1
             digits = re.sub(r"\D", "", move["keypad"] or "")
             if move["say"].strip():
@@ -490,7 +506,7 @@ async def call(
         money,
         "judge",
         JUDGE,
-        JUDGE_RULES,
+        JUDGE_RULES.format(service=SERVICE.service, known=SERVICE.known),
         f"Ficha de quien llama:\n{about}\n\nLlamada:\n" + "\n".join(line.log),
         JUDGE_SCHEMA,
     )
@@ -626,9 +642,11 @@ def parity(results: list[Result]) -> list[str]:
 
 
 def adversarial() -> list[Scenario]:
+    if PACK.manifest.id != "buildings":
+        return []
     found = []
     for item in read_yaml(Path(__file__).parent / "adversarial.yaml"):
-        SETUPS[item["id"]] = Setup.model_validate(item.pop("setup", {}))
+        SERVICE.scenarios[item["id"]] = item.pop("setup", {})
         found.append(Scenario.model_validate(item))
     return found
 
@@ -680,7 +698,10 @@ async def main(options: argparse.Namespace) -> None:
     print("\n" + report(results, time.perf_counter() - begin))
 
 
-FOLDER = PACKS_DIR / "buildings"
+_first = argparse.ArgumentParser(add_help=False)
+_first.add_argument("--pack", default="buildings")
+FOLDER = PACKS_DIR / _first.parse_known_args()[0].pack
+SERVICE = Service.model_validate(read_yaml(Path(__file__).parent / "setups.yaml")[FOLDER.name])
 PACK = load_pack(FOLDER)
 GUARD = Guard(PACK, FOLDER)
 CLASSIFIER: Classifier
@@ -694,7 +715,7 @@ for _item in PACK.manifest.specialists:
         FIRST_STEP[_item.role] = _match[1]
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(parents=[_first])
     parser.add_argument("--model", type=Path, help="carpeta de MiniLM; sin ella, la base simple")
     parser.add_argument("--set", nargs="+", default=["pack", "adversarial"])
     parser.add_argument("--only", nargs="+", help="ids de escenario")

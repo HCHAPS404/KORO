@@ -8,8 +8,6 @@ from koro.packs import case_fields, missing_fields
 
 WRITES = ("crear_orden", "reservar_visita")
 """Lo que la puerta solo deja pasar con los datos confirmados."""
-_FROM_SERVER = {"unit", "visit_slot"}
-"""La unidad la da el PIN. El horario es un id: KORO lo lee como fecha y hora."""
 _YES = re.compile(
     r"^\W*(?:(?:u+h*m*|m+h*m+|bueno|pues|ah|oh|ay|well|hey|que|ya)\b\W*)*"
     # Sin tilde, solo vale el “si” que va aparte: “si quieren” pone una condición.
@@ -25,13 +23,23 @@ _YES = re.compile(
 )
 _CORRECTS = re.compile(
     r"\b(?:pero no|but no|no es (?:eso|así|esa)|that's not|not quite|espera|espere|wait|hold on"
-    r"|mejor (?:no|otr[oa]|el|la)|cambi[aoe]|mais (?:pas|non)|aber nicht|но не|ale nie|men ikke)\b"
+    r"|cambi[aoe]|mais (?:pas|non)|aber nicht|но не|ale nie|men ikke)\b"
     r"|不是|不对|違い|ではなく|아니",
     re.I,
 )
 
 
 _NO = re.compile(r"^\W*(?:no|nope|nah)\b", re.I)
+_INSTEAD = re.compile(
+    r"\b(?:mejor (?:no|otr[oa]|el|la|a|al|en|ll[eé]v\w+)|en realidad|actually|instead)\b", re.I
+)
+_DENIES = re.compile(r"\b(?:no|not|ni)\b|n't\b", re.I)
+_FILLER = {
+    *("lleve", "lleva", "llevo", "mejor", "reali", "favor", "graci", "perdo", "quier", "tambi"),
+    *("take", "taken", "pleas", "thank", "sorry", "actua", "inste", "would", "like", "just"),
+    *("that", "this", "want", "bring"),
+}
+"""Lo que acompaña a un cambio sin ser el dato."""
 _MAY_REPEAT = re.compile(r"\bPIN\b|algo más|anything else|\buna persona\b|\ba person\b", re.I)
 """Preguntas que se pueden hacer varias veces: no piden un dato del caso."""
 
@@ -42,10 +50,40 @@ def unconfirmed(pack: Pack, case: CaseFile) -> list[str]:
         item.name
         for item in case_fields(pack, case)
         if item.required
-        and item.name != "unit"
+        and item.name != pack.manifest.identity_field
         and item.name in case.fields
         and not case.fields[item.name].confirmed
     ]
+
+
+def corrects(case: CaseFile, recent: list[Utterance]) -> bool:
+    """Lo último que dijo la persona niega o cambia algo de lo anotado."""
+    said = _last_said(recent)
+    return bool(_NO.match(said)) or _changes(case, said)
+
+
+def changes(case: CaseFile, recent: list[Utterance]) -> bool:
+    """Como `corrects`, sin contar un “no” suelto: “no, eso es todo”."""
+    return _changes(case, _last_said(recent))
+
+
+def _last_said(recent: list[Utterance]) -> str:
+    said = recent[-1].text if recent and recent[-1].speaker == "caller" else ""
+    return said.replace("’", "'")
+
+
+def _changes(case: CaseFile, answer: str) -> bool:
+    """“Mejor al taller Miller” no cambia nada si el taller Miller ya está anotado."""
+    if _CORRECTS.search(answer):
+        return True
+    found = _INSTEAD.search(answer)
+    if not found:
+        return False
+    if _DENIES.search(answer[found.start() :]):
+        return True
+    new = _stems(answer[found.end() :]) - _FILLER
+    noted = [_stems(item.value) for item in case.fields.values() if isinstance(item.value, str)]
+    return not new or not any(new <= words for words in noted)
 
 
 def agreed(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
@@ -63,13 +101,14 @@ def agreed(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
     read = " ".join(item.text for item in before[start:]).replace("？", "?")
     # Quien contesta antes de que acabe la pregunta la corta, pero también la contesta.
     asked = "?" in read or any(item.interrupted for item in before[start:])
-    if not asked or not says_yes(answer) or _CORRECTS.search(answer):
+    if not asked or not says_yes(answer) or _changes(case, answer):
         return False
     heard = _stems(read)
     texts = [
         value
         for name in unconfirmed(pack, case)
-        if name not in _FROM_SERVER and isinstance(value := case.fields[name].value, str)
+        # El horario es un id: KORO lo lee como fecha y hora.
+        if name != "visit_slot" and isinstance(value := case.fields[name].value, str)
     ]
     return all(not _stems(text) or _stems(text) & heard for text in texts)
 
@@ -119,7 +158,7 @@ def _same_question(one: set[str], other: set[str]) -> bool:
 
 def ready(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
     """Falso si la puerta va a negar la orden o la visita: falta un dato o falta el sí."""
-    if set(missing_fields(pack, case)) - {"unit"}:
+    if set(missing_fields(pack, case)) - {pack.manifest.identity_field}:
         return False
     return not unconfirmed(pack, case) or agreed(pack, case, recent)
 

@@ -143,6 +143,11 @@
           "title": "Number Env",
           "type": "array"
         },
+        "identity_field": {
+          "$ref": "#/$defs/Slug",
+          "default": "unit",
+          "description": "Dato que, con el PIN, identifica a quien llama desde un número desconocido"
+        },
         "specialists": {
           "items": {
             "$ref": "#/$defs/SpecialistConfig"

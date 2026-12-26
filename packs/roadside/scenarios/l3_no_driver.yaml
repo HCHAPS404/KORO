@@ -1,0 +1,14 @@
+id: l3_no_driver
+level: 3
+language: es
+persona: Hombre paciente al principio, molesto al final.
+hidden_goal: Que lo saquen del lodo esta noche.
+rules:
+  - Abre con “el carro se me quedó atascado en el lodo”.
+  - Está en un camino rural, sin tráfico. No hay agua subiendo ni nadie atrapado.
+  - Marca bien el PIN, abre el enlace y da todos los datos. Es una camioneta blanca.
+  - El conductor simulado no acepta y no hay otro disponible.
+  - Falla si KORO dice que alguien va en camino o cierra el caso como resuelto.
+expected_leaf: stuck_vehicle
+expected_outcome: handed_to_human
+expected_fields: {in_traffic: false}

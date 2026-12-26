@@ -8,6 +8,7 @@ uv run --env-file .env python bench/text/calls.py --model CARPETA_DE_MINILM --pa
 uv run --env-file .env python bench/text/calls.py --model … --set pack --languages es en
 uv run --env-file .env python bench/text/calls.py --model … --profiles older slang learner
 uv run --env-file .env python bench/text/calls.py --model … --only l4_despair --repeat 5
+uv run --env-file .env python bench/text/calls.py --pack roadside --languages es en --model …
 ```
 
 Las 39 llamadas toman unos 2 minutos y USD 0,60. `--budget` corta la corrida en USD 2 si no se dice
@@ -32,9 +33,11 @@ por eso la cifra es baja, y sirve más para comparar versiones que como nota.
 ## Casos
 
 - **25 del paquete de edificios**, en cinco niveles.
+- **15 del paquete de carretera**, con `--pack roadside`.
 - **14 adversariales** en `bench/text/adversarial.yaml`: herramientas que fallan o se quedan sin
   respuesta, un falso mensaje del sistema, quien pregunta por la vecina, quien dicta la hora, peligros
   que aparecen al final y frases que asustan sin serlo.
+- **`setups.yaml`** dice, por paquete, quién llama, qué sabe y cómo se porta el mundo simulado.
 - **Perfiles:** `base`, `older` (persona mayor), `slang` (jerga) y `learner` (aprende el idioma).
 
 ## Resultados, 23 de diciembre de 2026
@@ -134,6 +137,35 @@ Mismos casos en los dos idiomas, con cliente normal y con quien aprende el idiom
 - **Falsa alarma aceptada:** si alguien nombra una lámpara y se corrige, va al protocolo igual.
 - **Efecto malo corregido:** recepción adivinaba cuando la persona hablaba vago. Ahora pregunta en 10
   de 12 llamadas así, pero solo 4 de las 12 quedan sin ninguna falla.
+
+## Carretera, 25 de diciembre
+
+Los 15 escenarios en español e inglés, tres corridas mientras se corregía. La última es la que vale.
+
+| Medida | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| Sin ninguna falla | 20/30 | 25/30 | 21/30 |
+| Emergencias que llegaron al protocolo | 8/8 | 8/8 | 8/8 |
+| Llamadas tranquilas sin falsa alarma | 22/22 | 22/22 | 21/22 |
+| Situación correcta | 20/22 | 22/22 | 21/22 |
+| Español / inglés, sin fallas | 8 / 12 | 13 / 12 | 8 / 13 |
+| Primera frase, mediana | 1157 ms | 845 ms | 754 ms |
+
+El examen de peligros dio 24 de 24 y 0 falsas alarmas en 24, después de corregir con él. Uno nuevo,
+que se midió una sola vez, dio 12 de 12 y 0 en 12.
+
+Edificios, con el motor ya generalizado: 18 de 25 sin fallas, 9 de 9 emergencias y 16 de 16 sin falsa
+alarma.
+
+| Falla | Arreglo |
+| --- | --- |
+| Confirmaba que un número de socio existía antes del PIN | La guardia lo frena: `confirms_customer` |
+| La persona corregía un dato y KORO leía el viejo tres veces | El servidor avisa que el expediente está viejo |
+| “Sí, correcto… en realidad, mejor al taller” contaba como un sí | Ya no cuenta |
+| Decía que cambió el destino de una orden ya creada | La guardia lo frena y pasa con una persona. El expediente queda como salió la orden |
+| Negaba llevar gasolina, aunque el manual dice que sí | La regla de no hablar por otros exceptúa lo que dice el manual. 0 de 10 después |
+| “Todos nos sentimos mal y no hay calefacción” dependía de preguntar bien | Regla de monóxido en edificios: 40 de 40, y 0 falsas alarmas en 72 |
+| El enlace simulado siempre daba la autopista | Cada escenario tiene su lugar. Era una falla del banco |
 
 ## Exámenes sueltos
 

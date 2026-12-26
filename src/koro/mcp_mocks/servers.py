@@ -43,11 +43,11 @@ def operations_server(world: World) -> MCPServer:
 
     @server.tool()
     async def verificar_pin(
-        case_id: str, caller_id: str, pin: str, unit: str | None = None
+        case_id: str, caller_id: str, pin: str, identity: str | None = None
     ) -> Data:
         """Comprueba el PIN. Dos intentos por caso."""
         return await _play(
-            world, "verificar_pin", lambda: world.check_pin(case_id, caller_id, unit, pin)
+            world, "verificar_pin", lambda: world.check_pin(case_id, caller_id, identity, pin)
         )
 
     @server.tool()
@@ -119,6 +119,14 @@ def telephony_server(world: World) -> MCPServer:
         data = {"order_number": order_number, "category": category, "urgency": urgency}
         return await _play(
             world, "llamar_tecnico", lambda: world.send(idempotency_key, "call", data)
+        )
+
+    @server.tool()
+    async def pedir_ubicacion(idempotency_key: str, customer_id: str, language: str) -> Data:
+        """Manda un enlace por SMS. Termina cuando quien llama comparte dónde está."""
+        data = {"customer_id": customer_id, "language": language}
+        return await _play(
+            world, "pedir_ubicacion", lambda: world.send(idempotency_key, "location", data)
         )
 
     @server.tool()

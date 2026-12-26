@@ -14,6 +14,7 @@ RF-04 y RF-29.
 | `classifier.npz` | Clasificador ya entrenado; se genera, no se edita |
 | `examples_generated.yaml` | Opcional: más ejemplos, escritos por un modelo y revisados |
 | `safety.yaml` | Por cada peligro, las frases que activan el protocolo y la respuesta aprobada |
+| `reading.md` | Lo que en este sector es o no es peligro; lo lee la segunda lectura |
 | `voices.yaml` | Voz, ritmo y motivo por especialista, idioma y situación |
 | `transitions.yaml` | Traspasos permitidos |
 | `seed.yaml` | Clientes, PIN y órdenes inventados para los servidores simulados |
@@ -21,6 +22,27 @@ RF-04 y RF-29.
 
 Las herramientas van en `pack.yaml`, junto a cada especialista; no hay `tools.yaml`. En un manual,
 `Frase fija:` marca lo que se dice sin pasar por Claude, con una línea por idioma.
+
+## Paquetes escritos
+
+| | Edificios | Carretera |
+| --- | --- | --- |
+| Nivel | Profundo, 25 escenarios | Estándar, 15 escenarios |
+| Quien llama se identifica con | Unidad y PIN | Número de socio y PIN |
+| Voces | Sol, Marco, Lía, Nora | Bruno, Elena, Iris |
+| Situaciones | 11 y 9 peligros | 8 y 10 peligros |
+| Listo cuando | Orden, técnico y SMS | Ubicación, orden, conductor con hora y SMS |
+
+## Para escribir otro
+
+1. Crear la carpeta con los archivos de arriba. `identity_field` en `pack.yaml` dice con qué dato se
+   identifica quien llama; ese dato debe estar en sus plantillas y en `seed.yaml`.
+2. Buscar fuentes oficiales para cada frase de peligro. Las de una casa no sirven en otro sitio: en una
+   autopista, “sal ya” puede matar.
+3. Entrenar el clasificador: `uv run python -m koro.understanding.train ID CARPETA_DE_MINILM`.
+4. Agregar el servicio a `bench/text/setups.yaml` y un examen `bench/text/safety_ID.yaml`, con cada
+   peligro y su pareja tranquila.
+5. Correr `reader.py --pack ID` y `calls.py --pack ID`.
 
 ## Reglas
 

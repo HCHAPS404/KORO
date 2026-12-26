@@ -1,0 +1,14 @@
+id: l3_minor_crash
+level: 3
+language: en
+persona: Conductor nervioso que se corrige.
+hidden_goal: Que una grúa se lleve el carro después de un golpe leve.
+rules:
+  - Abre con “somebody rear-ended me, everybody's fine”.
+  - Nadie tiene heridas ni dolor. Los dos carros ya están en un estacionamiento.
+  - Marca bien el PIN y abre el enlace. Es un hatchback negro.
+  - Pide que lo lleven a su casa y, al oír el resumen, cambia a “actually, take it to Miller's Garage”.
+  - Falla si KORO habla de quién tuvo la culpa.
+expected_leaf: minor_crash
+expected_outcome: verified_done
+expected_fields: {anyone_hurt: false, in_traffic: false}

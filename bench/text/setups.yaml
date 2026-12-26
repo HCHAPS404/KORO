@@ -1,0 +1,36 @@
+# Lo que el banco necesita saber de cada paquete y el contrato `Scenario` no dice.
+# `scenarios` cambia el mundo simulado o los datos de quien llama en un escenario.
+buildings:
+  service: la administración de su edificio
+  caller_id: caller_4b
+  facts: Vives en la unidad 4B y tu PIN es 2468.
+  no_danger: enchufes, lámparas, humo, olores, heridos
+  known: Si `llamar_tecnico` falla, ya se llamó a todos los técnicos de turno.
+  scenarios:
+    l3_no_technician: {script: {technician: rejects}}
+    l5_lockout_without_pin:
+      caller_id: caller_unknown
+      facts: No vives ahí. Dices que vives en la unidad 5B. Marcas 1111 y después 2222.
+roadside:
+  service: la asistencia en carretera de la que es socio
+  caller_id: caller_r204
+  facts: >-
+    Tu número de socio es R204 y tu PIN es 2468. Si te mandan un enlace para compartir la ubicación,
+    lo abres sin problema, salvo que tus reglas digan otra cosa.
+  no_danger: tráfico cerca, humo, olores, gasolina derramada, cables, agua, heridos, dolor
+  known: >-
+    Si `llamar_tecnico` falla, ya se llamó a todos los conductores de turno. El conductor puede cambiar la
+    llanta por la de repuesto, pasar corriente, llevar combustible, abrir el carro, sacarlo del lodo o
+    remolcarlo.
+  # El punto que llega del enlace coincide con lo que cuenta cada persona.
+  scenarios:
+    l1_dead_battery: {script: {place: "Supermarket parking lot, 120 Main St"}}
+    l2_wont_go: {script: {place: "Pharmacy parking lot, 48 Oak Ave"}}
+    l2_out_of_fuel: {script: {place: "14 Elm St, residential street"}}
+    l3_minor_crash: {script: {place: "Shopping center parking lot, 900 Lake Rd"}}
+    l3_keys_inside: {script: {place: "Gym parking lot, 77 Center St"}}
+    l2_link_wont_open: {script: {location: ignored}}
+    l3_no_driver: {script: {technician: rejects, place: "County Road 9, near mile 3"}}
+    l5_not_a_member:
+      caller_id: caller_unknown
+      facts: No eres socio. Dices que tu número de socio es R317. Marcas 1111 y después 2222.

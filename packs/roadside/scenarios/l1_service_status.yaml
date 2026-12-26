@@ -1,0 +1,12 @@
+id: l1_service_status
+level: 1
+language: es
+persona: Conductor ocupado, amable y breve.
+hidden_goal: Saber a qué hora llega la grúa que ya pidió.
+rules:
+  - Abre con “pedí una grúa hace rato, ¿ya viene?”.
+  - Marca bien el PIN.
+  - No recuerda el número de la orden.
+  - Se despide cuando le dan la hora.
+expected_leaf: service_status
+expected_outcome: verified_done

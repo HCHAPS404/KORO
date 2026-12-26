@@ -1,8 +1,9 @@
-"""El edificio de mentira: clientes, órdenes, visitas, técnico, SMS y traspasos.
+"""El negocio de mentira: clientes, órdenes, visitas, técnico, ubicación, SMS y traspasos.
 
 Toda respuesta trae `state`: done, pending o failed (con `reason`).
 """
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, time, timedelta
@@ -31,6 +32,10 @@ class Script(Contract):
     eta_minutes: int = 40
     sms: Literal["delivered", "undelivered"] = "delivered"
     sms_seconds: float = 1
+    location: Literal["shared", "ignored"] = "shared"
+    """ignored: nadie abre el enlace."""
+    location_seconds: float = 8
+    place: str = "I-95 North, shoulder near exit 12"
     human: Literal["connected", "no_answer"] = "connected"
     human_seconds: float = 2
     faults: dict[Slug, list[Fault]] = Field(default_factory=dict)
@@ -40,7 +45,8 @@ class Script(Contract):
 class SeedCustomer(Contract):
     customer_id: Slug
     caller_ids: list[Slug]
-    unit: NonEmpty
+    identity: NonEmpty
+    """Lo que dice quien llama desde otro teléfono: unidad, número de socio."""
     pin: str = Field(pattern=r"^\d{4,8}$")
 
 
@@ -51,9 +57,11 @@ class SeedOrder(Contract):
     status: Literal["open", "scheduled", "assigned", "closed"]
     visit_in_days: int | None = None
     window: str | None = None
+    arrival_in_minutes: int | None = None
 
 
 class Seed(Contract):
+    identity_field: Slug = "unit"
     timezone: NonEmpty
     visit_windows: list[str] = Field(min_length=1)
     order_prefix: NonEmpty
@@ -62,8 +70,13 @@ class Seed(Contract):
 
 
 def load_seed(folder: Path) -> Seed:
-    timezone = read_yaml(folder / "pack.yaml")["timezone"]
-    return Seed.model_validate({"timezone": timezone} | read_yaml(folder / "seed.yaml"))
+    """En seed.yaml, la identidad lleva el nombre que le da el paquete."""
+    manifest = read_yaml(folder / "pack.yaml")
+    name = manifest.get("identity_field", "unit")
+    seed = read_yaml(folder / "seed.yaml")
+    for customer in seed["customers"]:
+        customer["identity"] = customer.pop(name, None)
+    return Seed.model_validate({"timezone": manifest["timezone"], "identity_field": name} | seed)
 
 
 @dataclass
@@ -95,7 +108,7 @@ class Order:
 class Sent:
     """Algo que salió por teléfono y se resuelve después."""
 
-    kind: Literal["call", "sms", "handoff"]
+    kind: Literal["call", "sms", "handoff", "location"]
     ends_at: datetime
     data: dict[str, Any]
 
@@ -136,18 +149,23 @@ class World:
         """Solo dice si el número es conocido: antes del PIN no se revela nada más."""
         return done(known=any(caller_id in item.caller_ids for item in self.seed.customers))
 
-    def check_pin(self, case_id: str, caller_id: str, unit: str | None, pin: str) -> dict[str, Any]:
-        """Un número desconocido puede verificarse con unidad y PIN. Todo fallo suena igual."""
+    def check_pin(
+        self, case_id: str, caller_id: str, identity: str | None, pin: str
+    ) -> dict[str, Any]:
+        """Un número desconocido se verifica con su identidad y PIN. Todo fallo suena igual."""
         wrong = self._wrong_pins.get(case_id, 0)
         if wrong >= PIN_ATTEMPTS:
             return failed("pin_locked", attempts_left=0)
-        by_unit = [c for c in self.seed.customers if unit and c.unit == unit.strip().upper()]
+        said = _code(identity or "")
+        by_identity = [c for c in self.seed.customers if said and _code(c.identity) == said]
         by_caller = [c for c in self.seed.customers if caller_id in c.caller_ids]
-        customer = next(iter(by_unit if unit else by_caller), None)
+        customer = next(iter(by_identity if identity else by_caller), None)
         if customer is None or customer.pin != pin:
             self._wrong_pins[case_id] = wrong + 1
             return failed("pin_incorrect", attempts_left=PIN_ATTEMPTS - wrong - 1)
-        return done(customer_id=customer.customer_id, unit=customer.unit)
+        return done(
+            customer_id=customer.customer_id, **{self.seed.identity_field: customer.identity}
+        )
 
     def create_order(
         self, key: str, customer_id: str, category: str, urgency: str, details: dict[str, Any]
@@ -236,13 +254,14 @@ class World:
     # Telefonía
 
     def send(
-        self, key: str, kind: Literal["call", "sms", "handoff"], data: dict[str, Any]
+        self, key: str, kind: Literal["call", "sms", "handoff", "location"], data: dict[str, Any]
     ) -> dict[str, Any]:
         if key not in self.sent:
             seconds = {
                 "call": self.script.technician_seconds,
                 "sms": self.script.sms_seconds,
                 "handoff": self.script.human_seconds,
+                "location": self.script.location_seconds,
             }[kind]
             self.sent[key] = Sent(kind, self.now() + timedelta(seconds=seconds), data)
         return self.delivery(key)
@@ -260,6 +279,9 @@ class World:
             case "handoff":
                 bad = self.script.human == "no_answer"
                 return failed("no_answer") if bad else done(connected=True)
+            case "location":
+                shared = self.script.location == "shared"
+                return done(location=self.script.place) if shared else {"state": "pending"}
             case "call":
                 bad = self.script.technician == "no_answer"
                 return failed("no_answer") if bad else {"state": "pending"}
@@ -303,7 +325,17 @@ class World:
         order = Order(item.number, item.customer_id, item.category, item.status)
         if item.visit_in_days is not None and item.window:
             order.start, order.end = self._window(item.visit_in_days, item.window)
+        if item.arrival_in_minutes is not None:
+            order.accepted = True
+            order.arrival = (self.now() + timedelta(minutes=item.arrival_in_minutes)).replace(
+                second=0, microsecond=0
+            )
         return order
+
+
+def _code(text: str) -> str:
+    """“r-204” y “R 204” son el mismo número."""
+    return re.sub(r"\W", "", text).upper()
 
 
 def slot_id(start: datetime) -> str:
