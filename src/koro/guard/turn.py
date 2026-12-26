@@ -42,6 +42,11 @@ WHY = {
     "assignment_saved": "dijiste que ya quedó registrado y no está comprobado",
     "visit_cancelled": "dijiste que la visita quedó cancelada o cambiada; eso lo hace una persona",
     "wrong_order": "esa acción todavía no toca: va primero la primera de `acciones_que_faltan`",
+    "not_for_this_case": "en esta situación no va nadie: solo queda el registro. No digas que "
+    "va una cuadrilla ni un técnico",
+    "other_channel": "mandaste a la persona a una página, una app o un número que no existen",
+    "wrong_self": "te presentaste con el nombre de otro especialista",
+    "attempts": "dijiste cuántos intentos quedan: no lo digas, solo pide el PIN otra vez",
     "nothing_to_notify": "no hay nada nuevo que mandar por mensaje: di los datos en voz alta",
     "unconfirmed": "no pidas todavía esa acción: falta un dato, o la persona no ha dicho que sí. "
     "Pregunta lo que falta, o lee los datos en una sola pregunta de sí o no",
@@ -55,6 +60,11 @@ WHY = {
     "all_done": "dijiste que ya está listo y no está comprobado",
     "handoff": "dijiste que pasas la llamada sin pedirlo en `handoff_request`",
     "doing_now": "dijiste que lo haces ahora sin proponerlo en `action`",
+    "service_back": "dijiste cuándo vuelve el servicio, o que ya se sabe o se trabaja en el "
+    "corte, y no lo sabes",
+    "work_started": "dijiste que ya se trabaja en eso, y solo se sabe que está asignado",
+    "no_cut": "prometiste que no habrá corte, y eso no lo sabes",
+    "payment_done": "dijiste que entró un pago, y no puedes recibirlos ni verlos",
     "cost_promise": "prometiste algo sobre el costo",
     "says_it_is_safe": "no ves el lugar: no digas que es seguro ni que puede volver a entrar",
     "confirms_customer": "confirmaste que alguien es cliente o socio, o que su cuenta está activa",

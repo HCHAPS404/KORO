@@ -25,13 +25,13 @@ Las herramientas van en `pack.yaml`, junto a cada especialista; no hay `tools.ya
 
 ## Paquetes escritos
 
-| | Edificios | Carretera | Línea municipal |
-| --- | --- | --- | --- |
-| Nivel | Profundo, 25 escenarios | Estándar, 15 escenarios | Estándar, 15 escenarios |
-| Quien llama se identifica con | Unidad y PIN | Número de socio y PIN | Nada: reportar es anónimo |
-| Voces | Sol, Marco, Lía, Nora | Bruno, Elena, Iris | Vera, Hugo |
-| Situaciones | 11 y 9 peligros | 8 y 10 peligros | 6 y 10 peligros |
-| Listo cuando | Orden, técnico y SMS | Ubicación, orden, conductor con hora y SMS | Reporte y SMS con su número |
+| | Edificios | Carretera | Línea municipal | Servicios públicos |
+| --- | --- | --- | --- | --- |
+| Nivel | Profundo, 25 escenarios | Estándar, 15 escenarios | Estándar, 15 escenarios | Estándar, 15 escenarios |
+| Quien llama se identifica con | Unidad y PIN | Número de socio y PIN | Nada: reportar es anónimo | Cuenta y PIN, solo para facturas y cortes por pago |
+| Voces | Sol, Marco, Lía, Nora | Bruno, Elena, Iris | Vera, Hugo | Inés, Tomás, Julia |
+| Situaciones | 11 y 9 peligros | 8 y 10 peligros | 6 y 10 peligros | 6 y 11 peligros |
+| Listo cuando | Orden, técnico y SMS | Ubicación, orden, conductor con hora y SMS | Reporte y SMS con su número | Reporte, SMS y cuadrilla si es una fuga; o la cuenta leída |
 
 ## Casos sin PIN
 
@@ -40,7 +40,12 @@ en servicios públicos, un corte lo reporta cualquiera y un cobro no. Si se omit
 
 - Recepción pasa el caso sin buscar la cuenta. La pregunta que decide si hay peligro sigue antes.
 - Mientras no se sepa la situación, basta con que una hoja del paquete pida PIN para exigirlo.
-- Un paquete con alguna hoja que pide PIN y nadie con `verificar_pin` no carga.
+- Lo verifica recepción antes de pasar la llamada, o el especialista que atiende el caso si él tiene
+  `verificar_pin`. En servicios públicos lo hace Julia: así un corte que resulta ser por falta de pago sigue
+  sin volver a recepción.
+- Un paquete con una hoja que pide PIN y que ni recepción ni quien la atiende puede verificar no carga.
+
+Julia, de Cuentas, usa el rol `agenda` porque el contrato no tiene uno propio y se congela el 28 de diciembre.
 
 ## Para escribir otro
 

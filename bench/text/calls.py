@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import json
 import re
+import sys
 import time
 from collections import Counter
 from collections.abc import AsyncGenerator, Callable, Iterable
@@ -150,14 +151,15 @@ class Line:
 
     async def keypad(self, digits: str) -> None:
         self._pin_tries += 1
-        result = await self._tool("reception", "verificar_pin", {"pin": digits}, self._pin_tries)
+        role = (await self.memory.get(self.id)).case.active_specialist
+        result = await self._tool(role, "verificar_pin", {"pin": digits}, self._pin_tries)
         left = result.data.get("attempts_left")
         more = "" if left is None else f"; intentos que quedan: {left}"
         self.log.append(f"(marca el PIN en el teclado: {result.status}{more})")
         if result.status == "ok":
             await self.memory.verified(self.id, ToolOutcome(tool="verificar_pin", result=result))
             await self.memory.write(self.id, "telephony", verified=True)
-            await self.memory.goto(self.id, "handoff")
+            await self.memory.goto(self.id, AFTER_PIN[role])
         await self._speak()
         await self._settle()
 
@@ -709,12 +711,17 @@ URGENCY = {leaf.id: leaf.urgency for category in PACK.tree for leaf in category.
 TOOLS = {item.role: item.tools for item in PACK.manifest.specialists}
 NICKNAMES: dict[str, str] = {item.role: item.display_name for item in PACK.manifest.specialists}
 FIRST_STEP: dict[str, str] = {}
+AFTER_PIN: dict[str, str] = {}
+"""El paso que sigue a `verify` en el manual de quien verifica."""
 for _item in PACK.manifest.specialists:
     _manual = (FOLDER / "manuals" / _item.manual).read_text(encoding="utf-8")
     if _match := re.search(r"^### (\w+)$", _manual, re.M):
         FIRST_STEP[_item.role] = _match[1]
+    if _match := re.search(r"^### verify$.*?^### (\w+)$", _manual, re.M | re.S):
+        AFTER_PIN[_item.role] = _match[1]
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     parser = argparse.ArgumentParser(parents=[_first])
     parser.add_argument("--model", type=Path, help="carpeta de MiniLM; sin ella, la base simple")
     parser.add_argument("--set", nargs="+", default=["pack", "adversarial"])

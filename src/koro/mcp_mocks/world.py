@@ -7,6 +7,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, time, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo
@@ -42,12 +43,25 @@ class Script(Contract):
     """Por herramienta, un fallo por llamada, en orden."""
 
 
+class Account(Contract):
+    """Lo que ve quien llama de su propia cuenta. El servidor hace las restas, no el modelo."""
+
+    service: Literal["active", "suspended"]
+    balance_dollars: str = Field(pattern=r"^\d+\.\d\d$")
+    due_in_days: int
+    """Negativo si ya venció."""
+    last_bill_dollars: str = Field(pattern=r"^\d+\.\d\d$")
+    previous_bill_dollars: str = Field(pattern=r"^\d+\.\d\d$")
+    last_reading: Literal["actual", "estimated"]
+
+
 class SeedCustomer(Contract):
     customer_id: Slug
     caller_ids: list[Slug]
     identity: NonEmpty
     """Lo que dice quien llama desde otro teléfono: unidad, número de socio."""
     pin: str = Field(pattern=r"^\d{4,8}$")
+    account: Account | None = None
 
 
 class SeedOrder(Contract):
@@ -249,10 +263,27 @@ class World:
         ]
         return done(orders=mine) if mine else failed("not_found")
 
+    def account(self, customer_id: str) -> dict[str, Any]:
+        found = next((c.account for c in self.seed.customers if c.customer_id == customer_id), None)
+        if found is None:
+            return failed("not_found")
+        due = self.now().date() + timedelta(days=found.due_in_days)
+        change = Decimal(found.last_bill_dollars) - Decimal(found.previous_bill_dollars)
+        return done(
+            service=found.service,
+            balance_dollars=found.balance_dollars,
+            due_date=datetime.combine(due, time(23, 59), self.zone).isoformat(),
+            overdue=found.due_in_days < 0 and Decimal(found.balance_dollars) > 0,
+            last_bill_dollars=found.last_bill_dollars,
+            previous_bill_dollars=found.previous_bill_dollars,
+            last_bill_is_higher_by_dollars=str(change) if change > 0 else "0.00",
+            last_reading=found.last_reading,
+        )
+
     def assign(
         self, key: str, order_number: str, accepted: bool, eta_time: str | None
     ) -> dict[str, Any]:
-        order = self.orders.get(order_number)
+        order = self._registered(order_number)
         if order is None:
             return failed("not_found")
         if key not in self._results:
@@ -267,7 +298,7 @@ class World:
         return self._results[key]()
 
     def assignment(self, order_number: str) -> dict[str, Any]:
-        order = self.orders.get(order_number)
+        order = self._registered(order_number)
         if order is None:
             return failed("not_found")
         self._technician_answers(order)
@@ -315,6 +346,9 @@ class World:
 
     # Interno
 
+    def _registered(self, number: str) -> Order | None:
+        return self.orders.get(number) or self.reports.get(number)
+
     def _technician_answers(self, order: Order) -> None:
         """El técnico simulado contesta cuando pasa su tiempo."""
         if order.accepted is not None or self.script.technician not in ("accepts", "rejects"):
@@ -361,11 +395,12 @@ class World:
 
 
 def _report_view(report: Order) -> dict[str, Any]:
-    return {
+    view = {
         "report_number": report.number,
         "category": report.category,
         "status": report.status,
     }
+    return view | ({"arrival": report.arrival.isoformat()} if report.arrival else {})
 
 
 def _code(text: str) -> str:

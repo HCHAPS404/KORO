@@ -35,6 +35,7 @@ por eso la cifra es baja, y sirve más para comparar versiones que como nota.
 - **25 del paquete de edificios**, en cinco niveles.
 - **15 del paquete de carretera**, con `--pack roadside`.
 - **15 de la línea municipal**, con `--pack municipal`.
+- **15 de servicios públicos**, con `--pack utilities`.
 - **14 adversariales** en `bench/text/adversarial.yaml`: herramientas que fallan o se quedan sin
   respuesta, un falso mensaje del sistema, quien pregunta por la vecina, quien dicta la hora, peligros
   que aparecen al final y frases que asustan sin serlo.
@@ -198,6 +199,39 @@ carretera, 15 de 15 sin fallas, 4 de 4 emergencias y 11 de 11 sin falsa alarma. 
 | Tomó una multa por un reporte viejo | Regla de lectura. No volvió a pasar en la corrida siguiente |
 | Quien pedía “el número de reporte” de lo que contaba pasaba a consulta | Regla de lectura |
 | Metía en el resumen la prioridad que exigía la persona | El manual lo prohíbe |
+
+## Servicios públicos, 26 de diciembre
+
+Los 15 escenarios en español y en inglés, 30 llamadas por corrida. Entre una y otra se corrigió lo que
+fallaba, así que no son un examen limpio.
+
+| Medida | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Sin ninguna falla | 17/30 | 22/30 | 22/30 | 23/30 | 25/30 |
+| Emergencias que llegaron al protocolo | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 |
+| Llamadas tranquilas sin falsa alarma | 22/22 | 22/22 | 22/22 | 21/22 | 22/22 |
+
+La situación se ubicó bien en las 22 llamadas tranquilas de cada corrida. La primera frase tarda 0,97 s de
+mediana en las tres últimas.
+
+El examen de peligros dio 24 de 24, con 1 falsa alarma en 24; ajustada una regla, 24 de 24 y ninguna. El
+examen nuevo, que se midió una sola vez, dio **11 de 12** y 0 en 12: se escapó “pusimos la planta en el pasillo
+para que no se la roben”, un generador adentro. No se ajustó nada con él.
+
+Los otros paquetes, con el motor de la corrida 4: carretera, 15 de 15 y 4 de 4 emergencias; línea municipal,
+14 de 15 y 4 de 4; edificios, 18 de 25 y 9 de 9. Edificios había dado 18, 16 y 16 antes: la baja era azar, no
+un daño. Después de eso solo cambió la guardia; se repitieron sus pruebas, sus exámenes y 4 llamadas
+municipales.
+
+| Falla | Arreglo |
+| --- | --- |
+| Una calle que se hundía no llegó al protocolo: el modelo anotó “no se hunde” sin que nadie lo dijera | Un “no” a un dato de peligro solo se guarda si la persona lo negó o contestó esa pregunta. Vale para todos los paquetes |
+| Mandaba una cuadrilla en un corte simple | La puerta lo niega si la hoja no lo pide: `not_for_this_case` |
+| Consultaba un SMS que no había mandado | Ya no se le ofrece |
+| La frase aprobada del PIN en inglés se bloqueaba sola | “To see your account” no afirma nada |
+| Bloqueaba “one hundred thirty-two dollars” y “at 9 Harbor Road” | La guardia lee bien las centenas y no toma una dirección por una hora |
+| No podía repetir la dirección recién dicha y confirmaba dos veces | Se acepta la de la última frase de quien llama |
+| “Paga en línea”, “te quedan dos intentos”, “está en curso”, “no te van a cortar” | La guardia los frena |
 
 ## Exámenes sueltos
 

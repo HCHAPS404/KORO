@@ -1,0 +1,105 @@
+- id: power
+  label: Luz
+  leaves:
+    - id: power_outage
+      label: Se fue la luz en su casa o en la zona
+      urgency: urgent
+      template: outage
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+- id: water
+  label: Agua
+  leaves:
+    - id: no_water
+      label: No sale agua, o sale con poca presión
+      urgency: urgent
+      template: water
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+    - id: water_leak
+      label: Fuga de agua en la calle, la acera o el medidor
+      urgency: urgent
+      template: leak
+      needs_pin: false
+      required_actions: [crear_reporte, llamar_tecnico, enviar_sms]
+- id: follow_up
+  label: Reportes ya hechos
+  leaves:
+    - id: report_status
+      label: Pregunta cómo va un reporte que ya se hizo
+      urgency: routine
+      template: status
+      needs_pin: false
+      required_actions: [consultar_reporte]
+- id: account
+  label: Cuenta
+  leaves:
+    - id: billing_question
+      label: Factura o cobro alto, que no entiende o con el que no está de acuerdo
+      urgency: routine
+      template: billing
+      required_actions: [consultar_cuenta]
+    - id: service_cut
+      label: Servicio cortado, o aviso de corte, por falta de pago
+      urgency: urgent
+      template: cut
+      required_actions: [consultar_cuenta]
+# Cada hoja de peligro tiene un disparador con el mismo id en safety.yaml.
+- id: danger
+  label: Peligro
+  leaves:
+    - id: gas_leak
+      label: Olor a gas en una casa o en la calle
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: power_line
+      label: Cable eléctrico o poste caído, colgando o tocando algo
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: electric_hazard
+      label: Chispas, descarga, medidor o transformador dañado, o agua cerca de la electricidad
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: fire_smoke
+      label: Fuego, humo u olor a quemado
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: carbon_monoxide
+      label: Alarma o sospecha de monóxido, generador o parrilla adentro
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: medical_device
+      label: Alguien depende de un equipo médico eléctrico y no hay luz, o se la van a cortar
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_hurt
+      label: Persona herida, inconsciente o con síntomas graves
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_trapped
+      label: Persona atrapada, como en un ascensor sin luz
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: road_collapse
+      label: Calle o acera que se hunde o se abre
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: violence
+      label: Arma, pelea, robo o amenaza
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: self_harm
+      label: Riesgo de hacerse daño
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]

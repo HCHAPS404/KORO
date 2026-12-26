@@ -98,5 +98,5 @@ def test_a_confirmed_case_is_not_stuck() -> None:
 def test_finished_actions_are_not_offered_again() -> None:
     base = turn("Hola", "x")
     assert spent_tools(done(base, "enviar_sms", "ok")) >= {"enviar_sms"}
-    assert not spent_tools(done(base, "crear_orden", "error"))
-    assert spent_tools(done(base, "llamar_tecnico", "error")) == {"llamar_tecnico"}
+    assert spent_tools(done(base, "crear_orden", "error")) == {"estado_sms"}
+    assert spent_tools(done(base, "llamar_tecnico", "error")) >= {"llamar_tecnico"}

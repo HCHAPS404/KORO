@@ -14,6 +14,14 @@ _EMPTY |= {"unknown", "none", "null", "n/a", "na"}
 _REFUSES = re.compile(
     r"^\W*(?:no|nope|nah|espera|espere|un momento|wait|hold on|cambia|mejor|actually)\b"
 )
+_DENIES = re.compile(
+    r"\b(?:no|nada|nadie|ningun\w*|ni|tampoco|sin|firme|bien|normal|not|nope|nah|none|nobody"
+    r"|nothing|neither|never|without|firm|solid|fine|\w+n't)\b"
+)
+_DOUBTS = re.compile(
+    r"\bno (?:lo )?(?:se|sabria|estoy segur\w)\b|\bni idea\b"
+    r"|\bno (?:clue|idea)\b|\b(?:don't|do not) know\b|\bnot (?:really )?sure\b"
+)
 _YES = {"true": True, "si": True, "yes": True, "false": False, "no": False}
 
 
@@ -25,10 +33,12 @@ def merge(
     - Solo entran los datos de la plantilla del caso, con su tipo.
     - Lo que vino de una herramienta no lo cambia quien llama.
     - Con la orden creada, nada de lo anotado cambia: el expediente dice lo que salió en ella.
+    - Que no hay peligro solo se anota si la persona lo negó, no porque no lo mencionó.
     - Un valor nuevo queda sin confirmar, aunque el modelo diga otra cosa: para confirmarlo
       KORO tuvo que leerlo antes y la persona tuvo que contestar.
     """
     known = {item.name: item.type for item in case_fields(pack, case)}
+    risky = {item.name: item.danger for item in case_fields(pack, case) if item.danger}
     fields = dict(case.fields)
     answered = _answers_a_question(recent)
     ordered = any(item.tool in ORDERS and item.verified for item in case.actions)
@@ -37,6 +47,9 @@ def merge(
             continue
         value = _typed(update.value, known[update.name])
         old = fields.get(update.name)
+        danger = risky.get(update.name) if value is False and old is None else None
+        if danger and not (_denied(recent) or _answered_about(pack, danger, recent)):
+            continue
         if value is None or (old and (old.source == "tool" or ordered)):
             continue
         if old and _same(old.value, value):
@@ -50,15 +63,36 @@ def merge(
     return fields
 
 
+def _denied(recent: list[Utterance]) -> bool:
+    said = [plain(item.text) for item in recent if item.speaker == "caller"][-2:]
+    return any(_DENIES.search(_DOUBTS.sub(" ", text)) for text in said)
+
+
+def _answered_about(pack: Pack, danger: str, recent: list[Utterance]) -> bool:
+    """KORO preguntó por ese peligro y le contestaron sin dudar: “estoy en el acotamiento”."""
+    if not _answers(recent) or _DOUBTS.search(plain(recent[-1].text)):
+        return False
+    asked = set(_words(recent[-2].text))
+    phrases = next((item.phrases for item in pack.safety if item.id == danger), {})
+    about = {
+        word.strip("*")
+        for listed in phrases.values()
+        for phrase in listed
+        for word in re.split(r"[\s_]+", plain(phrase))
+        if len(word) > 3
+    }
+    return any(word.startswith(stem) for word in asked for stem in about if len(stem) > 3)
+
+
 def _answers_a_question(recent: list[Utterance]) -> bool:
+    return _answers(recent) and not _REFUSES.match(plain(recent[-1].text))
+
+
+def _answers(recent: list[Utterance]) -> bool:
     if len(recent) < 2 or recent[-1].speaker != "caller":
         return False
     asked = recent[-2]
-    return (
-        asked.speaker == "koro"
-        and (asked.interrupted or "?" in asked.text.replace("？", "?"))
-        and not _REFUSES.match(plain(recent[-1].text))
-    )
+    return asked.speaker == "koro" and (asked.interrupted or "?" in asked.text.replace("？", "?"))
 
 
 def _typed(value: Scalar, kind: str) -> Scalar | None:

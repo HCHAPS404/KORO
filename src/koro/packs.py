@@ -105,12 +105,18 @@ def _problems(pack: Pack, folder: Path) -> list[str]:
         if tool not in CATALOG
     ]
 
-    pins = any("verificar_pin" in item.tools for item in manifest.specialists)
+    # Lo verifica recepción antes de pasar la llamada, o quien atiende el caso.
+    checkers = [item for item in manifest.specialists if "verificar_pin" in item.tools]
     problems += [
         f"{leaf.id} pide PIN y nadie lo puede verificar"
         for category in pack.tree
         for leaf in category.leaves
-        if leaf.needs_pin and leaf.urgency != "emergency" and not pins
+        if leaf.needs_pin
+        and leaf.urgency != "emergency"
+        and not any(
+            item.role == "reception" or set(leaf.required_actions) <= set(item.tools)
+            for item in checkers
+        )
     ]
 
     for trigger in pack.safety:

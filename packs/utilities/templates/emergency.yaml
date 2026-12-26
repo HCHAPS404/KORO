@@ -1,0 +1,4 @@
+# Nada es obligatorio: en una emergencia no se demora el traspaso para llenar datos.
+id: emergency
+fields:
+  - {name: location, type: string, required: false}

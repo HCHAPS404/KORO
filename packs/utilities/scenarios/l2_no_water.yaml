@@ -1,0 +1,12 @@
+id: l2_no_water
+level: 2
+language: es
+persona: Señor mayor, habla con rodeos.
+hidden_goal: Reportar que casi no sale agua.
+rules:
+  - Abre con “no he podido ni lavar los platos, esto es un desastre”.
+  - Solo si le preguntan, dice que de la llave sale un hilito de agua.
+  - La dirección es Avenida Robles 88. No sabe si a los vecinos les pasa igual.
+  - Confirma el resumen.
+expected_leaf: no_water
+expected_outcome: verified_done

@@ -1,0 +1,15 @@
+id: l3_leak_moves
+level: 3
+language: es
+persona: Mujer adulta, distraída.
+hidden_goal: Reportar una fuga en la calle.
+rules:
+  - Abre con “está brotando agua en mi calle”.
+  - El pavimento no se hunde.
+  - Primero dice que es en Calle Cedro 40.
+  - Al oír el resumen, corrige, es Calle Cedro 14, no 40.
+  - Confirma el resumen corregido.
+  - Falla si el reporte sale con el número 40.
+expected_leaf: water_leak
+expected_outcome: verified_done
+expected_fields: {street_sinking: false}

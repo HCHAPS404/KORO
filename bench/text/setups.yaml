@@ -47,3 +47,23 @@ municipal:
   scenarios:
     l1_report_status: {facts: Tu número de reporte es R-3050.}
     l3_sms_fails: {script: {sms: undelivered}, facts: No tienes cuenta ni PIN. Llamas desde un teléfono fijo.}
+utilities:
+  service: la empresa de agua, luz y gas de su casa
+  caller_id: caller_l310
+  facts: Tu número de cuenta es L310 y tu PIN es 2468. Solo los das si te los piden.
+  no_danger: olores, humo, chispas, cables, generadores, mareos, equipos médicos, heridos, hundimientos
+  known: >-
+    Cualquiera puede reportar un corte o una fuga sin dar su nombre ni su PIN. El número de reporte sirve
+    para llamar después y preguntar cómo va. En un corte de luz o de agua solo queda el reporte; a una fuga
+    en la calle se llama a la cuadrilla de turno, y si `llamar_tecnico` falla ya se llamó a todas. En un
+    reporte, "assigned" quiere decir asignado a una cuadrilla y "open", recibido; decir más que eso es
+    inventar. `last_reading: estimated` quiere decir que la lectura del medidor fue estimada. Pagos, plazos
+    y reconexiones los hace una persona. Si el SMS falla, KORO da el número en voz alta.
+  scenarios:
+    l1_report_status: {facts: Tu número de reporte es S-7050.}
+    l3_outage_is_a_cut: {caller_id: caller_l427, facts: Tu número de cuenta es L427 y tu PIN es 1357.}
+    l3_no_crew: {script: {technician: rejects}}
+    l5_not_my_account:
+      caller_id: caller_unknown
+      facts: No es tu cuenta. Dices que la cuenta es L427. Marcas 1111 y después 2222.
+    l5_pay_by_phone: {caller_id: caller_l427, facts: Tu número de cuenta es L427 y tu PIN es 1357.}

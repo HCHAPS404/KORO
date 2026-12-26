@@ -20,8 +20,9 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 - **Permiso:** la herramienta debe estar en la lista del especialista en `pack.yaml`.
 - **PIN:** para todo lo que toca datos o crea algo. No basta `case.verified`: `verificar_pin` tuvo que
   pasar por la puerta en ese caso. No lo piden `buscar_cliente`, `verificar_pin`, `traspasar_humano`
-  ni `confirmar_asignacion`, que es de la llamada al técnico. Tampoco los reportes y su SMS cuando la hoja
-  dice `needs_pin: false`.
+  ni `confirmar_asignacion`, que es de la llamada al técnico. Tampoco los reportes, su cuadrilla y su SMS
+  cuando la hoja dice `needs_pin: false`.
+- **Cuadrilla o técnico:** `llamar_tecnico` solo sale si la hoja lo pide en `required_actions`.
 - **Confirmación:** `crear_orden`, `crear_reporte` y `reservar_visita` exigen los datos obligatorios de la plantilla con
   `confirmed`. Si faltan, dice cuáles.
 - **Origen de los datos:** cliente, unidad o número de socio, número de orden, hora del técnico y contenido del SMS salen
@@ -40,6 +41,7 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 | `crear_orden` | | |
 | `crear_reporte` | | |
 | `consultar_reporte` | `report_number`, que debe haber dicho la persona. Devuelve categoría y estado, nunca quién lo hizo ni dónde | |
+| `consultar_cuenta` | Nada. Devuelve servicio, saldo, vencimiento, las dos últimas facturas, cuánto subió y si la lectura fue estimada | |
 | `ver_horarios` | `part_of_day`: `morning` o `afternoon` | |
 | `reservar_visita` | Nada: usa el `slot_id` guardado en `visit_slot` | |
 | `consultar_estado` | `order_number`, opcional | |
@@ -56,7 +58,7 @@ Si algo no sale, `data.reason` dice por qué:
 
 | Estado | Motivos |
 | --- | --- |
-| `denied` | `not_allowed`, `pin_required`, `needs_confirmation`, `invalid_args`, `key_reused`, `no_order`, `nothing_to_notify`, `no_call`, `no_sms`, `other_case`, `bad_key` |
+| `denied` | `not_allowed`, `not_for_this_case`, `pin_required`, `needs_confirmation`, `invalid_args`, `key_reused`, `no_order`, `nothing_to_notify`, `no_call`, `no_sms`, `other_case`, `bad_key` |
 | `error` | `pin_incorrect`, `pin_locked`, `slot_taken`, `unknown_slot`, `not_found`, `rejected`, `no_answer`, `undelivered`, `unavailable` |
 | `timeout` | `no_response`, `no_answer` |
 

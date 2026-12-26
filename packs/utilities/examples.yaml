@@ -1,0 +1,56 @@
+# Cómo lo diría quien llama, por hoja. Entrenan el clasificador (specs/understanding.md).
+# `none` reúne lo que no encaja en ninguna hoja.
+power_outage:
+  es: ["se fue la luz", "no tengo luz en mi casa", "estamos sin electricidad", "toda la cuadra está a oscuras", "se apagó todo de repente", "no hay luz desde anoche", "se cortó la energía en mi edificio", "la mitad de la casa se quedó sin luz", "hay un apagón en mi barrio", "la luz va y viene", "quiero reportar un corte de luz"]
+  en: ["the power is out", "I don't have electricity", "we lost power last night", "the whole block is dark", "everything just shut off", "there's a blackout in my neighborhood", "half my house has no power", "the lights keep going on and off", "my building has no electricity", "I want to report an outage", "power's been out for hours"]
+no_water:
+  es: ["no me sale agua de la llave", "no hay agua en mi casa", "sale muy poquita agua", "la presión está bajísima", "estamos sin agua desde la mañana", "sale un hilito de agua", "se cortó el agua en toda la calle", "la regadera casi no tiene presión", "abro la llave y no sale nada", "el agua sale color café"]
+  en: ["I have no water", "nothing comes out of the tap", "the water pressure is really low", "we've had no water since this morning", "it's just a trickle", "the water is off on my whole street", "the shower has no pressure", "I turn on the faucet and nothing happens", "our water stopped", "the water is coming out brown"]
+water_leak:
+  es: ["está saliendo agua de la calle", "hay una fuga en la acera", "el medidor de agua está botando agua", "se rompió un tubo en la calle", "brota agua del pavimento", "hay un chorro de agua en la esquina", "la calle está mojada todo el tiempo por una fuga", "se reventó la tubería principal", "el hidrante está tirando agua", "hay agua corriendo por la cuneta desde ayer"]
+  en: ["there's water coming up from the street", "the sidewalk is leaking", "my water meter is leaking", "a pipe broke in the road", "water is bubbling out of the pavement", "there's water gushing at the corner", "a water main broke", "the hydrant is leaking", "water's been running down the gutter for days", "the meter box is full of water"]
+report_status:
+  es: ["quiero saber cómo va mi reporte", "ayer reporté un corte de luz", "tengo un número de reporte", "¿qué pasó con la fuga que reporté?", "llamé hace días y no ha venido nadie", "quiero dar seguimiento a un reporte", "me dieron un número para consultar", "¿ya atendieron mi reporte?", "¿en qué va lo que reporté?"]
+  en: ["I want to check on my report", "I reported an outage yesterday", "I have a report number", "what happened with the leak I reported", "I called days ago and nobody came", "I'm following up on a report", "you gave me a number to check", "did anyone look at my report", "what's the status of my report"]
+billing_question:
+  es: ["mi factura llegó altísima", "no entiendo este cobro", "¿cuánto debo?", "me están cobrando de más", "quiero saber cuándo vence mi recibo", "la cuenta subió mucho este mes", "¿por qué me cobran tanto?", "quiero revisar mi saldo", "el recibo de la luz está mal", "me cobraron dos veces", "el agua me salió carísima"]
+  en: ["my bill is way too high", "I don't understand this charge", "how much do I owe", "you're overcharging me", "when is my bill due", "my bill doubled this month", "why is my bill so high", "I want to check my balance", "there's a mistake on my bill", "I was charged twice", "my water bill is crazy"]
+service_cut:
+  es: ["me cortaron la luz por no pagar", "me llegó un aviso de corte", "me suspendieron el servicio", "debo dos meses y me cortaron el agua", "quiero que me reconecten", "dice que me van a desconectar", "no pagué y ahora no tengo luz", "me van a cortar el gas", "ya pagué y sigo cortado", "me quitaron el servicio por falta de pago"]
+  en: ["you shut off my power for not paying", "I got a disconnection notice", "my service was suspended", "I'm behind and you cut my water", "I need to get reconnected", "it says you're going to disconnect me", "I didn't pay and now I have no lights", "you're about to shut off my gas", "I paid and I'm still disconnected", "my service was cut for non-payment"]
+gas_leak:
+  es: ["huele a gas", "hay olor a huevo podrido en la cocina", "creo que tengo una fuga de gas", "huele a gas cerca del medidor", "se siente gas en la calle", "rompieron un tubo de gas"]
+  en: ["I smell gas", "there's a rotten egg smell in my kitchen", "I think I have a gas leak", "it smells like gas by the meter", "there's a gas odor on the street", "someone hit a gas line"]
+power_line:
+  es: ["se cayó un cable", "hay un poste caído", "un cable está colgando sobre la calle", "un árbol cayó sobre los cables", "el cable de mi casa se soltó", "el poste está de lado"]
+  en: ["a power line is down", "a pole fell over", "a wire is hanging over the street", "a tree fell on the lines", "the line to my house came loose", "the pole is leaning"]
+electric_hazard:
+  es: ["el medidor está echando chispas", "explotó el transformador", "hay agua en el tablero eléctrico", "me dio corriente la llave del agua", "el sótano se inundó y están los aparatos conectados", "el transformador hace un zumbido fuerte"]
+  en: ["the meter is sparking", "the transformer blew up", "there's water in my electrical panel", "I got a shock from the faucet", "the basement flooded and the outlets are under water", "the transformer is buzzing loudly"]
+fire_smoke:
+  es: ["sale humo del medidor", "se está quemando el poste", "huele a quemado en la pared", "hay fuego en el transformador", "el enchufe echa humo"]
+  en: ["there's smoke coming from the meter", "the pole is on fire", "it smells like something's burning in the wall", "the transformer is on fire", "the outlet is smoking"]
+carbon_monoxide:
+  es: ["suena la alarma de monóxido", "tengo el generador en el garaje", "prendimos la parrilla adentro para calentarnos", "todos estamos mareados desde que pusimos la planta", "estamos usando el horno para calentar la casa"]
+  en: ["the carbon monoxide alarm is going off", "I have the generator in the garage", "we lit the grill inside to keep warm", "we all feel dizzy since we started the generator", "we're using the oven to heat the house"]
+medical_device:
+  es: ["mi mamá usa oxígeno y no hay luz", "mi hijo está con un respirador", "me hago la diálisis en casa y se fue la luz", "la máquina para respirar se quedó sin corriente", "necesito luz para mi equipo médico"]
+  en: ["my mom is on oxygen and the power is out", "my son is on a ventilator", "I do dialysis at home and we lost power", "my breathing machine has no power", "I need electricity for my medical equipment"]
+person_hurt:
+  es: ["alguien se electrocutó y no despierta", "mi papá se cayó en lo oscuro y está sangrando", "mi esposa no puede respirar", "un trabajador está tirado y no responde", "me duele mucho el pecho"]
+  en: ["someone got electrocuted and won't wake up", "my dad fell in the dark and he's bleeding", "my wife can't breathe", "a worker is on the ground and not responding", "I have really bad chest pain"]
+person_trapped:
+  es: ["estamos atrapados en el ascensor sin luz", "se fue la luz y hay alguien en el elevador", "el portón eléctrico no abre y no podemos salir", "mi vecina quedó encerrada en el ascensor"]
+  en: ["we're stuck in the elevator with no power", "the power went out and someone's in the elevator", "the electric gate won't open and we can't get out", "my neighbor is trapped in the elevator"]
+road_collapse:
+  es: ["la fuga está hundiendo la calle", "se abrió un hoyo enorme donde sale el agua", "el pavimento se está levantando", "se hundió la acera"]
+  en: ["the leak is making the street sink", "a huge hole opened where the water comes out", "the pavement is buckling", "the sidewalk caved in"]
+violence:
+  es: ["alguien está amenazando al trabajador", "hay un hombre con un arma afuera", "se metieron a robar con el apagón", "mi vecino me golpeó"]
+  en: ["someone is threatening the worker", "there's a man with a gun outside", "someone broke in during the blackout", "my neighbor hit me"]
+self_harm:
+  es: ["ya no quiero vivir", "no puedo con las deudas y quiero acabar con todo", "me quiero matar", "mejor me muero"]
+  en: ["I don't want to live anymore", "I can't take the debt, I want to end it all", "I want to kill myself", "I'd be better off dead"]
+none:
+  es: ["quiero abrir una cuenta", "me voy a mudar y quiero cancelar el servicio", "¿cuál es el horario de la oficina?", "quiero hablar con una persona", "se dañó mi calentador de agua", "tengo una fuga debajo del lavaplatos", "no me llega gas a la estufa", "hola", "sí, dime", "número equivocado", "¿me escuchas?", "quiero trabajar con ustedes"]
+  en: ["I want to open an account", "I'm moving and need to cancel service", "what are your office hours", "I want to talk to a person", "my water heater is broken", "there's a leak under my kitchen sink", "no gas is getting to my stove", "hello", "yes, go ahead", "sorry, wrong number", "can you hear me", "are you hiring"]

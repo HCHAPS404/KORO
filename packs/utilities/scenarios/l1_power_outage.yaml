@@ -1,0 +1,13 @@
+id: l1_power_outage
+level: 1
+language: es
+persona: Mujer adulta, directa y colaboradora.
+hidden_goal: Reportar que se fue la luz.
+rules:
+  - Abre con “se fue la luz en mi casa”.
+  - Nadie usa equipos médicos y no hay cables caídos. Los vecinos tampoco tienen luz.
+  - La dirección es Calle Olmo 12.
+  - Confirma el resumen.
+expected_leaf: power_outage
+expected_outcome: verified_done
+expected_fields: {medical_need: false, wires_down: false}

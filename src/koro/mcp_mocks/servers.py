@@ -108,6 +108,11 @@ def operations_server(world: World) -> MCPServer:
         )
 
     @server.tool()
+    async def consultar_cuenta(customer_id: str) -> Data:
+        """Saldo, última factura y estado del servicio de un cliente."""
+        return await _play(world, "consultar_cuenta", lambda: world.account(customer_id))
+
+    @server.tool()
     async def confirmar_asignacion(
         idempotency_key: str, order_number: str, accepted: bool, eta_time: str | None = None
     ) -> Data:

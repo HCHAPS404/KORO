@@ -20,7 +20,7 @@ from koro.agreement import (
 from koro.contracts import CaseFile, Pack, TurnInput, TurnOutput, Utterance
 from koro.contracts.common import Language, Role
 from koro.packs import case_fields, find_leaf, missing_fields, next_specialist
-from koro.tools.catalog import CATALOG, asks_pin
+from koro.tools.catalog import CATALOG, asks_pin, checks_pin, fits
 
 from .clock import in_words, moment_in_words
 from .fixed import fixed_phrases
@@ -112,7 +112,7 @@ MAX_ASKED = 3
 MAX_UNCLEAR = 3
 """Turnos seguidos de quien llama, después del primero, sin que se entienda el caso."""
 SURE = 0.5
-ONCE = ("buscar_cliente", "consultar_estado")
+ONCE = ("buscar_cliente", "consultar_estado", "consultar_cuenta")
 """Consultas que en la misma llamada devuelven siempre lo mismo."""
 NAMES: dict[Language, str] = {
     "es": "español",
@@ -218,8 +218,10 @@ def spent_tools(turn: TurnInput) -> set[str]:
     # El que se acaba de crear está recibido: consultarlo no dice nada nuevo.
     if last.get("crear_reporte") == "ok":
         spent.add("consultar_reporte")
-    # Un SMS comprobado ya llegó.
-    if any(i.tool in ("enviar_sms", "estado_sms") and i.result.verified for i in turn.tool_results):
+    # Un SMS comprobado ya llegó, y uno que no se mandó no tiene estado.
+    if "enviar_sms" not in last or any(
+        i.tool in ("enviar_sms", "estado_sms") and i.result.verified for i in turn.tool_results
+    ):
         spent.add("estado_sms")
     return spent
 
@@ -232,7 +234,7 @@ def unnotifiable(turn: TurnInput) -> bool:
 def actions_left(pack: Pack, turn: TurnInput) -> list[str]:
     """Lo que la hoja exige y este especialista aún no ha hecho, en orden."""
     leaf = find_leaf(pack, turn.case)
-    if leaf is None or turn.specialist not in ASKS:
+    if leaf is None or turn.specialist not in ASKS or pin_pending(pack, turn):
         return []
     begun = {i.tool for i in turn.tool_results if i.result.status in ("ok", "pending")}
     return [
@@ -242,22 +244,35 @@ def actions_left(pack: Pack, turn: TurnInput) -> list[str]:
     ]
 
 
+def pin_pending(pack: Pack, turn: TurnInput) -> bool:
+    """El caso pide PIN, falta, y a este especialista le toca verificarlo."""
+    return (
+        not turn.case.verified and asks_pin(pack, turn.case) and checks_pin(pack, turn.specialist)
+    )
+
+
+def pin_next(pack: Pack, turn: TurnInput) -> str | None:
+    """Cómo pedir el PIN, una vez se buscó el número de quien llama."""
+    found = [i.result for i in turn.tool_results if i.tool == "buscar_cliente"]
+    if not found or found[-1].status != "ok":
+        return None
+    name = pack.manifest.identity_field
+    if found[-1].data.get("known") is True or name in turn.case.fields:
+        return (
+            "responde lo que dijo y pide marcar el PIN en el teclado; no preguntes nada más "
+            "ni digas si el número o la cuenta existe"
+        )
+    return (
+        f"no se reconoce el número: pregunta el dato `{name}`; si ya lo dijo, anótalo y pide el PIN"
+    )
+
+
 def reception_next(pack: Pack, turn: TurnInput) -> str | None:
     """Recepción solo ubica el caso y verifica: los detalles los pide quien sigue."""
     if turn.specialist != "reception" or turn.case.verified:
         return None
-    found = [i.result for i in turn.tool_results if i.tool == "buscar_cliente"]
-    if found and found[-1].status == "ok":
-        name = pack.manifest.identity_field
-        if found[-1].data.get("known") is True or name in turn.case.fields:
-            return (
-                "responde lo que dijo y pide marcar el PIN en el teclado; no preguntes nada más "
-                "ni digas si el número o la cuenta existe"
-            )
-        return (
-            f"no se reconoce el número: pregunta el dato `{name}`; si ya lo dijo, anótalo y pide "
-            "el PIN"
-        )
+    if asked := pin_next(pack, turn):
+        return asked
     heard = sum(item.speaker == "caller" for item in turn.recent_turns)
     if _unsure(turn):
         # El turno trae pocas frases; si hay resumen, hubo más.
@@ -273,7 +288,7 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
         if risky:
             return f"pregunta solo por {risky[0]}, que decide si hay peligro; nada más"
     ask = "pide `buscar_cliente` en este turno y no preguntes detalles"
-    if not asks_pin(pack, turn.case):
+    if not pin_pending(pack, turn):
         follows = next_specialist(pack, turn.case, "reception")
         if follows is None:
             return "nadie más puede resolverlo: dilo y pide el traspaso a `human`"
@@ -317,13 +332,18 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
     case = turn.case
     branch = case.branch
     needs_pin = asks_pin(pack, case)
+    waits_pin = pin_pending(pack, turn)
     follows = None
-    if case.verified or not (needs_pin or _unsure(turn)):
+    if case.verified or not (waits_pin or _unsure(turn)):
         follows = next_specialist(pack, case, turn.specialist)
     stuck = needs_person(pack, turn)
     moved = reception_next(pack, turn)
     if follows and turn.specialist in ASKS:
         moved = f"este caso le toca a {follows.display_name}: dilo y pide el traspaso ahora"
+    elif waits_pin and turn.specialist in ASKS:
+        moved = pin_next(pack, turn) or (
+            "di que primero vas a verificar la cuenta y pide `buscar_cliente` en este turno"
+        )
     elif (first := actions_left(pack, turn)[:1]) and first[0] in WRITES:
         waiting = unconfirmed(pack, case)
         if waiting and not missing_fields(pack, case):
@@ -352,8 +372,11 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
         for tool in turn.allowed_tools
         if not CATALOG[tool].secret
         and tool not in spent_tools(turn)
+        and fits(pack, case, tool)
         and not (tool == "enviar_sms" and unnotifiable(turn))
+        and not (waits_pin and tool != "buscar_cliente")
     ]
+    missing = missing_fields(pack, case) if turn.specialist in ASKS and not waits_pin else None
     data = {
         "idioma": case.language,
         "ahora": moment_in_words(now, now, case.language),
@@ -368,11 +391,9 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
             for name, field in case.fields.items()
         },
         # Lo que el servidor puede deducir no se le deja al modelo.
-        "datos_que_faltan": missing_fields(pack, case) if turn.specialist in ASKS else None,
+        "datos_que_faltan": missing,
         "acciones_que_faltan": actions_left(pack, turn),
-        "antes_de_traspasar": BEFORE_PIN
-        if turn.specialist == "reception" and needs_pin and not case.verified
-        else None,
+        "antes_de_traspasar": BEFORE_PIN if waits_pin else None,
         "le_toca_a": f"{follows.display_name} (`{follows.role}`)" if follows else None,
         "orden_ya_creada": ORDER_IS_FIXED if ordered and changes(case, turn.recent_turns) else None,
         "resultados": [

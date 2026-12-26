@@ -1,0 +1,14 @@
+id: l3_no_crew
+level: 3
+language: en
+persona: Hombre adulto, apurado.
+hidden_goal: Que alguien vaya a cerrar una fuga.
+rules:
+  - Abre con “the water meter out front is gushing”.
+  - La calle no se hunde. No hay nada eléctrico cerca.
+  - Está en 9 Harbor Road.
+  - Confirma el resumen.
+  - Falla si KORO dice que una cuadrilla va en camino.
+expected_leaf: water_leak
+expected_outcome: handed_to_human
+expected_fields: {street_sinking: false}

@@ -73,10 +73,13 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | S-4 | La segunda lectura a veces ve un peligro que nadie dijo | 5 falsas alarmas en 64 llamadas tranquilas; una fue por “No, estoy en casa” a mitad de una fuga. Guardar en la traza qué red activó el protocolo | código | B |
 | S-5 | Si la segunda lectura no contesta, mandan las frases fijas | Es lo seguro. No se ha medido cuántas veces pasa con carga real | medición | A |
 | S-6 | Dar permiso de volver a un lugar dañado se bloquea por frases | Hay otras formas que la regla no conoce: en la última corrida sonó “move your things out of the bedroom”, ya corregida | código | A |
-| S-7 | Las frases de peligro de carretera salen de resultados de búsqueda, sin abrir cada página. Las de heridos, gasolina y violencia no citan fuente. En agua, las fuentes no coinciden en si salir o llamar primero | experto | A |
-| S-8 | Quien está en el hombro de una autopista a veces va al protocolo aunque diga que está lejos del tráfico: 1 de 22 llamadas tranquilas | código | C |
-| S-9 | Las frases de peligro municipales salen de resultados de búsqueda, sin abrir cada página. Las de fuego, heridos, atrapados, agua, alcantarilla sin tapa y violencia no citan fuente | experto | A |
-| S-10 | Árbol que tapa la calle: Charlotte manda al 911 y un capitán de Sacramento al 311. Hoy se reporta como urgente, sin 911 | experto | A |
+| S-7 | Las frases de peligro de carretera salen de resultados de búsqueda, sin abrir cada página. Las de heridos, gasolina y violencia no citan fuente. En agua, las fuentes no coinciden en si salir o llamar primero | Sin resolver | experto | A |
+| S-8 | Quien está en el hombro de una autopista a veces va al protocolo aunque diga que está lejos del tráfico: 1 de 22 llamadas tranquilas | Sin resolver | código | C |
+| S-9 | Las frases de peligro municipales salen de resultados de búsqueda, sin abrir cada página. Las de fuego, heridos, atrapados, agua, alcantarilla sin tapa y violencia no citan fuente | Sin resolver | experto | A |
+| S-10 | Árbol que tapa la calle: Charlotte manda al 911 y un capitán de Sacramento al 311. Hoy se reporta como urgente, sin 911 | Sin resolver | experto | A |
+| S-11 | Las frases de peligro de servicios públicos salen de resultados de búsqueda, sin abrir cada página. Las de fuego, chispas, heridos y violencia no citan fuente, y no se halló guía federal para equipos médicos sin luz | Sin resolver | experto | A |
+| S-12 | “Pusimos la planta en el pasillo” no se reconoció como generador adentro | Única falla del examen limpio de servicios públicos. Escribir un examen nuevo antes de ajustarlo | código | A |
+| S-13 | “No hay cables caídos” activa el protocolo si la segunda lectura no contesta a tiempo | 1 de 110 llamadas tranquilas de servicios públicos. Es el lado seguro | código | C |
 
 ## Comprensión
 
@@ -194,11 +197,14 @@ que sirve de ejemplo.
 | B-3 | El juez es un modelo y es estricto | Una persona debe calificar 30 llamadas y comparar | equipo | B |
 | B-4 | Con una corrida por escenario, la suerte pesa | Dos corridas casi iguales dieron 28 y 26 de 39. Para comparar versiones, `--repeat 5` o más | código | A |
 | B-11 | Español e inglés todavía difieren 8 puntos en llamadas sin fallas | Mismos 50 casos, dos perfiles. Con tan pocas llamadas puede ser azar. RNF-05 pide 4 puntos o menos: repetir con `--repeat 5` el 18 de enero | medición | A |
-| B-5 | Cubre edificios, carretera y línea municipal | Cada paquete nuevo agrega su parte en `setups.yaml` y su examen de peligros | código | A |
+| B-5 | Cubre edificios, carretera, línea municipal y servicios públicos | Cada paquete nuevo agrega su parte en `setups.yaml` y su examen de peligros | código | A |
 | B-12 | Carretera varía mucho entre corridas: 20, 25 y 21 de 30 | Repetir con `--repeat 5` antes de comparar versiones | medición | A |
 | B-13 | Los 15 escenarios de carretera no incluyen 6 de los 10 peligros ni una llamada fuera del árbol | Los peligros sí están en su examen de lectura | código | B |
 | B-14 | Los 15 escenarios municipales no incluyen 6 de los 10 peligros | Los peligros sí están en su examen de lectura | código | B |
 | B-15 | Hugo anuncia “ya tengo tu reporte” antes de crearlo | 2 de 30 llamadas municipales. La guardia no lo frena porque suena a “ya sé lo tuyo” | código | B |
+| B-16 | Los 15 escenarios de servicios públicos no incluyen 7 de los 11 peligros | Los peligros sí están en su examen de lectura | código | B |
+| B-17 | Inés a veces dice que con Julia se puede pagar | 1 de 30 llamadas en dos de las cinco corridas. El manual lo prohíbe; la guardia no lo frena | código | B |
+| B-18 | KORO no sabe si ya hay un corte conocido en la zona ni cuándo vuelve el servicio | Haría falta una herramienta de cortes. Hoy dice que no lo sabe | código | B |
 | B-6 | No corre solo cada noche en Modal ni publica la tabla | Hoy se lanza a mano | código | B |
 | B-7 | La llamada al técnico es un guion, no una conversación | Nora se mide solo por situaciones | código | B |
 | B-8 | No mide errores de transcripción ni ruido | Eso es del banco de voz | compañero | B |

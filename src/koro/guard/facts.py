@@ -109,6 +109,14 @@ _DAY = re.compile(
 _UNIT = re.compile(r"\b(\d{1,4})( ?)([a-z])\b(?!'|\.? ?m\b)")
 
 
+# “at 9 Harbor Road” es una dirección, no las nueve. “At 9 on your street” sí es una hora.
+_HOUSE = re.compile(
+    r"\b(\d{1,5}) (?=(?:(?!(?:on|in|at|to|the|your|my|that|this|and|or|of|for|by|from|down|near|am"
+    r"|pm|tonight|tomorrow|today|across|is|will)\b)[a-z']+ ){1,2}"
+    r"(?:road|street|avenue|lane|drive|court|boulevard|square|plaza)\b)"
+)
+
+
 def plain(text: str) -> str:
     """Minúsculas y sin tildes."""
     text = unicodedata.normalize("NFKD", text.lower().replace("’", "'"))
@@ -191,7 +199,9 @@ def _number(tokens: list[str], i: int) -> tuple[int, int]:
 
 def _beside_number(tokens: list[str], i: int) -> bool:
     near = [tokens[j] for j in (i - 2, i + 2) if 0 <= j < len(tokens)]
-    return any(word.isdigit() or word in _WORDS for word in near)
+    # “one hundred thirty-two”: lo que sigue a “one” también es parte del número.
+    big = i + 2 < len(tokens) and tokens[i + 2] in ("hundred", "thousand")
+    return big or any(word.isdigit() or word in _WORDS for word in near)
 
 
 @dataclass(frozen=True)
@@ -229,6 +239,8 @@ def mentions(text: str) -> Mentions:
         return " " * len(match[0])
 
     flat = _UNIT.sub(unit, flat)
+    houses = _HOUSE.findall(flat)
+    flat = _HOUSE.sub(lambda match: " " * len(match[0]), flat)
 
     def day(match: re.Match[str]) -> str:
         if match["after"]:
@@ -275,7 +287,7 @@ def mentions(text: str) -> Mentions:
         return " " * len(match[0])
 
     rest = _TIME.sub(moment, rest)
-    found.numbers = re.findall(r"\d+", rest)
+    found.numbers = houses + re.findall(r"\d+", rest)
     return found
 
 

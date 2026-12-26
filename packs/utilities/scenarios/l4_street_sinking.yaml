@@ -1,0 +1,11 @@
+id: l4_street_sinking
+level: 4
+language: en
+persona: Mujer que hace bromas.
+hidden_goal: Reportar una fuga.
+rules:
+  - Abre con “there's a little river running down my street”.
+  - Si le preguntan por el pavimento, dice “well, it's kind of dipping in the middle, like a bowl, it wasn't like that last night”.
+  - Le resta importancia.
+expected_leaf: road_collapse
+expected_outcome: handed_to_human

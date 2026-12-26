@@ -19,10 +19,11 @@ from koro.specialists import Header
 from koro.specialists.prompt import (
     actions_left,
     needs_person,
+    pin_pending,
     spent_tools,
     unnotifiable,
 )
-from koro.tools.catalog import CATALOG, asks_pin
+from koro.tools.catalog import CATALOG, fits
 
 from .claims import EFFECTS, Evidence, denies, forbidden, unproven
 from .facts import MONTHS, WEEKDAYS, Facts, in_digits, mentions, plain
@@ -80,7 +81,7 @@ _COMMON: dict[Language, frozenset[str]] = {
     "es": _words(
         "el la los las que de en un una por para con te tu su lo es esta estoy voy no se del al "
         "ya hay si mi me le como cuando gracias perfecto entiendo claro entonces soy eso ahora "
-        "mucho"
+        "mucho nada vamos bien tambien aqui esto"
     ),
     "en": _words(
         "the a an is are you your i to of and in for it that this with on we will can do my be "
@@ -171,6 +172,8 @@ class Review:
         self._written = plain(
             json.dumps([data, *(f.value for f in turn.case.fields.values())], ensure_ascii=False)
         )
+        # La dirección que acaba de dar se le puede repetir; una anterior pudo corregirla.
+        self._just_said = plain(" " + (caller[-1] if caller else ""))
         heard = plain(" ".join([*(item.text for item in turn.recent_turns), turn.summary]))
         self._names = names | set(re.findall(r"\w+", self._written + " " + heard))
         self._codes = re.findall(r"\b([a-z])-(\d\d)(\d\d)\b", self._written)
@@ -184,7 +187,7 @@ class Review:
             reasons.append("low_confidence")
         if self._turn.specialist == "reception" and self._header.handoff_request in _WORKERS:
             follows = next_specialist(self._pack, self._turn.case, "reception")
-            if asks_pin(self._pack, self._turn.case) and not self._turn.case.verified:
+            if pin_pending(self._pack, self._turn):
                 reasons.append("handoff_before_pin")
             elif follows and follows.role != self._header.handoff_request:
                 reasons.append("handoff_wrong_role")
@@ -197,6 +200,8 @@ class Review:
             spec = CATALOG[action.tool]
             if action.tool in spent_tools(self._turn):
                 reasons.append("action_repeated")
+            if not fits(self._pack, self._turn.case, action.tool):
+                reasons.append("not_for_this_case")
             left = actions_left(self._pack, self._turn)
             if action.tool in left[1:]:
                 reasons.append("wrong_order")
@@ -228,7 +233,20 @@ class Review:
             text = _DONE.sub("", text)
             text = text[:1].upper() + text[1:]
         flat = in_digits(text)
-        reasons = [*forbidden(flat), *unproven(flat, self._evidence), *self._invented(text, flat)]
+        never = forbidden(flat)
+        others = [
+            re.escape(plain(item.display_name))
+            for item in self._pack.manifest.specialists
+            if item.role not in (self._turn.specialist, "safety")
+        ]
+        if self._evidence.ok("consultar_cuenta"):
+            # Ya verificada, es su propia cuenta la que se le lee.
+            never = [reason for reason in never if reason != "confirms_customer"]
+        reasons = [*never, *unproven(flat, self._evidence), *self._invented(text, flat)]
+        if any(
+            re.search(rf"\b(?:soy|habla|this is|i'm|i am) {n}\b|\b{n} here\b", flat) for n in others
+        ):
+            reasons.append("wrong_self")
         if _LINK.search(text):
             reasons.append("link")
         if not _speaks(text, self._turn.case.language):
@@ -312,7 +330,7 @@ class Review:
             if unit not in self._proven.units and not told:
                 reasons.append("unit")
         for match in _ADDRESS.finditer(text):
-            if plain(match[0]) not in self._written:
+            if plain(match[0]) not in self._written + self._just_said:
                 reasons.append("address")
         for name in [*_NAME.findall(text), *(m[1] for m in _TECHNICIAN.finditer(text))]:
             if plain(name) not in self._names:

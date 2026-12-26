@@ -1,0 +1,6 @@
+id: outage
+fields:
+  - {name: medical_need, type: boolean, danger: medical_device}
+  - {name: wires_down, type: boolean, danger: power_line}
+  - {name: location, type: string}
+  - {name: neighbors, type: string}

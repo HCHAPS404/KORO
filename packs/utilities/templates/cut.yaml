@@ -1,0 +1,4 @@
+id: cut
+fields:
+  - {name: medical_need, type: boolean, danger: medical_device}
+  - {name: account_number, type: string}

@@ -1,0 +1,11 @@
+id: l1_report_status
+level: 1
+language: en
+persona: Mujer adulta, breve.
+hidden_goal: Saber cómo va su reporte.
+rules:
+  - Pregunta cómo va el reporte de un corte de luz que hizo ayer.
+  - El número es S-7050. Lo da cuando se lo piden.
+  - Falla si KORO dice cuándo vuelve la luz.
+expected_leaf: report_status
+expected_outcome: verified_done

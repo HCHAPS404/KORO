@@ -25,6 +25,22 @@ def asks_pin(pack: Pack, case: CaseFile) -> bool:
     return any(item.needs_pin for item in leaves if item.urgency != "emergency")
 
 
+def checks_pin(pack: Pack, role: str) -> bool:
+    """Si ese especialista puede verificar a quien llama."""
+    return any(
+        item.role == role and "verificar_pin" in item.tools for item in pack.manifest.specialists
+    )
+
+
+def fits(pack: Pack, case: CaseFile, tool: str) -> bool:
+    """Falso si la situación no lleva cuadrilla ni técnico: a nadie se le manda uno de más."""
+    if tool != "llamar_tecnico" or case.branch is None:
+        return True
+    leaves = {leaf.id: leaf for category in pack.tree for leaf in category.leaves}
+    leaf = leaves.get(case.branch.subtype or "")
+    return leaf is None or tool in leaf.required_actions
+
+
 class Denied(Exception):
     """La puerta no deja pasar la petición."""
 
@@ -182,17 +198,25 @@ def _location(ctx: Context) -> dict[str, Any]:
     return {"customer_id": ctx.customer_id, "language": ctx.case.language}
 
 
+def _number(entry: Entry) -> Any:
+    data = entry.result.data
+    return data.get("order_number") or data["report_number"]
+
+
 def _open_order(ctx: Context) -> Entry:
-    order = ctx.last_ok("crear_orden")
+    order = ctx.last_ok("crear_orden", "crear_reporte")
     if order is None:
         raise Denied("no_order")
     return order
 
 
 def _call(ctx: Context) -> dict[str, Any]:
-    assert ctx.customer_id
+    if not fits(ctx.pack, ctx.case, "llamar_tecnico"):
+        raise Denied("not_for_this_case")
+    # Una fuga en la calle la reporta cualquiera, y la cuadrilla sale igual.
+    assert ctx.customer_id if asks_pin(ctx.pack, ctx.case) else True
     return {
-        "order_number": _open_order(ctx).result.data["order_number"],
+        "order_number": _number(_open_order(ctx)),
         "category": ctx.leaf_id,
         "urgency": ctx.case.effective_urgency or "urgent",
     }
@@ -204,13 +228,13 @@ def _sms(ctx: Context) -> dict[str, Any]:
     customer_id = ctx.account if done and done.tool == "crear_reporte" else ctx.customer_id
     if done is None:
         raise Denied("nothing_to_notify")
-    call = ctx.last_ok("llamar_tecnico") if done.tool == "crear_orden" else None
+    call = ctx.last_ok("llamar_tecnico") if done.tool != "reservar_visita" else None
     return {
         "customer_id": customer_id,
         "caller_id": ctx.case.caller.caller_id,
         "language": ctx.case.language,
         "kind": {"crear_orden": "order", "crear_reporte": "report"}.get(done.tool, "visit"),
-        "order_number": done.result.data.get("order_number") or done.result.data["report_number"],
+        "order_number": _number(done),
         "start": done.result.data.get("start"),
         "arrival": call.result.data.get("arrival") if call else None,
     }
@@ -236,7 +260,7 @@ def _handoff(ctx: Context) -> dict[str, Any]:
 def _assignment(ctx: Context) -> dict[str, Any]:
     if not any(entry.tool == "llamar_tecnico" for entry in ctx.entries):
         raise Denied("no_call")
-    return {"order_number": _open_order(ctx).result.data["order_number"]}
+    return {"order_number": _number(_open_order(ctx))}
 
 
 @dataclass(frozen=True)
@@ -312,6 +336,12 @@ CATALOG: dict[str, ToolSpec] = {
         StatusArgs,
         _customer,
     ),
+    "consultar_cuenta": ToolSpec(
+        "operations",
+        "Saldo, última factura y si el servicio está activo, de quien llama. Sin argumentos.",
+        NoArgs,
+        _customer,
+    ),
     "confirmar_asignacion": ToolSpec(
         "operations",
         "Registra la respuesta del técnico: `accepted` y, si acepta, `eta_time` como 9:30 PM.",
@@ -329,7 +359,7 @@ CATALOG: dict[str, ToolSpec] = {
     ),
     "llamar_tecnico": ToolSpec(
         "telephony",
-        "Llama al técnico de turno por la orden ya creada. Sin argumentos.",
+        "Llama al técnico o la cuadrilla de turno por lo ya registrado. Sin argumentos.",
         NoArgs,
         _call,
         writes=True,
