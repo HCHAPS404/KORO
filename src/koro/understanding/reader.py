@@ -13,6 +13,7 @@ from typing import Any
 
 from anthropic import AsyncAnthropic
 
+from koro.agreement import WRITES
 from koro.contracts import Branch, CaseFile, Pack, TurnInput
 from koro.contracts.common import Urgency
 
@@ -147,10 +148,9 @@ def next_branch(case: CaseFile, heard: Heard) -> Branch | None:
     """La situación que se debe guardar. None si se queda la que ya tenía el caso."""
     if heard.branch is None or heard.danger:
         return heard.branch
-    # Con una orden o visita en marcha ya no cambia: la orden lleva su nombre.
+    # Con una orden, un reporte o una visita en marcha ya no cambia: la orden lleva su nombre.
     begun = any(
-        action.tool in ("crear_orden", "reservar_visita") and action.status in ("ok", "pending")
-        for action in case.actions
+        action.tool in WRITES and action.status in ("ok", "pending") for action in case.actions
     )
     unsure = case.branch is not None and heard.branch.confidence < MIN_CONFIDENCE
     return None if begun or unsure else heard.branch

@@ -51,6 +51,9 @@ class Leaf(Contract):
     label: NonEmpty
     urgency: Urgency
     template: Slug
+    needs_pin: bool = Field(
+        default=True, description="Falso si cualquiera puede pedirlo, como reportar un bache"
+    )
     required_actions: list[Slug] = Field(description="Deben quedar verificadas para decir “listo”")
 
 

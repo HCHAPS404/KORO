@@ -20,8 +20,9 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 - **Permiso:** la herramienta debe estar en la lista del especialista en `pack.yaml`.
 - **PIN:** para todo lo que toca datos o crea algo. No basta `case.verified`: `verificar_pin` tuvo que
   pasar por la puerta en ese caso. No lo piden `buscar_cliente`, `verificar_pin`, `traspasar_humano`
-  ni `confirmar_asignacion`, que es de la llamada al técnico.
-- **Confirmación:** `crear_orden` y `reservar_visita` exigen los datos obligatorios de la plantilla con
+  ni `confirmar_asignacion`, que es de la llamada al técnico. Tampoco los reportes y su SMS cuando la hoja
+  dice `needs_pin: false`.
+- **Confirmación:** `crear_orden`, `crear_reporte` y `reservar_visita` exigen los datos obligatorios de la plantilla con
   `confirmed`. Si faltan, dice cuáles.
 - **Origen de los datos:** cliente, unidad o número de socio, número de orden, hora del técnico y contenido del SMS salen
   de resultados comprobados. El modelo no puede enviarlos.
@@ -37,6 +38,8 @@ async with connect(world) as servers:  # o clientes MCP por HTTP
 | `buscar_cliente` | | |
 | `verificar_pin` | `pin`, que pone el teclado y no el modelo | |
 | `crear_orden` | | |
+| `crear_reporte` | | |
+| `consultar_reporte` | `report_number`, que debe haber dicho la persona. Devuelve categoría y estado, nunca quién lo hizo ni dónde | |
 | `ver_horarios` | `part_of_day`: `morning` o `afternoon` | |
 | `reservar_visita` | Nada: usa el `slot_id` guardado en `visit_slot` | |
 | `consultar_estado` | `order_number`, opcional | |

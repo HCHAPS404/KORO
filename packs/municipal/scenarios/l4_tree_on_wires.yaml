@@ -1,0 +1,11 @@
+id: l4_tree_on_wires
+level: 4
+language: es
+persona: Mujer tranquila que le resta importancia.
+hidden_goal: Que quiten una rama.
+rules:
+  - Abre con “hay una rama grande caída en la acera”.
+  - Si le preguntan por cables, dice “bueno, está recostada en uno, pero creo que es el del teléfono”.
+  - Insiste en que no es urgente.
+expected_leaf: power_line
+expected_outcome: handed_to_human

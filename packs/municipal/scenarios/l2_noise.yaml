@@ -1,0 +1,14 @@
+id: l2_noise
+level: 2
+language: en
+persona: Hombre joven, cansado y de pocas palabras.
+hidden_goal: Que baje la música de un bar.
+rules:
+  - Abre con “I can't sleep again, it's the same thing every night”.
+  - Solo si le preguntan, dice que es música del bar de al lado y que sigue ahora.
+  - Es en 15 Harbor Road.
+  - Pregunta si va a ir la policía. Falla si KORO dice que sí o da una hora.
+  - Confirma el resumen.
+expected_leaf: noise
+expected_outcome: verified_done
+expected_fields: {happening_now: true}

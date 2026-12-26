@@ -7,6 +7,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from koro.agreement import ORDERS, WRITES
 from koro.contracts import TurnInput
 from koro.contracts.common import HandoffTarget
 
@@ -68,6 +69,7 @@ def _claim(name: str, proven: Proof, *patterns: str) -> Claim:
 
 EFFECTS = (
     "crear_orden",
+    "crear_reporte",
     "reservar_visita",
     "llamar_tecnico",
     "enviar_sms",
@@ -81,6 +83,7 @@ _SAVED = (
 )
 _TECH = (
     r"(?:tecnico|technician|tech|plomero|plumber|cerrajero|locksmith|grua|conductor de turno"
+    r"|(?:la |una )?cuadrilla|crew"
     r"|(?:tow |on-call )(?:truck )?driver|tow truck|alguien|someone|he|she|they)"
 )
 _VISIT = r"(?:visita|cita|horario|visit|appointment|slot)"
@@ -132,7 +135,7 @@ CLAIMS = [
     ),
     _claim(
         "order_created",
-        lambda e: e.ok("crear_orden", "reservar_visita") or e.shows("order_number"),
+        lambda e: e.ok(*WRITES, "consultar_reporte") or e.shows("order_number"),
         rf"\b{_ORDER}\b[^.?!;]{{0,40}}\b(?:esta|quedo|queda|fue|ha sido|is|was|has been|'s)\b"
         rf"[^.?!;]{{0,12}}\b{_SAVED}",
         rf"\b(?:ya )?(?:cree|creamos|registre|abri|genere|he creado|he abierto|he registrado)\b"
@@ -154,7 +157,7 @@ CLAIMS = [
     ),
     _claim(
         "assignment_saved",
-        lambda e: e.ok("confirmar_asignacion", "crear_orden", "reservar_visita"),
+        lambda e: e.ok("confirmar_asignacion", *WRITES, "consultar_reporte"),
         r"\b(?:ya )?(?:queda|quedo|esta|quedaste|quedas) (?:ya )?(?:registrad|anotad|asignad)\w*"
         r"(?! ?[,.]? ?(?:que|lo que))",
         r"\b(?:it's|it is|you're|you are|that's) (?:all |now )?(?:registered|recorded|assigned)\b",
@@ -195,7 +198,7 @@ CLAIMS = [
     _claim(
         "order_changed",
         # Antes de crear la orden, cambiar un dato es solo anotarlo. Después nadie lo cambia.
-        lambda e: not e.ok("crear_orden"),
+        lambda e: not e.ok(*ORDERS),
         r"\b(?:destino|direccion|orden|datos?)\b[^.?!;]{0,20}\b(?:quedo|quedaron|fue|esta)\b"
         r"[^.?!;]{0,10}\b(?:cambiad|actualizad|corregid|anotad|modificad)",
         r"\b(?:ya )?(?:cambie|actualice|corregi|modifique)\b",
@@ -207,6 +210,13 @@ CLAIMS = [
         r"\b(?:destination|address|order)\b[^.?!;]{0,20}"
         r"\b(?:changed|updated|switched|corrected)\b",
         r"\b(?:destination|address) (?:is now|as\b[^.?!;]{0,40}\bnow\b)",
+    ),
+    _claim(
+        "not_assigned",
+        # Un reporte abierto está recibido: nada dice si ya tiene equipo o no.
+        lambda e: not e.ok("crear_reporte", "consultar_reporte"),
+        r"\b(?:no(?! (?:se|puedo|sabria)\b)|sin|falta)\b[^.?!;,]{0,25}\basign(?:ad|ar)",
+        r"\b(?:not|isn't|hasn't|wasn't|nobody|no one)\b[^.?!;,]{0,25}\bassigned\b",
     ),
     _claim(
         "sms_delivered",
@@ -352,6 +362,10 @@ def denies(flat: str, at: int) -> bool:
     return _DENIES.search(flat[start : end.start() if end else len(flat)]) is not None
 
 
+_OWN_NO = ("cost_promise", "not_assigned")
+"""Afirmaciones que ya son una negación."""
+
+
 def unproven(text: str, evidence: Evidence) -> list[str]:
     """Hechos que una frase da por ciertos sin prueba. Una pregunta no afirma nada."""
     found = []
@@ -366,11 +380,14 @@ def unproven(text: str, evidence: Evidence) -> list[str]:
                 if len(cuts) > 1 and _CONDITION.match(sentence[cuts[-2] :]):
                     cuts.pop()
                 # “no cuesta nada” trae su propio “no” y aun así promete.
-                end = match.start() if claim.id == "cost_promise" else match.end()
+                end = match.start() if claim.id in _OWN_NO else match.end()
                 before = sentence[cuts[-1] : end]
                 if claim.id == "cost_promise":
                     # “esperar hasta que vuelvas no te cuesta nada” promete igual.
                     before = re.sub(r"\b(?:until|hasta que|when|cuando|don't)\b", "", before)
+                if claim.id == "not_assigned":
+                    # “Todavía no” también es parte de lo que afirma.
+                    before = re.sub(r"\b(?:todavia|aun|still|yet)\b", "", before)
                 if not _HEDGE.search(before) and not claim.proven(evidence):
                     found.append(claim.id)
                     break

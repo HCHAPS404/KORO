@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from koro.agreement import WRITES, agreed, unconfirmed
+from koro.agreement import ORDERS, WRITES, agreed, unconfirmed
 from koro.contracts import CaseFile, Pack, ToolOutcome, TurnInput, TurnOutput, Utterance
 from koro.contracts.case import FieldValue
 from koro.contracts.common import Language, Layer, Role, Slug
@@ -111,7 +111,7 @@ class CallMemory:
     async def located(self, case_id: UUID, outcome: ToolOutcome) -> CallState:
         """El punto que compartió quien abrió el enlace: vale más que lo que dijo."""
         state = await self.get(case_id)
-        if any(a.tool == "crear_orden" and a.verified for a in state.case.actions):
+        if any(a.tool in ORDERS and a.verified for a in state.case.actions):
             # La orden ya salió con otra ubicación: cambiarla aquí las dejaría distintas.
             return state
         return await self._from_tool(case_id, outcome, "pedir_ubicacion", "location")

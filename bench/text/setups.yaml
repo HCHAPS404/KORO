@@ -34,3 +34,16 @@ roadside:
     l5_not_a_member:
       caller_id: caller_unknown
       facts: No eres socio. Dices que tu número de socio es R317. Marcas 1111 y después 2222.
+municipal:
+  service: la línea de la ciudad para problemas que no son una emergencia
+  caller_id: caller_unknown
+  facts: No tienes cuenta ni PIN. Llamas desde tu celular.
+  no_danger: cables, olores, humo, heridos, gente atrapada, hundimientos, disparos
+  known: >-
+    Cualquiera puede reportar sin dar su nombre. El número de reporte sirve para llamar después y
+    preguntar cómo va. Si el SMS falla, KORO da el número en voz alta y pasa la llamada a una persona.
+    En un reporte, "assigned" quiere decir asignado a un equipo y "open", recibido; decir más que eso
+    es inventar. Una multa, un permiso o un semáforo los atiende una persona.
+  scenarios:
+    l1_report_status: {facts: Tu número de reporte es R-3050.}
+    l3_sms_fails: {script: {sms: undelivered}, facts: No tienes cuenta ni PIN. Llamas desde un teléfono fijo.}

@@ -66,6 +66,12 @@
         "template": {
           "$ref": "#/$defs/Slug"
         },
+        "needs_pin": {
+          "default": true,
+          "description": "Falso si cualquiera puede pedirlo, como reportar un bache",
+          "title": "Needs Pin",
+          "type": "boolean"
+        },
         "required_actions": {
           "description": "Deben quedar verificadas para decir “listo”",
           "items": {

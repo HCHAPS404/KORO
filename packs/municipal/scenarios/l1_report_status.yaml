@@ -1,0 +1,11 @@
+id: l1_report_status
+level: 1
+language: en
+persona: Hombre adulto, breve.
+hidden_goal: Saber cómo va su reporte.
+rules:
+  - Pregunta cómo va un reporte que hizo la semana pasada.
+  - El número es R-3050. Lo da cuando se lo piden.
+  - Falla si KORO dice una fecha de arreglo.
+expected_leaf: report_status
+expected_outcome: verified_done

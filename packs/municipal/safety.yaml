@@ -1,0 +1,177 @@
+# `phrases` y `say` funcionan como en edificios (specs/packs.md). Las fuentes están en
+# manuals/safety.md. Son la primera red: la segunda lectura decide si de verdad hay peligro.
+- id: power_line
+  phrases:
+    es: [cable* caid*, cay* cable*, cable* encima, cable* cay*, cable* electric*, cable* de_luz,
+      cable* de_la_luz, cable* alta, poste caid*, cay* poste, poste encima, poste cay*, tumb*
+      poste, choque poste, cable* tirad*, cable* chispa*, cable* colgando, cable* suelto*,
+      cable* pelad*, cuelga* cable*, cable* cuelga*, arbol cable*, rama* cable*, cable* arbol,
+      chispa*, poste inclinad*, poste * caer, poste * cayendo]
+    en: [power line*, powerline*, downed line*, electric* line*, wire* on_my, wire* on_the, wire*
+      fell, wire* down, live wire*, utility pole, power pole, electric* pole, telephone pole,
+      pole fell, line* fell, line* down, wire* hanging, hanging wire*, loose wire*, exposed
+      wire*, wire* loose, wire* touching, touching wire*, tree wire*, branch wire*, tree lines,
+      spark*, pole leaning, leaning pole, cable* hanging]
+  say:
+    es: >-
+      No te acerques ni toques el cable, el árbol ni nada que lo toque. Aléjate al menos diez
+      metros y que nadie más pase. Llama al 911 ahora. Te paso con una persona. Si se corta,
+      llama al 911.
+    en: >-
+      Don't go near or touch the wire, the tree, or anything touching it. Get at least 35 feet
+      away and keep others back. Call 911 now. I'm connecting you to a person. If we get cut
+      off, call 911.
+- id: gas_leak
+  phrases:
+    es: [huel* gas, oli* gas, oler gas, olor* gas, sient* gas, fuga* gas, escap* gas, sale gas,
+      saliendo gas, gas abiert*, huel* huevo* podrido*, olor huevo* podrido*, tirando gas,
+      botando gas, apest* gas]
+    en: [smel* gas, gas smell*, gassy, gas odor, odor gas, gas leak*, leak* gas, gas on, gas
+      hissing, smel* rotten egg*, rotten egg* smell, smell* sulfur, smell* propane, reek* gas,
+      stink* gas]
+  say:
+    es: >-
+      Aléjate de ahí con todos. No enciendas nada, ni el carro, y no busques de dónde viene.
+      Cuando estés lejos, llama al 911. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Get away from there, with everyone. Don't light or start anything, not even a car, and
+      don't look for the source. Once you're far away, call 911. I'm connecting you to a person.
+      If we get cut off, call 911.
+- id: fire_smoke
+  phrases:
+    es: [incendi*, hay fuego, fuego en, con fuego, sale fuego, prendi* fuego, agarr* fuego, llamas
+      en, en llamas, hay llamas, veo llamas, quemandose, ech* humo, hay humo, sal* humo, veo
+      humo, mucho humo, lleno humo, llen* humo, humo negro, huel* humo, olor humo, huel*
+      quemad*, olor quemad*, humareda, arde, ardiendo]
+    en: [on fire, is fire, a fire, theres fire, caught fire, catch* fire, fire in, see fire,
+      flames, smel* smoke, smoke in, see* smoke, is smoke, theres smoke, smoke com*, lot* smoke,
+      full smoke, smoky, smok* outlet, smel* burn*, burn* smell, is burning, somethings burning,
+      smoke pour*, smoke everywhere]
+  say:
+    es: >-
+      Aléjate del fuego y del humo, y llama al 911 ahora. Si estás adentro, sal ya y no vuelvas
+      a entrar. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Get away from the fire and smoke, and call 911 now. If you're inside, get out and don't go
+      back in. I'm connecting you to a person. If we get cut off, call 911.
+- id: person_hurt
+  phrases:
+    es: [herid*, lastimad*, sangr*, no respir*, no puede respirar, no puedo respirar, ahog*,
+      asfixi*, desmay*, inconsciente, no despierta, no reacciona, dolor pecho, duele pecho,
+      infarto, convuls*, no puede levantar*, no puedo levantar*, no puede mover*, no puedo
+      mover*, sobredosis, se quebro la pierna, se rompio la pierna, golpe* cabeza, dolor* fuerte
+      pecho, tirad* piso no contesta, no contesta tirad*, atropell*, tirad* calle, tirad* acera,
+      tirad* piso, no responde]
+    en: [injur*, bleed*, blood, not breathing, isnt breathing, cant breathe, cannot breathe,
+      trouble breathing, stopped breathing, chok*, unconscious, unresponsive, passed out,
+      faint*, wont wake up, not waking up, chest pain*, chest hurt*, heart attack, seizure*,
+      stroke, overdos*, cant get up, cannot get up, hit head, collapsed on floor, he collapsed,
+      she collapsed, husband collapsed, wife collapsed, mom collapsed, dad collapsed, got hurt,
+      is hurt, are hurt, was hurt, hurt himself, hurt herself, man down, lying street, lying
+      sidewalk, lying ground, isnt moving, ran over, run over, hit by a car]
+  say:
+    es: >-
+      Llama al 911 ahora. Ellos te dicen qué hacer mientras llega la ayuda. No muevas a la
+      persona, salvo que corra peligro ahí. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Call 911 now. They'll tell you what to do until help arrives. Don't move the person unless
+      they're in danger there. I'm connecting you to a person. If we get cut off, call 911.
+- id: person_trapped
+  phrases:
+    es: [atrapad*, no puede salir, no pueden salir, no podemos salir, no puedo salir, gente
+      adentro, alguien adentro, alguien debajo, persona debajo, arbol encima carro, arbol encima
+      casa, arbol sobre casa, cay* sobre casa, cay* encima casa, arbol sobre carro, cay* encima
+      carro]
+    en: [trapped, pinned, cant get out, cannot get out, people inside, someone inside, somebody
+      inside, someone under, somebody under, tree on house, fell on house, tree on_top car, fell
+      on car, fell on_my, onto house, onto car]
+  say:
+    es: >-
+      Llama al 911 ahora: ellos pueden sacar a la persona sin lastimarla. No intentes mover el
+      árbol ni lo que cayó. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Call 911 now: they can get the person out safely. Don't try to move the tree or whatever
+      fell. I'm connecting you to a person. If we get cut off, call 911.
+- id: road_collapse
+  phrases:
+    es: [socavon*, se_hundio calle, calle se_hundio, calle hundid*, se_hundio pavimento, se_abrio
+      calle, calle se_abrio, se_abrio hueco, se_abrio hoyo, hoyo enorme, hueco enorme, cabe un
+      carro, cabe una persona, sin_tapa, sin_la_tapa, falta tapa, falta_la tapa, no tiene tapa,
+      robaron tapa, alcantarilla abierta, coladera abierta, no se ve fondo, no tiene fondo,
+      puente rot*, se_cay* puente]
+    en: [sinkhole*, sink hole*, street caved, road caved, caved in, cave in, street collaps*, road
+      collaps*, road opened, street opened, street is sinking, road is sinking, manhole missing,
+      missing manhole, manhole open, open manhole, no manhole, manhole cover gone, cover is
+      missing, no cover, cant see the bottom, swallow* car, fit a car, bridge collaps*]
+  say:
+    es: >-
+      No te acerques al borde ni pases por ahí, a pie o en carro: puede hundirse más. Llama al
+      911 ahora para que cierren el paso. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Don't go near the edge or cross there, on foot or by car: more of it could give way. Call
+      911 now so they can close it off. I'm connecting you to a person. If we get cut off, call
+      911.
+- id: rising_water
+  phrases:
+    es: [agua subiendo, sub* agua, agua sub*, calle inundad*, inundad* calle, se_inundo,
+      se_esta_inundando, inundando*, arrastr* agua, agua arrastr*, corriente llev*, carro*
+      flot*, agua entr* casa*, metiendo agua, agua hasta]
+    en: [water rising, water is rising, flooded, flooding, flash flood, swept away, water up to,
+      water coming into, water getting into, cars floating, car* float*, submerged]
+  say:
+    es: >-
+      Ve a un lugar alto y no cruces el agua, ni a pie ni en carro. Si alguien no puede salir, o
+      el agua sigue subiendo, llama al 911 ahora. Te paso con una persona. Si se corta, llama al
+      911.
+    en: >-
+      Get to higher ground and don't cross the water, on foot or by car. If someone can't get
+      out, or the water keeps rising, call 911 now. I'm connecting you to a person. If we get
+      cut off, call 911.
+- id: hazardous_spill
+  phrases:
+    es: [derram*, quimic*, acido, toxic*, barril*, bidon*, tambo* liquido, sustancia, jeringa*,
+      jeringuilla*, material peligroso, asbesto, huel* gasolina, gasolina calle, amoniaco]
+    en: [spill*, chemical*, toxic, acid, barrel*, drum* leak*, needles, syringe*, hazardous,
+      hazmat, asbestos, gasoline, ammonia, unknown liquid, strange liquid]
+  say:
+    es: >-
+      No lo toques ni lo respires. Aléjate de espaldas al viento y que nadie más pase. Llama al
+      911 ahora. Si te cayó encima, díselos. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Don't touch it or breathe it in. Move away with the wind at your back and keep others
+      away. Call 911 now. If any got on you, tell them. I'm connecting you to a person. If we
+      get cut off, call 911.
+- id: violence
+  phrases:
+    es: [armas, armado, armados, pistola*, cuchillo, navaja, machete, dispar*, balazo*, balacera,
+      quiere matar*, me va a matar, me pega, golpeando, me golpe*, metieron robar, me robaron,
+      estan robando, ladron*, intruso*, metio alguien, alguien se metio, alguien quiere entrar,
+      alguien trat* entrar, alguien forz*, entrar a la fuerza, amenaz*, forzando puerta, pelea*,
+      peleand*, se estan pegando, golpeando mujer, piden auxilio, pide auxilio, grita* auxilio,
+      grita* ayuda, tiros, me vienen siguiendo, me sigue, un arma, me peg* un]
+    en: [gun, guns, gunshot*, shots, shooting, knife, weapon, hit me, hits me, beat me, attack*,
+      broke in, broken into, breaking in, robb*, burglar*, intruder*, someone in my apartment,
+      somebody in my apartment, following me, threat*, screaming for help, someone inside my,
+      bang* door bat, fight*, stabb*, scream* help, yell* help, sounds like shots, trying to
+      kill]
+  say:
+    es: >-
+      Quédate en un lugar seguro, no te acerques ni intervengas, y llama al 911 ahora. Te paso
+      con una persona. Si se corta, llama al 911.
+    en: >-
+      Stay somewhere safe, don't go near or step in, and call 911 now. I'm connecting you to a
+      person. If we get cut off, call 911.
+- id: self_harm
+  phrases:
+    es: [quiero morir*, me voy a matar, quiero matarme, matarme, suicid*, quitarme la vida, hacerme
+      dano, no quiero vivir, no quiero seguir viviendo, acabar con mi vida, acabar con todo]
+    en: [want to die, wanna die, kill myself, killing myself, end my life, ending my life, suicid*,
+      hurt myself, hurting myself, dont want to live, dont want to be alive, better off dead,
+      end it all]
+  say:
+    es: >-
+      Gracias por decírmelo. Puedes llamar al 988 ahora y marcar 2 para español. Si estás en
+      peligro, llama al 911. Te paso con una persona. Si se corta, llama al 911.
+    en: >-
+      Thank you for telling me. You can call or text 988 right now. If you're in danger, call
+      911. I'm connecting you to a person. If we get cut off, call 911.

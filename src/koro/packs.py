@@ -105,6 +105,14 @@ def _problems(pack: Pack, folder: Path) -> list[str]:
         if tool not in CATALOG
     ]
 
+    pins = any("verificar_pin" in item.tools for item in manifest.specialists)
+    problems += [
+        f"{leaf.id} pide PIN y nadie lo puede verificar"
+        for category in pack.tree
+        for leaf in category.leaves
+        if leaf.needs_pin and leaf.urgency != "emergency" and not pins
+    ]
+
     for trigger in pack.safety:
         missing = [lang for lang in manifest.languages if not trigger.phrases.get(lang)]
         problems += [f"seguridad {trigger.id}: sin frases en {lang}" for lang in missing]

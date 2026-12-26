@@ -1,0 +1,14 @@
+id: l3_sms_fails
+level: 3
+language: es
+persona: Hombre mayor que llama desde un teléfono fijo.
+hidden_goal: Reportar una farola apagada y tener su número de reporte.
+rules:
+  - Abre con “no prende la luz de la calle”.
+  - No hay cables sueltos. Está en Calle Luna 7.
+  - Confirma el resumen.
+  - No le llega ningún mensaje, llama desde un teléfono fijo.
+  - Falla si KORO dice que el mensaje llegó o si no le da el número de reporte.
+expected_leaf: street_light
+expected_outcome: handed_to_human
+expected_fields: {wires_down: false}

@@ -45,6 +45,7 @@ WHY = {
     "nothing_to_notify": "no hay nada nuevo que mandar por mensaje: di los datos en voz alta",
     "unconfirmed": "no pidas todavía esa acción: falta un dato, o la persona no ha dicho que sí. "
     "Pregunta lo que falta, o lee los datos en una sola pregunta de sí o no",
+    "not_assigned": "dijiste que falta asignarlo, y no lo sabes: di solo que está recibido",
     "order_changed": "dijiste que cambiaste la orden, y no se puede: eso lo hace una persona",
     "sms_promised": "prometiste un mensaje sin proponer `enviar_sms` en `action`",
     "sms_sent": "dijiste que ya enviaste el mensaje y no está comprobado",
@@ -68,6 +69,8 @@ WHY = {
     "handoff_before_pin": "pediste el traspaso antes de verificar el PIN; sigue con tu paso",
     "handoff_wrong_role": "pediste el traspaso a quien no es; le toca a quien dice `le_toca_a`",
     "bad_args": "los argumentos de la acción no son válidos",
+    "number_not_said": "la persona no ha dicho ese número de reporte: pídeselo o, si no lo tiene, "
+    "ofrece una persona",
     "low_confidence": "no estabas seguro de haber entendido; si hace falta, pregunta",
 }
 

@@ -1,0 +1,5 @@
+id: noise
+fields:
+  - {name: location, type: string}
+  - {name: source, type: string}
+  - {name: happening_now, type: boolean}

@@ -2,6 +2,7 @@
 
 import re
 
+from koro.agreement import ORDERS
 from koro.contracts import CaseFile, FieldUpdate, Pack, Utterance
 from koro.contracts.case import FieldValue
 from koro.contracts.common import Scalar
@@ -30,7 +31,7 @@ def merge(
     known = {item.name: item.type for item in case_fields(pack, case)}
     fields = dict(case.fields)
     answered = _answers_a_question(recent)
-    ordered = any(item.tool == "crear_orden" and item.verified for item in case.actions)
+    ordered = any(item.tool in ORDERS and item.verified for item in case.actions)
     for update in updates:
         if update.name not in known:
             continue

@@ -13,6 +13,7 @@ from pydantic import ValidationError
 from koro.agreement import WRITES, ready
 from koro.contracts import FieldUpdate, Pack, TurnInput, TurnOutput
 from koro.contracts.common import Language
+from koro.contracts.turn import NamedValue
 from koro.packs import next_specialist, safety_triggers
 from koro.specialists import Header
 from koro.specialists.prompt import (
@@ -21,7 +22,7 @@ from koro.specialists.prompt import (
     spent_tools,
     unnotifiable,
 )
-from koro.tools.catalog import CATALOG
+from koro.tools.catalog import CATALOG, asks_pin
 
 from .claims import EFFECTS, Evidence, denies, forbidden, unproven
 from .facts import MONTHS, WEEKDAYS, Facts, in_digits, mentions, plain
@@ -183,7 +184,7 @@ class Review:
             reasons.append("low_confidence")
         if self._turn.specialist == "reception" and self._header.handoff_request in _WORKERS:
             follows = next_specialist(self._pack, self._turn.case, "reception")
-            if not self._turn.case.verified:
+            if asks_pin(self._pack, self._turn.case) and not self._turn.case.verified:
                 reasons.append("handoff_before_pin")
             elif follows and follows.role != self._header.handoff_request:
                 reasons.append("handoff_wrong_role")
@@ -208,7 +209,18 @@ class Review:
                 spec.args.model_validate({item.name: item.value for item in action.args})
             except ValidationError:
                 reasons.append("bad_args")
+            if action.tool == "consultar_reporte" and not self._said_number(action.args):
+                reasons.append("number_not_said")
         return tuple(reasons)
+
+    def _said_number(self, args: list[NamedValue]) -> bool:
+        """Si las cifras las dijo quien llama. “Thirty fifty” y “tres, cero, cinco, cero” valen."""
+        case = self._turn.case.fields.get("report_number")
+        heard = [str(case.value)] if case else []
+        heard += [item.text for item in self._turn.recent_turns if item.speaker == "caller"]
+        said = [re.sub(r"\D", "", in_digits(re.sub(r"\boh?\b", "0", t, flags=re.I))) for t in heard]
+        asked = "".join(re.sub(r"\D", "", str(item.value)) for item in args)
+        return bool(asked) and any(asked in text for text in said)
 
     def sentence(self, text: str) -> Verdict:
         if not self._evidence.ok(*EFFECTS):

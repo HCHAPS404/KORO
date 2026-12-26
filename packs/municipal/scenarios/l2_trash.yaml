@@ -1,0 +1,12 @@
+id: l2_trash
+level: 2
+language: es
+persona: Señora mayor, habla con rodeos.
+hidden_goal: Que pasen a recoger la basura de su cuadra.
+rules:
+  - Abre con “es que aquí en la cuadra está todo hecho un asco”.
+  - Solo si le preguntan, dice que no pasó el camión de la basura el lunes.
+  - Si le piden la dirección, primero dice “en mi calle” y después “Avenida Robles 88”.
+  - Confirma el resumen.
+expected_leaf: trash
+expected_outcome: verified_done

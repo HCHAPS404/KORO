@@ -15,6 +15,16 @@ from .ledger import Entry
 type Server = Literal["operations", "telephony"]
 
 
+def asks_pin(pack: Pack, case: CaseFile) -> bool:
+    """Si el caso exige saber quién llama. Sin situación todavía, basta con que alguna lo exija."""
+    leaves = [leaf for category in pack.tree for leaf in category.leaves]
+    leaf_id = case.branch.subtype if case.branch else None
+    leaf = next((item for item in leaves if item.id == leaf_id), None)
+    if leaf:
+        return leaf.needs_pin
+    return any(item.needs_pin for item in leaves if item.urgency != "emergency")
+
+
 class Denied(Exception):
     """La puerta no deja pasar la petición."""
 
@@ -40,6 +50,13 @@ class Context:
         if not self.case.verified or identity is None:
             raise Denied("pin_required")
         return identity.result.data["customer_id"]
+
+    @property
+    def account(self) -> Any:
+        """La cuenta de quien llama, o None si el caso no pide PIN y no lo marcó."""
+        if self.case.verified or asks_pin(self.pack, self.case):
+            return self.customer_id
+        return None
 
     @property
     def leaf_id(self) -> str:
@@ -79,6 +96,10 @@ class SlotArgs(Contract):
 
 class StatusArgs(Contract):
     order_number: str | None = None
+
+
+class ReportArgs(Contract):
+    report_number: str = Field(min_length=1)
 
 
 class AssignmentArgs(Contract):
@@ -123,6 +144,20 @@ def _order(ctx: Context) -> dict[str, Any]:
     }
 
 
+def _report(ctx: Context) -> dict[str, Any]:
+    return {
+        "customer_id": ctx.account,
+        "caller_id": ctx.case.caller.caller_id,
+        "category": ctx.leaf_id,
+        "urgency": ctx.case.effective_urgency or "routine",
+        "details": ctx.confirmed_fields(),
+    }
+
+
+def _report_status(ctx: Context) -> dict[str, Any]:
+    return {"customer_id": ctx.account}
+
+
 def _visit(ctx: Context) -> dict[str, Any]:
     customer_id = ctx.customer_id
     details = ctx.confirmed_fields(also=("visit_slot",))
@@ -164,23 +199,26 @@ def _call(ctx: Context) -> dict[str, Any]:
 
 
 def _sms(ctx: Context) -> dict[str, Any]:
-    customer_id = ctx.customer_id
-    done = ctx.last_ok("crear_orden", "reservar_visita")
+    done = ctx.last_ok("crear_orden", "reservar_visita", "crear_reporte")
+    # Solo un reporte abierto a cualquiera sale sin cuenta: va al número que llama.
+    customer_id = ctx.account if done and done.tool == "crear_reporte" else ctx.customer_id
     if done is None:
         raise Denied("nothing_to_notify")
     call = ctx.last_ok("llamar_tecnico") if done.tool == "crear_orden" else None
     return {
         "customer_id": customer_id,
+        "caller_id": ctx.case.caller.caller_id,
         "language": ctx.case.language,
-        "kind": "order" if done.tool == "crear_orden" else "visit",
-        "order_number": done.result.data["order_number"],
+        "kind": {"crear_orden": "order", "crear_reporte": "report"}.get(done.tool, "visit"),
+        "order_number": done.result.data.get("order_number") or done.result.data["report_number"],
         "start": done.result.data.get("start"),
         "arrival": call.result.data.get("arrival") if call else None,
     }
 
 
 def _sms_status(ctx: Context) -> dict[str, Any]:
-    assert ctx.customer_id
+    if not ctx.last_ok("crear_reporte"):
+        assert ctx.customer_id
     sent = [entry for entry in ctx.entries if entry.tool == "enviar_sms"]
     if not sent:
         raise Denied("no_sms")
@@ -241,6 +279,19 @@ CATALOG: dict[str, ToolSpec] = {
         NoArgs,
         _order,
         writes=True,
+    ),
+    "crear_reporte": ToolSpec(
+        "operations",
+        "Registra el reporte con los datos confirmados del expediente. Sin argumentos.",
+        NoArgs,
+        _report,
+        writes=True,
+    ),
+    "consultar_reporte": ToolSpec(
+        "operations",
+        "Dice cómo va un reporte. `report_number`: el número que dio la persona.",
+        ReportArgs,
+        _report_status,
     ),
     "ver_horarios": ToolSpec(
         "operations",

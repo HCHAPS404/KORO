@@ -2,6 +2,7 @@
 
 import re
 
+from koro.agreement import ORDERS
 from koro.contracts import TurnInput
 from koro.contracts.common import HandoffTarget, Language
 
@@ -27,10 +28,10 @@ PHRASES: dict[str, dict[Language, str]] = {
         "from here.",
     },
     "order_failed": {
-        "es": "No pude confirmar que la orden quedara creada. Te paso con una persona para que "
-        "siga con tu caso.",
-        "en": "I couldn't confirm that the order went through. I'm passing you to a person who can "
-        "take it from here.",
+        "es": "No pude confirmar que tu solicitud quedara registrada. Te paso con una persona "
+        "para que siga con tu caso.",
+        "en": "I couldn't confirm that your request went through. I'm passing you to a person who "
+        "can take it from here.",
     },
     "sms_failed": {
         "es": "El mensaje no se pudo entregar. Te paso con una persona para que te dé los datos.",
@@ -84,13 +85,16 @@ def fallback(turn: TurnInput, reasons: tuple[str, ...]) -> tuple[str, HandoffTar
         key = "virtual"
     elif turn.specialist == "technician_outbound":
         key = "repeat"
-    elif last.get("crear_orden") in ("error", "timeout"):
+    elif any(last.get(tool) in ("error", "timeout") for tool in ORDERS):
         key = "order_failed"
     elif call == "pending":
         key = "technician_pending"
     elif call in ("error", "timeout"):
         key = "technician_failed"
-    elif turn.specialist == "dispatch" and last.get("enviar_sms") in ("error", "timeout"):
+    elif turn.specialist in ("dispatch", "registry") and last.get("enviar_sms") in (
+        "error",
+        "timeout",
+    ):
         key = "sms_failed"
     elif "pending" in last.values():
         key = "pending"

@@ -62,6 +62,29 @@ def operations_server(world: World) -> MCPServer:
         )
 
     @server.tool()
+    async def crear_reporte(
+        idempotency_key: str,
+        caller_id: str,
+        category: str,
+        urgency: str,
+        details: Details,
+        customer_id: str | None = None,
+    ) -> Data:
+        """Registra un reporte. Sin `customer_id`, es de cualquiera que llame."""
+        return await _play(
+            world,
+            "crear_reporte",
+            lambda: world.create_report(idempotency_key, customer_id, category, urgency, details),
+        )
+
+    @server.tool()
+    async def consultar_reporte(report_number: str, customer_id: str | None = None) -> Data:
+        """Cómo va un reporte, sin decir quién lo hizo."""
+        return await _play(
+            world, "consultar_reporte", lambda: world.report_status(customer_id, report_number)
+        )
+
+    @server.tool()
     async def ver_horarios(part_of_day: str | None = None) -> Data:
         """Horarios libres para una visita."""
         return await _play(world, "ver_horarios", lambda: world.slots(part_of_day))
@@ -132,16 +155,18 @@ def telephony_server(world: World) -> MCPServer:
     @server.tool()
     async def enviar_sms(
         idempotency_key: str,
-        customer_id: str,
+        caller_id: str,
         language: str,
         kind: str,
         order_number: str,
+        customer_id: str | None = None,
         start: str | None = None,
         arrival: str | None = None,
     ) -> Data:
-        """Envía la confirmación. El texto lo escribe telefonía con estos datos."""
+        """Envía la confirmación; sin cuenta, al número que llama. El texto lo escribe telefonía."""
         data = {
             "customer_id": customer_id,
+            "caller_id": caller_id,
             "language": language,
             "kind": kind,
             "order_number": order_number,

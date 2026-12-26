@@ -20,6 +20,7 @@ deben aprobarlos antes de congelar.
 | C4 | `timezone` del negocio | Sin ella no se puede decir “mañana” ni fijar una hora |
 | C4 | `TemplateField.danger`: qué peligro es si la respuesta es sí | Un “sí” a “¿hay agua cerca de un enchufe?” es una emergencia que ninguna frase de peligro nombra |
 | C4 | `identity_field`: con qué dato, además del PIN, se identifica quien llama | Era siempre `unit`, y en carretera es el número de socio |
+| C4 | `Leaf.needs_pin`: si el caso exige PIN. Verdadero si se omite | Reportar un bache no lo pide, y la puerta lo exigía para crear algo |
 | C5 | Estado `pending` y mensaje `ToolCompletion` | Llamar al técnico tarda más que los 4 s de plazo (RF-12) |
 
 ## Por decidir o comprobar
@@ -32,5 +33,3 @@ deben aprobarlos antes de congelar.
   el paquete.
 - **Carretera.** `pedir_ubicacion` manda el enlace y recibe la ubicación. Falta la real en telefonía:
   una página que pida el permiso de ubicación y la devuelva al servidor.
-- **Municipal.** El spec no pide PIN, y hoy la puerta lo exige para crear algo. Decidirlo antes de
-  congelar.

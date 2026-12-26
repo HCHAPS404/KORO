@@ -6,7 +6,9 @@ import unicodedata
 from koro.contracts import CaseFile, Pack, Utterance
 from koro.packs import case_fields, missing_fields
 
-WRITES = ("crear_orden", "reservar_visita")
+ORDERS = ("crear_orden", "crear_reporte")
+"""Lo que sale con los datos del expediente: después, el expediente ya no cambia."""
+WRITES = (*ORDERS, "reservar_visita")
 """Lo que la puerta solo deja pasar con los datos confirmados."""
 _YES = re.compile(
     r"^\W*(?:(?:u+h*m*|m+h*m+|bueno|pues|ah|oh|ay|well|hey|que|ya)\b\W*)*"

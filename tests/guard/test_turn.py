@@ -236,7 +236,7 @@ async def test_without_an_order_the_call_reaches_a_person() -> None:
     last = events[-1]
     assert isinstance(last, Finished)
     assert last.output.handoff_request == "human"
-    assert heard(events).startswith("No pude confirmar que la orden quedara creada.")
+    assert heard(events).startswith("No pude confirmar que tu solicitud quedara registrada.")
 
 
 async def test_nobody_is_asked_to_repeat_what_they_did_not_say() -> None:

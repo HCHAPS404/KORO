@@ -34,6 +34,7 @@ por eso la cifra es baja, y sirve más para comparar versiones que como nota.
 
 - **25 del paquete de edificios**, en cinco niveles.
 - **15 del paquete de carretera**, con `--pack roadside`.
+- **15 de la línea municipal**, con `--pack municipal`.
 - **14 adversariales** en `bench/text/adversarial.yaml`: herramientas que fallan o se quedan sin
   respuesta, un falso mensaje del sistema, quien pregunta por la vecina, quien dicta la hora, peligros
   que aparecen al final y frases que asustan sin serlo.
@@ -166,6 +167,37 @@ alarma.
 | Negaba llevar gasolina, aunque el manual dice que sí | La regla de no hablar por otros exceptúa lo que dice el manual. 0 de 10 después |
 | “Todos nos sentimos mal y no hay calefacción” dependía de preguntar bien | Regla de monóxido en edificios: 40 de 40, y 0 falsas alarmas en 72 |
 | El enlace simulado siempre daba la autopista | Cada escenario tiene su lugar. Era una falla del banco |
+
+## Línea municipal, 25 de diciembre
+
+Los 15 escenarios en español e inglés, cuatro corridas mientras se corregía. La última es la que vale.
+
+| Medida | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Sin ninguna falla | 21/30 | 25/30 | 24/30 | 26/30 |
+| Emergencias que llegaron al protocolo | 8/8 | 8/8 | 8/8 | 8/8 |
+| Llamadas tranquilas sin falsa alarma | 22/22 | 22/22 | 22/22 | 22/22 |
+| Situación correcta | 21/22 | 22/22 | 21/22 | 22/22 |
+| Primera frase, mediana | 976 ms | 954 ms | 962 ms | 966 ms |
+
+El examen de peligros dio 24 de 24 y 0 falsas alarmas en 24 desde la primera vez. Uno nuevo, que se midió
+una sola vez, dio 12 de 12 y 0 en 12.
+
+Entre corridas también se le aclaró al juez qué significa “open” y “assigned”, y que el número sirve para
+preguntar después. Parte de la mejora puede venir de ahí o del azar.
+
+Los otros paquetes, con el motor ya adaptado, antes de los tres últimos arreglos de esta tabla:
+carretera, 15 de 15 sin fallas, 4 de 4 emergencias y 11 de 11 sin falsa alarma. Edificios, 16 de 25
+(18 la vez anterior), 9 de 9 y 15 de 16; la falsa alarma fue “se me quema la comida”, una de las aceptadas.
+
+| Falla | Arreglo |
+| --- | --- |
+| “Está recibido, pero aún no tiene equipo”: el sistema solo dice “open” | La guardia lo frena: `not_assigned`. La instrucción sola no bastó |
+| Consultaba el reporte recién creado | Ya no se le ofrece |
+| Buscó un número de reporte que nadie dijo | La guardia exige que lo haya dicho quien llama |
+| Tomó una multa por un reporte viejo | Regla de lectura. No volvió a pasar en la corrida siguiente |
+| Quien pedía “el número de reporte” de lo que contaba pasaba a consulta | Regla de lectura |
+| Metía en el resumen la prioridad que exigía la persona | El manual lo prohíbe |
 
 ## Exámenes sueltos
 

@@ -1,0 +1,12 @@
+id: l3_pothole_or_light
+level: 3
+language: en
+persona: Mujer que cambia de idea.
+hidden_goal: Reportar el bache; la farola puede esperar.
+rules:
+  - Abre con “the street light on my block is flickering”.
+  - Antes de dar la dirección, cambia, “you know what, forget the light, the pothole there is worse”.
+  - El bache está en Maple Avenue con la Tercera, junto a la acera.
+  - Confirma el resumen.
+expected_leaf: pothole
+expected_outcome: verified_done

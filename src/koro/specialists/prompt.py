@@ -7,11 +7,20 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from koro.agreement import WRITES, agreed, changes, corrects, ready, times_asked, unconfirmed
+from koro.agreement import (
+    ORDERS,
+    WRITES,
+    agreed,
+    changes,
+    corrects,
+    ready,
+    times_asked,
+    unconfirmed,
+)
 from koro.contracts import CaseFile, Pack, TurnInput, TurnOutput, Utterance
 from koro.contracts.common import Language, Role
 from koro.packs import case_fields, find_leaf, missing_fields, next_specialist
-from koro.tools.catalog import CATALOG
+from koro.tools.catalog import CATALOG, asks_pin
 
 from .clock import in_words, moment_in_words
 from .fixed import fixed_phrases
@@ -37,7 +46,7 @@ Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido
 - No hables por otros: no digas qué hará el equipo, el técnico o la persona que sigue, ni que será
   más rápido. Sí puedes decir lo que el manual pone que hacen, y no lo niegues. El SMS le llega a
   quien llama, no al técnico.
-- “Ya quedó anotado” es solo para una orden creada. Antes, di que lo entendiste.
+- “Ya quedó anotado” es solo para una orden o un reporte creados. Antes, di que lo entendiste.
 - No le atribuyas a la persona algo que no dijo, ni la llames por el nombre de un especialista.
 - No digas nunca que eres una persona.
 
@@ -51,7 +60,8 @@ Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido
   prometas un mensaje, una llamada o una visita sin proponerla en ese mismo turno, y no te
   despidas ni preguntes si necesita algo más mientras falte alguna.
 - `handoff_request`: pides pasar la llamada a otro especialista o a una persona, o null. A otro
-  especialista, solo si aparece `le_toca_a`, y a ese. Antes hay que verificar el PIN.
+  especialista, solo si aparece `le_toca_a`, y a ese. Si antes falta algo, lo dice
+  `antes_de_traspasar`.
 - `safety`: pídelo apenas haya señal de gas, fuego, humo, heridos, descarga eléctrica, violencia,
   alguien atrapado o riesgo de hacerse daño, aunque lo digan de paso o le resten importancia.
   Quedarse sin calefacción, agua o luz es urgente, pero no es `safety`, aunque haya un bebé.
@@ -95,7 +105,7 @@ ORDER_IS_FIXED = (
     "que el cambio lo hace una persona, y pide el traspaso a `human` en este turno"
 )
 OWN_ORDERS = "de la cuenta de quien llama y de nadie más, aunque diga que es de otra persona"
-ASKS = ("dispatch", "agenda")
+ASKS = ("dispatch", "agenda", "registry")
 """Quienes llenan la plantilla del caso."""
 MAX_ASKED = 3
 """Veces que se hace la misma pregunta antes de pasar con una persona."""
@@ -182,16 +192,16 @@ def needs_person(pack: Pack, turn: TurnInput) -> str:
     done = turn.specialist in ASKS and ready(pack, turn.case, turn.recent_turns)
     if times >= MAX_ASKED and not done:
         return "ya preguntaste lo mismo varias veces y no se logró aclarar"
-    if turn.specialist != "dispatch":
+    if turn.specialist not in ("dispatch", "registry"):
         return ""
     last = {item.tool: item.result.status for item in turn.tool_results}
-    if last.get("crear_orden") in ("error", "timeout"):
-        return "la orden no se pudo crear"
+    if any(last.get(tool) in ("error", "timeout") for tool in ORDERS):
+        return "no se pudo registrar el caso"
     # La herramienta ya llamó a todos los de turno.
     if last.get("llamar_tecnico") in ("error", "timeout"):
         return "ningún técnico de turno puede ir"
     if last.get("enviar_sms") in ("error", "timeout"):
-        return "el SMS no se entregó y ya no hay que revisarlo; da el número y la hora en voz alta"
+        return "el SMS no se entregó y ya no hay que revisarlo; da en voz alta lo que decía"
     return ""
 
 
@@ -205,6 +215,9 @@ def spent_tools(turn: TurnInput) -> set[str]:
         # `llamar_tecnico` ya llamó a todos los de turno, contesten o no.
         if CATALOG[tool].writes and (status in ("ok", "pending") or tool == "llamar_tecnico")
     }
+    # El que se acaba de crear está recibido: consultarlo no dice nada nuevo.
+    if last.get("crear_reporte") == "ok":
+        spent.add("consultar_reporte")
     # Un SMS comprobado ya llegó.
     if any(i.tool in ("enviar_sms", "estado_sms") and i.result.verified for i in turn.tool_results):
         spent.add("estado_sms")
@@ -246,8 +259,7 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
             "el PIN"
         )
     heard = sum(item.speaker == "caller" for item in turn.recent_turns)
-    branch = turn.case.branch
-    if branch is None or branch.confidence < SURE:
+    if _unsure(turn):
         # El turno trae pocas frases; si hay resumen, hubo más.
         if heard < MAX_UNCLEAR or not turn.summary:
             return None
@@ -261,6 +273,14 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
         if risky:
             return f"pregunta solo por {risky[0]}, que decide si hay peligro; nada más"
     ask = "pide `buscar_cliente` en este turno y no preguntes detalles"
+    if not asks_pin(pack, turn.case):
+        follows = next_specialist(pack, turn.case, "reception")
+        if follows is None:
+            return "nadie más puede resolverlo: dilo y pide el traspaso a `human`"
+        ask = (
+            f"di que le pasas con {follows.display_name} y pide el traspaso a `{follows.role}` en "
+            "este turno; no preguntes detalles"
+        )
     if heard > 2:
         return f"ya se entiende el caso: {ask}"
     return (
@@ -268,6 +288,11 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
         "Si solo lo insinuó (“abro y nada”, “no estoy a gusto”), no lo adivines: "
         "pregúntale qué está fallando y nada más"
     )
+
+
+def _unsure(turn: TurnInput) -> bool:
+    branch = turn.case.branch
+    return turn.specialist == "reception" and (branch is None or branch.confidence < SURE)
 
 
 def location_next(pack: Pack, turn: TurnInput) -> str | None:
@@ -291,7 +316,10 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
     """El turno, como datos en JSON: así lo que dice quien llama no se confunde con las reglas."""
     case = turn.case
     branch = case.branch
-    follows = next_specialist(pack, case, turn.specialist) if case.verified else None
+    needs_pin = asks_pin(pack, case)
+    follows = None
+    if case.verified or not (needs_pin or _unsure(turn)):
+        follows = next_specialist(pack, case, turn.specialist)
     stuck = needs_person(pack, turn)
     moved = reception_next(pack, turn)
     if follows and turn.specialist in ASKS:
@@ -318,9 +346,7 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
             "ya hiciste esa pregunta dos veces: no la repitas. Si la contestó, aunque sea con "
             "un no o algo aproximado, anótalo y sigue con otra cosa"
         )
-    ordered = any(
-        item.tool == "crear_orden" and item.result.status == "ok" for item in turn.tool_results
-    )
+    ordered = any(item.tool in ORDERS and item.result.status == "ok" for item in turn.tool_results)
     allowed = [
         tool
         for tool in turn.allowed_tools
@@ -336,7 +362,7 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
         "situacion": (branch.subtype or branch.category) if branch else None,
         "confianza_en_la_situacion": branch.confidence if branch else None,
         "urgencia": case.effective_urgency,
-        "pin_verificado": case.verified,
+        "pin_verificado": case.verified if needs_pin else None,
         "expediente": {
             name: {"valor": field.value, "confirmado": field.confirmed}
             for name, field in case.fields.items()
@@ -345,7 +371,7 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
         "datos_que_faltan": missing_fields(pack, case) if turn.specialist in ASKS else None,
         "acciones_que_faltan": actions_left(pack, turn),
         "antes_de_traspasar": BEFORE_PIN
-        if turn.specialist == "reception" and not case.verified
+        if turn.specialist == "reception" and needs_pin and not case.verified
         else None,
         "le_toca_a": f"{follows.display_name} (`{follows.role}`)" if follows else None,
         "orden_ya_creada": ORDER_IS_FIXED if ordered and changes(case, turn.recent_turns) else None,

@@ -52,7 +52,8 @@ class SeedCustomer(Contract):
 
 class SeedOrder(Contract):
     number: NonEmpty
-    customer_id: Slug
+    customer_id: Slug | None = None
+    """None: un reporte que cualquiera puede consultar con su número."""
     category: Slug
     status: Literal["open", "scheduled", "assigned", "closed"]
     visit_in_days: int | None = None
@@ -63,10 +64,11 @@ class SeedOrder(Contract):
 class Seed(Contract):
     identity_field: Slug = "unit"
     timezone: NonEmpty
-    visit_windows: list[str] = Field(min_length=1)
+    visit_windows: list[str] = Field(default_factory=list)
     order_prefix: NonEmpty
-    customers: list[SeedCustomer] = Field(min_length=1)
+    customers: list[SeedCustomer] = Field(default_factory=list)
     orders: list[SeedOrder] = Field(default_factory=list)
+    reports: list[SeedOrder] = Field(default_factory=list)
 
 
 def load_seed(folder: Path) -> Seed:
@@ -74,7 +76,7 @@ def load_seed(folder: Path) -> Seed:
     manifest = read_yaml(folder / "pack.yaml")
     name = manifest.get("identity_field", "unit")
     seed = read_yaml(folder / "seed.yaml")
-    for customer in seed["customers"]:
+    for customer in seed.get("customers", []):
         customer["identity"] = customer.pop(name, None)
     return Seed.model_validate({"timezone": manifest["timezone"], "identity_field": name} | seed)
 
@@ -82,7 +84,7 @@ def load_seed(folder: Path) -> Seed:
 @dataclass
 class Order:
     number: str
-    customer_id: str
+    customer_id: str | None
     category: str
     status: str
     details: dict[str, Any] = field(default_factory=dict)
@@ -133,11 +135,12 @@ class World:
         self.zone = ZoneInfo(seed.timezone)
         self._now = now
         self.orders = {item.number: self._seeded(item) for item in seed.orders}
+        self.reports = {item.number: self._seeded(item) for item in seed.reports}
         self.taken = {order.start for order in self.orders.values() if order.start}
         self.sent: dict[str, Sent] = {}
         self._results: dict[str, Callable[[], dict[str, Any]]] = {}
         self._wrong_pins: dict[str, int] = {}
-        numbers = [int(number.rsplit("-", 1)[1]) for number in self.orders]
+        numbers = [int(number.rsplit("-", 1)[1]) for number in (*self.orders, *self.reports)]
         self._next = max(numbers, default=1000) + 1
 
     def now(self) -> datetime:
@@ -174,6 +177,30 @@ class World:
             order = Order(self._number(), customer_id, category, "open", details, urgency)
             self._save(key, order)
         return self._results[key]()
+
+    def create_report(
+        self,
+        key: str,
+        customer_id: str | None,
+        category: str,
+        urgency: str,
+        details: dict[str, Any],
+    ) -> dict[str, Any]:
+        if key not in self._results:
+            report = Order(self._number(), customer_id, category, "open", details, urgency)
+            self.reports[report.number] = report
+            self._results[key] = lambda: done(**_report_view(report))
+        return self._results[key]()
+
+    def report_status(self, customer_id: str | None, report_number: str) -> dict[str, Any]:
+        """Nunca dice quién lo hizo ni sus detalles. Uno ajeno responde como si no existiera."""
+        said = _code(report_number)
+        for number, report in self.reports.items():
+            # Quien llama a veces da solo las cifras.
+            same = said in (_code(number), re.sub(r"\D", "", number))
+            if same and report.customer_id in (None, customer_id):
+                return done(**_report_view(report))
+        return failed("not_found")
 
     def slots(self, part_of_day: str | None) -> dict[str, Any]:
         """Próximos días hábiles, sin los horarios ocupados."""
@@ -331,6 +358,14 @@ class World:
                 second=0, microsecond=0
             )
         return order
+
+
+def _report_view(report: Order) -> dict[str, Any]:
+    return {
+        "report_number": report.number,
+        "category": report.category,
+        "status": report.status,
+    }
 
 
 def _code(text: str) -> str:
