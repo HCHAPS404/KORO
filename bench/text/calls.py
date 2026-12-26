@@ -143,7 +143,9 @@ class Line:
     async def keypad(self, digits: str) -> None:
         self._pin_tries += 1
         result = await self._tool("reception", "verificar_pin", {"pin": digits}, self._pin_tries)
-        self.log.append(f"(marca el PIN en el teclado: {result.status})")
+        left = result.data.get("attempts_left")
+        more = "" if left is None else f"; intentos que quedan: {left}"
+        self.log.append(f"(marca el PIN en el teclado: {result.status}{more})")
         if result.status == "ok":
             await self.memory.verified(self.id, ToolOutcome(tool="verificar_pin", result=result))
             await self.memory.write(self.id, "telephony", verified=True)

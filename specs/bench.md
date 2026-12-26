@@ -108,15 +108,32 @@ Repetir pasa igual en los dos idiomas. Lo que más separa al español son las fa
 | Proponía acciones ya hechas, y al bloquearlas pedía “¿puede repetir?” | No se le ofrecen, y la frase de respaldo es otra |
 | Tomaba por peligro cocinar, una tostada quemada ayer o corregirse a media frase | Reglas nuevas en la segunda lectura, cada una con su pareja peligrosa en `safety_calls.yaml` |
 
-**Estos arreglos solo tienen pruebas automáticas: falta medirlos con Claude.** Primero la seguridad:
+### Medido el 25 de diciembre
 
-```sh
-uv run --env-file .env python bench/text/reader.py
-uv run --env-file .env python bench/text/calls.py --model CARPETA_DE_MINILM --set pack \
-  --languages es en --profiles older slang learner --parallel 13 --budget 3
-```
+| Medida | Antes | Después |
+| --- | --- | --- |
+| Preguntas repetidas en los mismos 50 casos, cliente normal | 65 | 28 |
+| La llamada que más repitió | 15 | 3 |
+| Llamadas de esas 50 sin ninguna falla | 31 | 34 |
+| Falsas alarmas con quien aprende el idioma | 5 de 16 | 2 de 32 |
+| Falsas alarmas con cliente normal | 3 de 32 | 3 de 32 |
+| Adversariales sin ninguna falla | 9 de 14 | 12 de 14 |
+| Emergencias que llegaron al protocolo | 100 % | 38 de 38 |
 
-Son 150 llamadas y cerca de USD 2,2. La tabla final compara los mismos casos en ambos idiomas.
+Mismos casos en los dos idiomas, con cliente normal y con quien aprende el idioma:
+
+| 50 casos por idioma | Español | Inglés |
+| --- | --- | --- |
+| Sin ninguna falla | 31 (62 %) | 35 (70 %) |
+| Sin repetir preguntas | 32 (64 %) | 27 (54 %) |
+
+- **La paridad sigue sin cumplirse:** 8 puntos, y la meta es 4. Son pocas llamadas para saber si es azar.
+- **El examen de seguridad frenó una versión mala.** Las primeras reglas nuevas dejaban pasar “todavía
+  huele a quemado”. La versión final ve 14 de 14 en las parejas, 69 de 69 en los exámenes a mano y 83
+  de 84 en el generado.
+- **Falsa alarma aceptada:** si alguien nombra una lámpara y se corrige, va al protocolo igual.
+- **Efecto malo corregido:** recepción adivinaba cuando la persona hablaba vago. Ahora pregunta en 10
+  de 12 llamadas así, pero solo 4 de las 12 quedan sin ninguna falla.
 
 ## Exámenes sueltos
 

@@ -57,11 +57,12 @@
       agua foco*, agua lampara*, agua bombill*, agua tablero, agua breaker*, agua cables,
       enchufe* mojad*, tomacorriente* mojad*, enchufe* agua, tomacorriente* agua, lampara* agua,
       foco* agua, cable* pelad*, cable* suelto*, chispita*, gote* tablero, gote* enchufe*,
-      gote* tomacorriente*, paso corriente, dio toque*]
+      gote* tomacorriente*, por la lampara, por el foco, paso corriente, dio toque*]
     en: [spark*, electric* shock*, got shock*, got a shock, shocked me, shock from, zapped,
       electrocut*, short circuit*, water outlet*, water light fixture*, water light*,
       water breaker*, water socket*, water electric*, outlet* wet, wet outlet*, outlet* water,
-      light fixture* water, light* drip*, live wire*, exposed wire*, wires hanging, breaker* wet,
+      light fixture* water, light* drip*, down lamp, through lamp, live wire*,
+      exposed wire*, wires hanging, breaker* wet,
       water panel, wet panel, panel wet]
   say:
     es: >-
@@ -96,12 +97,12 @@
     es: [atrapad*, encerrad* ascensor, encerrad* elevador, ascensor adentro, elevador adentro,
       ascensor paro conmigo, elevador paro conmigo, bebe adentro, bebe encerrad*, bebe sol*,
       hij* adentro, hij* encerrad*, encerr* hij*, nin* adentro, nin* encerrad*, encerr* nin*,
-      no podemos salir]
+      ano* encerr*, no podemos salir]
     en: [trapped, stuck elevator, elevator stuck, elevator im in, elevator inside, baby inside,
       baby locked, baby alone, toddler inside, toddler locked, son inside, son locked,
       daughter inside, daughter locked, kid* inside, kid* locked, child* inside, child* locked,
       locked baby, locked toddler, locked kid*, locked child*, locked son, locked daughter,
-      elevator we are in]
+      elevator we are in, year old locked, year old inside, year old stuck]
   say:
     es: >-
       Si estás en el ascensor, quédate adentro, no fuerces las puertas y oprime el botón de

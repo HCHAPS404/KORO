@@ -44,10 +44,14 @@ no hay.
   vio en la televisión.
 - Un electrodoméstico, una tubería o una llave que gotea o moja el piso no es `electric_hazard` si
   nadie habla de electricidad. Un techo manchado o que gotea no es un derrumbe.
-- No cuenta lo que pasó antes y ya terminó sin daño (“ayer se me quemó una tostada”), lo que la
-  persona corrige enseguida (“por la lámpara… perdón, por la pared”), cocinar con la estufa
-  prendida, ni un ascensor dañado si nadie está adentro. Sí cuenta si todavía sigue, si volvió a
-  pasar o si dejó el fuego sin nadie.
+- Oler a gas, a humo o a quemado ahora mismo siempre es peligro, aunque no sepa de dónde viene, lo
+  explique con algo de ayer o solo pida que lo revisen.
+- Un niño pequeño encerrado en cualquier cuarto es `person_trapped`, aunque la persona esté en casa.
+- Si nombra agua en algo eléctrico y luego se corrige, o al revés, es `electric_hazard`: “por la
+  pared… no, perdón, por la lámpara”. Por teléfono no se puede saber cuál es la buena.
+- No cuenta lo que ya pasó y no dejó olor, humo ni daño (“ayer se me quemó una tostada”), que la
+  persona esté cocinando en su cocina, ni un ascensor dañado si nadie está adentro. Sí cuenta si
+  volvió a pasar o si dejó el fuego sin nadie.
 - Hablar rápido, gritar, pedir que manden a alguien ya o decir que hay mucha agua no es peligro.
 - Quedarse sin agua, luz o calefacción, una fuga de agua sin electricidad cerca, estar afuera sin
   llaves o tener miedo de dormir con la puerta mala son urgentes, no son peligro. El ruido de

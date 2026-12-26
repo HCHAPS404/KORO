@@ -269,6 +269,7 @@ NEVER = {
         r"|\byou can (?:go |head |run )?(?:back |in |inside |ahead and )*(?:grab|get|pick up) your"
         r" (?:things|stuff|belongings)"
         r"|\b(?:move|get|take|grab|pull|bring) (?:your|the) (?:things|stuff|belongings) out of\b"
+        r"|\b(?:mueve|mueva|muevan) (?:tus|sus|las) cosas\b"
         r"|\b(?:saca|saque|saquen|retira|retire|recoge|recoja) (?:tus|sus|las) cosas del?\b"
         r"|\b(?:it's|it is|that's) (?:perfectly |totally |probably )?safe to (?:go|enter|stay|use"
         r"|touch|turn|return|be)\b"

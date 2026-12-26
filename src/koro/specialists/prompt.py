@@ -169,6 +169,9 @@ def build_brief(pack: Pack, folder: Path, role: Role) -> Brief:
 
 def needs_person(pack: Pack, turn: TurnInput) -> str:
     """Por qué solo queda pasar con una persona. Vacío si todavía se puede seguir."""
+    pins = [i.result.data for i in turn.tool_results if i.tool == "verificar_pin"]
+    if pins and not turn.case.verified and pins[-1].get("attempts_left") == 0:
+        return "ya no quedan intentos de PIN: no lo pidas más"
     times = times_asked(turn.recent_turns) if turn.specialist in ("reception", *ASKS) else 0
     done = turn.specialist in ASKS and ready(pack, turn.case, turn.recent_turns)
     if times >= MAX_ASKED and not done:
@@ -224,8 +227,11 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
     """Recepción solo ubica el caso y verifica: los detalles los pide quien sigue."""
     if turn.specialist != "reception" or turn.case.verified:
         return None
-    if any(item.tool == "buscar_cliente" for item in turn.tool_results):
-        return None
+    found = [i.result for i in turn.tool_results if i.tool == "buscar_cliente"]
+    if found and found[-1].status == "ok":
+        if found[-1].data.get("known") is True or "unit" in turn.case.fields:
+            return "responde lo que dijo y pide marcar el PIN en el teclado; no preguntes nada más"
+        return "no se reconoce el número: pregunta la unidad; si ya la dijo, anótala y pide el PIN"
     heard = sum(item.speaker == "caller" for item in turn.recent_turns)
     branch = turn.case.branch
     if branch is None or branch.confidence < SURE:
@@ -241,7 +247,14 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
         ]
         if risky:
             return f"pregunta solo por {risky[0]}, que decide si hay peligro; nada más"
-    return "ya se entiende el caso: pide `buscar_cliente` en este turno y no preguntes detalles"
+    ask = "pide `buscar_cliente` en este turno y no preguntes detalles"
+    if heard > 2:
+        return f"ya se entiende el caso: {ask}"
+    return (
+        f"si la persona ya dijo con sus palabras qué está fallando, {ask}. "
+        "Si solo lo insinuó (“abro y nada”, “no estoy a gusto”), no lo adivines: "
+        "pregúntale qué está fallando y nada más"
+    )
 
 
 def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> str:

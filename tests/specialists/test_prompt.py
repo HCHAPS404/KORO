@@ -43,15 +43,23 @@ def turn(*lines: str, role: Any = "reception", leaf: str | None = None, **values
     )
 
 
-def done(given: TurnInput, tool: str, status: str) -> TurnInput:
-    result = ToolResult.model_validate({"status": status, "verified": status == "ok", "data": {}})
+def done(given: TurnInput, tool: str, status: str, **data: Any) -> TurnInput:
+    result = ToolResult.model_validate({"status": status, "verified": status == "ok", "data": data})
     return given.model_copy(update={"tool_results": [ToolOutcome(tool=tool, result=result)]})
 
 
 def test_reception_verifies_as_soon_as_the_case_is_clear() -> None:
     assert "buscar_cliente" in (reception_next(PACK, turn("Hola", "x", leaf="no_heat")) or "")
-    known = done(turn("Hola", "x", leaf="no_heat"), "buscar_cliente", "ok")
-    assert reception_next(PACK, known) is None
+    known = done(turn("Hola", "x", leaf="no_heat"), "buscar_cliente", "ok", known=True)
+    assert "PIN" in (reception_next(PACK, known) or "")
+    unknown = done(turn("Hola", "x", leaf="no_heat"), "buscar_cliente", "ok", known=False)
+    assert "unidad" in (reception_next(PACK, unknown) or "")
+
+
+def test_without_pin_tries_left_a_person_takes_over() -> None:
+    base = turn("Hola", "x")
+    assert not needs_person(PACK, done(base, "verificar_pin", "error", attempts_left=1))
+    assert "PIN" in needs_person(PACK, done(base, "verificar_pin", "error", attempts_left=0))
 
 
 def test_reception_asks_first_about_the_danger() -> None:
