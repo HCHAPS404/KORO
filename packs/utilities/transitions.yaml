@@ -1,0 +1,13 @@
+# Seguridad solo sale hacia una persona: nadie más puede retomar una emergencia.
+- {from_role: reception, to: registry}
+- {from_role: reception, to: agenda}
+- {from_role: reception, to: safety}
+- {from_role: reception, to: human}
+# “No tengo luz” a veces es un corte por falta de pago, y al revés.
+- {from_role: registry, to: agenda}
+- {from_role: registry, to: safety}
+- {from_role: registry, to: human}
+- {from_role: agenda, to: registry}
+- {from_role: agenda, to: safety}
+- {from_role: agenda, to: human}
+- {from_role: safety, to: human}

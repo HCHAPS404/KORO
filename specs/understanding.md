@@ -67,8 +67,8 @@ director debe hacer una pregunta de seguridad; las frases de `safety.yaml` sí l
 
 ## Segunda lectura
 
-`Reader(pack, client).read(turno, sospechas)` le pregunta a Haiku, junto a la respuesta, dos cosas:
-si hay un peligro y cuál es la situación. Devuelve `Heard`, o `None` si no contestó a tiempo.
+`Reader(pack, client, reading_notes(carpeta)).read(turno, sospechas)` le pregunta a Haiku, junto a la respuesta, dos cosas:
+si hay un peligro y cuál es la situación. Devuelve `Heard`, o `None` si no contestó a tiempo. Las reglas generales están en `reader.py`; las de cada sector, en su `reading.md`.
 
 | Examen | Peligros | Falsas alarmas | Situación correcta |
 | --- | --- | --- | --- |

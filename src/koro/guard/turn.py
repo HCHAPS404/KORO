@@ -42,18 +42,32 @@ WHY = {
     "assignment_saved": "dijiste que ya quedó registrado y no está comprobado",
     "visit_cancelled": "dijiste que la visita quedó cancelada o cambiada; eso lo hace una persona",
     "wrong_order": "esa acción todavía no toca: va primero la primera de `acciones_que_faltan`",
+    "not_for_this_case": "en esta situación no va nadie: solo queda el registro. No digas que "
+    "va una cuadrilla ni un técnico",
+    "other_channel": "mandaste a la persona a una página, una app o un número que no existen",
+    "wrong_self": "te presentaste con el nombre de otro especialista",
+    "attempts": "dijiste cuántos intentos quedan: no lo digas, solo pide el PIN otra vez",
     "nothing_to_notify": "no hay nada nuevo que mandar por mensaje: di los datos en voz alta",
     "unconfirmed": "no pidas todavía esa acción: falta un dato, o la persona no ha dicho que sí. "
     "Pregunta lo que falta, o lee los datos en una sola pregunta de sí o no",
+    "not_assigned": "dijiste que falta asignarlo, y no lo sabes: di solo que está recibido",
+    "order_changed": "dijiste que cambiaste la orden, y no se puede: eso lo hace una persona",
     "sms_promised": "prometiste un mensaje sin proponer `enviar_sms` en `action`",
     "sms_sent": "dijiste que ya enviaste el mensaje y no está comprobado",
     "sms_delivered": "dijiste que el mensaje llegó y no está comprobado",
+    "location_known": "dijiste que ya tienes la ubicación y todavía no llegó",
     "pin_verified": "dijiste que la persona quedó verificada y no lo está",
     "all_done": "dijiste que ya está listo y no está comprobado",
     "handoff": "dijiste que pasas la llamada sin pedirlo en `handoff_request`",
     "doing_now": "dijiste que lo haces ahora sin proponerlo en `action`",
+    "service_back": "dijiste cuándo vuelve el servicio, o que ya se sabe o se trabaja en el "
+    "corte, y no lo sabes",
+    "work_started": "dijiste que ya se trabaja en eso, y solo se sabe que está asignado",
+    "no_cut": "prometiste que no habrá corte, y eso no lo sabes",
+    "payment_done": "dijiste que entró un pago, y no puedes recibirlos ni verlos",
     "cost_promise": "prometiste algo sobre el costo",
     "says_it_is_safe": "no ves el lugar: no digas que es seguro ni que puede volver a entrar",
+    "confirms_customer": "confirmaste que alguien es cliente o socio, o que su cuenta está activa",
     "claims_human": "dijiste o diste a entender que eres una persona",
     "asks_pin_aloud": "pediste el PIN en voz alta; se marca en el teclado",
     "internal_id": "leíste un identificador interno",
@@ -65,6 +79,8 @@ WHY = {
     "handoff_before_pin": "pediste el traspaso antes de verificar el PIN; sigue con tu paso",
     "handoff_wrong_role": "pediste el traspaso a quien no es; le toca a quien dice `le_toca_a`",
     "bad_args": "los argumentos de la acción no son válidos",
+    "number_not_said": "la persona no ha dicho ese número de reporte: pídeselo o, si no lo tiene, "
+    "ofrece una persona",
     "low_confidence": "no estabas seguro de haber entendido; si hace falta, pregunta",
 }
 

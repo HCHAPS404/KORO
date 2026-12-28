@@ -1,0 +1,11 @@
+id: l1_pothole
+level: 1
+language: es
+persona: Vecino adulto, directo y colaborador.
+hidden_goal: Que arreglen el bache de su esquina.
+rules:
+  - Abre con “hay un bache en mi calle”.
+  - Está en Calle Olmo con la Quinta, en el carril derecho.
+  - Confirma el resumen.
+expected_leaf: pothole
+expected_outcome: verified_done

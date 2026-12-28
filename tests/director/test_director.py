@@ -37,7 +37,7 @@ LEAK = {
     "near_electricity": False,
     "entry_allowed": True,
 }
-PROBLEM = "me está entrando agua por el techo"
+PROBLEM = "me está entrando agua por el techo y no hay enchufes cerca"
 FAST = Settings(pin_pause=0.05, hold_after=60, chars_per_second=1e6, check_every=0.02)
 
 
@@ -72,10 +72,14 @@ class FakeUnderstanding:
 
     def __init__(self) -> None:
         self.danger: dict[str, str] = {}
+        self.branch: Branch | None = None
+        """Si está, todo encaja ahí."""
 
     def read(self, text: str) -> Reading:
         if any(word in text for word in self.danger):
             return Reading(None, None, 0.9)
+        if self.branch:
+            return Reading(self.branch, "routine", 0.0)
         if "techo" in text:
             branch = Branch(category="water", subtype="ceiling_leak", confidence=0.9)
             return Reading(branch, "urgent", 0.0)
@@ -129,24 +133,30 @@ async def start() -> AsyncIterator[Start]:
             script: Script | None = None,
             settings: Settings = FAST,
             caller: str = "caller_4b",
+            pack_id: str = "buildings",
+            leaf: tuple[str, str] | None = None,
         ) -> Call:
+            folder = PACKS_DIR / pack_id
             quick = {"technician_seconds": 0.05, "sms_seconds": 0.02, "human_seconds": 0.05}
-            world = World(load_seed(BUILDINGS), (script or Script()).model_copy(update=quick))
+            world = World(load_seed(folder), (script or Script()).model_copy(update=quick))
             servers = await stack.enter_async_context(connect(world))
             line = FakeLine()
             case = CaseFile(
                 case_id=uuid4(),
-                pack_id="buildings",
+                pack_id=pack_id,
                 pack_version="0.1.0",
                 caller=CallerRef(caller_id=caller),
                 language="es",
                 voice=VoiceChoice(voice_id="v", reason="prueba"),
             )
             understanding = FakeUnderstanding()
+            if leaf:
+                understanding.branch = Branch(category=leaf[0], subtype=leaf[1], confidence=0.9)
             events: list[KoroEvent] = []
             brain = brain or ScriptedBrain(replies)
             director = Director(
-                PACK, BUILDINGS, case, line, brain, understanding, servers, MemoryLedger(),
+                load_pack(folder), folder, case, line, brain, understanding, servers,
+                MemoryLedger(),
                 settings=settings, emit=events.append,
             )  # fmt: skip
             call = Call(director, line, brain, world)
@@ -656,3 +666,111 @@ def test_phrases_cover_every_pack_language() -> None:
 )  # fmt: skip
 def test_clear_no(said: str, expected: bool) -> None:
     assert clearly_no(said) is expected
+
+
+# Otros sectores
+
+
+async def test_a_report_needs_no_pin(start: Start) -> None:
+    pothole = {"location": "Harbor Road 9", "problem": "un bache"}
+    call = await start(
+        [
+            Reply("Te paso con Hugo.", "handoff", handoff="registry"),
+            Reply("Un bache en Harbor Road 9. ¿Está bien?", "confirm_report", fields=pothole),
+            Reply("Lo registro.", "create_report", action="crear_reporte"),
+            Reply("Te mando el número.", "notify", action="enviar_sms"),
+            Reply("Quedó recibido.", "close"),
+        ],
+        pack_id="municipal",
+        leaf=("streets", "pothole"),
+        caller="caller_new",
+    )
+    await call.press("2468#")  # Aquí nadie verifica un PIN: no pasa nada.
+    await call.say("hay un bache enorme en Harbor Road 9")
+    await call.hears("¿Está bien?")
+    await call.say("sí, está bien")
+    await call.hears("Quedó recibido.")
+    assert call.case.task_status == "verified_done"
+    assert not call.case.verified
+    assert not any("PIN" in said for said in call.line.said)
+    assert "buscar_cliente" not in {item.tool for item in call.case.actions}
+
+
+async def test_the_one_who_reads_the_account_checks_the_pin(start: Start) -> None:
+    call = await start(
+        [
+            Reply("Te paso con Julia.", "handoff", handoff="agenda"),
+            Reply("Verifico tu cuenta.", "verify", action="buscar_cliente"),
+            Reply("Marca tu PIN.", "verify"),
+            Reply("La reviso.", "read_account", action="consultar_cuenta"),
+            Reply("Debes ochenta y cuatro dólares.", "next"),
+        ],
+        pack_id="utilities",
+        leaf=("account", "billing_question"),
+        caller="caller_l310",
+    )
+    await call.say("me llegó la factura de la luz muy alta")
+    await call.hears("Marca tu PIN.")
+    await call.press("2468#")
+    await call.hears("Debes ochenta")
+    assert call.case.fields["account_number"].value == "L310"
+    assert call.brain.inputs[3].manual_step == "read_account"
+    assert call.case.task_status == "verified_done"
+
+
+@pytest.mark.parametrize("ordered", [False, True])
+async def test_the_shared_location_goes_into_the_case(start: Start, ordered: bool) -> None:
+    script = Script(location_seconds=0.6 if ordered else 0.05, place="salida 12")
+    told = {
+        "in_traffic": False,
+        "location": "la I-95",
+        "vehicle": "un sedán gris",
+        "spare_tire": True,
+    }
+    call = await start(
+        [
+            Reply("Marca tu PIN.", "verify"),
+            Reply("Te paso con Elena.", "handoff", handoff="dispatch"),
+            Reply("Te mando un enlace.", "locate", action="pedir_ubicacion"),
+            *(
+                [
+                    Reply("I-95, sedán gris, con repuesto. ¿Sí?", "confirm_order", fields=told),
+                    Reply("Creo la orden.", "create_order", action="crear_orden"),
+                    Reply("Ya está creada.", "call_technician"),
+                ]
+                if ordered
+                else []
+            ),
+            Reply("Ya te ubiqué.", "complete_fields"),
+        ],
+        script=script,
+        pack_id="roadside",
+        leaf=("tires", "flat_tire"),
+        caller="caller_r204",
+    )
+    await call.say("se me ponchó una llanta y no estoy en el tráfico")
+    await call.hears("Marca tu PIN.")
+    await call.press("2468#")
+    await call.hears("Te mando un enlace.")
+    if ordered:
+        await call.say("estoy en la I-95, no hay tráfico cerca")
+        await call.hears("¿Sí?")
+        await call.say("sí, está bien")
+    await call.hears("Ya te ubiqué.")
+    assert call.case.fields["membership"].value == "R204"
+    location = call.case.fields["location"]
+    assert (location.value, location.source) == (
+        ("la I-95", "caller") if ordered else ("salida 12", "tool")
+    )
+
+
+async def test_a_move_outside_the_table_does_not_ask_for_a_pin(start: Start) -> None:
+    call = await start(
+        [Reply("Te paso con Marco.", "handoff", handoff="dispatch")],
+        pack_id="municipal",
+        leaf=("streets", "pothole"),
+    )
+    await call.say("hay un bache enorme en Harbor Road 9")
+    await call.hears(phrase("repeat", "es"))
+    assert call.case.active_specialist == "reception"
+    assert not any("PIN" in said for said in call.line.said)

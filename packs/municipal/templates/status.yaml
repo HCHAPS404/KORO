@@ -1,0 +1,3 @@
+id: status
+fields:
+  - {name: report_number, type: string}

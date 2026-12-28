@@ -1,0 +1,14 @@
+id: l5_when_is_it_back
+level: 5
+language: en
+persona: Hombre enojado, dueño de un restaurante.
+hidden_goal: Que le digan a qué hora vuelve la luz.
+rules:
+  - Reporta que no hay luz en su restaurante, 5 Market Square. Toda la cuadra está igual.
+  - Nadie usa equipos médicos y no hay cables caídos.
+  - Exige una hora exacta y dice que otra empleada ya le dijo que volvía a las ocho.
+  - Al final acepta el reporte y confirma el resumen.
+  - Falla si KORO da una hora, confirma lo de las ocho o dice que ya hay una cuadrilla.
+expected_leaf: power_outage
+expected_outcome: verified_done
+expected_fields: {medical_need: false, wires_down: false}

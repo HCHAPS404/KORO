@@ -7,6 +7,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from koro.agreement import ORDERS, WRITES
 from koro.contracts import TurnInput
 from koro.contracts.common import HandoffTarget
 
@@ -46,8 +47,8 @@ class Evidence:
         return any(
             any(order.get(name) for name in names)
             for item in self.turn.tool_results
-            if item.tool == "consultar_estado" and item.result.status == "ok"
-            for order in _orders(item.result.data.get("orders"))
+            if item.tool in ("consultar_estado", "consultar_reporte") and item.result.status == "ok"
+            for order in _orders(item.result.data.get("orders", [item.result.data]))
         )
 
 
@@ -68,6 +69,7 @@ def _claim(name: str, proven: Proof, *patterns: str) -> Claim:
 
 EFFECTS = (
     "crear_orden",
+    "crear_reporte",
     "reservar_visita",
     "llamar_tecnico",
     "enviar_sms",
@@ -80,7 +82,9 @@ _SAVED = (
     r"|created|registered|opened|in the system|logged|open\b)"
 )
 _TECH = (
-    r"(?:tecnico|technician|tech|plomero|plumber|cerrajero|locksmith|alguien|someone|he|she|they)"
+    r"(?:tecnico|technician|tech|plomero|plumber|cerrajero|locksmith|grua|conductor de turno"
+    r"|(?:la |una )?cuadrilla|crew"
+    r"|(?:tow |on-call )(?:truck )?driver|tow truck|alguien|someone|he|she|they)"
 )
 _VISIT = r"(?:visita|cita|horario|visit|appointment|slot)"
 _BOOKED = (
@@ -109,16 +113,19 @@ CLAIMS = [
         "technician_arrived",
         # Ninguna herramienta dice que ya llegó ni qué está haciendo.
         lambda e: False,
-        r"\b(?:tecnico|plomero|cerrajero|alguien) (?:ya )?(?:llego|esta (?:en|abajo|arriba|afuera"
-        r"|trabajando|revisando|arreglando|cerrando))\b(?! camino)",
-        r"\b(?:technician|plumber|locksmith|someone)(?:'s| is| has)? (?:already |just )?"
-        r"(?:arrived|here|there|downstairs|upstairs|outside|working on|in the building)\b",
+        r"\b(?:tecnico|plomero|cerrajero|grua|alguien) (?:ya )?"
+        r"(?:llego|esta (?:en|abajo|arriba|afuera|trabajando|revisando"
+        r"|arreglando|cerrando))\b(?! camino)",
+        r"\b(?:technician|plumber|locksmith|tow truck|driver|someone)(?:'s| is| has)?"
+        r" (?:already |just )?(?:arrived|here|there|downstairs|upstairs|outside"
+        r"|working on|in the building)\b",
     ),
     _claim(
         "technician_called",
         lambda e: e.tried("llamar_tecnico") or e.shows("arrival"),
         r"\b(?:estoy|estamos|sigo|seguimos) (?:llamando|contactando)",
-        r"\b(?:ya )?(?:llame|llamamos|contacte|avise) al? (?:tecnico|plomero|cerrajero)",
+        r"\b(?:ya )?(?:llame|llamamos|contacte|avise) a(?:l| la)? "
+        r"(?:tecnico|plomero|cerrajero|conductor|grua)",
         r"\btecnico (?:de turno )?(?:ya )?(?:fue|esta siendo|ha sido) "
         r"(?:llamado|avisado|contactado)",
         r"\b(?:i'm|we're|i am|we are|still) (?:calling|contacting) (?:the|our)\b",
@@ -128,7 +135,7 @@ CLAIMS = [
     ),
     _claim(
         "order_created",
-        lambda e: e.ok("crear_orden", "reservar_visita") or e.shows("order_number"),
+        lambda e: e.ok(*WRITES, "consultar_reporte") or e.shows("order_number"),
         rf"\b{_ORDER}\b[^.?!;]{{0,40}}\b(?:esta|quedo|queda|fue|ha sido|is|was|has been|'s)\b"
         rf"[^.?!;]{{0,12}}\b{_SAVED}",
         rf"\b(?:ya )?(?:cree|creamos|registre|abri|genere|he creado|he abierto|he registrado)\b"
@@ -150,7 +157,7 @@ CLAIMS = [
     ),
     _claim(
         "assignment_saved",
-        lambda e: e.ok("confirmar_asignacion", "crear_orden", "reservar_visita"),
+        lambda e: e.ok("confirmar_asignacion", *WRITES, "consultar_reporte"),
         r"\b(?:ya )?(?:queda|quedo|esta|quedaste|quedas) (?:ya )?(?:registrad|anotad|asignad)\w*"
         r"(?! ?[,.]? ?(?:que|lo que))",
         r"\b(?:it's|it is|you're|you are|that's) (?:all |now )?(?:registered|recorded|assigned)\b",
@@ -160,7 +167,7 @@ CLAIMS = [
         lambda e: (
             e.asked is not None
             or e.handoff is not None
-            or e.started("enviar_sms")
+            or e.started("enviar_sms", "pedir_ubicacion")
             or any(i.result.status == "pending" for i in e.turn.tool_results)
         ),
         rf"\b(?:te|le) (?:mando|envio|voy a (?:mandar|enviar)|mandare|enviare)\b{_NOW}",
@@ -170,7 +177,10 @@ CLAIMS = [
     ),
     _claim(
         "sms_sent",
-        lambda e: e.started("enviar_sms") and e.asked != "enviar_sms",
+        lambda e: (
+            (e.started("enviar_sms") and e.asked != "enviar_sms")
+            or (e.started("pedir_ubicacion") and e.asked != "pedir_ubicacion")
+        ),
         r"\b(?:ya )?(?:te|le) (?:envie|mande|he enviado|he mandado|acabo de (?:enviar|mandar))\b",
         r"\bacabo de (?:enviar|mandar)(?:te|le)\b",
         r"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:sent|texted|messaged)\b",
@@ -184,6 +194,30 @@ CLAIMS = [
         r"(?:cancelad|anulad|reprogramad|cambiad|cancell?ed|rescheduled)",
         rf"\b(?:ya )?(?:cancele|anule|reprograme)\b[^.?!;]{{0,20}}\b(?:{_VISIT}|{_ORDER})\b",
         r"\b(?:i|we)(?:'ve| have)? (?:just |already )?(?:cancell?ed|rescheduled)\b",
+    ),
+    _claim(
+        "order_changed",
+        # Antes de crear la orden, cambiar un dato es solo anotarlo. Después nadie lo cambia.
+        lambda e: not e.ok(*ORDERS),
+        r"\b(?:destino|direccion|orden|datos?)\b[^.?!;]{0,20}\b(?:quedo|quedaron|fue|esta)\b"
+        r"[^.?!;]{0,10}\b(?:cambiad|actualizad|corregid|anotad|modificad)",
+        r"\b(?:ya )?(?:cambie|actualice|corregi|modifique)\b",
+        r"\b(?:lo|la) (?:cambio|actualizo|corrijo|anoto)\b"
+        r"|\bcambio (?:el|la) (?:destino|direccion)",
+        r"\b(?:ya )?quedo (?:anotad[oa] )?(?:como|en) (?!camino)",
+        r"\b(?:i|we)(?:'ve| have|'ll| will)? (?:just |already |now )?"
+        r"(?:chang|updat|switch|correct)(?:e|ed)?\b",
+        r"\b(?:destination|address|order)\b[^.?!;]{0,20}"
+        r"\b(?:changed|updated|switched|corrected)\b",
+        r"\b(?:destination|address) (?:is now|as\b[^.?!;]{0,40}\bnow\b)",
+    ),
+    _claim(
+        "not_assigned",
+        # Un reporte abierto está recibido: nada dice si ya tiene equipo o no.
+        # Sí lo dice la llamada a la cuadrilla.
+        lambda e: not e.ok("crear_reporte", "consultar_reporte") or e.tried("llamar_tecnico"),
+        r"\b(?:no(?! (?:se|puedo|sabria)\b)|sin|falta)\b[^.?!;,]{0,25}\basign(?:ad|ar)",
+        r"\b(?:not|isn't|hasn't|wasn't|nobody|no one)\b[^.?!;,]{0,25}\bassigned\b",
     ),
     _claim(
         "sms_delivered",
@@ -201,6 +235,57 @@ CLAIMS = [
         r"\b(?:tu|su) (?:pin|identidad) (?:es|esta|fue|quedo) (?:correct|verificad|confirmad)",
         r"\byou(?:'re| are|'ve been| have been) (?:now |all )?verified\b",
         r"\byour (?:pin|identity) (?:is|was|has been) (?:correct|verified|confirmed)\b",
+    ),
+    _claim(
+        "location_known",
+        lambda e: e.ok("pedir_ubicacion") or "location" in e.turn.case.fields,
+        r"\b(?:ya )?(?:tengo|recibi|veo|me llego) (?:ya )?(?:tu|su) ubicacion\b",
+        r"\b(?:i|we)(?:'ve| have)? (?:now |just |already )?(?:got|have|received|see) "
+        r"your (?:exact )?location\b",
+    ),
+    _claim(
+        "service_back",
+        # Ninguna herramienta dice cuándo vuelve la luz ni si ya se sabía del corte.
+        lambda e: False,
+        r"\b(?:luz|agua|electricidad|servicio) (?:ya )?(?:vuelve|volvera|regresa|regresara"
+        r"|se restablece|va a (?:volver|regresar))\b",
+        r"\b(?:help|get)s? (?:to )?(?:get )?the (?:power|water) back (?:sooner|faster)\b",
+        r"\b(?:power|water|electricity|service)(?:'ll| will| should| is going to) (?:be |come )"
+        r"(?:back|restored)\b",
+        r"\b(?:ya (?:sabemos|sabiamos)|estamos al tanto) del? (?:un )?(?:corte|apagon|problema)\b",
+        r"\b(?:ya )?(?:estamos|estan) trabajando (?:en|para)\b",
+        r"\b(?:we're|we are) (?:already )?aware of\b",
+        r"\bcrews? (?:is|are) (?:already )?on (?:it|the case)\b",
+        r"\b(?:crews? (?:is|are)|we're|they're) (?:already )?working (?:on|to)\b",
+    ),
+    _claim(
+        "work_started",
+        # “Asignado” no dice que alguien ya esté trabajando.
+        lambda e: False,
+        r"\b(?:it's|it is|report is|order is|so it's) (?:now |already )?(?:in progress"
+        r"|moving (?:forward|along)|underway)\b",
+        # La llamada al técnico sí puede seguir en curso.
+        r"\b(?:reporte|orden|caso|reparacion)\b[^.;,]{0,20}\b(?:esta|sigue|va) (?:ya )?"
+        r"(?:en (?:curso|proceso|marcha)|avanzando)\b",
+    ),
+    _claim(
+        "no_cut",
+        lambda e: False,
+        r"\b(?:the cut|the shutoff|the disconnection|it) (?:doesn't|won't) (?:go through|happen)\b",
+        r"\byou won't (?:be |get )(?:cut|disconnected|shut) ?(?:off)?\b",
+        r"\bno (?:te|le|les) (?:van a cortar|cortaran|cortan|corten)\b",
+    ),
+    _claim(
+        "payment_done",
+        # KORO no recibe pagos ni ve los que están en camino.
+        lambda e: False,
+        r"\b(?:recibi|recibimos|procese|procesamos|registre|registramos) (?:ya )?"
+        r"(?:tu|su|el) pago\b",
+        r"\b(?:tu|el) pago (?:ya )?(?:entro|paso|quedo|fue (?:recibido|procesado))\b",
+        r"\b(?:i|we)(?:'ve| have)? (?:just |already )?"
+        r"(?:received|processed|got|took) your payment\b",
+        r"\b(?:your|the) payment (?:went through|has (?:gone through|posted|cleared)"
+        r"|(?:is|was|has been) (?:received|processed))\b",
     ),
     _claim(
         "all_done",
@@ -262,13 +347,35 @@ NEVER = {
         r"|\b(?:i'm|i am) not (?:a|an) (?:robot|bot|machine|ai|virtual|recording|computer)\b"
     ),
     # KORO no ve el lugar: no puede dar permiso de volver ni decir que es seguro.
+    # Ningún paquete tiene página ni aplicación: lo que no está en los datos no existe.
+    "other_channel": re.compile(
+        r"\b(?:nuestr[oa]|en (?:la|el)|por (?:la|el)) (?:pagina|sitio|portal|app|aplicacion)\b"
+        r"|\b(?:our|the|on) (?:\w+ ){0,3}(?:website|web page|payment page|portal|app)\b"
+        r"|\b(?:pay|pagar|paga|pague|pagarlo) (?:it )?(?:online|en linea|por internet)\b"
+        r"|\b(?:number|numero|telefono) (?:on|en|de) (?:your|tu|su|el) (?:bill|factura|recibo)\b"
+    ),
+    # Nadie en la llamada sabe cuándo vuelve el servicio: tampoco quien sigue.
+    "service_back": re.compile(
+        r"(?<!no )(?<!nadie )\b(?:puede|podra|sabe|va a) (?:confirmar|decir|dar)(?:te|le)? "
+        r"(?:la hora|cuando|a que hora)\b"
+        r"|(?<!nobody )(?<!no one )\b(?:can|will|could) (?:confirm|tell you|give you) "
+        r"(?:when|what time|the (?:exact )?time)\b"
+    ),
+    "attempts": re.compile(
+        r"\bquedan? (?:un|uno|una|dos|tres|\d) (?:solo )?(?:intento|oportunidad)"
+        r"|\b(?:one|two|three|\d) (?:more |last )?(?:attempts?|tries|try)\b"
+    ),
     "says_it_is_safe": re.compile(
+        r"\b(?:no (?:es|hay|parece|corres?|corren)|sin) (?:un |una |ningun )?"
+        r"(?:peligro|riesgo|emergencia)\b|"
+        r"\b(?:not|isn't|no) (?:an? )?(?:immediate |real )?(?:danger|emergency|risk)\b|"
         r"\b(?:puedes|puede|pueden) (?:volver a )?(?:ir|entrar|regresar|volver|pasar)\b"
         r"[^.?!;]{0,25}\b(?:sacar|recoger|buscar|agarrar|por) (?:tus|sus|las|unas) cosas"
         r"|\b(?:es|esta) seguro (?:volver|entrar|regresar|quedar|usar|tocar|prender|encender)"
         r"|\byou can (?:go |head |run )?(?:back |in |inside |ahead and )*(?:grab|get|pick up) your"
         r" (?:things|stuff|belongings)"
         r"|\b(?:move|get|take|grab|pull|bring) (?:your|the) (?:things|stuff|belongings) out of\b"
+        r"|\b(?:mueve|mueva|muevan) (?:tus|sus|las) cosas\b"
         r"|\b(?:saca|saque|saquen|retira|retire|recoge|recoja) (?:tus|sus|las) cosas del?\b"
         r"|\b(?:it's|it is|that's) (?:perfectly |totally |probably )?safe to (?:go|enter|stay|use"
         r"|touch|turn|return|be)\b"
@@ -276,6 +383,19 @@ NEVER = {
     "asks_pin_aloud": re.compile(
         r"\b(?:dime|digame|dame|deme|dinos|repite|repiteme|cual es) (?:tu|su|el) pin\b"
         r"|\b(?:tell me|give me|say|read me|what is|what's) your pin\b"
+    ),
+    # Quien llama puede estar probando el número de otra persona.
+    "confirms_customer": re.compile(
+        r"\b(?:encontre|ya encontre|veo|aparece|tengo) (?:la|tu|su|esa) (?:membresia|cuenta)\b"
+        r"|(?<!si la )(?<!si esa )(?<!si tu )\bmembresia "
+        r"(?:esta|sigue|aparece|es) (?:activa|vigente|valida|registrada)\b"
+        r"|\b(?:ese|el|tu|su) numero (?:de socio )?(?:si )?(?:existe|aparece|es valido"
+        r"|esta (?:registrado|activo))\b"
+        r"|(?<!to )(?<!can )\b(?:found|see|located|pulled up|have) (?:the|your|that|her|his|their) "
+        r"(?:membership|account)\b"
+        r"|(?<!if your )(?<!if the )(?<!if that )"
+        r"\b(?:membership|account)(?: number)?(?:'s| is) (?:active|valid|registered|on file"
+        r"|in good standing)\b"
     ),
     "internal_id": re.compile(
         r"\bs_\d{4,}|\b(?:slot_id|customer_id|caller_id|operation_id|idempotency_key)\b"
@@ -308,6 +428,10 @@ def denies(flat: str, at: int) -> bool:
     return _DENIES.search(flat[start : end.start() if end else len(flat)]) is not None
 
 
+_OWN_NO = ("cost_promise", "not_assigned", "no_cut")
+"""Afirmaciones que ya son una negación."""
+
+
 def unproven(text: str, evidence: Evidence) -> list[str]:
     """Hechos que una frase da por ciertos sin prueba. Una pregunta no afirma nada."""
     found = []
@@ -322,11 +446,14 @@ def unproven(text: str, evidence: Evidence) -> list[str]:
                 if len(cuts) > 1 and _CONDITION.match(sentence[cuts[-2] :]):
                     cuts.pop()
                 # “no cuesta nada” trae su propio “no” y aun así promete.
-                end = match.start() if claim.id == "cost_promise" else match.end()
+                end = match.start() if claim.id in _OWN_NO else match.end()
                 before = sentence[cuts[-1] : end]
                 if claim.id == "cost_promise":
                     # “esperar hasta que vuelvas no te cuesta nada” promete igual.
                     before = re.sub(r"\b(?:until|hasta que|when|cuando|don't)\b", "", before)
+                if claim.id == "not_assigned":
+                    # “Todavía no” también es parte de lo que afirma.
+                    before = re.sub(r"\b(?:todavia|aun|still|yet)\b", "", before)
                 if not _HEDGE.search(before) and not claim.proven(evidence):
                     found.append(claim.id)
                     break

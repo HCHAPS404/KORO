@@ -1,0 +1,27 @@
+# Asistencia en carretera.
+id: roadside
+version: 0.1.0
+tier: standard
+# Los otros ocho idiomas se suman cuando un hablante nativo revise sus frases de seguridad.
+languages: [es, en]
+timezone: America/New_York
+number_env: [TWILIO_NUMBER_ROADSIDE]
+# Quien llama desde otro teléfono se identifica con su número de socio.
+identity_field: membership
+specialists:
+  - role: reception
+    display_name: Bruno
+    manual: reception.md
+    tools: [buscar_cliente, verificar_pin]
+  - role: dispatch
+    display_name: Elena
+    manual: dispatch.md
+    tools: [pedir_ubicacion, crear_orden, llamar_tecnico, enviar_sms, estado_sms, consultar_estado]
+  - role: safety
+    display_name: Protocolo de seguridad
+    manual: safety.md
+    tools: [traspasar_humano]
+  - role: technician_outbound
+    display_name: Iris
+    manual: technician_outbound.md
+    tools: [confirmar_asignacion]

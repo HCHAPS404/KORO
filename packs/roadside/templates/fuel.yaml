@@ -1,0 +1,7 @@
+id: fuel
+fields:
+  - {name: membership, type: string}
+  - {name: in_traffic, type: boolean, danger: traffic_danger}
+  - {name: location, type: string}
+  - {name: vehicle, type: string}
+  - {name: fuel_type, type: string}

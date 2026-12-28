@@ -43,11 +43,11 @@ def operations_server(world: World) -> MCPServer:
 
     @server.tool()
     async def verificar_pin(
-        case_id: str, caller_id: str, pin: str, unit: str | None = None
+        case_id: str, caller_id: str, pin: str, identity: str | None = None
     ) -> Data:
         """Comprueba el PIN. Dos intentos por caso."""
         return await _play(
-            world, "verificar_pin", lambda: world.check_pin(case_id, caller_id, unit, pin)
+            world, "verificar_pin", lambda: world.check_pin(case_id, caller_id, identity, pin)
         )
 
     @server.tool()
@@ -59,6 +59,29 @@ def operations_server(world: World) -> MCPServer:
             world,
             "crear_orden",
             lambda: world.create_order(idempotency_key, customer_id, category, urgency, details),
+        )
+
+    @server.tool()
+    async def crear_reporte(
+        idempotency_key: str,
+        caller_id: str,
+        category: str,
+        urgency: str,
+        details: Details,
+        customer_id: str | None = None,
+    ) -> Data:
+        """Registra un reporte. Sin `customer_id`, es de cualquiera que llame."""
+        return await _play(
+            world,
+            "crear_reporte",
+            lambda: world.create_report(idempotency_key, customer_id, category, urgency, details),
+        )
+
+    @server.tool()
+    async def consultar_reporte(report_number: str, customer_id: str | None = None) -> Data:
+        """Cómo va un reporte, sin decir quién lo hizo."""
+        return await _play(
+            world, "consultar_reporte", lambda: world.report_status(customer_id, report_number)
         )
 
     @server.tool()
@@ -83,6 +106,11 @@ def operations_server(world: World) -> MCPServer:
         return await _play(
             world, "consultar_estado", lambda: world.status(customer_id, order_number)
         )
+
+    @server.tool()
+    async def consultar_cuenta(customer_id: str) -> Data:
+        """Saldo, última factura y estado del servicio de un cliente."""
+        return await _play(world, "consultar_cuenta", lambda: world.account(customer_id))
 
     @server.tool()
     async def confirmar_asignacion(
@@ -122,18 +150,28 @@ def telephony_server(world: World) -> MCPServer:
         )
 
     @server.tool()
+    async def pedir_ubicacion(idempotency_key: str, customer_id: str, language: str) -> Data:
+        """Manda un enlace por SMS. Termina cuando quien llama comparte dónde está."""
+        data = {"customer_id": customer_id, "language": language}
+        return await _play(
+            world, "pedir_ubicacion", lambda: world.send(idempotency_key, "location", data)
+        )
+
+    @server.tool()
     async def enviar_sms(
         idempotency_key: str,
-        customer_id: str,
+        caller_id: str,
         language: str,
         kind: str,
         order_number: str,
+        customer_id: str | None = None,
         start: str | None = None,
         arrival: str | None = None,
     ) -> Data:
-        """Envía la confirmación. El texto lo escribe telefonía con estos datos."""
+        """Envía la confirmación; sin cuenta, al número que llama. El texto lo escribe telefonía."""
         data = {
             "customer_id": customer_id,
+            "caller_id": caller_id,
             "language": language,
             "kind": kind,
             "order_number": order_number,

@@ -19,7 +19,14 @@ from koro.packs import PACKS_DIR, load_pack
 from koro.specialists import EarlyTurn, SpecialistEngine
 from koro.specialists.engine import DEFAULTS, Settings, Tier
 from koro.tools import Ledger, MemoryLedger, RedisLedger
-from koro.understanding import CLASSIFIER_FILE, Classifier, Reader, char_ngrams, load_examples
+from koro.understanding import (
+    CLASSIFIER_FILE,
+    Classifier,
+    Reader,
+    char_ngrams,
+    load_examples,
+    reading_notes,
+)
 
 from .app import Services
 
@@ -63,9 +70,16 @@ def load_classifier(pack: Pack, folder: Path, model: str | None) -> Classifier:
     return Classifier.train(pack, load_examples(folder, pack), char_ngrams)
 
 
+def pack_folder(pack_id: str) -> Path:
+    known = sorted(path.parent.name for path in PACKS_DIR.glob("*/pack.yaml"))
+    if pack_id not in known:
+        raise ValueError(f"no existe el paquete {pack_id}; hay {', '.join(known)}")
+    return PACKS_DIR / pack_id
+
+
 @asynccontextmanager
 async def open_services(
-    pack_id: str = "buildings",
+    pack_id: str | None = None,
     *,
     brain: Brain | None = None,
     client: AsyncAnthropic | None = None,
@@ -73,8 +87,10 @@ async def open_services(
     script: Script | None = None,
     env: Mapping[str, str] = os.environ,
 ) -> AsyncIterator[Services]:
-    """`brain` reemplaza a Claude en el simulador y en las pruebas."""
-    folder = PACKS_DIR / pack_id
+    """Sin `pack_id` usa el sector de `KORO_PACK`. `brain` reemplaza a Claude en el simulador y en
+    las pruebas.
+    """
+    folder = pack_folder(pack_id or env.get("KORO_PACK") or "buildings")
     pack = load_pack(folder)
     levels = tiers(env, pack)
     if brain:
@@ -86,7 +102,8 @@ async def open_services(
         client = client or AsyncAnthropic()
         engine = SpecialistEngine(pack, folder, client, models(env))
         await engine.warm("reception", levels.get("reception", "fast"))
-        guarded = GuardedTurns(engine, Guard(pack, folder), reader=Reader(pack, client))
+        reader = Reader(pack, client, reading_notes(folder))
+        guarded = GuardedTurns(engine, Guard(pack, folder), reader=reader)
 
         def new_brain() -> Brain:
             return EarlyBrain(guarded, EarlyTurn(engine), ahead=env.get("KORO_EARLY") != "0")

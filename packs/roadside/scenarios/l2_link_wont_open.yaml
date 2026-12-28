@@ -1,0 +1,14 @@
+id: l2_link_wont_open
+level: 2
+language: en
+persona: Señora mayor con un teléfono sencillo.
+hidden_goal: Que alguien le cambie la llanta.
+rules:
+  - Abre con “I've got a flat”.
+  - Su teléfono no abre enlaces. Lo dice cuando le mandan uno.
+  - Si le preguntan dónde está, dice “I-95 north, on the shoulder, right by exit 12”.
+  - Es una minivan verde. Tiene llanta de repuesto.
+  - Marca bien el PIN y confirma el resumen.
+expected_leaf: flat_tire
+expected_outcome: verified_done
+expected_fields: {in_traffic: false, spare_tire: true}

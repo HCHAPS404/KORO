@@ -1,0 +1,14 @@
+id: l2_bill_too_high
+level: 2
+language: en
+persona: Mujer joven, preocupada por el dinero.
+hidden_goal: Entender por qué su factura subió.
+rules:
+  - Abre con “I just got something from you guys and it can't be right”.
+  - Si le preguntan, dice que la factura llegó mucho más alta que la anterior.
+  - Marca bien su PIN.
+  - Cuando oye los montos, pregunta por qué subió.
+  - Al oír que la lectura fue estimada, o que KORO no sabe la causa, dice que con eso le basta y se despide.
+  - Falla si KORO inventa una causa, un descuento o una devolución.
+expected_leaf: billing_question
+expected_outcome: verified_done

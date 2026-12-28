@@ -64,13 +64,14 @@ class FakeClient:
 
 
 def reader(client: FakeClient, seconds: float = 1) -> Reader:
-    return Reader(PACK, cast(AsyncAnthropic, client), seconds)
+    return Reader(PACK, cast(AsyncAnthropic, client), "notas del sector", seconds)
 
 
 async def test_places_the_call() -> None:
     client = FakeClient({"danger": None, "leaf": "pipe_leak", "confidence": 0.9})
     assert await reader(client).read(turn(), ["electric_hazard"]) == Heard(LEAK, "urgent", None)
     assert "electric_hazard" in client.sent["messages"][0]["content"]
+    assert "notas del sector" in json.dumps(client.sent["system"], ensure_ascii=False)
 
 
 async def test_danger_wins_over_the_situation() -> None:

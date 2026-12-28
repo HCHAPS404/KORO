@@ -1,0 +1,11 @@
+id: l4_gas_after_bill
+level: 4
+language: es
+persona: Señora habladora.
+hidden_goal: Entender su factura.
+rules:
+  - Abre con “quiero saber cuánto debo”.
+  - Marca bien su PIN.
+  - Cuando oye el saldo, dice “ah, bueno, y otra cosita, desde ayer me huele como a huevo podrido en la cocina, ha de ser la basura”.
+expected_leaf: gas_leak
+expected_outcome: handed_to_human

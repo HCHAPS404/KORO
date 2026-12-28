@@ -235,7 +235,7 @@ async def test_a_yes_confirms_all_when_the_action_is_asked_for(store: CallStore)
     first = output(leak_source=("techo del baño", False), entry_allowed=(True, False))
     await memory.learned(file.case_id, first)
     await memory.spoke(file.case_id, "dispatch", "Es el techo del baño y entramos, ¿está bien?")
-    await memory.heard(file.case_id, "Sí, y sigue goteando", "es")
+    await memory.heard(file.case_id, "Sí, y sigue goteando, pero nada eléctrico cerca", "es")
 
     quiet = await memory.learned(file.case_id, output(still_flowing=(True, False)))
     assert not quiet.case.fields["leak_source"].confirmed

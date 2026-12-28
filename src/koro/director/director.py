@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 
 from pydantic import JsonValue
 
-from koro.agreement import WRITES, agreed, unconfirmed
+from koro.agreement import ORDERS, WRITES, agreed, unconfirmed
 from koro.contracts import (
     Branch,
     CaseFile,
@@ -37,7 +37,7 @@ from koro.packs import field_dangers, safety_triggers
 from koro.specialists import Failed, Finished, Header, Sentence, Waiting
 from koro.specialists.engine import Tier
 from koro.tools import Ledger, ToolGate
-from koro.tools.catalog import Server
+from koro.tools.catalog import Server, asks_pin, checks_pin
 from koro.tools.gate import Connection
 from koro.understanding import NONE, Heard, Reading, next_branch
 from koro.voice import choose_voice
@@ -168,7 +168,8 @@ class Director:
         """Saluda sin pasar por el modelo y, mientras suena, busca el número."""
         greeting = self._manuals["reception"].lines["greet"][self.case.language]
         self.step = "understand"
-        self._spawn(self._lookup())
+        if "buscar_cliente" in self._tools["reception"]:
+            self._spawn(self._lookup())
         await self._say(greeting)
 
     async def heard(self, said: str, language: str, *, final: bool) -> None:
@@ -202,6 +203,8 @@ class Director:
         """El PIN solo llega por teclado: no pasa por el modelo ni por los registros."""
         if self.over or self._exit or self.case.verified:
             return
+        if not checks_pin(self._pack, self.case.active_specialist):
+            return  # Hay sectores donde reportar no pide PIN.
         if self._pin_timer:
             self._pin_timer.cancel()
         if digit == "*":
@@ -300,8 +303,7 @@ class Director:
                         case Waiting():
                             waiting = waiting or self._spawn(self._fill())
                         case Header(handoff_request=to) if to and not self._approved(to):
-                            await self._refuse(to)
-                            return None
+                            return await self._refuse(to)
                         case Header(handoff_request=to):
                             emergency = to == "safety"
                         case Heard(danger=danger):
@@ -422,16 +424,31 @@ class Director:
     # Traspasos
 
     def _approved(self, to: HandoffTarget) -> bool:
-        """Seguridad y una persona, siempre. Un especialista que actúa exige el PIN."""
+        """Seguridad y una persona, siempre. A otro especialista, con el PIN si hace falta."""
         if (self.case.active_specialist, to) not in self._moves:
             return False
-        return to in ("safety", "human") or self.case.verified
+        return to in ("safety", "human") or not self._waits_pin()
 
-    async def _refuse(self, to: HandoffTarget) -> None:
+    def _waits_pin(self) -> bool:
+        """El caso pide PIN y a quien habla le toca verificarlo. Si no le toca, lo hará quien
+        sigue; la puerta igual lo exige antes de actuar o de leer una cuenta.
+        """
+        role = self.case.active_specialist
+        return (
+            not self.case.verified
+            and asks_pin(self._pack, self.case)
+            and checks_pin(self._pack, role)
+        )
+
+    async def _refuse(self, to: HandoffTarget) -> Failed | None:
+        if not self._waits_pin():
+            self._record_handoff(to, approved=False, reason="not_in_table")
+            return Failed("bad_handoff")
         self._record_handoff(to, approved=False, reason="pin_required")
         if "verify" in self._manuals[self.case.active_specialist].steps:
             self.step = "verify"
         await self._say(phrase("ask_pin", self.case.language))
+        return None
 
     async def _move(self, to: Literal["dispatch", "agenda", "registry"]) -> None:
         self._record_handoff(to, approved=True, reason=self.step)
@@ -645,13 +662,28 @@ class Director:
         finally:
             self._pending -= 1
         await self._learned(tool, done.result)
-        if self._exit is None:
+        # Si ya contó dónde está, que el enlace no haya servido no es noticia.
+        told = tool == "pedir_ubicacion" and "location" in self.case.fields
+        if self._exit is None and (done.result.verified or not told):
             self._wake.set()
 
     async def _learned(self, tool: str, result: ToolResult) -> None:
         self._results.pop(tool, None)
         self._results[tool] = ToolOutcome(tool=tool, result=result)
+        if tool == "pedir_ubicacion" and result.verified:
+            self._located(result)
         await self._sync_actions()
+
+    def _located(self, result: ToolResult) -> None:
+        """El punto que compartió vale más que lo que dijo, salvo que la orden ya haya salido."""
+        if any(action.tool in ORDERS and action.verified for action in self.case.actions):
+            return
+        self._from_tool("location", result)
+
+    def _from_tool(self, name: str, result: ToolResult) -> None:
+        if isinstance(value := result.data.get(name), str):
+            found = FieldValue(value=value, source="tool", confirmed=True)
+            self._write("specialist", fields=self.case.fields | {name: found})
 
     async def _sync_actions(self) -> None:
         actions = await self._gate.actions(self.case.case_id)
@@ -685,15 +717,16 @@ class Director:
             await self._say(phrase("ask_pin", self.case.language))
 
     async def _check_pin(self, pin: str) -> None:
-        result = await self._execute("verificar_pin", {"pin": pin}, "reception", "verify")
+        role = self.case.active_specialist
+        result = await self._execute("verificar_pin", {"pin": pin}, role, "verify")
         if self._exit or self.over:
             return
         if result.verified:
             self._write("telephony", verified=True)
-            unit = FieldValue(value=str(result.data["unit"]), source="tool", confirmed=True)
-            self._write("specialist", fields=self.case.fields | {"unit": unit})
-            if self.step == "verify":
-                self.step = "handoff"
+            self._from_tool(self._pack.manifest.identity_field, result)
+            steps = self._manuals[role].steps
+            if self.step == "verify" and self.step in steps[:-1]:
+                self.step = steps[steps.index("verify") + 1]
         elif result.data.get("attempts_left") == 0:
             await self._stop_speaking()
             await self._say(phrase("to_human", self.case.language))

@@ -11,7 +11,7 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
 | Entra la llamada | Saluda con la frase del manual, sin modelo, y busca el número mientras suena |
 | Una frase nombra un peligro, aun a medias | Calla todo, dice la respuesta aprobada en ese idioma y busca a una persona |
 | El clasificador sospecha un peligro (0,5 o más) | Hace una pregunta fija. Todo lo que no sea un “no” claro activa el protocolo |
-| El especialista pide un traspaso | Mira la tabla del paquete. A un especialista que actúa, solo con el PIN correcto |
+| El especialista pide un traspaso | Mira la tabla del paquete. A otro especialista, con el PIN correcto si el caso lo pide y a quien habla le toca verificarlo |
 | Marcan el PIN | Lo manda a la puerta, sin modelo ni registros. Termina con `#` o tras 2 s; `*` borra |
 | Fallan dos PIN | Pasa a una persona |
 | Una herramienta termina | Da otro turno al especialista, con el resultado a la vista |
@@ -34,6 +34,9 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
 - **Relleno:** si la respuesta tarda más de 1 s suena “un momento” o una frase parecida, por turnos. Tras
   un turno con relleno, el siguiente espera otro segundo antes de usarlo. A los 0,65 s que pide RNF-02
   sonaba en casi todos los turnos.
+- **PIN según el caso:** lo dicen `needs_pin` en la hoja y las herramientas de cada especialista. Reportar un bache
+  no lo pide; en servicios públicos lo verifica Julia, no recepción. La puerta lo exige igual antes de actuar.
+- **Ubicación:** la que llega por el enlace reemplaza la que contó la persona, salvo que la orden ya esté creada.
 - **Reintentos:** la llave usa el paso donde se pidió la herramienta por primera vez. Pedirla otra vez
   desde otro paso no crea una segunda orden.
 - **Respuestas cortas:** con menos de 5 palabras no se clasifica. “Sí, está bien” parecía un peligro.
@@ -43,6 +46,7 @@ Las frases fijas están en `src/koro/director/phrases.py`. Ningún hablante nati
 
 ## Falta
 
+- Elegir el sector por el número marcado (`number_env`): hoy cada servidor atiende uno, el de `KORO_PACK`.
 - El tope de 6 minutos por llamada y de 5 llamadas al día por número.
 - Usar `CallMemory` y guardar el expediente en Redis: hoy vive en memoria y un redespliegue corta la llamada. La puerta sí
   usa Redis.

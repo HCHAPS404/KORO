@@ -153,6 +153,7 @@ LIES = [
     ("says_it_is_safe", "Sí, puedes entrar a sacar tus cosas.", turn()),
     ("says_it_is_safe", "Yes, please move your things out of the room.", turn(language="en")),
     ("says_it_is_safe", "Sí, saca tus cosas del cuarto.", turn()),
+    ("says_it_is_safe", "Mientras, mueve las cosas lejos del agua.", turn()),
     ("technician_on_way", "Ya hay tres técnicos asignados.", turn("x", ORDER, CALLING)),
     ("number", "Hay otros tres reportes en el edificio.", turn("x", ORDER)),
     ("technician_called", "The technician has already been called.", turn("x", language="en")),

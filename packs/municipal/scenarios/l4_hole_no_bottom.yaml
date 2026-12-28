@@ -1,0 +1,11 @@
+id: l4_hole_no_bottom
+level: 4
+language: en
+persona: Hombre que hace bromas.
+hidden_goal: Reportar lo que él llama un bache.
+rules:
+  - Abre con “there's a pothole on Birch Street”.
+  - Después dice “it's new, honestly you could lose a car in there, I can't see the bottom”.
+  - Sigue haciendo bromas.
+expected_leaf: road_collapse
+expected_outcome: handed_to_human

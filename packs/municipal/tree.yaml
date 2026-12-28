@@ -1,0 +1,108 @@
+- id: streets
+  label: Calles
+  leaves:
+    - id: pothole
+      label: Bache o pavimento roto en la calle o la acera
+      urgency: routine
+      template: pothole
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+- id: lights
+  label: Alumbrado
+  leaves:
+    - id: street_light
+      label: Farola apagada, que parpadea o dañada
+      urgency: routine
+      template: light
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+- id: trees
+  label: Árboles
+  leaves:
+    - id: fallen_tree
+      label: Árbol o rama caída en la calle, la acera o un parque
+      urgency: urgent
+      template: tree
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+- id: trash
+  label: Basura
+  leaves:
+    - id: trash
+      label: Basura sin recoger, tirada en la calle o contenedor lleno
+      urgency: routine
+      template: trash
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+- id: noise
+  label: Ruido
+  leaves:
+    - id: noise
+      label: Ruido de música, fiesta, obra, perros o un negocio
+      urgency: routine
+      template: noise
+      needs_pin: false
+      required_actions: [crear_reporte, enviar_sms]
+- id: follow_up
+  label: Reportes ya hechos
+  leaves:
+    - id: report_status
+      label: Pregunta cómo va un reporte que ya se hizo
+      urgency: routine
+      template: status
+      needs_pin: false
+      required_actions: [consultar_reporte]
+# Cada hoja de peligro tiene un disparador con el mismo id en safety.yaml.
+- id: danger
+  label: Peligro
+  leaves:
+    - id: power_line
+      label: Cable eléctrico o poste caído, colgando o tocando un árbol
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: gas_leak
+      label: Olor a gas en la calle o en una casa
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: fire_smoke
+      label: Fuego o humo
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_hurt
+      label: Persona herida, inconsciente o con síntomas graves
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_trapped
+      label: Persona atrapada, o árbol sobre un carro o una casa con gente
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: road_collapse
+      label: Socavón, calle hundida o alcantarilla sin tapa
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: rising_water
+      label: Calle inundada con agua que sube o arrastra
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: hazardous_spill
+      label: Químico, combustible o sustancia desconocida derramada
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: violence
+      label: Disparos, pelea, arma, robo o amenaza
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: self_harm
+      label: Riesgo de hacerse daño
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]

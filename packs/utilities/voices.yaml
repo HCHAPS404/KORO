@@ -1,0 +1,110 @@
+# Voces de ElevenLabs, las mismas del catálogo que usa edificios. La prueba de escucha (CA-22) puede
+# cambiarlas. Seguridad no tiene voz propia: conserva la que está hablando, más despacio.
+- role: reception
+  language: es
+  situation: default
+  voice_id: Hv5w94RZ3rshZu6xuFBE  # Cristina
+  pace: medium
+  reason: "Voz femenina adulta, ritmo medio: es la primera voz de este paquete"
+- role: reception
+  language: es
+  situation: distress
+  voice_id: Hv5w94RZ3rshZu6xuFBE  # Cristina
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: reception
+  language: es
+  situation: hard_of_hearing
+  voice_id: 4kaLaTbziI05Jwh8zWad  # AMAF
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: reception
+  language: en
+  situation: default
+  voice_id: DXFkLCBUTmvXpp2QwZjA  # Eryn
+  pace: medium
+  reason: "Voz femenina adulta, ritmo medio: es la primera voz de este paquete"
+- role: reception
+  language: en
+  situation: distress
+  voice_id: DXFkLCBUTmvXpp2QwZjA  # Eryn
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: reception
+  language: en
+  situation: hard_of_hearing
+  voice_id: vXdn3dxpDdZHARskOYfz  # Matilda
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: registry
+  language: es
+  situation: default
+  voice_id: MWXF5l2gMPzYdfnzWbHM  # Rodrigo
+  pace: medium
+  reason: "Voz masculina adulta: el cambio de especialista se oye"
+- role: registry
+  language: es
+  situation: distress
+  voice_id: MWXF5l2gMPzYdfnzWbHM  # Rodrigo
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: registry
+  language: es
+  situation: hard_of_hearing
+  voice_id: X1Mty9qeYaEDFZxXV0qH  # Mauricio
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: registry
+  language: en
+  situation: default
+  voice_id: 00tGUzBRmRfOLjJILbRC  # Jake
+  pace: medium
+  reason: "Voz masculina adulta: el cambio de especialista se oye"
+- role: registry
+  language: en
+  situation: distress
+  voice_id: 00tGUzBRmRfOLjJILbRC  # Jake
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: registry
+  language: en
+  situation: hard_of_hearing
+  voice_id: lZtucxLlxRTm0qWZ3pI2  # Corey
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: agenda
+  language: es
+  situation: default
+  voice_id: 3ttovAt5bt3Kk38UGIob  # Alma
+  pace: medium
+  reason: "Voz femenina adulta, distinta de la de Inés"
+- role: agenda
+  language: es
+  situation: distress
+  voice_id: 3ttovAt5bt3Kk38UGIob  # Alma
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: agenda
+  language: es
+  situation: hard_of_hearing
+  voice_id: Wuv1s5YTNCjL9mFJTqo4  # Karolina
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"
+- role: agenda
+  language: en
+  situation: default
+  voice_id: cuTixVvCOWFxeH3oGE9m  # Clara
+  pace: medium
+  reason: "Voz femenina adulta, distinta de la de Inés"
+- role: agenda
+  language: en
+  situation: distress
+  voice_id: cuTixVvCOWFxeH3oGE9m  # Clara
+  pace: slow
+  reason: "Quien llama habla de peligro, angustia o prisa: frases cortas"
+- role: agenda
+  language: en
+  situation: hard_of_hearing
+  voice_id: Jx2DcubqtuDwtMXY7odW  # Kerrigan
+  pace: slow
+  reason: "Quien llama dice que oye mal: registro más grave y pausas"

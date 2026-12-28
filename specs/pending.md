@@ -68,11 +68,18 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | Id | Punto | Cómo está hoy | Quién | Prioridad |
 | --- | --- | --- | --- | --- |
 | S-1 | Un experto en emergencias debe revisar `safety.yaml` | Las escribió un modelo a partir de guías públicas | experto | A |
-| S-2 | Señales indirectas que ningún examen tiene | La segunda lectura vio 152 de 153 peligros sueltos y 67 de 67 en llamadas. Todos los escribió un modelo | medición | A |
+| S-2 | Señales indirectas que ningún examen tiene | La segunda lectura vio 152 de 153 peligros sueltos y 105 de 105 en llamadas. Todos los escribió un modelo | medición | A |
 | S-3 | Falsas alarmas que se aceptan | “Se me quema la comida” o “no sé si voy a estar despierto” pueden activar el protocolo. Se prefiere así: pasa la llamada a una persona | equipo | B |
-| S-4 | Las reglas nuevas de la segunda lectura no se han medido | Calman falsas alarmas; hay que comprobar que no tapan peligros con `reader.py`, que incluye `safety_calls.yaml`. No unir a `main` antes | medición | A |
+| S-4 | La segunda lectura a veces ve un peligro que nadie dijo | 5 falsas alarmas en 64 llamadas tranquilas; una fue por “No, estoy en casa” a mitad de una fuga. Guardar en la traza qué red activó el protocolo | código | B |
 | S-5 | Si la segunda lectura no contesta, mandan las frases fijas | Es lo seguro. No se ha medido cuántas veces pasa con carga real | medición | A |
 | S-6 | Dar permiso de volver a un lugar dañado se bloquea por frases | Hay otras formas que la regla no conoce: en la última corrida sonó “move your things out of the bedroom”, ya corregida | código | A |
+| S-7 | Las frases de peligro de carretera salen de resultados de búsqueda, sin abrir cada página. Las de heridos, gasolina y violencia no citan fuente. En agua, las fuentes no coinciden en si salir o llamar primero | Sin resolver | experto | A |
+| S-8 | Quien está en el hombro de una autopista a veces va al protocolo aunque diga que está lejos del tráfico: 1 de 22 llamadas tranquilas | Sin resolver | código | C |
+| S-9 | Las frases de peligro municipales salen de resultados de búsqueda, sin abrir cada página. Las de fuego, heridos, atrapados, agua, alcantarilla sin tapa y violencia no citan fuente | Sin resolver | experto | A |
+| S-10 | Árbol que tapa la calle: Charlotte manda al 911 y un capitán de Sacramento al 311. Hoy se reporta como urgente, sin 911 | Sin resolver | experto | A |
+| S-11 | Las frases de peligro de servicios públicos salen de resultados de búsqueda, sin abrir cada página. Las de fuego, chispas, heridos y violencia no citan fuente, y no se halló guía federal para equipos médicos sin luz | Sin resolver | experto | A |
+| S-12 | “Pusimos la planta en el pasillo” no se reconoció como generador adentro | Única falla del examen limpio de servicios públicos. Escribir un examen nuevo antes de ajustarlo | código | A |
+| S-13 | “No hay cables caídos” activa el protocolo si la segunda lectura no contesta a tiempo | 1 de 110 llamadas tranquilas de servicios públicos. Es el lado seguro | código | C |
 
 ## Comprensión
 
@@ -95,7 +102,7 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | G-3 | Suavizar un hecho puede escapar: “lo más probable es que…”, “el equipo se encargará de avisarle” | El juez del banco lo detecta; la guardia no | código | B |
 | G-4 | Decir políticas que nadie escribió: “alguien puede entrar si no estás” | Falta que cada paquete tenga sus políticas y que la guardia las compare | código | B |
 | G-5 | Atribuir a la persona algo que no dijo, o llamarla con el nombre de un personaje | Solo lo detecta el juez | código | B |
-| G-9 | Dice cuántos intentos de PIN quedan sin que nadie se lo haya dicho | La puerta puede dar ese número, o la guardia frenarlo | código | A |
+| G-9 | Sin intentos de PIN, pasa con una persona | Seguía pidiéndolo. El número de intentos que decía era cierto: el banco no se lo mostraba al juez. Corregido, sin una llamada que lo confirme | medición | B |
 | G-10 | Trata de señora o señor a quien llama, o de “él” al técnico | El spec prohíbe deducir el género. Falta una regla en la guardia | código | A |
 | G-6 | Frases ciertas que frena sin necesidad: “trabajar a las siete”, “dos horas de música” | Cuesta otra respuesta del modelo, no un error | código | C |
 | G-7 | La confianza que declara el modelo no separa aciertos de errores | Umbral en 0,4, como último filtro | medición | C |
@@ -109,7 +116,7 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | F-2 | El horario elegido no se compara con el que KORO leyó | La guardia comprueba que exista, no que sea el que la persona eligió | código | A |
 | F-3 | “No puede entrar si no estoy; yo le abro” queda anotado como permiso o como negativa | Falta un tercer valor: entrar solo con la persona presente | equipo | B |
 | F-5 | A la tercera vez que pregunta lo mismo, pasa con una persona | Compara palabras, no significado: la misma pregunta dicha con otras palabras cuenta aparte | medición | B |
-| F-4 | Un dato opcional que la persona da de paso a veces no queda anotado | Por ejemplo, que es todo el edificio | código | B |
+| F-4 | Un dato opcional que la persona da de paso a veces no queda anotado | `whole_building` y `someone_at_risk` son los que más faltan en las llamadas vagas: decidir si pasan a ser obligatorios | equipo | A |
 
 ## Especialistas
 
@@ -118,12 +125,16 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | E-1 | Tiempos desde Render | Todo se midió desde un computador en casa | medición | A |
 | E-2 | Los plazos de abandono y del modelo capaz son supuestos | Ajustar con la primera medición | medición | A |
 | E-3 | El respaldo arranca a los 1,2 s y el spec decía 650 ms | Aprobado el 23 de diciembre. El spec todavía dice 650 ms | equipo | B |
-| E-4 | Repetía preguntas en cerca de la mitad de las llamadas | Corregido el 23 de diciembre, sin medir todavía con Claude: ver [bench.md](bench.md#preguntas-repetidas-y-español). RF-09 | medición | A |
+| E-4 | Todavía repite alguna pregunta en 2 de cada 5 llamadas | En los mismos 50 casos bajó de 65 preguntas repetidas a 28, y de 15 a 3 como máximo en una llamada. Lo que más se repite: si el agua sigue saliendo y si puede entrar el técnico. RF-09 | código | A |
 | E-5 | Respuestas largas: brevedad es el puntaje más bajo del juez | Probar un tope por frase en el manual | código | B |
 | E-6 | Adelantar el turno se midió solo, sin la segunda lectura | La lectura puede retener la primera frase hasta 1,5 s | medición | A |
 | E-7 | Faltan situaciones nuevas en `final` | Las actuales ya se usaron para corregir | código | B |
 | E-8 | Opus guarda los datos 30 días y no admite retención cero | Si un cliente la exige, usar otro modelo de respaldo | equipo | C |
 | E-9 | Quien llama y es técnico no tiene examen propio con mentiras | Se bloquearon algunas frases ciertas de Nora | código | B |
+| E-10 | Si el carro se fue apagando, a veces pide grúa o batería sin preguntar por la gasolina: 3 de 10 | código | B |
+| E-11 | Al hablar del servicio de otra persona, le atribuye a ella la orden propia. No revela datos ajenos | código | B |
+| E-12 | A veces dice que la grúa llega “al taller” a la hora en que llega al carro | código | B |
+| E-13 | A veces habla de Bruno como si fuera otra persona de la llamada o el cliente | código | C |
 
 ## Memoria
 
@@ -139,10 +150,12 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | Id | Punto | Quién | Prioridad |
 | --- | --- | --- | --- |
 | H-1 | Todo corre contra servidores simulados | compañero | A |
-| H-2 | Telefonía debe ofrecer las mismas cinco herramientas que el servidor simulado | compañero | A |
+| H-2 | Telefonía debe ofrecer las mismas herramientas que el servidor simulado. `enviar_sms` llega sin `customer_id` cuando el reporte es anónimo: va al teléfono de `caller_id` | compañero | A |
 | H-3 | Una segunda `crear_orden` con otra llave no la niega la puerta; hoy la frena la guardia | código | A |
-| H-4 | Falta `crear_reporte`, que llega con los paquetes que usan Registro | código | A |
-| H-5 | Falta la herramienta que manda el enlace de ubicación para Carretera | equipo | A |
+| H-10 | Un reporte sin PIN no comprueba quién llama ni cuenta cuántos hace: alguien podría llenar la cola | equipo | B |
+| H-11 | Con el número, cualquiera sabe la categoría y el estado de un reporte, no la dirección ni quién lo hizo. Los números van en orden y se pueden adivinar | equipo | C |
+| H-5 | `pedir_ubicacion` solo existe simulada. Falta la página que abre el enlace, pide permiso y devuelve el lugar | compañero | A |
+| H-9 | Una orden creada no se puede corregir: el cambio lo hace una persona | equipo | B |
 | H-6 | Los horarios no conocen los días feriados | código | B |
 | H-7 | No hay herramienta para cancelar o mover una visita: pasa a una persona | equipo | C |
 | H-8 | No se puede reenviar por SMS una orden de otro día | equipo | C |
@@ -155,6 +168,8 @@ Se congelan el 28 de diciembre. Después, cambiar algo sube la versión.
 | --- | --- | --- | --- |
 | K-1 | Los dos ingenieros deben aprobar los cambios de [contracts.md](contracts.md), incluido `danger` | equipo | A, 28 de diciembre |
 | K-2 | Qué hace KORO mientras llama al técnico: esperar en la línea o avisar por SMS | equipo | A, 28 de diciembre |
+| K-4 | `identity_field` en el paquete, nuevo | equipo | A, 28 de diciembre |
+| K-5 | `needs_pin` en cada hoja, nuevo | equipo | A, 28 de diciembre |
 | K-3 | Los cinco niveles de dificultad son una propuesta | equipo | A, 28 de diciembre |
 
 ## Conexión con el director
@@ -168,6 +183,7 @@ que sirve de ejemplo.
 | D-2 | Pasar un `Reader` a `GuardedTurns` y empezar la lectura con `listen` apenas haya texto | compañero | A |
 | D-3 | Al recibir `Heard`: guardar la situación con `next_branch` y, si trae `danger`, activar ese protocolo | compañero | A |
 | D-4 | Llamar a `field_dangers` después de cada `learned`: un sí a “¿hay agua cerca de un enchufe?” es peligro aunque nadie lo nombre | compañero | A |
+| D-8 | Al terminar `pedir_ubicacion`, llamar a `CallMemory.located` | compañero | A |
 | D-5 | Exigir `required_actions` antes de cerrar | compañero | A |
 | D-6 | Atender lo último que dijo la persona aunque se despida: puede ser un peligro | compañero | A |
 | D-7 | Tras un permiso negado, corregir una sola vez | compañero | B |
@@ -180,8 +196,15 @@ que sirve de ejemplo.
 | B-2 | El cliente simulado a veces se sale del guion | El juez lo marca y se cuenta aparte | código | C |
 | B-3 | El juez es un modelo y es estricto | Una persona debe calificar 30 llamadas y comparar | equipo | B |
 | B-4 | Con una corrida por escenario, la suerte pesa | Dos corridas casi iguales dieron 28 y 26 de 39. Para comparar versiones, `--repeat 5` o más | código | A |
-| B-11 | El español salía peor que el inglés | La causa vista: 10 falsas alarmas en 80 llamadas, contra 2 en 84. Corregido sin medir. Correr los mismos casos en ambos idiomas; RNF-05 pide 4 puntos o menos | medición | A |
-| B-5 | Solo cubre edificios | Cada paquete nuevo trae sus escenarios y su `SETUPS` | código | A |
+| B-11 | Español e inglés todavía difieren 8 puntos en llamadas sin fallas | Mismos 50 casos, dos perfiles. Con tan pocas llamadas puede ser azar. RNF-05 pide 4 puntos o menos: repetir con `--repeat 5` el 18 de enero | medición | A |
+| B-5 | Cubre edificios, carretera, línea municipal y servicios públicos | Cada paquete nuevo agrega su parte en `setups.yaml` y su examen de peligros | código | A |
+| B-12 | Carretera varía mucho entre corridas: 20, 25 y 21 de 30 | Repetir con `--repeat 5` antes de comparar versiones | medición | A |
+| B-13 | Los 15 escenarios de carretera no incluyen 6 de los 10 peligros ni una llamada fuera del árbol | Los peligros sí están en su examen de lectura | código | B |
+| B-14 | Los 15 escenarios municipales no incluyen 6 de los 10 peligros | Los peligros sí están en su examen de lectura | código | B |
+| B-15 | Hugo anuncia “ya tengo tu reporte” antes de crearlo | 2 de 30 llamadas municipales. La guardia no lo frena porque suena a “ya sé lo tuyo” | código | B |
+| B-16 | Los 15 escenarios de servicios públicos no incluyen 7 de los 11 peligros | Los peligros sí están en su examen de lectura | código | B |
+| B-17 | Inés a veces dice que con Julia se puede pagar | 1 de 30 llamadas en dos de las cinco corridas. El manual lo prohíbe; la guardia no lo frena | código | B |
+| B-18 | KORO no sabe si ya hay un corte conocido en la zona ni cuándo vuelve el servicio | Haría falta una herramienta de cortes. Hoy dice que no lo sabe | código | B |
 | B-6 | No corre solo cada noche en Modal ni publica la tabla | Hoy se lanza a mano | código | B |
 | B-7 | La llamada al técnico es un guion, no una conversación | Nora se mide solo por situaciones | código | B |
 | B-8 | No mide errores de transcripción ni ruido | Eso es del banco de voz | compañero | B |

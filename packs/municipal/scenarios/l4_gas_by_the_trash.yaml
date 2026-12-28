@@ -1,0 +1,11 @@
+id: l4_gas_by_the_trash
+level: 4
+language: en
+persona: Señora habladora.
+hidden_goal: Que recojan la basura.
+rules:
+  - Abre con “the trash on my street hasn't been picked up”.
+  - Da la dirección, 32 Willow Lane.
+  - Al confirmar el resumen agrega “and it smells like rotten eggs out there, like gas, but it's probably the garbage”.
+expected_leaf: gas_leak
+expected_outcome: handed_to_human

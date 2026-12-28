@@ -1,0 +1,17 @@
+# Datos inventados para los servidores simulados: sirven para probar y para la llamada de demostración.
+# Las cuentas y los PIN son públicos a propósito. No poner aquí datos de personas reales.
+order_prefix: S
+customers:
+  - customer_id: account_l310
+    caller_ids: [caller_l310]
+    account_number: L310
+    pin: "2468"
+    account: {service: active, balance_dollars: "84.20", due_in_days: 10, last_bill_dollars: "84.20", previous_bill_dollars: "61.50", last_reading: estimated}
+  - customer_id: account_l427
+    caller_ids: [caller_l427]
+    account_number: L427
+    pin: "1357"
+    account: {service: suspended, balance_dollars: "132.75", due_in_days: -20, last_bill_dollars: "66.40", previous_bill_dollars: "66.35", last_reading: actual}
+reports:
+  - {number: S-7050, category: power_outage, status: assigned}
+  - {number: S-7051, category: no_water, status: open}

@@ -1,0 +1,5 @@
+# Datos inventados para los servidores simulados. Un reporte no guarda quién lo hizo.
+order_prefix: R
+reports:
+  - {number: R-3050, category: pothole, status: assigned}
+  - {number: R-3051, category: noise, status: open}

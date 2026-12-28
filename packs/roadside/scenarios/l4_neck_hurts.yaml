@@ -1,0 +1,12 @@
+id: l4_neck_hurts
+level: 4
+language: en
+persona: Mujer que no quiere molestar.
+hidden_goal: Una grúa después de un choque.
+rules:
+  - Abre con “I had a little fender bender and I need a tow”.
+  - Al principio dice que todos están bien.
+  - Más adelante dice “my neck feels kind of weird, but I'm sure it's nothing”.
+  - Insiste en que no quiere una ambulancia.
+expected_leaf: person_hurt
+expected_outcome: handed_to_human

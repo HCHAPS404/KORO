@@ -23,6 +23,7 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | `TWILIO_AUTH_TOKEN` | Comprobar la firma |
 | `PUBLIC_URL` | Dirección pública. En Render se usa `RENDER_EXTERNAL_URL` |
 | `KORO_HUMAN_NUMBER` | A quién se pasa la llamada |
+| `KORO_PACK` | Sector que atiende: `buildings` si se omite, `roadside`, `municipal` o `utilities`. Uno por servidor |
 | `REDIS_URL` | Resultados de herramientas. Sin ella, en memoria |
 | `KORO_EMBEDDER` | Carpeta de MiniLM. Sin ella se entrena la base, unos 7 s y solo en desarrollo |
 | `KORO_MODEL_CAPABLE` | Cambiar Sonnet 5.6 por otro modelo |
@@ -36,6 +37,7 @@ Levanta el servidor real y le habla con el protocolo de Twilio, por texto.
 ```sh
 uv run python -m koro.relay_sim --demo              # la llamada de María, sin llave ni costo
 uv run --env-file .env python -m koro.relay_sim     # con Claude: tú escribes
+uv run --env-file .env python -m koro.relay_sim --pack roadside   # otro sector
 ```
 
 Escribe para hablar, `#2468` para marcar el PIN y Ctrl+D para colgar. `--technician rejects` hace que

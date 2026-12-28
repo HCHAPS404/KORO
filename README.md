@@ -227,13 +227,16 @@ cost per call will be published here once they exist.
 | Server and director | Working in the simulator; a real Twilio call is pending |
 | Dashboard | Pending |
 | Rental buildings pack: tree, manuals, safety rules and 25 scenarios | Draft; listening test pending |
+| Roadside assistance pack: tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
+| Municipal line pack: tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
+| Utilities pack (water, power and gas): tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
 | Understanding: local classifier and a second reading with Claude | Tested on sentences written by models; real calls still missing |
 | Specialists with Claude | Tested with real Claude on 79 situations; connected to the director |
 | Quality guard | Connected to the director and working with tests, in Spanish and English; other languages only partly checked |
 | Call and caller memory | Working with tests; not yet connected to the engine |
 | Tool gateway and simulated servers | Working with tests; connected to the director; Twilio still missing |
-| Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. [Results](specs/bench.md) |
-| Other nine packs | Pending |
+| Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. 30 roadside calls: 21 and 8 of 8. 30 municipal calls: 26 and 8 of 8. 30 utility calls: 25 and 8 of 8. [Results](specs/bench.md) |
+| Other seven packs | Pending |
 | Everything missing or improvable | [Register](specs/pending.md), in Spanish |
 | One-command local setup | Pending |
 | Phone number to try KORO | Pending |
@@ -317,6 +320,9 @@ questions are in [`specs/contracts.md`](specs/contracts.md) (in Spanish).
 bench/text/           danger phrases and specialist situations
 contracts/schema/     contracts as JSON Schema, generated
 packs/buildings/      rental buildings pack
+packs/roadside/       roadside assistance pack
+packs/municipal/      non-emergency municipal line pack
+packs/utilities/      water, power and gas pack
 specs/                design per component, and owners
 src/koro/contracts/   the five contracts
 src/koro/director/    who speaks and what runs
@@ -344,7 +350,7 @@ team's language.
 | Contracts | Messages and packs against their schema | Every PR | Working |
 | Unit | Validators, classifier, director, tools | Every PR | Pending |
 | End to end | Full calls through the simulator | Every PR | Pending |
-| Text bench | Every scenario, at 5 difficulty levels | Every night | Runs by hand, buildings only |
+| Text bench | Every scenario, at 5 difficulty levels | Every night | Runs by hand, buildings, roadside, municipal and utilities |
 | Voice bench | Real calls: recognition, interruptions, latency | Weeknights, January 12 to 23 | Pending |
 | Listening test | Which voice conveys the most calm, trust and clarity | Week of January 5 | Pending |
 | Production check | One call to the public number, with an alert | Daily, January 20 to February 16 | Pending |

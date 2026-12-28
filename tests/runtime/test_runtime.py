@@ -2,7 +2,7 @@
 
 import json
 from collections.abc import AsyncIterator, Sequence
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -18,7 +18,7 @@ from koro.relay_sim.demo import CALLER, LAST_WORDS, REPLIES
 from koro.relay_sim.phone import call
 from koro.relay_sim.server import local_server
 from koro.runtime import Config, Services, create_app
-from koro.runtime.services import models, tiers
+from koro.runtime.services import models, open_services, tiers
 from koro.runtime.session import caller
 from koro.telephony import relay
 from koro.telephony.timing import Stopwatch, Wait
@@ -195,3 +195,23 @@ def _sign(url: str, form: dict[str, str]) -> str:
 
     text = url + "".join(k + v for k, v in sorted(form.items()))
     return base64.b64encode(hmac.digest(TOKEN.encode(), text.encode(), "sha1")).decode()
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("pack_id", sorted(p.parent.name for p in PACKS_DIR.glob("*/pack.yaml")))
+async def test_the_server_opens_with_every_pack(pack_id: str) -> None:
+    def opened() -> AbstractAsyncContextManager[Services]:
+        return open_services(
+            brain=ScriptedBrain([]), understanding=AlwaysALeak(), env={"KORO_PACK": pack_id}
+        )
+
+    pack = load_pack(PACKS_DIR / pack_id)
+    async with local_server(opened) as url, call(url) as phone:
+        await phone.wait_for(pack.manifest.specialists[0].display_name)
+
+
+@pytest.mark.anyio
+async def test_an_unknown_pack_says_which_ones_exist() -> None:
+    with pytest.raises(ValueError, match="roadside"):
+        async with open_services(brain=ScriptedBrain([]), env={"KORO_PACK": "../secret"}):
+            pass

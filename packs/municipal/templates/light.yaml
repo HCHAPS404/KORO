@@ -1,0 +1,5 @@
+id: light
+fields:
+  - {name: wires_down, type: boolean, danger: power_line}
+  - {name: location, type: string}
+  - {name: problem, type: string}

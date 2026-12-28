@@ -1,0 +1,4 @@
+id: billing
+fields:
+  - {name: account_number, type: string}
+  - {name: concern, type: string, required: false}

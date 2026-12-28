@@ -1,0 +1,6 @@
+id: tree
+fields:
+  - {name: touching_wires, type: boolean, danger: power_line}
+  - {name: people_trapped, type: boolean, danger: person_trapped}
+  - {name: location, type: string}
+  - {name: blocks_street, type: boolean}
