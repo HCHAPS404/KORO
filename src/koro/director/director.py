@@ -27,12 +27,14 @@ from koro.contracts import (
     TurnInput,
     TurnOutput,
     Utterance,
+    VoiceChoice,
     idempotency_key,
 )
-from koro.contracts.common import HandoffTarget, Language, Layer, Role, Urgency
+from koro.contracts.common import HandoffTarget, Language, Layer, Pace, Role, Urgency
 from koro.contracts.turn import MAX_RECENT_TURNS
 from koro.guard import Blocked, GuardedEvent, mask
-from koro.memory import CallState, CallStore, merge
+from koro.memory import CallState, CallStore, Remembered, merge
+from koro.memory.call import _line, _shorten
 from koro.packs import field_dangers, safety_triggers
 from koro.specialists import Failed, Finished, Header, Sentence, Waiting
 from koro.specialists.engine import Tier
@@ -40,7 +42,7 @@ from koro.tools import Ledger, ToolGate
 from koro.tools.catalog import Server, asks_pin, checks_pin
 from koro.tools.gate import Connection
 from koro.understanding import NONE, Heard, Reading, next_branch
-from koro.voice import choose_voice
+from koro.voice import another_voice, choose_voice, voice_request
 
 from .manual import read_manuals
 from .phrases import clearly_no, filler, phrase
@@ -63,9 +65,11 @@ class Line(Protocol):
 
     async def say(self, text: str, *, last: bool, interruptible: bool = True) -> None: ...
 
-    async def speak_as(self, language: Language, voice_id: str) -> None: ...
+    async def speak_as(self, language: Language, voice_id: str, pace: Pace) -> None: ...
 
-    async def end(self, handoff: dict[str, str]) -> None: ...
+    async def end(self, handoff: dict[str, str]) -> None:
+        """Vacío: colgar. Con datos: que siga una persona."""
+        ...
 
 
 class Brain(Protocol):
@@ -104,6 +108,8 @@ class Settings:
     """Para calcular cuándo termina de sonar una frase: Twilio no lo avisa por omisión."""
     filler_again: float = 1.0
     """Lo que se atrasa la frase de espera si en el turno anterior ya sonó una."""
+    max_seconds: float = 360.0
+    """Lo que dura una llamada. En peligro no se corta."""
     check_every: float = 1.0
     """Cada cuánto se pregunta por una operación pendiente."""
 
@@ -133,6 +139,8 @@ class Director:
         self.step = "greet"
         self.turns: list[Utterance] = []
         self.over = False
+        self.history = ""
+        """De llamadas anteriores. El modelo solo la ve tras el PIN."""
         self._pack, self._line, self._brain = pack, line, brain
         self._understanding, self._settings, self._now = understanding, settings, now
         self._emit, self._store = emit, store
@@ -154,9 +162,12 @@ class Director:
         self._transfers = 0
         self._danger: str | None = None
         self._cleared: set[str] = set()
+        self._time_up = False
         self._pin = ""
         self._pin_timer: asyncio.Task[None] | None = None
         self._failures = 0
+        self._denied = False
+        """La puerta ya negó algo desde que habló la persona."""
         self._turn = 0
         self._fillers = 0
         self._filler_turn = -1
@@ -167,8 +178,11 @@ class Director:
 
     # Avisos de la línea
 
-    async def start(self) -> None:
+    async def start(self, past: Remembered | None = None) -> None:
         """Saluda sin pasar por el modelo y, mientras suena, busca el número."""
+        self._spawn(self._watch_time())
+        if past:
+            await self._recognize(past)
         greeting = self._manuals["reception"].lines["greet"][self.case.language]
         self.step = "understand"
         if "buscar_cliente" in self._tools["reception"]:
@@ -178,13 +192,15 @@ class Director:
     async def resume(self, state: CallState) -> None:
         """La conexión se cayó y volvió, quizá en otro servidor: sigue donde estaba."""
         self.case, self.step, self.turns = state.case, state.step, [*state.turns]
+        self.history = state.history
+        self._spawn(self._watch_time())
         self._turn = sum(item.speaker == "koro" for item in self.turns)
         outcomes = await self._gate.outcomes(self.case.case_id)
         self._results = {item.tool: item for item in outcomes}
         self._transfers = sum(item.tool == "traspasar_humano" for item in outcomes)
         await self._sync_actions()
         self._event("director", "call_resumed")
-        await self._line.speak_as(self.case.language, self.case.voice.voice_id)
+        await self._speak_as_chosen()
         if self.case.active_specialist == "safety":
             self._exit = "safety"
             await self._say_approved()
@@ -233,6 +249,9 @@ class Director:
         if self._exit != "safety" and (new := self._new_language(said, language)):
             await self._switch_language(new)
         self._remember("caller", said)
+        if self._exit is None and await self._voice_asked(said):
+            await self._brain.cancel()
+            return
         if self._exit is None and await self._understood(said):
             await self._brain.cancel()
             return
@@ -281,6 +300,19 @@ class Director:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
 
+    @property
+    def numbers(self) -> list[str]:
+        """Las órdenes y los reportes que creó esta llamada."""
+        found = []
+        for tool in (*ORDERS, "reservar_visita"):
+            done = self._results.get(tool)
+            if done and done.result.verified:
+                data = done.result.data
+                found += [
+                    str(data[name]) for name in ("order_number", "report_number") if data.get(name)
+                ]
+        return found
+
     async def run(self) -> None:
         """El hilo de la conversación. Corre hasta que se cancela o termina la llamada."""
         self._spawn(self._keep_company())
@@ -301,6 +333,7 @@ class Director:
     # Conversación
 
     async def _talk(self) -> None:
+        self._denied = False
         for _ in range(MAX_CHAIN):
             if self._exit or self.over:
                 return
@@ -394,10 +427,17 @@ class Director:
             case=case,
             manual_step=self.step,
             recent_turns=turns[-MAX_RECENT_TURNS:],
+            summary=self._summary(turns),
             tool_results=list(self._results.values()),
             allowed_tools=self._tools[role],
             model_tier=self._settings.tiers.get(role, "fast"),
         )
+
+    def _summary(self, turns: list[Utterance]) -> str:
+        """Lo que ya no cabe en los últimos turnos y, tras el PIN, las llamadas anteriores."""
+        older = _shorten([_line(item) for item in turns[:-MAX_RECENT_TURNS]])
+        history = self.history if self.case.verified else ""
+        return "\n".join(part for part in (history, older) if part)
 
     def _think_ahead(self, said: str, language: str) -> None:
         """Adelanta el turno como si la frase ya hubiera terminado. No cambia el expediente."""
@@ -441,6 +481,11 @@ class Director:
         if output.handoff_request:
             await self._move(output.handoff_request)
             return True
+        if result and result.status == "denied":
+            if self._denied:  # Ya se corrigió una vez: insistir no lo arregla.
+                await self._failed()
+                return False
+            self._denied = True
         return result is not None and result.status != "pending"
 
     def _take_fields(self, output: TurnOutput) -> None:
@@ -532,10 +577,8 @@ class Director:
             self._wake.set()
         elif result.verified:
             self._write("director", task_status="handed_to_human")
-            await asyncio.sleep(max(0.0, self._quiet_at - _clock()))
-            self.over = True
             flag = self.case.safety_flag
-            await self._line.end(
+            await self._hang_up(
                 {
                     "case_id": str(self.case.case_id),
                     "reason": flag.trigger_id if flag else "requested",
@@ -544,10 +587,42 @@ class Director:
             )
         elif mode == "safety":
             await self._say_approved()
+        elif self._time_up:
+            await self._say(phrase("call_later", self.case.language))
+            await self._hang_up({"case_id": str(self.case.case_id), "reason": "time_limit"})
         else:
             self._exit = None
             self._failures = 0
             await self._say(phrase("no_human", self.case.language))
+
+    async def _hang_up(self, handoff: dict[str, str]) -> None:
+        """Deja terminar lo que suena y cierra la sesión."""
+        await asyncio.sleep(max(0.0, self._quiet_at - _clock()))
+        self.over = True
+        await self._line.end(handoff)
+
+    async def _watch_time(self) -> None:
+        """Al llegar al tope, sigue una persona. Cuenta desde que entró la llamada, aunque se
+        haya reconectado.
+        """
+        began = self.case.contacts[0].started_at if self.case.contacts else self._now()
+        gone = (self._now() - began).total_seconds()
+        await asyncio.sleep(max(0.0, self._settings.max_seconds - gone))
+        if self.over or self._exit == "safety":
+            return
+        self._time_up = True
+        self._event("runtime", "call_limit", limit="duration")
+        if self._exit:  # Ya la está pasando a una persona.
+            return
+        await self._brain.cancel()
+        await self._stop_speaking()
+        if self.case.task_status == "verified_done":
+            await self._say(phrase("goodbye", self.case.language))
+            await self._hang_up({})
+            self._wake.set()
+            return
+        await self._say(phrase("time_limit", self.case.language))
+        self._leave_to_human()
 
     # Seguridad
 
@@ -663,11 +738,47 @@ class Director:
         self._event("perception", "language", language=known)
         await self._use_voice()
 
-    async def _use_voice(self) -> None:
-        voice = choose_voice(self._pack, self.case.active_specialist, self.case.language)
+    async def _use_voice(self, voice: VoiceChoice | None = None) -> None:
+        if voice is None:
+            # Quien pidió hablar despacio lo sigue necesitando con el siguiente especialista.
+            situation = "hard_of_hearing" if self.case.voice.pace == "slow" else "default"
+            role, language = self.case.active_specialist, self.case.language
+            voice = choose_voice(self._pack, role, language, situation)
         self._write("voice", voice=voice)
         self._event("voice", "voice", voice_id=voice.voice_id, reason=voice.reason)
-        await self._line.speak_as(self.case.language, voice.voice_id)
+        await self._speak_as_chosen()
+
+    async def _speak_as_chosen(self) -> None:
+        voice = self.case.voice
+        await self._line.speak_as(self.case.language, voice.voice_id, voice.pace)
+
+    async def _voice_asked(self, said: str) -> bool:
+        """Pidió otra voz o más despacio. Verdadero si no dijo nada más y ya se le contestó."""
+        asked = voice_request(said)
+        if asked is None:
+            return False
+        role, language = self.case.active_specialist, self.case.language
+        if asked.kind == "slower":
+            await self._use_voice(choose_voice(self._pack, role, language, "hard_of_hearing"))
+        else:
+            await self._use_voice(another_voice(self._pack, language, self.case.voice))
+        if not asked.alone:
+            return False
+        last = next((item.text for item in self.turns[::-1] if item.speaker == "koro"), "")
+        await self._say(f"{phrase(asked.kind, language)} {last}".strip())
+        return True
+
+    async def _recognize(self, past: Remembered) -> None:
+        """Idioma y ritmo de la última vez, desde el saludo. Los casos esperan al PIN."""
+        self.history = past.for_the_model()
+        slow = past.pace == "slow"
+        known = past.language in self._pack.manifest.languages
+        if not slow and (not known or past.language == self.case.language):
+            return
+        if known:
+            self._write("perception", language=past.language)
+        situation = "hard_of_hearing" if slow else "default"
+        await self._use_voice(choose_voice(self._pack, "reception", self.case.language, situation))
 
     # Herramientas
 
@@ -842,12 +953,15 @@ class Director:
             self._changed.clear()
             await self._save()
 
+    def _state(self) -> CallState:
+        return CallState(case=self.case, step=self.step, turns=self.turns, history=self.history)
+
     async def _save(self) -> None:
         if self._store is None:
             return
         try:
             async with asyncio.timeout(SAVE_SECONDS):
-                await self._store.put(CallState(case=self.case, step=self.step, turns=self.turns))
+                await self._store.put(self._state())
         except Exception as error:
             log.warning("no se pudo guardar la llamada: %s", type(error).__name__)
 

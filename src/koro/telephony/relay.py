@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from koro.contracts import Pack
-from koro.contracts.common import Language
+from koro.contracts.common import Language, Pace
 from koro.voice import choose_voice
 
 LOCALES: Final[dict[Language, str]] = {
@@ -41,6 +41,7 @@ class Setup(_Message):
     type: Literal["setup"]
     callSid: str
     sender: str = Field(default="", alias="from")
+    to: str = ""
 
 
 class Prompt(_Message):
@@ -86,18 +87,19 @@ def text(token: str, *, last: bool, interruptible: bool = True) -> dict[str, Any
     return message if interruptible else message | {"interruptible": "none"}
 
 
-def speak_as(language: Language, voice_id: str) -> dict[str, Any]:
+def speak_as(language: Language, voice_id: str, pace: Pace = "medium") -> dict[str, Any]:
     """Vale para el texto que se mande después; lo que ya está sonando no cambia."""
     return {
         "type": "language",
         "ttsLanguage": LOCALES[language],
         "ttsProvider": TTS,
-        "voice": _voice(voice_id),
+        "voice": _voice(voice_id, pace),
     }
 
 
-def end(handoff_data: str) -> dict[str, Any]:
-    return {"type": "end", "handoffData": handoff_data}
+def end(handoff_data: str = "") -> dict[str, Any]:
+    """Sin datos, `/voice/after` cuelga."""
+    return {"type": "end"} | ({"handoffData": handoff_data} if handoff_data else {})
 
 
 def language_of(tag: str) -> str:
@@ -106,8 +108,12 @@ def language_of(tag: str) -> str:
     return {"nb": "no", "nn": "no", "cmn": "zh"}.get(code, code)
 
 
-def _voice(voice_id: str) -> str:
-    return f"{voice_id}-v4"
+def _voice(voice_id: str, pace: Pace = "medium") -> str:
+    """v4 rechaza cualquier velocidad que no sea 1. Para hablar despacio, el modelo anterior:
+    velocidad, estabilidad y parecido.
+    https://www.twilio.com/docs/voice/conversationrelay/voice-configuration
+    """
+    return f"{voice_id}-flash_v2_5-0.85_0.5_0.75" if pace == "slow" else f"{voice_id}-v4"
 
 
 def twiml(pack: Pack, url: str, action: str) -> str:
@@ -149,11 +155,45 @@ def twiml(pack: Pack, url: str, action: str) -> str:
 def after_twiml(human_number: str | None) -> str:
     """Al cerrar la sesión: marca a la persona de turno, si hay un número configurado."""
     response = ET.Element("Response")
+    _person_or_hangup(response, human_number)
+    return ET.tostring(response, encoding="unicode", xml_declaration=True)
+
+
+SORRY: Final = {
+    "off": {
+        "es": "Este servicio no está disponible en este momento.",
+        "en": "This service is not available right now.",
+    },
+    "busy": {
+        "es": "Todas las líneas están ocupadas. Llama de nuevo en unos minutos.",
+        "en": "All lines are busy. Please call back in a few minutes.",
+    },
+    "limit": {
+        "es": "Ya se llegó al máximo de llamadas por hoy.",
+        "en": "The maximum number of calls for today has been reached.",
+    },
+}
+_DANGER = {
+    "es": "Si hay una emergencia, llama al 911.",
+    "en": "If this is an emergency, call 911.",
+}
+
+
+def sorry_twiml(why: Literal["off", "busy", "limit"], human_number: str | None) -> str:
+    """No se abre la sesión, que es lo que cuesta. Si hay una persona de turno, se le pasa."""
+    response = ET.Element("Response")
+    for language, locale in (("es", "es-US"), ("en", "en-US")):
+        say = ET.SubElement(response, "Say", language=locale)
+        say.text = f"{SORRY[why][language]} {_DANGER[language]}"
+    _person_or_hangup(response, human_number)
+    return ET.tostring(response, encoding="unicode", xml_declaration=True)
+
+
+def _person_or_hangup(response: ET.Element, human_number: str | None) -> None:
     if human_number:
         ET.SubElement(response, "Dial").text = human_number
     else:
         ET.SubElement(response, "Hangup")
-    return ET.tostring(response, encoding="unicode", xml_declaration=True)
 
 
 def signed_by_twilio(token: str, url: str, params: Mapping[str, str], signature: str) -> bool:

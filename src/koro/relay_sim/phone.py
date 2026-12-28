@@ -108,7 +108,7 @@ class Phone:
                     case "language":
                         self.voice = message["voice"]
                     case "end":
-                        self.handoff = json.loads(message["handoffData"])
+                        self.handoff = json.loads(message.get("handoffData") or "{}")
                         return
         except ConnectionClosed:
             pass
@@ -118,7 +118,7 @@ class Phone:
 
 @asynccontextmanager
 async def call(
-    url: str, caller: str = "caller_4b", language: str = "es", sid: str | None = None
+    url: str, caller: str = "caller_4b", language: str = "es", sid: str | None = None, to: str = ""
 ) -> AsyncIterator[Phone]:
     """Llama al servidor. `caller` es un cliente de seed.yaml o un teléfono inventado.
     Con el `sid` de otra llamada, es la misma que vuelve a conectar.
@@ -130,7 +130,7 @@ async def call(
             "sessionId": "VXsimulado",
             "callSid": sid or f"CAsimulado{uuid4().hex}",
             "from": caller,
-            "to": "",
+            "to": to,
             "direction": "inbound",
             "customParameters": {},
         }

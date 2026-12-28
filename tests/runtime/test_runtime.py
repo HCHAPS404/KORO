@@ -2,12 +2,15 @@
 
 import asyncio
 import json
+import os
 from collections.abc import AsyncIterator, Sequence
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import replace
+from typing import Any
 from xml.etree import ElementTree as ET
 
 import pytest
+from fakeredis import FakeAsyncRedis
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
@@ -21,7 +24,8 @@ from koro.relay_sim.demo import CALLER, LAST_WORDS, REPLIES
 from koro.relay_sim.phone import Phone, call
 from koro.relay_sim.server import local_server
 from koro.runtime import Config, Services, create_app
-from koro.runtime.services import models, open_services, tiers
+from koro.runtime.limits import RedisCounter
+from koro.runtime.services import dialed_packs, models, open_services, tiers
 from koro.runtime.session import caller
 from koro.telephony import relay
 from koro.telephony.timing import Stopwatch, Wait
@@ -130,8 +134,8 @@ async def test_a_second_connection_replaces_the_first() -> None:
                     pass
 
 
-def client(token: str | None = TOKEN, human: str | None = None) -> TestClient:
-    return TestClient(create_app(Config(URL, token, human), services))
+def client(token: str | None = TOKEN, human: str | None = None, **more: Any) -> TestClient:
+    return TestClient(create_app(Config(URL, token, human, **more), services))
 
 
 def test_voice_answers_only_to_twilio() -> None:
@@ -275,3 +279,98 @@ async def test_an_unknown_pack_says_which_ones_exist() -> None:
     with pytest.raises(ValueError, match="roadside"):
         async with open_services(brain=ScriptedBrain([]), env={"KORO_PACK": "../secret"}):
             pass
+
+
+def ring(http: TestClient, sender: str = "+15005550006", to: str = "") -> ET.Element:
+    form = {"CallSid": "CA1", "From": sender, "To": to}
+    reply = http.post("/voice", data=form, headers=signed("/voice", form))
+    assert reply.status_code == 200
+    return ET.fromstring(reply.text)
+
+
+def test_each_number_has_a_daily_limit() -> None:
+    with client(human="+15005550009", calls_per_day=2) as http:
+        assert [ring(http)[0].tag for _ in range(3)] == ["Connect", "Connect", "Say"]
+        refused = ring(http)
+        assert "911" in str(refused[0].text)
+        assert refused[-1].tag == "Dial"
+        assert ring(http, "+15005550001")[0].tag == "Connect"
+        # Un número oculto es el mismo para todos: tiene más cupo.
+        assert [ring(http, "anonymous")[0].tag for _ in range(9)] == ["Connect"] * 8 + ["Say"]
+
+
+def test_without_a_limit_per_number_the_total_still_holds() -> None:
+    with client(calls_per_day=0, calls_total=7) as http:
+        assert [ring(http)[0].tag for _ in range(8)] == ["Connect"] * 7 + ["Say"]
+
+
+def test_a_refused_number_does_not_use_up_the_total() -> None:
+    with client(calls_per_day=1, calls_total=2) as http:
+        assert [ring(http)[0].tag for _ in range(4)] == ["Connect", "Say", "Say", "Say"]
+        assert ring(http, "+15005550001")[0].tag == "Connect"
+
+
+def test_the_switch_and_the_busy_line_do_not_open_a_session() -> None:
+    with client(off=True) as http:
+        assert [item.tag for item in ring(http)] == ["Say", "Say", "Hangup"]
+    with client(max_calls=0) as http:
+        assert ring(http)[0].tag == "Say"
+
+
+@pytest.mark.anyio
+async def test_the_count_lives_in_redis() -> None:
+    redis = FakeAsyncRedis()
+    assert [await RedisCounter(redis).add("20270104:c_1") for _ in range(2)] == [1, 2]
+    assert await redis.ttl("koro:calls:20270104:c_1") > 0
+
+
+@pytest.mark.anyio
+async def test_the_dialed_number_chooses_the_sector() -> None:
+    env = {"TWILIO_NUMBER_ROADSIDE": "+15005550001", "TWILIO_NUMBER_MUNICIPAL": "+15005550002"}
+    brain = ScriptedBrain([])
+    async with open_services(brain=brain, understanding=AlwaysALeak(), env=env) as found:
+
+        @asynccontextmanager
+        async def opened() -> AsyncIterator[Services]:
+            yield found
+
+        async with local_server(opened) as url:
+            for number, name in (("+15005550001", "Bruno"), ("+15005550002", "Vera"), ("", "Sol")):
+                async with call(url, to=number) as phone:
+                    await phone.wait_for(name)
+
+
+def test_two_sectors_cannot_share_a_number() -> None:
+    env = {"TWILIO_NUMBER_ROADSIDE": "+15005550001", "TWILIO_NUMBER_MUNICIPAL": "+15005550001"}
+    with pytest.raises(ValueError, match="ya es de municipal"):
+        dialed_packs(env)
+
+
+@pytest.mark.anyio
+@pytest.mark.skipif("KORO_TEST_DATABASE_URL" not in os.environ, reason="sin Postgres de prueba")
+async def test_a_known_caller_is_remembered() -> None:
+    env = {"DATABASE_URL": os.environ["KORO_TEST_DATABASE_URL"]}
+
+    def opened() -> AbstractAsyncContextManager[Services]:
+        return open_services(brain=ScriptedBrain([]), understanding=AlwaysALeak(), env=env)
+
+    async with local_server(opened) as url, call(url, "+15005550042", "en") as phone:
+        await phone.wait_for("asistente virtual")
+        await phone.say("hi there, I need some help")
+        await phone.wait_for("Could you say that again")
+    async with local_server(opened) as url, call(url, "+15005550042", "en") as phone:
+        await phone.wait_for("virtual assistant")
+
+
+@pytest.mark.anyio
+async def test_without_a_reachable_database_the_server_still_opens() -> None:
+    env = {"DATABASE_URL": "postgresql://postgres@127.0.0.1:1/postgres"}
+    async with open_services(
+        brain=ScriptedBrain([]), understanding=AlwaysALeak(), env=env
+    ) as found:
+        assert found.history is None
+
+
+def test_slow_speech_uses_a_model_that_accepts_speed() -> None:
+    assert relay.speak_as("es", "abc")["voice"] == "abc-v4"
+    assert relay.speak_as("es", "abc", "slow")["voice"] == "abc-flash_v2_5-0.85_0.5_0.75"

@@ -23,7 +23,12 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | `TWILIO_AUTH_TOKEN` | Comprobar la firma |
 | `PUBLIC_URL` | Dirección pública. En Render se usa `RENDER_EXTERNAL_URL` |
 | `KORO_HUMAN_NUMBER` | A quién se pasa la llamada |
-| `KORO_PACK` | Sector que atiende: `buildings` si se omite, `roadside`, `municipal` o `utilities`. Uno por servidor |
+| `KORO_PACK` | Sector que atiende: `buildings` si se omite, `roadside`, `municipal` o `utilities`. Es el que contesta si el número marcado no es de otro |
+| `TWILIO_NUMBER_…` | El número de cada sector, con el nombre que da su `number_env`. Un solo servidor los atiende todos |
+| `KORO_CALLS_PER_DAY` | Llamadas al día por número: 5 si se omite; con `0`, sin tope |
+| `KORO_CALLS_TOTAL` | Llamadas al día entre todos los números, el freno al gasto: 100 si se omite; con `0`, sin tope |
+| `KORO_OFF` | Con `1` no se abre ninguna llamada nueva: se avisa y se pasa a `KORO_HUMAN_NUMBER` |
+| `DATABASE_URL` | Postgres con lo que se recuerda de cada persona. Sin ella, KORO atiende igual y no recuerda |
 | `REDIS_URL` | La llamada en curso y los resultados de herramientas, 24 h. Sin ella, en memoria: un reinicio los pierde |
 | `KORO_EMBEDDER` | Carpeta de MiniLM. Sin ella se entrena la base, unos 7 s y solo en desarrollo |
 | `KORO_MODEL_CAPABLE` | Cambiar Sonnet 5.6 por otro modelo |
@@ -51,6 +56,7 @@ Cuánto se gana al adelantar el turno, con Claude y nunca más de 150 peticiones
 
 ```sh
 uv run --env-file .env python bench/voice/early.py
+uv run python bench/voice/load.py --calls 20   # nuestro código con muchas llamadas, sin Claude
 ```
 
 Medir Haiku contra Sonnet: `bench/text/specialists.py`, en [specialists.md](specialists.md).

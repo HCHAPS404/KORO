@@ -23,7 +23,10 @@ def main() -> None:
     config = Config(
         public_url=url or f"http://127.0.0.1:{port}",
         auth_token=token,
-        human_number=os.environ.get("KORO_HUMAN_NUMBER"),
+        human_number=os.environ.get("KORO_HUMAN_NUMBER") or None,
+        calls_per_day=int(os.environ.get("KORO_CALLS_PER_DAY") or 5),
+        calls_total=int(os.environ.get("KORO_CALLS_TOTAL") or 100),
+        off=os.environ.get("KORO_OFF") == "1",
     )
     # Sin la llave de Twilio no se puede saber quién llama: solo se atiende en esta máquina.
     host = "0.0.0.0" if token else "127.0.0.1"

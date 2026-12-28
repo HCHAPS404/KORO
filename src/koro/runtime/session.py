@@ -14,7 +14,7 @@ from fastapi import WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
 from koro.contracts import CallerRef, CaseFile, Contact, Pack
-from koro.contracts.common import Language
+from koro.contracts.common import Language, Pace
 from koro.director.phrases import is_filler
 from koro.telephony import relay
 from koro.telephony.timing import Stopwatch
@@ -37,11 +37,11 @@ class TwilioLine:
             self._watch.replied(filler=is_filler(text))
         await self._send(relay.text(text, last=last, interruptible=interruptible))
 
-    async def speak_as(self, language: Language, voice_id: str) -> None:
-        await self._send(relay.speak_as(language, voice_id))
+    async def speak_as(self, language: Language, voice_id: str, pace: Pace) -> None:
+        await self._send(relay.speak_as(language, voice_id, pace))
 
     async def end(self, handoff: dict[str, str]) -> None:
-        await self._send(relay.end(json.dumps(handoff)))
+        await self._send(relay.end(json.dumps(handoff) if handoff else ""))
 
     def closed(self) -> None:
         self._open = False

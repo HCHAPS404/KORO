@@ -10,21 +10,24 @@ import logging
 from collections.abc import AsyncIterator, Callable, Mapping
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 
-from koro.contracts import KoroEvent, Pack
+from koro.contracts import CaseFile, KoroEvent, Pack
 from koro.director import Brain, Director, Settings, Understanding
-from koro.memory import CallState, CallStore
+from koro.memory import CallerHistory, CallState, CallStore, Remembered
 from koro.telephony import relay
 from koro.telephony.timing import Stopwatch
 from koro.tools import Ledger
 from koro.tools.catalog import Server
 from koro.tools.gate import Connection
 
-from .session import TwilioLine, cancel, new_case, receive
+from .limits import CallCounter, LocalCounter, too_many
+from .session import TwilioLine, caller, cancel, new_case, receive
 
 log = logging.getLogger(__name__)
 events = logging.getLogger("koro.events")
@@ -41,11 +44,17 @@ class Config:
     """None solo en la propia máquina: cualquiera podría llamar al servidor."""
     human_number: str | None = field(default=None, repr=False)
     max_calls: int = 20
+    calls_per_day: int = 5
+    """Por número que llama. Con 0 no hay tope."""
+    calls_total: int = 100
+    """Entre todos los números, al día: el freno al gasto. Con 0 no hay tope."""
+    off: bool = False
+    """El interruptor: no se abre ninguna sesión nueva."""
 
 
 @dataclass(frozen=True)
 class Services:
-    """Lo que comparten todas las llamadas."""
+    """Lo que comparten todas las llamadas de un sector."""
 
     pack: Pack
     folder: Path
@@ -57,6 +66,14 @@ class Services:
     calls: CallStore
     settings: Settings = Settings()  # noqa: RUF009  Es inmutable.
     emit: Callable[[KoroEvent], None] = lambda event: events.info(event.model_dump_json())
+    history: CallerHistory | None = None
+    """Sin Postgres, KORO no recuerda llamadas anteriores."""
+    counter: CallCounter = field(default_factory=LocalCounter)
+    others: Mapping[str, "Services"] = field(default_factory=dict)
+    """Los otros sectores, por el número que se marcó."""
+
+    def dialed(self, number: str) -> "Services":
+        return self.others.get(number.strip(), self)
 
 
 type Open = Callable[[], AbstractAsyncContextManager[Services]]
@@ -96,8 +113,21 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
     @app.post("/voice")
     async def voice(request: Request) -> Response:
         await check(request)
-        pack = app.state.services.pack
-        return _xml(relay.twiml(pack, socket_url, f"{base}/voice/after"))
+        form = await request.form()
+        sender = str(form.get("From", ""))
+        services = app.state.services.dialed(str(form.get("To", "")))
+        if config.off:
+            return _xml(relay.sorry_twiml("off", config.human_number))
+        if len(calls) >= config.max_calls:
+            return _xml(relay.sorry_twiml("busy", config.human_number))
+        # Un solo contador y un solo día para todos los sectores.
+        main: Services = app.state.services
+        today = datetime.now(ZoneInfo(main.pack.manifest.timezone))
+        caller_id = caller(sender, config.auth_token or "local").caller_id
+        limits = config.calls_per_day, config.calls_total
+        if await too_many(main.counter, sender, caller_id, today, *limits):
+            return _xml(relay.sorry_twiml("limit", config.human_number))
+        return _xml(relay.twiml(services.pack, socket_url, f"{base}/voice/after"))
 
     @app.post("/voice/after")
     async def after(request: Request, retry: int = 0) -> Response:
@@ -108,7 +138,8 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
         if failed and not handed:
             if retry < MAX_RETRIES:
                 action = f"{base}/voice/after?retry={retry + 1}"
-                return _xml(relay.twiml(app.state.services.pack, socket_url, action))
+                services = app.state.services.dialed(str(form.get("To", "")))
+                return _xml(relay.twiml(services.pack, socket_url, action))
             handed = True  # KORO no pudo volver: que siga una persona.
         return _xml(relay.after_twiml(config.human_number if handed else None))
 
@@ -130,7 +161,12 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
             if old := calls.get(setup.callSid):
                 await cancel(old)
             serving = asyncio.create_task(
-                _serve(socket, setup, app.state.services, config.auth_token or "local")
+                _serve(
+                    socket,
+                    setup,
+                    app.state.services.dialed(setup.to),
+                    config.auth_token or "local",
+                )
             )
             calls[setup.callSid] = serving
             try:
@@ -168,7 +204,10 @@ async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secr
     )
     running = asyncio.create_task(director.run())
     try:
-        await (director.resume(before) if before else director.start())
+        if before:
+            await director.resume(before)
+        else:
+            await director.start(await _recalled(services, case))
         while True:
             message = await receive(socket)
             match message:
@@ -192,6 +231,7 @@ async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secr
         log.info(watch.summary())
         await cancel(running)
         await director.close()
+        await _remembered(services, director)
 
 
 async def _saved(calls: CallStore, case_id: UUID) -> CallState | None:
@@ -202,6 +242,28 @@ async def _saved(calls: CallStore, case_id: UUID) -> CallState | None:
     except Exception as error:
         log.warning("no se pudo leer la llamada: %s", type(error).__name__)
         return None
+
+
+async def _recalled(services: Services, case: CaseFile) -> Remembered | None:
+    """Antes del saludo, y sin hacerlo esperar."""
+    if services.history is None:
+        return None
+    try:
+        async with asyncio.timeout(0.5):
+            return await services.history.recall(case.caller.caller_id, case.pack_id)
+    except Exception as error:
+        log.warning("no se pudo leer el historial: %s", type(error).__name__)
+        return None
+
+
+async def _remembered(services: Services, director: Director) -> None:
+    if services.history is None:
+        return
+    try:
+        async with asyncio.timeout(5):
+            await services.history.remember(director.case, director.numbers, datetime.now(UTC))
+    except Exception as error:
+        log.warning("no se pudo guardar el historial: %s", type(error).__name__)
 
 
 def _xml(body: str) -> Response:

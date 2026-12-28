@@ -47,10 +47,15 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
 
 Las frases fijas están en `src/koro/director/phrases.py`. Ningún hablante nativo las ha revisado.
 
+## Topes, voz y memoria
+
+- A los 6 minutos se pasa a una persona. Si el caso ya quedó resuelto, KORO se despide y cuelga; si nadie
+  contesta, avisa y termina. Una emergencia no se corta.
+- “Más despacio” y “otra voz” se atienden sin el modelo, y duran toda la llamada, también tras un traspaso.
+- El idioma y el ritmo de una llamada anterior se usan desde el saludo. Los casos anteriores, solo
+  después del PIN.
+- Si la puerta niega la misma acción dos veces, KORO lo reconoce y no sigue insistiendo.
+
 ## Falta
 
-- Elegir el sector por el número marcado (`number_env`): hoy cada servidor atiende uno, el de `KORO_PACK`.
-- El tope de 6 minutos por llamada y de 5 llamadas al día por número.
-- Recordar a quien ya llamó antes (`CallerHistory`).
-- El resumen de lo que pasó antes de los últimos 6 turnos.
 - La llamada saliente al técnico: hoy la contesta el servidor simulado.

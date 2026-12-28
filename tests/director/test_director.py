@@ -13,12 +13,13 @@ import pytest
 
 from koro.contracts import Branch, CaseFile, KoroEvent, TurnInput, TurnOutput
 from koro.contracts.case import CallerRef, VoiceChoice
-from koro.contracts.common import Language
+from koro.contracts.common import Language, Pace
 from koro.director import Director, EarlyBrain, Settings
 from koro.director.phrases import FILLERS, PHRASES, clearly_no, is_filler, phrase
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
-from koro.memory import LocalStore
+from koro.memory import LocalStore, Remembered
+from koro.memory.history import PastCase
 from koro.packs import PACKS_DIR, load_pack
 from koro.relay_sim import Reply, ScriptedBrain
 from koro.specialists import EarlyTurn, Failed, Finished, Header, Sentence, TurnEvent, Waiting
@@ -26,6 +27,7 @@ from koro.specialists.engine import DEFAULTS
 from koro.specialists.prompt import build_turn
 from koro.tools import MemoryLedger
 from koro.understanding import Heard, Reading
+from koro.voice import voice_request
 
 pytestmark = pytest.mark.anyio
 
@@ -51,6 +53,7 @@ class FakeLine:
     def __init__(self) -> None:
         self.said: list[str] = []
         self.voices: list[str] = []
+        self.paces: list[Pace] = []
         self.handoff: dict[str, str] | None = None
         self.fixed: list[str] = []
         """Lo que no se puede interrumpir."""
@@ -61,8 +64,9 @@ class FakeLine:
         if not interruptible:
             self.fixed.append(text.strip())
 
-    async def speak_as(self, language: Language, voice_id: str) -> None:
+    async def speak_as(self, language: Language, voice_id: str, pace: Pace) -> None:
         self.voices.append(voice_id)
+        self.paces.append(pace)
 
     async def end(self, handoff: dict[str, str]) -> None:
         self.handoff = handoff
@@ -139,6 +143,7 @@ async def start() -> AsyncIterator[Start]:
             pack_id: str = "buildings",
             leaf: tuple[str, str] | None = None,
             before: Call | None = None,
+            past: Remembered | None = None,
         ) -> Call:
             folder = PACKS_DIR / pack_id
             quick = {"technician_seconds": 0.05, "sms_seconds": 0.02, "human_seconds": 0.05}
@@ -184,7 +189,7 @@ async def start() -> AsyncIterator[Start]:
                 assert saved
                 await director.resume(saved)
             else:
-                await director.start()
+                await director.start(past)
             return call
 
         yield make
@@ -863,3 +868,119 @@ async def test_a_broken_store_does_not_stop_the_call(
     call = await start([Reply("Cuéntame más.", "understand")])
     await call.say(PROBLEM)
     await call.hears("Cuéntame más.")
+
+
+# Topes
+
+
+async def test_at_the_time_limit_a_person_takes_the_call(start: Start) -> None:
+    call = await start(settings=replace(FAST, max_seconds=0.05))
+    await call.until(lambda: call.line.handoff)
+    assert phrase("time_limit", "es") in call.line.said
+    assert call.case.task_status == "handed_to_human"
+    assert ("runtime", "call_limit") in {(e.layer, e.kind) for e in call.events}
+
+
+async def test_at_the_limit_with_nobody_there_the_session_still_ends(start: Start) -> None:
+    script = Script(human="no_answer")
+    call = await start(settings=replace(FAST, max_seconds=0.05), script=script)
+    await call.until(lambda: call.line.handoff)
+    assert call.line.said[-1] == phrase("call_later", "es")
+    assert call.line.handoff and call.line.handoff["reason"] == "time_limit"
+
+
+async def test_the_limit_never_cuts_an_emergency(start: Start) -> None:
+    script = Script(human="no_answer")
+    call = await start(settings=replace(FAST, max_seconds=0.3), script=script)
+    await call.say("huele a gas en la cocina")
+    await asyncio.sleep(0.5)
+    assert call.line.handoff is None
+    assert not call.director.over
+
+
+async def test_a_finished_case_says_goodbye_at_the_limit(start: Start) -> None:
+    done = [Reply("Aceptó.", "notify", action="enviar_sms"), Reply("Listo.", "close")]
+    call = await start([*ORDER, *done], settings=replace(FAST, max_seconds=2))
+    await reach_dispatch(call)
+    await call.until(lambda: call.case.task_status == "verified_done")
+    await call.until(lambda: call.line.handoff is not None)
+    assert call.line.handoff == {}
+    assert call.line.said[-1] == phrase("goodbye", "es")
+
+
+async def test_a_denied_action_is_corrected_only_once(start: Start) -> None:
+    order = Reply("Creo la orden.", "create_order", action="crear_orden")
+    call = await start([*ORDER[:2], *[order] * 5])
+    await call.say(PROBLEM)
+    await call.hears("Marca tu PIN.")
+    await call.press("2468#")
+    await call.hears(phrase("repeat", "es"))
+    assert call.line.said.count("Creo la orden.") == 2
+
+
+# Voz a pedido y memoria
+
+
+async def test_slower_lasts_for_the_whole_call(start: Start) -> None:
+    call = await start(ORDER[:3])
+    await call.say("¿puede hablar más despacio?")
+    await call.hears("te hablo más despacio")
+    assert "¿Qué está pasando?" in call.line.said[-1]  # Repite lo que no se entendió.
+    assert not call.brain.inputs
+    await call.say(PROBLEM)
+    await call.hears("Marca tu PIN.")
+    await call.press("2468#")
+    await call.hears("¿Está bien?")
+    assert call.line.paces == ["slow", "slow"]  # También con Marco.
+
+
+async def test_the_caller_can_ask_for_another_voice(start: Start) -> None:
+    call = await start()
+    await call.say("¿me puede atender otra voz?")
+    await call.hears(phrase("other_voice", "es"))
+    assert call.line.voices[0] != "v"
+    assert call.case.voice.reason == "La pidió quien llama"
+
+
+@pytest.mark.parametrize(
+    ("said", "kind"),
+    [
+        ("Más despacio, por favor", "slower"),
+        ("hablas muy rápido", "slower"),
+        ("Could you speak more slowly?", "slower"),
+        ("I'm hard of hearing", "slower"),
+        ("can I get a different voice", "other_voice"),
+        ("el agua baja más lento que ayer", None),
+        ("the leak won't slow down", None),
+        ("vengan rápido por favor", None),
+    ],
+)
+def test_requests_about_the_voice(said: str, kind: str | None) -> None:
+    found = voice_request(said)
+    assert (found.kind if found else None) == kind
+
+
+async def test_past_calls_wait_for_the_pin(start: Start) -> None:
+    case = PastCase(
+        case_id=uuid4(), leaf="ceiling_leak", task_status="open", order_numbers=["A-1007"],
+        closed_at=datetime.now(UTC),
+    )  # fmt: skip
+    past = Remembered(language="en", pace="slow", cases=[case])
+    call = await start(ORDER[:3], past=past)
+    assert "virtual assistant" in call.line.said[0]
+    assert call.line.paces == ["slow"]
+    await call.say(PROBLEM, "en")
+    await call.hears("Marca tu PIN.")
+    assert "A-1007" not in call.brain.inputs[0].summary
+    await call.press("2468#")
+    await call.hears("¿Está bien?")
+    assert "A-1007" in call.brain.inputs[-1].summary
+
+
+async def test_old_turns_stay_in_the_summary(start: Start) -> None:
+    call = await start([Reply(f"Dime {i}.", "understand") for i in range(6)])
+    for i in range(6):
+        await call.say("la gotera es azul" if i == 0 else f"dato {i}")
+        await call.hears(f"Dime {i}.")
+        await call.until(lambda: call.director._speaking is None)
+    assert "gotera es azul" in call.brain.inputs[-1].summary

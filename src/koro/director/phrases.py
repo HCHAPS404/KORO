@@ -8,7 +8,20 @@ from typing import Final, Literal
 
 from koro.contracts.common import Language
 
-type Phrase = Literal["hold", "repeat", "back", "ask_pin", "to_human", "no_human", "danger_check"]
+type Phrase = Literal[
+    "hold",
+    "repeat",
+    "back",
+    "ask_pin",
+    "to_human",
+    "no_human",
+    "danger_check",
+    "time_limit",
+    "call_later",
+    "goodbye",
+    "slower",
+    "other_voice",
+]
 
 PHRASES: Final[dict[Phrase, dict[Language, str]]] = {
     "hold": {
@@ -35,6 +48,25 @@ PHRASES: Final[dict[Phrase, dict[Language, str]]] = {
         "es": "Ahora mismo nadie contesta, pero sigo contigo. ¿Quieres que lo intente otra vez?",
         "en": "No one is picking up right now, but I'm still with you. Should I try again?",
     },
+    "time_limit": {
+        "es": "Llegamos al tiempo máximo de esta llamada. Te paso con una persona, no cuelgues.",
+        "en": "We've reached the time limit for this call. I'm connecting you to a person, please "
+        "stay on the line.",
+    },
+    "call_later": {
+        "es": "Ahora mismo nadie contesta. Vuelve a llamar en unos minutos, por favor. Si hay "
+        "peligro, llama al 911.",
+        "en": "No one is picking up right now. Please call back in a few minutes. If anyone is in "
+        "danger, call 911.",
+    },
+    "goodbye": {
+        "es": "Llegamos al tiempo máximo de esta llamada. Tu caso ya quedó listo. Gracias por "
+        "llamar.",
+        "en": "We've reached the time limit for this call. Your case is all set. Thanks for "
+        "calling.",
+    },
+    "slower": {"es": "Claro, te hablo más despacio.", "en": "Of course, I'll slow down."},
+    "other_voice": {"es": "Claro, ¿así me oyes mejor?", "en": "Of course. Is this voice better?"},
     "danger_check": {
         "es": "Antes de seguir, ¿hay alguien en peligro, o hay gas, humo o fuego ahora mismo?",
         "en": "Before we go on, is anyone in danger, or is there gas, smoke or fire right now?",
