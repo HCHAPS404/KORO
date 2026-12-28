@@ -22,11 +22,30 @@ services:
         sync: false
       - key: TWILIO_AUTH_TOKEN
         sync: false
+      # Abre en el panel lo que se dijo en cada llamada. Render la inventa.
+      - key: KORO_PANEL_KEY
+        generateValue: true
       - key: REDIS_URL
         fromService:
           type: keyvalue
           name: koro-calls
           property: connectionString
+
+  # El panel en vivo: archivos fijos, gratis. Diseño: specs/dashboard.md.
+  - type: web
+    name: koro-panel
+    runtime: static
+    rootDir: apps/dashboard
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      # La dirección del servidor, https://… Sin ella, el panel solo muestra los ejemplos.
+      - key: NEXT_PUBLIC_KORO_URL
+        sync: false
+      # El número para llamar, como debe leerse.
+      - key: NEXT_PUBLIC_KORO_NUMBER
+        sync: false
 
   # Las llamadas en curso: así un redespliegue del servidor no las corta.
   - type: keyvalue

@@ -223,7 +223,7 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Pruebas de contratos, análisis estático y escaneo de secretos en CI | Funciona |
 | Simulador local de Conversation Relay | Funciona, por texto |
 | Servidor y director | Funcionan en el simulador; falta una llamada real de Twilio |
-| Panel | Pendiente |
+| Panel | Funciona con llamadas simuladas; falta una llamada real de Twilio. [Diseño](specs/dashboard.md) |
 | Paquete de edificios: árbol, manuales, reglas de seguridad y 25 escenarios | Borrador; falta la prueba de escucha de las voces |
 | Paquete de carretera: árbol, manuales, reglas de seguridad y 15 escenarios | Borrador; falta la prueba de escucha y que un experto revise las frases de seguridad |
 | Paquete de línea municipal: árbol, manuales, reglas de seguridad y 15 escenarios | Borrador; falta la prueba de escucha y que un experto revise las frases de seguridad |
@@ -315,6 +315,7 @@ abiertas están en [`specs/contracts.md`](specs/contracts.md).
 
 ```text
 .github/workflows/    integración continua
+apps/dashboard/       panel en vivo
 bench/text/           frases de peligro y situaciones para los especialistas
 contracts/schema/     contratos en JSON Schema, generados
 packs/buildings/      paquete de edificios de alquiler

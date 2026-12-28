@@ -3,6 +3,8 @@
 - `POST /voice`: entra una llamada; responde el TwiML que abre la sesión.
 - `WS /relay`: la conversación.
 - `POST /voice/after`: la sesión terminó; pasa a una persona o cuelga.
+
+El panel está en `panel.py`.
 """
 
 import asyncio
@@ -16,6 +18,7 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 
 from koro.contracts import CaseFile, KoroEvent, Pack
 from koro.director import Brain, Director, Settings, Understanding
@@ -27,6 +30,7 @@ from koro.tools.catalog import Server
 from koro.tools.gate import Connection
 
 from .limits import CallCounter, LocalCounter, too_many
+from .panel import Panel
 from .session import TwilioLine, caller, cancel, new_case, receive
 
 log = logging.getLogger(__name__)
@@ -44,6 +48,8 @@ class Config:
     """None solo en la propia máquina: cualquiera podría llamar al servidor."""
     human_number: str | None = field(default=None, repr=False)
     max_calls: int = 20
+    panel_key: str | None = field(default=None, repr=False)
+    """Con ella, el panel muestra lo que se dijo. Sin ella, solo qué decidió e hizo KORO."""
     calls_per_day: int = 5
     """Por número que llama. Con 0 no hay tope."""
     calls_total: int = 100
@@ -87,6 +93,16 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
             yield
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    # El panel vive en otra dirección. No usa cookies: la llave va en una cabecera.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["GET"],
+        allow_headers=["Authorization"],
+    )
+    panel = Panel(config.panel_key, trusted=config.auth_token is None)
+    app.state.panel = panel
+    app.include_router(panel.router)
     base = config.public_url.rstrip("/")
     socket_url = "ws" + base.removeprefix("http") + "/relay"
     calls: dict[str, asyncio.Task[None]] = {}
@@ -166,6 +182,7 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
                     setup,
                     app.state.services.dialed(setup.to),
                     config.auth_token or "local",
+                    panel,
                 )
             )
             calls[setup.callSid] = serving
@@ -184,11 +201,19 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
     return app
 
 
-async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secret: str) -> None:
+async def _serve(
+    socket: WebSocket, setup: relay.Setup, services: Services, secret: str, panel: Panel
+) -> None:
     watch = Stopwatch()
     line = TwilioLine(socket, watch)
     case = new_case(services.pack, setup, secret)
     before = await _saved(services.calls, case.case_id)
+    followed = panel.follow(services.pack, services.calls, services.ledger)
+
+    def emit(event: KoroEvent) -> None:
+        services.emit(event)
+        followed.event(event)
+
     director = Director(
         services.pack,
         services.folder,
@@ -198,9 +223,9 @@ async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secr
         services.understanding,
         services.servers,
         services.ledger,
-        store=services.calls,
+        store=followed,
         settings=services.settings,
-        emit=services.emit,
+        emit=emit,
     )
     running = asyncio.create_task(director.run())
     try:

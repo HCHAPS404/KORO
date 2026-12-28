@@ -27,10 +27,17 @@ def main() -> None:
         calls_per_day=int(os.environ.get("KORO_CALLS_PER_DAY") or 5),
         calls_total=int(os.environ.get("KORO_CALLS_TOTAL") or 100),
         off=os.environ.get("KORO_OFF") == "1",
+        panel_key=os.environ.get("KORO_PANEL_KEY") or None,
     )
     # Sin la llave de Twilio no se puede saber quién llama: solo se atiende en esta máquina.
     host = "0.0.0.0" if token else "127.0.0.1"
-    uvicorn.run(create_app(config, open_services), host=host, port=port)
+    uvicorn.run(
+        create_app(config, open_services),
+        host=host,
+        port=port,
+        # Un panel abierto no termina nunca: sin plazo, el servidor no podría apagarse.
+        timeout_graceful_shutdown=5,
+    )
 
 
 if __name__ == "__main__":
