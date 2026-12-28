@@ -672,6 +672,16 @@ async def test_each_specialist_can_use_its_own_model(start: Start) -> None:
     assert tiers[-1] == ("dispatch", "capable")
 
 
+async def test_two_words_are_enough_the_first_time(start: Start) -> None:
+    call = await start([Reply("Go on.", "understand")] * 2)
+    await call.say("good evening", "en")
+    await call.hears("Go on.")
+    assert call.case.language == "en"
+    await call.say("sí, claro", "es")  # Después, dos palabras sueltas no bastan.
+    await call.until(lambda: len(call.brain.inputs) == 2)
+    assert call.case.language == "en"
+
+
 def test_phrases_cover_every_pack_language() -> None:
     for folder in PACKS_DIR.glob("*/pack.yaml"):
         for language in load_pack(folder.parent).manifest.languages:

@@ -52,6 +52,8 @@ Las frases fijas están en `src/koro/director/phrases.py`. Ningún hablante nati
 - A los 6 minutos se pasa a una persona. Si el caso ya quedó resuelto, KORO se despide y cuelga; si nadie
   contesta, avisa y termina. Una emergencia no se corta.
 - “Más despacio” y “otra voz” se atienden sin el modelo, y duran toda la llamada, también tras un traspaso.
+- Saluda en inglés y pasa al idioma de quien llama con su primera frase, desde dos palabras. Después,
+  hacen falta tres.
 - El idioma y el ritmo de una llamada anterior se usan desde el saludo. Los casos anteriores, solo
   después del PIN.
 - Si la puerta niega la misma acción dos veces, KORO lo reconoce y no sigue insistiendo.

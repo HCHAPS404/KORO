@@ -65,9 +65,9 @@ async def receive(socket: WebSocket) -> relay.Inbound | None:
         return None
 
 
-def new_case(pack: Pack, setup: relay.Setup, secret: str) -> CaseFile:
+def new_case(pack: Pack, setup: relay.Setup, secret: str, greets_in: Language) -> CaseFile:
     now = datetime.now(UTC)
-    language = pack.manifest.languages[0]
+    language = relay.first_language(pack, greets_in)
     return CaseFile(
         # Si la conexión se cae y vuelve, Twilio manda el mismo callSid: es el mismo caso.
         case_id=uuid5(NAMESPACE_URL, f"koro:{setup.callSid}"),

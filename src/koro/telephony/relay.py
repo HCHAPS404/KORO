@@ -116,17 +116,22 @@ def _voice(voice_id: str, pace: Pace = "medium") -> str:
     return f"{voice_id}-flash_v2_5-0.85_0.5_0.75" if pace == "slow" else f"{voice_id}-v4"
 
 
-def twiml(pack: Pack, url: str, action: str) -> str:
+def first_language(pack: Pack, wanted: Language) -> Language:
+    """En cuál se saluda. Si el sector no lo habla, en el primero del paquete."""
+    spoken = pack.manifest.languages
+    return wanted if wanted in spoken else spoken[0]
+
+
+def twiml(pack: Pack, url: str, action: str, greets_in: Language) -> str:
     """La respuesta a una llamada que entra: conecta el audio con nuestro WebSocket."""
     response = ET.Element("Response")
     connect = ET.SubElement(response, "Connect", action=action)
-    first = pack.manifest.languages[0]
     relay = ET.SubElement(
         connect,
         "ConversationRelay",
         {
             "url": url,
-            "ttsLanguage": LOCALES[first],
+            "ttsLanguage": LOCALES[first_language(pack, greets_in)],
             "transcriptionLanguage": "multi",
             "dtmfDetection": "true",
             "partialPrompts": "true",
@@ -182,7 +187,7 @@ _DANGER = {
 def sorry_twiml(why: Literal["off", "busy", "limit"], human_number: str | None) -> str:
     """No se abre la sesión, que es lo que cuesta. Si hay una persona de turno, se le pasa."""
     response = ET.Element("Response")
-    for language, locale in (("es", "es-US"), ("en", "en-US")):
+    for language, locale in (("en", "en-US"), ("es", "es-US")):
         say = ET.SubElement(response, "Say", language=locale)
         say.text = f"{SORRY[why][language]} {_DANGER[language]}"
     _person_or_hangup(response, human_number)
