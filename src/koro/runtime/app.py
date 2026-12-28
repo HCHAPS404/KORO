@@ -11,11 +11,13 @@ from collections.abc import AsyncIterator, Callable, Mapping
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
+from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 
 from koro.contracts import KoroEvent, Pack
 from koro.director import Brain, Director, Settings, Understanding
+from koro.memory import CallState, CallStore
 from koro.telephony import relay
 from koro.telephony.timing import Stopwatch
 from koro.tools import Ledger
@@ -26,6 +28,9 @@ from .session import TwilioLine, cancel, new_case, receive
 
 log = logging.getLogger(__name__)
 events = logging.getLogger("koro.events")
+
+MAX_RETRIES = 2
+"""Veces que se vuelve a abrir la sesión de una llamada que falló."""
 
 
 @dataclass(frozen=True)
@@ -49,6 +54,7 @@ class Services:
     understanding: Understanding
     servers: Mapping[Server, Connection]
     ledger: Ledger
+    calls: CallStore
     settings: Settings = Settings()  # noqa: RUF009  Es inmutable.
     emit: Callable[[KoroEvent], None] = lambda event: events.info(event.model_dump_json())
 
@@ -66,7 +72,7 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     base = config.public_url.rstrip("/")
     socket_url = "ws" + base.removeprefix("http") + "/relay"
-    calls: set[str] = set()
+    calls: dict[str, asyncio.Task[None]] = {}
 
     def trusted(url: str, params: Mapping[str, str], signature: str | None) -> bool:
         if config.auth_token is None:
@@ -77,7 +83,10 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
 
     async def check(request: Request) -> None:
         form = {name: str(value) for name, value in (await request.form()).items()}
-        if not trusted(base + request.url.path, form, request.headers.get("x-twilio-signature")):
+        query = f"?{request.url.query}" if request.url.query else ""
+        if not trusted(
+            base + request.url.path + query, form, request.headers.get("x-twilio-signature")
+        ):
             raise HTTPException(403)
 
     @app.get("/health")
@@ -91,9 +100,16 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
         return _xml(relay.twiml(pack, socket_url, f"{base}/voice/after"))
 
     @app.post("/voice/after")
-    async def after(request: Request) -> Response:
+    async def after(request: Request, retry: int = 0) -> Response:
         await check(request)
-        handed = bool((await request.form()).get("HandoffData"))
+        form = await request.form()
+        handed = bool(form.get("HandoffData"))
+        failed = form.get("SessionStatus") == "failed" and form.get("CallStatus") == "in-progress"
+        if failed and not handed:
+            if retry < MAX_RETRIES:
+                action = f"{base}/voice/after?retry={retry + 1}"
+                return _xml(relay.twiml(app.state.services.pack, socket_url, action))
+            handed = True  # KORO no pudo volver: que siga una persona.
         return _xml(relay.after_twiml(config.human_number if handed else None))
 
     @app.websocket("/relay")
@@ -110,11 +126,22 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
             if not isinstance(setup, relay.Setup):
                 await socket.close(1002)
                 return
-            calls.add(setup.callSid)
+            # Twilio puede reconectar antes de que se note que la conexión vieja murió.
+            if old := calls.get(setup.callSid):
+                await cancel(old)
+            serving = asyncio.create_task(
+                _serve(socket, setup, app.state.services, config.auth_token or "local")
+            )
+            calls[setup.callSid] = serving
             try:
-                await _serve(socket, setup, app.state.services, config.auth_token or "local")
+                await serving
+            except asyncio.CancelledError:
+                if not serving.cancelled():
+                    await cancel(serving)
+                    raise
             finally:
-                calls.discard(setup.callSid)
+                if calls.get(setup.callSid) is serving:
+                    del calls[setup.callSid]
         except WebSocketDisconnect:
             pass
 
@@ -124,21 +151,24 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
 async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secret: str) -> None:
     watch = Stopwatch()
     line = TwilioLine(socket, watch)
+    case = new_case(services.pack, setup, secret)
+    before = await _saved(services.calls, case.case_id)
     director = Director(
         services.pack,
         services.folder,
-        new_case(services.pack, setup, secret),
+        case,
         line,
         services.new_brain(),
         services.understanding,
         services.servers,
         services.ledger,
+        store=services.calls,
         settings=services.settings,
         emit=services.emit,
     )
     running = asyncio.create_task(director.run())
     try:
-        await director.start()
+        await (director.resume(before) if before else director.start())
         while True:
             message = await receive(socket)
             match message:
@@ -162,6 +192,16 @@ async def _serve(socket: WebSocket, setup: relay.Setup, services: Services, secr
         log.info(watch.summary())
         await cancel(running)
         await director.close()
+
+
+async def _saved(calls: CallStore, case_id: UUID) -> CallState | None:
+    """La llamada, si venía de antes. Si Redis falla, se atiende como nueva."""
+    try:
+        async with asyncio.timeout(1):
+            return await calls.get(case_id)
+    except Exception as error:
+        log.warning("no se pudo leer la llamada: %s", type(error).__name__)
+        return None
 
 
 def _xml(body: str) -> Response:

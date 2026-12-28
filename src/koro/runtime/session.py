@@ -8,7 +8,7 @@ import logging
 import re
 from datetime import UTC, datetime
 from typing import Any
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
@@ -69,7 +69,8 @@ def new_case(pack: Pack, setup: relay.Setup, secret: str) -> CaseFile:
     now = datetime.now(UTC)
     language = pack.manifest.languages[0]
     return CaseFile(
-        case_id=uuid4(),
+        # Si la conexión se cae y vuelve, Twilio manda el mismo callSid: es el mismo caso.
+        case_id=uuid5(NAMESPACE_URL, f"koro:{setup.callSid}"),
         pack_id=pack.manifest.id,
         pack_version=pack.manifest.version,
         contacts=[

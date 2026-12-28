@@ -22,3 +22,18 @@ services:
         sync: false
       - key: TWILIO_AUTH_TOKEN
         sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: koro-calls
+          property: connectionString
+
+  # Las llamadas en curso: así un redespliegue del servidor no las corta.
+  - type: keyvalue
+    name: koro-calls
+    region: virginia
+    # El gratis no guarda en disco: si se reinicia el propio Redis, se pierden.
+    plan: free
+    maxmemoryPolicy: volatile-ttl
+    # Solo entra el servidor, por la red interna.
+    ipAllowList: []

@@ -18,6 +18,7 @@ from koro.director import Director, EarlyBrain, Settings
 from koro.director.phrases import FILLERS, PHRASES, clearly_no, is_filler, phrase
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
+from koro.memory import LocalStore
 from koro.packs import PACKS_DIR, load_pack
 from koro.relay_sim import Reply, ScriptedBrain
 from koro.specialists import EarlyTurn, Failed, Finished, Header, Sentence, TurnEvent, Waiting
@@ -95,6 +96,8 @@ class Call:
         self.director, self.line, self.brain, self.world = director, line, brain, world
         self.understanding = FakeUnderstanding()
         self.events: list[KoroEvent] = []
+        self.ledger = MemoryLedger()
+        self.store = LocalStore()
 
     async def say(self, text: str, language: str = "es", final: bool = True) -> None:
         await self.director.heard(text, language, final=final)
@@ -135,12 +138,18 @@ async def start() -> AsyncIterator[Start]:
             caller: str = "caller_4b",
             pack_id: str = "buildings",
             leaf: tuple[str, str] | None = None,
+            before: Call | None = None,
         ) -> Call:
             folder = PACKS_DIR / pack_id
             quick = {"technician_seconds": 0.05, "sms_seconds": 0.02, "human_seconds": 0.05}
             world = World(load_seed(folder), (script or Script()).model_copy(update=quick))
+            if before:
+                await before.director.close()
+                world = before.world
             servers = await stack.enter_async_context(connect(world))
             line = FakeLine()
+            store = before.store if before else LocalStore()
+            ledger = before.ledger if before else MemoryLedger()
             case = CaseFile(
                 case_id=uuid4(),
                 pack_id=pack_id,
@@ -156,10 +165,11 @@ async def start() -> AsyncIterator[Start]:
             brain = brain or ScriptedBrain(replies)
             director = Director(
                 load_pack(folder), folder, case, line, brain, understanding, servers,
-                MemoryLedger(),
+                ledger, store=store,
                 settings=settings, emit=events.append,
             )  # fmt: skip
             call = Call(director, line, brain, world)
+            call.ledger, call.store = ledger, store
             call.understanding, call.events = understanding, events
             running = asyncio.create_task(director.run())
 
@@ -169,7 +179,12 @@ async def start() -> AsyncIterator[Start]:
                 await director.close()
 
             stack.push_async_callback(stop)
-            await director.start()
+            if before:
+                saved = await store.get(before.case.case_id)
+                assert saved
+                await director.resume(saved)
+            else:
+                await director.start()
             return call
 
         yield make
@@ -774,3 +789,77 @@ async def test_a_move_outside_the_table_does_not_ask_for_a_pin(start: Start) -> 
     await call.hears(phrase("repeat", "es"))
     assert call.case.active_specialist == "reception"
     assert not any("PIN" in said for said in call.line.said)
+
+
+# Reconexión
+
+
+async def test_after_a_drop_the_order_is_not_created_again(start: Start) -> None:
+    first = await start(ORDER[:4])
+    await reach_dispatch(first)
+    await first.until(lambda: first.orders() == 1)
+    again = Reply("La creo.", "call_technician", action="crear_orden")
+    call = await start([again, Reply("Ya está creada.", "close")], before=first)
+    await call.say("¿y la orden?")
+    await call.hears("Ya está creada.")
+    assert call.orders() == 1
+    assert call.case.verified
+    assert "asistente virtual" not in " ".join(call.line.said)
+    assert call.line.voices  # Vuelve con la voz de quien hablaba.
+
+
+async def test_a_yes_after_the_drop_answers_the_question_before_it(start: Start) -> None:
+    first = await start(ORDER[:3])
+    await first.say(PROBLEM)
+    await first.hears("Marca tu PIN.")
+    await first.press("2468#")
+    await first.hears("¿Está bien?")
+    await first.until(lambda: first.case.fields.get("leak_source"))
+    call = await start(ORDER[3:4], before=first)
+    await call.hears("se cortó un momento")
+    await call.say("sí, está bien")
+    await call.until(lambda: call.orders() == 1)
+
+
+async def test_the_protocol_goes_on_after_a_drop(start: Start) -> None:
+    first = await start(script=Script(human="no_answer"))
+    await first.say("huele a gas en la cocina")
+    await first.until(lambda: first.line.fixed)
+    call = await start(before=first)
+    await call.until(lambda: call.line.fixed)
+    assert call.line.fixed[0] == SAY["gas_smell"]["es"]
+
+
+async def test_a_danger_question_is_still_open_after_a_drop(start: Start) -> None:
+    first = await start()
+    first.understanding.danger = {"raro": "gas_smell"}
+    await first.say("hay algo raro en toda la casa")
+    await first.hears(phrase("danger_check", "es"))
+    call = await start(before=first)
+    await call.say("sí")
+    await call.until(lambda: call.case.safety_flag)
+
+
+async def test_what_is_saved_has_no_pin(start: Start) -> None:
+    call = await start([Reply("Marca tu PIN.", "verify"), Reply("En el teclado.", "verify")])
+    await call.say(PROBLEM)
+    await call.hears("Marca tu PIN.")
+    await call.say("mi pin es dos cuatro seis ocho")
+    await call.hears("En el teclado.")
+    await call.director.close()
+    saved = await call.store.get(call.case.case_id)
+    assert saved
+    assert "seis" not in saved.model_dump_json()
+    assert saved.case.task_status == "open"  # Si vuelve, no aparece como abandonada.
+
+
+async def test_a_broken_store_does_not_stop_the_call(
+    start: Start, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def broken(self: LocalStore, state: object) -> None:
+        raise ConnectionError
+
+    monkeypatch.setattr(LocalStore, "put", broken)
+    call = await start([Reply("Cuéntame más.", "understand")])
+    await call.say(PROBLEM)
+    await call.hears("Cuéntame más.")

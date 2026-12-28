@@ -1,8 +1,10 @@
 """El servidor real por WebSocket, con el teléfono simulado. Sin Twilio ni Claude."""
 
+import asyncio
 import json
 from collections.abc import AsyncIterator, Sequence
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from dataclasses import replace
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -12,10 +14,11 @@ from starlette.websockets import WebSocketDisconnect
 from koro.contracts import Branch
 from koro.director import Settings
 from koro.mcp_mocks import Script, World, connect, load_seed
+from koro.memory import LocalStore
 from koro.packs import PACKS_DIR, load_pack
 from koro.relay_sim import ScriptedBrain
 from koro.relay_sim.demo import CALLER, LAST_WORDS, REPLIES
-from koro.relay_sim.phone import call
+from koro.relay_sim.phone import Phone, call
 from koro.relay_sim.server import local_server
 from koro.runtime import Config, Services, create_app
 from koro.runtime.services import models, open_services, tiers
@@ -51,6 +54,7 @@ async def services() -> AsyncIterator[Services]:
             understanding=AlwaysALeak(),
             servers=servers,
             ledger=MemoryLedger(),
+            calls=LocalStore(),
             settings=Settings(chars_per_second=1e6, check_every=0.02),
         )
 
@@ -84,6 +88,46 @@ async def test_emergency_ends_with_the_reason_for_the_person() -> None:
             pass
     assert phone.handoff
     assert phone.handoff["reason"] == "gas_smell"
+
+
+@pytest.mark.anyio
+async def test_a_call_survives_a_new_server() -> None:
+    """Un redespliegue en mitad de la llamada: otro proceso, el mismo Redis."""
+    calls, ledger = LocalStore(), MemoryLedger()
+    brain = ScriptedBrain(REPLIES)
+
+    @asynccontextmanager
+    async def shared() -> AsyncIterator[Services]:
+        async with services() as found:
+            yield replace(found, calls=calls, ledger=ledger, new_brain=lambda: brain)
+
+    async def talk(phone: Phone, lines: list[tuple[str, str]]) -> None:
+        for cue, answer in lines:
+            await phone.wait_for(cue)
+            await (phone.press(answer[1:]) if answer.startswith("#") else phone.say(answer))
+
+    async with local_server(shared) as url, call(url, sid="CA1") as phone:
+        await talk(phone, CALLER[:3])
+        await phone.wait_for("permiso para que entren")
+    async with local_server(shared) as url, call(url, sid="CA1") as phone:
+        back = await phone.wait_for("se cortó un momento")
+        assert "¿Das permiso para que entren a tu unidad?" in back.text
+        assert back.voice  # Sigue la voz de Marco.
+        await phone.say(CALLER[3][1])
+        await talk(phone, CALLER[4:])
+        await phone.wait_for(LAST_WORDS)
+    assert not any("asistente virtual" in heard.text for heard in phone.said)
+
+
+@pytest.mark.anyio
+async def test_a_second_connection_replaces_the_first() -> None:
+    async with local_server(services) as url, call(url, sid="CA1") as first:
+        await first.wait_for("asistente virtual")
+        async with call(url, sid="CA1") as second:
+            await second.wait_for("se cortó un momento")
+            async with asyncio.timeout(5):
+                while await first.heard.get():
+                    pass
 
 
 def client(token: str | None = TOKEN, human: str | None = None) -> TestClient:
@@ -165,6 +209,22 @@ def test_after_the_session(handoff: str, human: str | None, verb: str) -> None:
         form = {"CallSid": "CA1"} | ({"HandoffData": handoff} if handoff else {})
         reply = http.post("/voice/after", data=form, headers=signed("/voice/after", form))
         assert ET.fromstring(reply.text)[0].tag == verb
+
+
+def test_a_failed_session_is_opened_again_and_then_a_person_takes_it() -> None:
+    form = {"CallSid": "CA1", "SessionStatus": "failed", "CallStatus": "in-progress"}
+    with client(human="+15005550009") as http:
+
+        def after(path: str) -> ET.Element:
+            reply = http.post(path, data=form, headers=signed(path, form))
+            assert reply.status_code == 200
+            return ET.fromstring(reply.text)[0]
+
+        assert after("/voice/after").attrib["action"].endswith("/voice/after?retry=1")
+        assert after("/voice/after?retry=1").attrib["action"].endswith("?retry=2")
+        assert after("/voice/after?retry=2").tag == "Dial"
+        form["CallStatus"] = "completed"
+        assert after("/voice/after").tag == "Hangup"
 
 
 def test_phone_never_enters_the_case() -> None:

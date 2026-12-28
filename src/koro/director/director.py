@@ -31,8 +31,8 @@ from koro.contracts import (
 )
 from koro.contracts.common import HandoffTarget, Language, Layer, Role, Urgency
 from koro.contracts.turn import MAX_RECENT_TURNS
-from koro.guard import Blocked, GuardedEvent
-from koro.memory import merge
+from koro.guard import Blocked, GuardedEvent, mask
+from koro.memory import CallState, CallStore, merge
 from koro.packs import field_dangers, safety_triggers
 from koro.specialists import Failed, Finished, Header, Sentence, Waiting
 from koro.specialists.engine import Tier
@@ -54,6 +54,8 @@ MIN_WORDS_TO_PLACE = 5
 MAX_CHAIN = 6
 """Turnos seguidos sin que hable quien llama."""
 PIN_LENGTH = range(4, 9)
+SAVE_SECONDS = 2.0
+"""Si Redis no contesta, la llamada sigue sin guardar."""
 
 
 class Line(Protocol):
@@ -122,6 +124,7 @@ class Director:
         servers: Mapping[Server, Connection],
         ledger: Ledger,
         *,
+        store: CallStore | None = None,
         settings: Settings = Settings(),
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
         emit: Callable[[KoroEvent], None] | None = None,
@@ -132,7 +135,8 @@ class Director:
         self.over = False
         self._pack, self._line, self._brain = pack, line, brain
         self._understanding, self._settings, self._now = understanding, settings, now
-        self._emit = emit
+        self._emit, self._store = emit, store
+        self._changed = asyncio.Event()
         self._gate = ToolGate(pack, servers, ledger, now=now, emit=self._tool_event)
         self._manuals = read_manuals(pack, folder)
         self._tools = {item.role: list(item.tools) for item in pack.manifest.specialists}
@@ -142,7 +146,6 @@ class Director:
         }
 
         self._results: dict[str, ToolOutcome] = {}
-        self._action_steps: dict[str, str] = {}
         self._wake = asyncio.Event()
         self._speaking: asyncio.Task[TurnOutput | Heard | Failed | None] | None = None
         self._background: set[asyncio.Task[None]] = set()
@@ -171,6 +174,42 @@ class Director:
         if "buscar_cliente" in self._tools["reception"]:
             self._spawn(self._lookup())
         await self._say(greeting)
+
+    async def resume(self, state: CallState) -> None:
+        """La conexión se cayó y volvió, quizá en otro servidor: sigue donde estaba."""
+        self.case, self.step, self.turns = state.case, state.step, [*state.turns]
+        self._turn = sum(item.speaker == "koro" for item in self.turns)
+        outcomes = await self._gate.outcomes(self.case.case_id)
+        self._results = {item.tool: item for item in outcomes}
+        self._transfers = sum(item.tool == "traspasar_humano" for item in outcomes)
+        await self._sync_actions()
+        self._event("director", "call_resumed")
+        await self._line.speak_as(self.case.language, self.case.voice.voice_id)
+        if self.case.active_specialist == "safety":
+            self._exit = "safety"
+            await self._say_approved()
+            self._wake.set()
+            return
+
+        waiting = [
+            (item.tool, item.result.operation_id)
+            for item in outcomes
+            if item.result.status == "pending" and item.tool != "traspasar_humano"
+        ]
+        for tool, operation_id in waiting:
+            if operation_id:
+                self._spawn(self._follow(tool, operation_id))
+        if "buscar_cliente" in self._tools["reception"] and "buscar_cliente" not in self._results:
+            self._spawn(self._lookup())
+
+        last = self.turns[-1] if self.turns else None
+        asked = last.text if last and last.speaker == "koro" and "?" in last.text else ""
+        if asked == phrase("danger_check", self.case.language):
+            self._danger = self._likely_danger()
+        # No se recuerda: el “sí” que venga contesta la pregunta de antes.
+        await self._sound(f"{phrase('back', self.case.language)} {asked}".strip(), last=True)
+        if not asked and not waiting:
+            self._wake.set()
 
     async def heard(self, said: str, language: str, *, final: bool) -> None:
         said = said.strip()
@@ -228,7 +267,10 @@ class Director:
                 break
 
     async def close(self) -> None:
-        """La línea se cortó. Lo que ya se pidió a la puerta queda registrado allí."""
+        """La línea se cortó. Lo que ya se pidió a la puerta queda registrado allí, y lo demás
+        se guarda como estaba, por si la llamada vuelve.
+        """
+        await self._save()
         if self.case.task_status == "open":
             self._write("director", task_status="abandoned")
         self.over = True
@@ -242,6 +284,7 @@ class Director:
     async def run(self) -> None:
         """El hilo de la conversación. Corre hasta que se cancela o termina la llamada."""
         self._spawn(self._keep_company())
+        self._spawn(self._keep_saved())
         while not self.over:
             await self._wake.wait()
             self._wake.clear()
@@ -369,13 +412,14 @@ class Director:
                 return  # Al terminar la frase, el director hará la pregunta de seguridad.
             if branch:
                 case = case.updated_by("understanding", branch=branch, urgency=urgency)
-        heard = Utterance(speaker="caller", text=said, language=case.language)
+        heard = Utterance(speaker="caller", text=self._masked(said), language=case.language)
         self._brain.prepare(self._turn_input(case, [*self.turns, heard]))
 
     async def _apply(self, output: TurnOutput) -> bool:
         """Guarda, ejecuta y traspasa. Verdadero si KORO debe seguir hablando."""
         self._take_fields(output)
-        step, self.step = self.step, output.next_step
+        self.step = output.next_step
+        self._changed.set()
 
         if output.handoff_request == "safety":
             await self._protect(self._likely_danger(), source="specialist")
@@ -387,7 +431,7 @@ class Director:
         if output.action:
             args: dict[str, JsonValue] = {arg.name: arg.value for arg in output.action.args}
             role = self.case.active_specialist
-            result = await self._execute(output.action.tool, args, role, step)
+            result = await self._execute(output.action.tool, args, role)
         # Mientras la herramienta corría pudo activarse el protocolo: ese manda.
         if self._exit:
             return False
@@ -472,7 +516,7 @@ class Director:
         mode = self._exit
         self._transfers += 1
         result = await self._execute(
-            "traspasar_humano", {}, "safety", "transfer", item=str(self._transfers), watch=False
+            "traspasar_humano", {}, "safety", item=str(self._transfers), watch=False
         )
         if result.status == "pending" and result.operation_id:
             self._pending += 1
@@ -632,18 +676,16 @@ class Director:
         tool: str,
         args: dict[str, JsonValue],
         role: Role,
-        step: str,
         *,
         item: str = "",
         watch: bool = True,
     ) -> ToolResult:
-        # El paso de la primera vez: así un reintento desde otro paso no repite el efecto.
-        step = self._action_steps.setdefault(tool, step)
         request = ToolRequest(
             case_id=self.case.case_id,
             tool=tool,
             args=args,
-            idempotency_key=idempotency_key(self.case.case_id, step, tool, item),
+            # Sin el paso: repetirla desde otro, o tras una reconexión, no repite el efecto.
+            idempotency_key=idempotency_key(self.case.case_id, "call", tool, item),
             requested_by=role,
         )
         result = await self._gate.execute(request, self.case)
@@ -701,7 +743,7 @@ class Director:
             self._event("director", "verified_done", leaf=found[1].id)
 
     async def _lookup(self) -> None:
-        await self._execute("buscar_cliente", {}, "reception", "greet")
+        await self._execute("buscar_cliente", {}, "reception")
 
     # PIN
 
@@ -718,7 +760,7 @@ class Director:
 
     async def _check_pin(self, pin: str) -> None:
         role = self.case.active_specialist
-        result = await self._execute("verificar_pin", {"pin": pin}, role, "verify")
+        result = await self._execute("verificar_pin", {"pin": pin}, role)
         if self._exit or self.over:
             return
         if result.verified:
@@ -775,6 +817,8 @@ class Director:
 
     def _remember(self, speaker: Literal["caller", "koro"], text: str, **more: Any) -> None:
         role = self.case.active_specialist if speaker == "koro" else None
+        if speaker == "caller":
+            text = self._masked(text)
         self.turns.append(
             Utterance(
                 speaker=speaker,
@@ -785,9 +829,31 @@ class Director:
                 **more,
             )
         )
+        self._changed.set()
+
+    def _masked(self, said: str) -> str:
+        """Sin PIN, tarjetas ni teléfonos: va al modelo y queda guardado."""
+        return mask(said, expects_pin=self.step == "verify")
+
+    async def _keep_saved(self) -> None:
+        """Guarda aparte, sin frenar el turno. Varios cambios seguidos se guardan una vez."""
+        while True:
+            await self._changed.wait()
+            self._changed.clear()
+            await self._save()
+
+    async def _save(self) -> None:
+        if self._store is None:
+            return
+        try:
+            async with asyncio.timeout(SAVE_SECONDS):
+                await self._store.put(CallState(case=self.case, step=self.step, turns=self.turns))
+        except Exception as error:
+            log.warning("no se pudo guardar la llamada: %s", type(error).__name__)
 
     def _write(self, layer: Layer, **changes: Any) -> None:
         self.case = self.case.updated_by(layer, **changes)
+        self._changed.set()
 
     def _spawn(self, work: Any) -> asyncio.Task[None]:
         task: asyncio.Task[None] = asyncio.create_task(work)

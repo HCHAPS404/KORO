@@ -8,7 +8,7 @@ from typing import Final, Literal
 
 from koro.contracts.common import Language
 
-type Phrase = Literal["hold", "repeat", "ask_pin", "to_human", "no_human", "danger_check"]
+type Phrase = Literal["hold", "repeat", "back", "ask_pin", "to_human", "no_human", "danger_check"]
 
 PHRASES: Final[dict[Phrase, dict[Language, str]]] = {
     "hold": {
@@ -18,6 +18,10 @@ PHRASES: Final[dict[Phrase, dict[Language, str]]] = {
     "repeat": {
         "es": "Perdona, tuve un problema. ¿Me lo repites?",
         "en": "Sorry, I had a problem. Could you say that again?",
+    },
+    "back": {
+        "es": "Perdona, se cortó un momento. Ya estoy aquí.",
+        "en": "Sorry, we got cut off for a moment. I'm back.",
     },
     "ask_pin": {
         "es": "Antes de seguir, marca tu PIN en el teclado del teléfono.",

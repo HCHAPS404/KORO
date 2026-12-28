@@ -124,6 +124,8 @@ def twiml(pack: Pack, url: str, action: str) -> str:
             "transcriptionLanguage": "multi",
             "dtmfDetection": "true",
             "partialPrompts": "true",
+            # Si el servidor se reinicia, Twilio guarda lo que se dijo y vuelve a conectar.
+            "applicationReconnect": "true",
             # Decide si la persona terminó por lo que dijo, no solo por el silencio.
             "turnDetection": "true",
             # Cuándo habla cada uno: con eso se mide la espera.

@@ -15,6 +15,7 @@ from koro.director import Brain, EarlyBrain, Understanding
 from koro.director import Settings as DirectorSettings
 from koro.guard import Guard, GuardedTurns
 from koro.mcp_mocks import Script, World, connect, load_seed
+from koro.memory import CallStore, LocalStore, RedisStore
 from koro.packs import PACKS_DIR, load_pack
 from koro.specialists import EarlyTurn, SpecialistEngine
 from koro.specialists.engine import DEFAULTS, Settings, Tier
@@ -110,6 +111,7 @@ async def open_services(
 
     redis = Redis.from_url(env["REDIS_URL"]) if env.get("REDIS_URL") else None
     ledger: Ledger = RedisLedger(redis) if redis else MemoryLedger()
+    calls: CallStore = RedisStore(redis) if redis else LocalStore()
     try:
         async with connect(World(load_seed(folder), script)) as servers:
             yield Services(
@@ -120,6 +122,7 @@ async def open_services(
                 or load_classifier(pack, folder, env.get("KORO_EMBEDDER")),
                 servers=servers,
                 ledger=ledger,
+                calls=calls,
                 settings=DirectorSettings(tiers=levels),
             )
     finally:

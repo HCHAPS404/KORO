@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Any
+from uuid import uuid4
 
 from websockets.asyncio.client import ClientConnection, connect
 from websockets.exceptions import ConnectionClosed
@@ -116,14 +117,18 @@ class Phone:
 
 
 @asynccontextmanager
-async def call(url: str, caller: str = "caller_4b", language: str = "es") -> AsyncIterator[Phone]:
-    """Llama al servidor. `caller` es un cliente de seed.yaml o un teléfono inventado."""
+async def call(
+    url: str, caller: str = "caller_4b", language: str = "es", sid: str | None = None
+) -> AsyncIterator[Phone]:
+    """Llama al servidor. `caller` es un cliente de seed.yaml o un teléfono inventado.
+    Con el `sid` de otra llamada, es la misma que vuelve a conectar.
+    """
     async with connect(url) as socket:
         phone = Phone(socket, language)
         setup = {
             "type": "setup",
             "sessionId": "VXsimulado",
-            "callSid": f"CAsimulado{id(phone)}",
+            "callSid": sid or f"CAsimulado{uuid4().hex}",
             "from": caller,
             "to": "",
             "direction": "inbound",

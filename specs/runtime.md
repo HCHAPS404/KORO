@@ -7,7 +7,7 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | --- | --- |
 | `POST /voice` | Entra una llamada: responde el TwiML que abre Conversation Relay |
 | `WS /relay` | La conversación |
-| `POST /voice/after` | Terminó la sesión: marca a `KORO_HUMAN_NUMBER` si hubo traspaso, o cuelga |
+| `POST /voice/after` | Terminó la sesión: marca a `KORO_HUMAN_NUMBER` si hubo traspaso, reabre la sesión si falló (2 veces, y luego una persona), o cuelga |
 | `GET /health` | Para Render |
 
 - **Firma:** con `TWILIO_AUTH_TOKEN`, todo exige la firma de Twilio. Sin él, solo escucha en la propia
@@ -24,7 +24,7 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | `PUBLIC_URL` | Dirección pública. En Render se usa `RENDER_EXTERNAL_URL` |
 | `KORO_HUMAN_NUMBER` | A quién se pasa la llamada |
 | `KORO_PACK` | Sector que atiende: `buildings` si se omite, `roadside`, `municipal` o `utilities`. Uno por servidor |
-| `REDIS_URL` | Resultados de herramientas. Sin ella, en memoria |
+| `REDIS_URL` | La llamada en curso y los resultados de herramientas, 24 h. Sin ella, en memoria: un reinicio los pierde |
 | `KORO_EMBEDDER` | Carpeta de MiniLM. Sin ella se entrena la base, unos 7 s y solo en desarrollo |
 | `KORO_MODEL_CAPABLE` | Cambiar Sonnet 5.6 por otro modelo |
 | `KORO_EARLY` | Con `0`, KORO espera a que la persona termine antes de pensar |
@@ -89,4 +89,5 @@ Está escrito según la documentación de Twilio, sin haberlo probado contra Twi
   que imita el protocolo. Si es otro, los tiempos salen vacíos y la llamada sigue igual.
 - `turnDetection` con el idioma `multi`.
 - El idioma `multi` de Deepgram y el cambio de voz con `-v4`.
+- `applicationReconnect`: que al reiniciar el servidor Twilio vuelva a conectar con el mismo `callSid`.
 - Si `end` corta lo que está sonando. Por si acaso, el director espera un tiempo calculado.

@@ -37,8 +37,11 @@ encima corta al modelo al instante, pero un efecto en curso nunca se cancela.
 - **PIN según el caso:** lo dicen `needs_pin` en la hoja y las herramientas de cada especialista. Reportar un bache
   no lo pide; en servicios públicos lo verifica Julia, no recepción. La puerta lo exige igual antes de actuar.
 - **Ubicación:** la que llega por el enlace reemplaza la que contó la persona, salvo que la orden ya esté creada.
-- **Reintentos:** la llave usa el paso donde se pidió la herramienta por primera vez. Pedirla otra vez
-  desde otro paso no crea una segunda orden.
+- **Reintentos:** cada herramienta tiene una sola llave por llamada. Pedirla otra vez desde otro paso, o tras una
+  reconexión, no crea una segunda orden.
+- **Reconexión:** cada cambio se guarda aparte, sin frenar el turno. Si la conexión se cae, `resume` sigue con la
+  misma voz, repite la pregunta que quedó abierta y espera lo que estaba en curso. En peligro, repite la frase
+  aprobada. Lo que dice la persona se guarda sin PIN, tarjetas ni teléfonos.
 - **Respuestas cortas:** con menos de 5 palabras no se clasifica. “Sí, está bien” parecía un peligro.
 - **Modelo:** cada especialista usa `fast`, salvo los que se pongan en `Settings.tiers`.
 
@@ -48,7 +51,6 @@ Las frases fijas están en `src/koro/director/phrases.py`. Ningún hablante nati
 
 - Elegir el sector por el número marcado (`number_env`): hoy cada servidor atiende uno, el de `KORO_PACK`.
 - El tope de 6 minutos por llamada y de 5 llamadas al día por número.
-- Usar `CallMemory` y guardar el expediente en Redis: hoy vive en memoria y un redespliegue corta la llamada. La puerta sí
-  usa Redis.
+- Recordar a quien ya llamó antes (`CallerHistory`).
 - El resumen de lo que pasó antes de los últimos 6 turnos.
 - La llamada saliente al técnico: hoy la contesta el servidor simulado.
