@@ -65,7 +65,7 @@ async def test_the_panel_sees_the_call_and_the_public_does_not_see_what_was_said
 async def test_the_public_sees_an_emergency_but_not_which_one() -> None:
     panels: list[Panel] = []
     async with local_server(services, panels.append) as url, call(url, language="en") as phone:
-        await phone.wait_for("asistente virtual")
+        await phone.wait_for("virtual assistant")
         await phone.say("there is a gas smell in my kitchen")
         while await phone.heard.get():
             pass

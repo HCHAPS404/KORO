@@ -50,7 +50,7 @@ REPLIES_EN = [
 ]  # fmt: skip
 
 CALLER_EN = [
-    ("¿Qué está pasando?", "Hi, there is water coming through my bathroom ceiling"),
+    ("What's going on?", "Hi, there is water coming through my bathroom ceiling"),
     ("enter your PIN", "#2468"),
     ("near any outlets", "No, nothing like that"),
     ("permission to enter", "Yes, that is fine"),
@@ -62,8 +62,8 @@ type Lines = list[tuple[str, str]]
 EXAMPLES: dict[str, tuple[Language, list[TurnOutput], Lines, str]] = {
     "leak.en": ("en", REPLIES_EN, CALLER_EN, "Anything else?"),
     "leak.es": ("es", REPLIES, CALLER, "¿Necesitas algo más?"),
-    "gas.en": ("en", [], [("¿Qué está pasando?", "Hi, my kitchen smells like gas")], ""),
-    "gas.es": ("es", [], [("¿Qué está pasando?", "Hola, huele a gas en mi cocina")], ""),
+    "gas.en": ("en", [], [("What's going on?", "Hi, my kitchen smells like gas")], ""),
+    "gas.es": ("es", [], [("What's going on?", "Hola, huele a gas en mi cocina")], ""),
 }
 """Idioma, lo que responde KORO, lo que dice la persona y la última frase. Sin última frase, la
 llamada termina sola: pasa a una persona."""

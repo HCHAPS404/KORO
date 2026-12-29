@@ -22,7 +22,7 @@ REPLIES = [
 ]  # fmt: skip
 
 CALLER = [
-    ("¿Qué está pasando?", "Hola, me está entrando agua por el techo del baño"),
+    ("What's going on?", "Hola, me está entrando agua por el techo del baño"),
     ("Marca tu PIN", "#2468"),
     ("cerca de enchufes", "No, no hay nada eléctrico cerca"),
     ("permiso para que entren", "Sí, pueden entrar"),

@@ -49,6 +49,8 @@ from .phrases import clearly_no, filler, phrase
 
 log = logging.getLogger(__name__)
 
+MIN_WORDS_FIRST = 2
+"""Lo primero que dice la persona: “Hola, buenas” ya muestra en qué idioma habla."""
 MIN_WORDS = 3
 """Con menos palabras (“sí”, “4B”) no se cambia de idioma."""
 MIN_WORDS_TO_PLACE = 5
@@ -717,7 +719,9 @@ class Director:
 
     def _new_language(self, said: str, heard: str) -> Language | None:
         """El idioma al que hay que pasar. Con muy pocas palabras no se cambia."""
-        if heard == self.case.language or len(said.split()) < MIN_WORDS:
+        spoke = any(item.speaker == "caller" for item in self.turns)
+        least = MIN_WORDS if spoke else MIN_WORDS_FIRST
+        if heard == self.case.language or len(said.split()) < least:
             return None
         return next((item for item in self._pack.manifest.languages if item == heard), None)
 

@@ -25,6 +25,11 @@ services:
       # Abre en el panel lo que se dijo en cada llamada. Render la inventa.
       - key: KORO_PANEL_KEY
         generateValue: true
+      # El jurado prueba sin límite por número. El freno al gasto es el total del día.
+      - key: KORO_CALLS_PER_DAY
+        value: "0"
+      - key: KORO_CALLS_TOTAL
+        value: "100"
       - key: REDIS_URL
         fromService:
           type: keyvalue

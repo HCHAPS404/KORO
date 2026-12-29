@@ -85,7 +85,7 @@ async def test_whole_call_over_the_wire() -> None:
 @pytest.mark.anyio
 async def test_emergency_ends_with_the_reason_for_the_person() -> None:
     async with local_server(services) as url, call(url, "+15005550006", "en") as phone:
-        await phone.wait_for("asistente virtual")
+        await phone.wait_for("virtual assistant")
         await phone.say("there is a gas smell in my kitchen")
         await phone.wait_for("Leave the building")
         while await phone.heard.get():
@@ -121,14 +121,15 @@ async def test_a_call_survives_a_new_server() -> None:
         await talk(phone, CALLER[4:])
         await phone.wait_for(LAST_WORDS)
     assert not any("asistente virtual" in heard.text for heard in phone.said)
+    assert not any("virtual assistant" in heard.text for heard in phone.said)
 
 
 @pytest.mark.anyio
 async def test_a_second_connection_replaces_the_first() -> None:
     async with local_server(services) as url, call(url, sid="CA1") as first:
-        await first.wait_for("asistente virtual")
+        await first.wait_for("virtual assistant")
         async with call(url, sid="CA1") as second:
-            await second.wait_for("se cortó un momento")
+            await second.wait_for("cut off for a moment")
             async with asyncio.timeout(5):
                 while await first.heard.get():
                     pass
@@ -165,16 +166,17 @@ def test_unknown_messages_do_not_end_the_call() -> None:
         socket.send_text("{")
         socket.send_json({"type": "algo_nuevo"})
         socket.send_json({"type": "prompt", "voicePrompt": "huele a gas", "lang": "es-MX"})
+        assert socket.receive_json()["ttsLanguage"] == "es-US"
         assert socket.receive_json()["interruptible"] == "none"
 
 
 def test_twiml_declares_a_voice_per_language() -> None:
-    root = ET.fromstring(relay.twiml(PACK, "wss://x/relay", "https://x/voice/after"))
+    root = ET.fromstring(relay.twiml(PACK, "wss://x/relay", "https://x/voice/after", "en"))
     found = root.find("./Connect/ConversationRelay")
     assert found is not None
     assert found.attrib["url"] == "wss://x/relay"
     assert [item.attrib["code"] for item in found] == ["multi", "es-US", "en-US"]
-    assert found.attrib["ttsLanguage"] == "es-US"
+    assert found.attrib["ttsLanguage"] == "en-US"
 
 
 def test_waits_are_measured_from_the_moment_the_caller_stops() -> None:
@@ -354,12 +356,12 @@ async def test_a_known_caller_is_remembered() -> None:
     def opened() -> AbstractAsyncContextManager[Services]:
         return open_services(brain=ScriptedBrain([]), understanding=AlwaysALeak(), env=env)
 
-    async with local_server(opened) as url, call(url, "+15005550042", "en") as phone:
-        await phone.wait_for("asistente virtual")
-        await phone.say("hi there, I need some help")
-        await phone.wait_for("Could you say that again")
-    async with local_server(opened) as url, call(url, "+15005550042", "en") as phone:
+    async with local_server(opened) as url, call(url, "+15005550042") as phone:
         await phone.wait_for("virtual assistant")
+        await phone.say("buenas, necesito ayuda")
+        await phone.wait_for("¿Me lo repites?")
+    async with local_server(opened) as url, call(url, "+15005550042") as phone:
+        await phone.wait_for("asistente virtual")
 
 
 @pytest.mark.anyio

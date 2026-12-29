@@ -21,6 +21,7 @@ from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSoc
 from fastapi.middleware.cors import CORSMiddleware
 
 from koro.contracts import CaseFile, KoroEvent, Pack
+from koro.contracts.common import Language
 from koro.director import Brain, Director, Settings, Understanding
 from koro.memory import CallerHistory, CallState, CallStore, Remembered
 from koro.telephony import relay
@@ -54,6 +55,8 @@ class Config:
     """Por número que llama. Con 0 no hay tope."""
     calls_total: int = 100
     """Entre todos los números, al día: el freno al gasto. Con 0 no hay tope."""
+    language: Language = "en"
+    """En cuál se saluda. Si le hablan en otro, KORO cambia."""
     off: bool = False
     """El interruptor: no se abre ninguna sesión nueva."""
 
@@ -143,7 +146,7 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
         limits = config.calls_per_day, config.calls_total
         if await too_many(main.counter, sender, caller_id, today, *limits):
             return _xml(relay.sorry_twiml("limit", config.human_number))
-        return _xml(relay.twiml(services.pack, socket_url, f"{base}/voice/after"))
+        return _xml(relay.twiml(services.pack, socket_url, f"{base}/voice/after", config.language))
 
     @app.post("/voice/after")
     async def after(request: Request, retry: int = 0) -> Response:
@@ -155,7 +158,7 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
             if retry < MAX_RETRIES:
                 action = f"{base}/voice/after?retry={retry + 1}"
                 services = app.state.services.dialed(str(form.get("To", "")))
-                return _xml(relay.twiml(services.pack, socket_url, action))
+                return _xml(relay.twiml(services.pack, socket_url, action, config.language))
             handed = True  # KORO no pudo volver: que siga una persona.
         return _xml(relay.after_twiml(config.human_number if handed else None))
 
@@ -181,7 +184,7 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
                     socket,
                     setup,
                     app.state.services.dialed(setup.to),
-                    config.auth_token or "local",
+                    config,
                     panel,
                 )
             )
@@ -202,11 +205,11 @@ def create_app(config: Config, open_services: Open) -> FastAPI:
 
 
 async def _serve(
-    socket: WebSocket, setup: relay.Setup, services: Services, secret: str, panel: Panel
+    socket: WebSocket, setup: relay.Setup, services: Services, config: Config, panel: Panel
 ) -> None:
     watch = Stopwatch()
     line = TwilioLine(socket, watch)
-    case = new_case(services.pack, setup, secret)
+    case = new_case(services.pack, setup, config.auth_token or "local", config.language)
     before = await _saved(services.calls, case.case_id)
     followed = panel.follow(services.pack, services.calls, services.ledger)
 
