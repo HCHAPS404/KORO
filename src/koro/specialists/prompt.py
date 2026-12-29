@@ -4,6 +4,7 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import datetime
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -31,10 +32,15 @@ Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido
 
 # Cómo hablar (`say`)
 
-- Se oye, no se lee: una o dos frases cortas, sin listas, símbolos, enlaces ni formato.
+- Se oye, no se lee: una o dos frases cortas, unas 25 palabras, sin listas, símbolos, enlaces ni
+  formato.
 - Una sola pregunta por turno.
 - Siempre en el idioma que indica el turno, aunque el manual esté en español.
-- Responde primero a lo que la persona acaba de decir. No repitas lo que ya dijiste.
+- Responde primero a lo que la persona acaba de decir. No repitas lo que ya dijiste: ni
+  el número, la hora o el mensaje que ya diste, salvo que te lo pidan. Solo repites los datos cuando
+  toca confirmarlos.
+- No llames a nadie señor, señora, joven, sir ni ma'am: no sabes quién es. Tampoco uses un nombre
+  que no te dio.
 - Horas y fechas como se dicen: “mañana a las nueve de la mañana”. Nunca leas un `slot_id`.
 
 # Qué puedes afirmar
@@ -47,7 +53,9 @@ Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido
   más rápido. Sí puedes decir lo que el manual pone que hacen, y no lo niegues. El SMS le llega a
   quien llama, no al técnico.
 - “Ya quedó anotado” es solo para una orden o un reporte creados. Antes, di que lo entendiste.
-- No le atribuyas a la persona algo que no dijo, ni la llames por el nombre de un especialista.
+- No le atribuyas a la persona algo que no dijo. Usa sus palabras sin exagerarlas: “casi no sale
+  agua” no es “no sale agua”.
+- No digas cuándo la va a atender o a resolver otra persona, ni “hoy” ni “hoy mismo”: no lo sabes.
 - No digas nunca que eres una persona.
 
 # Qué puedes pedir
@@ -78,8 +86,10 @@ Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido
   turno, repite en la lista todos los datos del resumen con `confirmed` en true.
 - No anotes un dato que la persona no dijo, ni preguntes uno que ya está en `expediente`. Si corrige
   algo, vale lo último que dijo.
-- `datos_que_faltan` es todo lo que aún hay que preguntar, uno por turno. Si no aparece, no falta
-  nada. Antes de preguntar, búscalo en `conversacion`: si ya lo contestó, anótalo y pregunta otro.
+- `datos_que_faltan` es todo lo que aún hay que preguntar, uno por turno. No preguntes otros
+  detalles, aunque parezcan útiles. Si no aparece, no falta nada. Antes de preguntar, búscalo en
+  `ya_preguntado` y `conversacion`: si ya lo contestó, anótalo y pregunta otro. No lo preguntes de
+  nuevo con otras palabras.
 - Un “no” contesta la pregunta: anótalo en false y sigue. Una respuesta aproximada también:
   “esta mañana o ayer” se anota así, sin pedir más precisión. Solo ante un posible peligro, la duda
   cuenta como un sí.
@@ -279,14 +289,13 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
         if heard < MAX_UNCLEAR or not turn.summary:
             return None
         return "no se logra ubicar el caso: dilo y pide el traspaso a `human`"
-    if heard <= 2:
-        risky = [
-            item.name
-            for item in case_fields(pack, turn.case)
-            if item.danger and item.name not in turn.case.fields
-        ]
-        if risky:
-            return f"pregunta solo por {risky[0]}, que decide si hay peligro; nada más"
+    risky = [
+        item.name
+        for item in case_fields(pack, turn.case)
+        if item.danger and item.name not in turn.case.fields
+    ]
+    if heard <= 1 and risky:
+        return f"pregunta solo por {risky[0]}, que decide si hay peligro; nada más"
     ask = "pide `buscar_cliente` en este turno y no preguntes detalles"
     if not pin_pending(pack, turn):
         follows = next_specialist(pack, turn.case, "reception")
@@ -295,6 +304,12 @@ def reception_next(pack: Pack, turn: TurnInput) -> str | None:
         ask = (
             f"di que le pasas con {follows.display_name} y pide el traspaso a `{follows.role}` en "
             "este turno; no preguntes detalles"
+        )
+    if heard == 2 and risky:
+        # El dato se anota al final de este turno: si ya contestó, aquí todavía figura vacío.
+        return (
+            f"si en `ya_preguntado` contestó por {risky[0]}, anótalo, no lo vuelvas a preguntar y "
+            f"{ask}. Si todavía no se lo preguntaste, pregunta solo eso"
         )
     if heard > 2:
         return f"ya se entiende el caso: {ask}"
@@ -325,6 +340,47 @@ def location_next(pack: Pack, turn: TurnInput) -> str | None:
             "hacia dónde iba y qué salida o lugar ve cerca"
         )
     return "el enlace no sirvió: pregúntale en qué vía está y qué salida o lugar ve cerca"
+
+
+def field_next(pack: Pack, turn: TurnInput) -> str | None:
+    """Qué dato sigue. Sin esto, el modelo improvisa preguntas que nadie necesita."""
+    if turn.specialist not in ASKS:
+        return None
+    missing = missing_fields(pack, turn.case)
+    if not missing:
+        return None
+    risky = {item.name for item in case_fields(pack, turn.case) if item.danger}
+    known = [f"`{name}`" for name in missing if name not in risky]
+    unsure = (
+        f" En {', '.join(known)}, “no sé” también es una respuesta: anótala así." if known else ""
+    )
+    return (
+        "primero anota lo que ya contestó en `ya_preguntado` y `conversacion`, aunque se lo "
+        f"dijera a otro especialista.{unsure} {_answered(turn.recent_turns)}Después pregunta "
+        f"solo por el primero que quede de {', '.join(f'`{name}`' for name in missing)}, y nada "
+        "más. Si ya no queda ninguno, lee los datos en una sola pregunta de sí o no"
+    )
+
+
+def _answered(recent: list[Utterance]) -> str:
+    """Lo que acaba de contestar se anota al final de este turno: aquí todavía figura vacío."""
+    if not recent or recent[-1].speaker != "caller" or not (asked := already_asked(recent[-2:])):
+        return ""
+    return (
+        f"A “{asked[-1]['pregunta']}” acaba de contestar: ese dato ya no falta, aunque siga en la "
+        "lista. Si en lugar de contestar preguntó algo, respóndele. "
+    )
+
+
+def already_asked(recent: list[Utterance]) -> list[dict[str, str]]:
+    """Cada pregunta con su respuesta, juntas: así se nota que ya está contestada."""
+    found = []
+    for before, after in pairwise(recent):
+        if before.speaker == "koro" and after.speaker == "caller":
+            asked = re.findall(r"¿?[^.!?¿。？！]+[?？]", before.text)
+            if asked:
+                found.append({"pregunta": asked[-1].strip(), "respuesta": after.text})
+    return found
 
 
 def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> str:
@@ -366,6 +422,8 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
             "ya hiciste esa pregunta dos veces: no la repitas. Si la contestó, aunque sea con "
             "un no o algo aproximado, anótalo y sigue con otra cosa"
         )
+    if moved is None and not waits_pin:
+        moved = field_next(pack, turn)
     ordered = any(item.tool in ORDERS and item.result.status == "ok" for item in turn.tool_results)
     allowed = [
         tool
@@ -413,6 +471,7 @@ def build_turn(pack: Pack, turn: TurnInput, now: datetime, note: str = "") -> st
         ],
         "resumen_de_lo_anterior": turn.summary or None,
         "ejemplos_de_buenas_respuestas": [_line(item) for item in turn.examples],
+        "ya_preguntado": already_asked(turn.recent_turns),
         "conversacion": [_line(item) for item in turn.recent_turns],
         "indicacion": f"{stuck}: dilo y pide el traspaso a `human`" if stuck else moved,
         "correccion": note,

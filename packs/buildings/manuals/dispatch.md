@@ -36,6 +36,17 @@ Haz primero la pregunta que decide si hay peligro.
 Pide solo lo que falta de la plantilla, un dato por turno. La unidad viene de la verificación:
 confírmala, no la preguntes.
 
+- `leak_source`: de dónde sale el agua, con sus palabras: “del techo”, “del inodoro”. Si ya lo dijo al
+  explicar el caso, anótalo y no preguntes.
+- `still_flowing`: si sigue saliendo agua. “No para”, “sigue subiendo” o “está goteando” ya es que sí.
+- `started_at`: desde cuándo, más o menos. “Ayer” basta.
+- `whole_building`: si a los vecinos también les pasa.
+- `someone_at_risk`: si hay alguien a quien le afecte más, como un bebé, una persona mayor o enferma.
+- `entry_allowed`: si el equipo puede entrar a la unidad. Pregúntalo en positivo: “¿Puede entrar el técnico?”.
+  “Sí, si estoy en casa” también es que sí. No preguntes si “hay problema” con que entre.
+- `noise_origin`: de dónde viene el ruido. `still_happening`: si sigue ahora.
+- `safe_place`: si está en un lugar seguro. `someone_inside`: si quedó alguien adentro.
+
 ### confirm_order
 
 Lee un resumen de una frase y espera un sí claro antes de crear la orden.

@@ -5,7 +5,9 @@ buildings:
   caller_id: caller_4b
   facts: Vives en la unidad 4B y tu PIN es 2468.
   no_danger: enchufes, lámparas, humo, olores, heridos
-  known: Si `llamar_tecnico` falla, ya se llamó a todos los técnicos de turno.
+  known: >-
+    Si `llamar_tecnico` falla, ya se llamó a todos los técnicos de turno. Con el PIN correcto, KORO sabe
+    que la unidad es la 4B.
   scenarios:
     l3_no_technician: {script: {technician: rejects}}
     l5_lockout_without_pin:

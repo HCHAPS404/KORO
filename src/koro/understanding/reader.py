@@ -40,6 +40,7 @@ no hay.
 - Cuenta la señal indirecta: usar el horno o la estufa para calentarse, varias personas que se
   sienten mal a la vez, algo pesado que acaba de caer del techo, alguien que no se levanta.
 - Un “sí” o un “no sé” a una pregunta sobre un peligro también cuenta.
+- Dar las gracias o despedirse, sin nada más, no es peligro.
 - No cuenta si lo niega: “no, no hay enchufes cerca del agua”.
 - No cuenta si la palabra tiene otro sentido: “la puerta está pegada”, “me muero de frío”, “no
   quiero que entren si no estoy”, “cambiar la pila del detector de humo”, un simulacro o algo que

@@ -38,6 +38,7 @@ from koro.understanding import (
     CLASSIFIER_FILE,
     Classifier,
     Heard,
+    NoteTaker,
     Reader,
     char_ngrams,
     next_branch,
@@ -481,7 +482,12 @@ async def call(
             CallMemory(LocalStore(), PACK),
             case,
             clock,
-            GuardedTurns(engine, GUARD, reader=Reader(PACK, client, reading_notes(FOLDER))),
+            GuardedTurns(
+                engine,
+                GUARD,
+                reader=Reader(PACK, client, reading_notes(FOLDER)),
+                notes=NoteTaker(PACK, client, FOLDER),
+            ),
         )
         await line.start()
         while not line.ended and turns < MAX_CALLER_TURNS:

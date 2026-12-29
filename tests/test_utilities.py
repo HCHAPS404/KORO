@@ -263,6 +263,8 @@ ACCOUNT = {"balance_dollars": "84.20", "last_bill_dollars": "84.20", "service": 
 @pytest.mark.parametrize(
     ("said", "reason"),
     [
+        ("Debes ochenta y cuatro dólares.", "rounded"),
+        ("Subió porque la lectura fue estimada.", "bill_cause"),
         ("Debes ochenta y cuatro dólares con veinte.", None),
         ("Tu cuenta está activa.", None),
         ("Debes noventa dólares.", "money"),

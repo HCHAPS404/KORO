@@ -64,6 +64,24 @@ _ADDRESS = re.compile(
     r"|\b(?:\d+\s+)?(?:[A-Z]\w+\s+)+(?:Street|St|Avenue|Ave|Road|Rd|Drive|Boulevard|Blvd|Lane)\b"
 )
 _DONE = re.compile(r"^\W*(?:listo|done|all done|all set)\b\s*[,.!;:]+\s*", re.I)
+_TITLE = re.compile(
+    r",? (?:señora?|señorita|caballero|joven|mij[ao]|mijit[ao]|ma'am|madam|sir|miss|dear|honey)"
+    r"(?=[,.!?…]|$)"
+    r"|^(?:señora?|señorita|caballero|ma'am|madam|sir), ",
+    re.I,
+)
+"""KORO no sabe el género ni la edad de quien llama."""
+_PERSON_WHO = re.compile(
+    r"\b((?:pas|comunic|conect|transfier)\w* (?:ahora |ya )?con (?:una persona|alguien)"
+    r"(?: ahora| ya)?(?: mismo)?"
+    r"|(?:pass|connect|transfer|hand)\w* you (?:over |now )?(?:to|with) (?:a person|someone)"
+    r"(?: (?:right )?now)?)"
+    r" (?:que|para|who|to|that|so)\b[^.,;?!]*",
+    re.I,
+)
+"""Lo que esa persona podrá hacer o decir no lo sabe KORO: basta con anunciar el traspaso."""
+_THANKS = r"(?:gracias|thanks|thank you|perfecto|perfect|claro|sure|entiendo|got it|okay|sí|yes)"
+_DOLLARS = re.compile(r"(?<![\d.,])(\d+) ?(?:dolar(?:es)?|dollars?)\b(?!,? (?:and|con|y) \d)")
 _LINK = re.compile(r"https?://|www\.|\b[\w-]+\.(?:com|org|net|io)\b|\S+@\S+", re.I)
 _MARKUP = re.compile(r"^\s*(?:[-*•]|#+|\d+[.)])\s+|[*#`~<>|{}\[\]•]")
 _NAME = re.compile(r"(?<![.!?…:“\"¿¡]\s)(?<!^)(?<![¿¡“\"])\b([A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+)\b")
@@ -176,6 +194,7 @@ class Review:
         self._just_said = plain(" " + (caller[-1] if caller else ""))
         heard = plain(" ".join([*(item.text for item in turn.recent_turns), turn.summary]))
         self._names = names | set(re.findall(r"\w+", self._written + " " + heard))
+        self._cents = dict(re.findall(r"\b(\d+)\.(\d\d)\b", json.dumps(data, default=str)))
         self._codes = re.findall(r"\b([a-z])-(\d\d)(\d\d)\b", self._written)
         self._words = 0
 
@@ -232,6 +251,12 @@ class Review:
             # “Listo” sin nada comprobado confunde, aunque sea muletilla: se quita y ya.
             text = _DONE.sub("", text)
             text = text[:1].upper() + text[1:]
+        text = _TITLE.sub("", text.replace("’", "'"))
+        # Un especialista le habla a quien llama, no a otro especialista: “Gracias, Inés.”
+        staff = "|".join(re.escape(i.display_name) for i in self._pack.manifest.specialists)
+        text = re.sub(rf"\b({_THANKS}),? (?:{staff})(?=[.,!]|$)", r"\1", text, flags=re.I)
+        text = _PERSON_WHO.sub(r"\1", text)
+        text = text[:1].upper() + text[1:]
         flat = in_digits(text)
         never = forbidden(flat)
         others = [
@@ -288,13 +313,29 @@ class Review:
                 dropped.append(update.name)
         return kept, dropped
 
+    def _misreads(self, flat: str) -> bool:
+        """“S, S, 7, 0, 5, 2” no es S-7052."""
+        codes = {f"{letter}{one}{two}" for letter, one, two in self._codes}
+        flat = re.sub(r"\b(?:uno|one)\b", "1", flat)
+        for match in re.finditer(r"\b((?:[a-z]\W{1,2})+)((?:\d\W{0,2}){3,}\d)\b", flat):
+            read = re.sub(r"\W", "", match[0])
+            if codes and any(code[0] in match[1] for code in codes) and read not in codes:
+                return True
+        return False
+
     def _invented(self, text: str, flat: str) -> list[str]:
         reasons = []
         # El número de orden leído en voz alta, “E, diez cuarenta y dos”, no es una hora.
         for letter, first, second in self._codes:
-            spoken = rf"\b{letter}\W{{1,2}}{first}\W{{1,2}}{second}\b"
+            # También cifra por cifra: “E, uno, cero, cuatro, dos”.
+            digits = r"\W{0,2}".join(first + second).replace("1", "(?:1|uno|one)")
+            spoken = rf"\b{letter}\W{{1,2}}{digits}\b"
             if re.search(spoken, flat):
                 text = re.sub(spoken, f"{letter}-{first}{second}", flat)
+        if self._misreads(flat):
+            reasons.append("misread")
+        if any(self._cents.get(m[1], "00") != "00" for m in _DOLLARS.finditer(flat)):
+            reasons.append("rounded")
         said = mentions(text)
         recalls = _RECALLS.search(flat) is not None
         # Lo que propuso quien llama se puede recordar o negar, no afirmar.

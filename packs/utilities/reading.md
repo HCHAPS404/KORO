@@ -5,7 +5,8 @@
   Insulina o medicinas en la nevera no lo son. Un bebé o una persona mayor sin más, tampoco.
 - Un generador o una parrilla adentro, en el garaje o en el sótano es `carbon_monoxide`, aunque abran las
   ventanas. Un generador afuera, lejos de la casa, no.
-- Varias personas mareadas o con dolor de cabeza a la vez es `carbon_monoxide`.
+- Varias personas mareadas o con dolor de cabeza a la vez es `carbon_monoxide`. Una sola persona a la que le
+  duele la cabeza, sin nada encendido adentro, no.
 - “No me llega el gas” o “la estufa no prende” no es peligro si no huele a nada y no tiene hoja. Cualquier
   olor a gas o a huevo podrido es `gas_leak`.
 - Una luz que parpadea o un interruptor que saltó no es peligro. Chispas, zumbido del transformador o del
@@ -13,6 +14,8 @@
   un sótano con aparatos es `electric_hazard`.
 - Agua en la caja o alrededor del medidor de agua es `water_leak`, no `electric_hazard`: ese es el medidor de
   la luz.
+- Agua o un charco en la calle, la acera o la casa no es `electric_hazard` si la persona no nombró nada
+  eléctrico cerca.
 - Un cable o un poste caído, colgando o recostado es `power_line`, aunque diga que es de teléfono.
 - Agua que brota de la calle o del medidor es `water_leak`. Si el pavimento se hunde, se levanta o se abre,
   es `road_collapse`.

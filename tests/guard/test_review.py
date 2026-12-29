@@ -461,3 +461,47 @@ def test_a_bare_pin_is_hidden_when_it_was_asked_for() -> None:
 def test_danger_does_not_need_a_model() -> None:
     assert GUARD.danger(turn("Ah, y huele a gas")) == ["gas_smell"]
     assert GUARD.danger(turn("Ah, y gotea el techo")) == []
+
+
+@pytest.mark.parametrize(
+    ("said", "clean"),
+    [
+        ("Entiendo, señora.", "Entiendo."),
+        ("Thanks, ma’am, I have it.", "Thanks, I have it."),
+        ("Gracias, Sol. ¿Puede entrar el técnico?", "Gracias. ¿Puede entrar el técnico?"),
+        ("El señor de la 4B abre.", "El señor de la 4B abre."),
+    ],
+)
+def test_nobody_is_called_by_a_guess(said: str, clean: str) -> None:
+    fields: dict[str, Scalar] = {"unit": "4B"}
+    review = GUARD.review(turn("Hola", fields=fields), Header(0.9, None, None, "m"), NOW)
+    assert review.sentence(said).text == clean
+
+
+def test_the_next_person_is_announced_without_promises() -> None:
+    header = Header(0.9, "human", None, "m")
+    review = GUARD.review(turn("Hola"), header, NOW)
+    said = "Te paso con una persona que puede darte un descuento."
+    assert review.sentence(said).text == "Te paso con una persona."
+    said = "I'm passing you to a person now who can put it in writing."
+    assert review.sentence(said).text == "I'm passing you to a person now."
+
+
+@pytest.mark.parametrize(
+    ("said", "reason"),
+    [
+        ("They can look at it today.", "someone_today"),
+        ("Tu orden es la E, E, 1, 0, 4, 2.", "misread"),
+        ("Your report is being handled.", "work_started"),
+        ("Hay un corte de agua en tu zona.", "area"),
+        ("Saca lo que puedas del cuarto.", "says_it_is_safe"),
+    ],
+)
+def test_what_the_simulated_calls_caught(said: str, reason: str) -> None:
+    review = GUARD.review(turn("No hay agua", ORDER), Header(0.9, None, None, "m"), NOW)
+    assert reason in review.sentence(said).reasons
+
+
+def test_the_order_number_can_be_spelled() -> None:
+    review = GUARD.review(turn("Hola", ORDER), Header(0.9, None, None, "m"), NOW)
+    assert review.sentence("Es la E, uno, cero, cuatro, dos.").ok

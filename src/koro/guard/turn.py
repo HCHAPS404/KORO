@@ -3,9 +3,9 @@
 import asyncio
 from collections.abc import AsyncGenerator, Sequence
 from contextlib import aclosing
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
-from koro.contracts import TurnInput, TurnOutput
+from koro.contracts import FieldUpdate, TurnInput, TurnOutput
 from koro.specialists import (
     Failed,
     Finished,
@@ -16,7 +16,7 @@ from koro.specialists import (
     Waiting,
 )
 from koro.specialists.engine import Tier
-from koro.understanding import Heard, Reader
+from koro.understanding import Heard, NoteTaker, Reader
 
 from .fallback import emergency, fallback, offer
 from .incoming import masked
@@ -32,6 +32,8 @@ WHY = {
     "date": "diste un día o fecha que no está en `resultados`",
     "number": "diste un número o una cantidad de tiempo que no está en `resultados`",
     "money": "diste un monto que no está en `resultados`",
+    "rounded": "recortaste un monto: dilo completo, con los centavos",
+    "misread": "leíste mal el número de la orden o del reporte: una letra y sus cuatro cifras",
     "unit": "nombraste una unidad que no es la de esta persona",
     "address": "diste una dirección que no está en `resultados`",
     "name": "diste un nombre propio que no está en los datos",
@@ -63,6 +65,9 @@ WHY = {
     "service_back": "dijiste cuándo vuelve el servicio, o que ya se sabe o se trabaja en el "
     "corte, y no lo sabes",
     "work_started": "dijiste que ya se trabaja en eso, y solo se sabe que está asignado",
+    "area": "dijiste que falla en toda la zona, y la persona solo habló de su casa",
+    "bill_cause": "explicaste por qué subió la factura o qué la va a arreglar: no lo sabes",
+    "someone_today": "dijiste que alguien puede atender o resolver hoy, y no lo sabes",
     "no_cut": "prometiste que no habrá corte, y eso no lo sabes",
     "payment_done": "dijiste que entró un pago, y no puedes recibirlos ni verlos",
     "cost_promise": "prometiste algo sobre el costo",
@@ -107,10 +112,12 @@ class GuardedTurns:
         guard: Guard,
         retries: Sequence[Tier] = ("fast", "capable"),
         reader: Reader | None = None,
+        notes: NoteTaker | None = None,
     ) -> None:
         self._engine = engine
         self._guard = guard
         self._reader = reader
+        self._notes = notes
         self._retries = retries
 
     def listen(self, turn: TurnInput) -> asyncio.Task[Heard | None] | None:
@@ -137,6 +144,7 @@ class GuardedTurns:
         """
         turn = masked(turn)
         reading = reading or self.listen(turn)
+        notes = asyncio.create_task(self._notes.take(turn)) if self._notes else None
         try:
             if suspected := self._guard.danger(turn):
                 heard = await reading if reading else None
@@ -158,10 +166,26 @@ class GuardedTurns:
                             return
                         if heard:
                             yield heard
+                    if notes and isinstance(event, Finished):
+                        # Ya sonó todo: esperar aquí no demora la voz.
+                        event = self._completed(turn, event, await notes)
                     yield event
         finally:
-            if reading:
-                reading.cancel()
+            for task in (reading, notes):
+                if task:
+                    task.cancel()
+
+    def _completed(self, turn: TurnInput, event: Finished, found: list[FieldUpdate]) -> Finished:
+        """Suma lo que el especialista dejó sin anotar. Lo suyo manda."""
+        noted = {item.name for item in event.output.fields_filled}
+        more = [item for item in found if item.name not in noted]
+        if not more:
+            return event
+        header = Header(1, None, None, event.model)
+        output = event.output.model_copy(update={"fields_filled": more})
+        kept, _ = self._guard.review(turn, header, self._engine.local_time()).fields(output)
+        filled = [*event.output.fields_filled, *kept]
+        return replace(event, output=event.output.model_copy(update={"fields_filled": filled}))
 
     async def _filtered(
         self, turn: TurnInput, first: AsyncGenerator[TurnEvent] | None

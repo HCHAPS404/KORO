@@ -8,11 +8,12 @@ from uuid import uuid4
 
 import pytest
 from anthropic import AsyncAnthropic
+from pydantic import TypeAdapter
 
-from koro.contracts import Branch, CaseFile, TurnInput
+from koro.contracts import Branch, CaseFile, TurnInput, Utterance
 from koro.contracts.case import ActionRecord, FieldValue
 from koro.packs import PACKS_DIR, field_dangers, load_pack
-from koro.understanding import Heard, Reader, next_branch
+from koro.understanding import Heard, NoteTaker, Reader, next_branch
 
 pytestmark = pytest.mark.anyio
 PACK = load_pack(PACKS_DIR / "buildings")
@@ -120,3 +121,43 @@ def test_a_dangerous_answer_is_an_emergency_whatever_the_model_says() -> None:
 
     assert dangers(True) == ["electric_hazard"]
     assert dangers(False) == []
+
+
+def leaking(role: str = "dispatch", **more: Any) -> TurnInput:
+    said = [
+        {"speaker": "koro", "role": "dispatch", "text": "¿Sigue saliendo agua?", "language": "es"},
+        {"speaker": "caller", "text": "Sí, y pueden entrar", "language": "es"},
+    ]
+    return turn(branch=LEAK, **more).model_copy(
+        update={
+            "specialist": role,
+            "recent_turns": TypeAdapter(list[Utterance]).validate_python(said),
+        }
+    )
+
+
+def taker(client: FakeClient, seconds: float = 1) -> NoteTaker:
+    folder = PACKS_DIR / "buildings"
+    return NoteTaker(PACK, cast(AsyncAnthropic, client), folder, seconds)
+
+
+async def test_notes_only_fill_what_is_blank() -> None:
+    found = [{"name": "still_flowing", "value": True}, {"name": "entry_allowed", "value": True}]
+    client = FakeClient({"datos": found})
+    noted = FieldValue(value=False, source="caller")
+    got = await taker(client).take(leaking(fields={"entry_allowed": noted}))
+    assert [(item.name, item.value, item.confirmed) for item in got] == [
+        ("still_flowing", True, False)
+    ]
+    assert "entry_allowed" not in client.sent["messages"][0]["content"]
+
+
+async def test_the_unit_comes_from_the_tool_not_from_the_notes() -> None:
+    client = FakeClient({"datos": [{"name": "unit", "value": "5B"}]})
+    assert await taker(client).take(leaking()) == []
+
+
+async def test_a_call_without_notes_goes_on() -> None:
+    assert await taker(FakeClient("no es JSON")).take(leaking()) == []
+    assert await taker(FakeClient({"datos": []}, delay=1), 0.01).take(leaking()) == []
+    assert await taker(FakeClient({"datos": []})).take(leaking(role="technician_outbound")) == []

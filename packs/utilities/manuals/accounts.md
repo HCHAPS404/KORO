@@ -12,10 +12,11 @@
 
 ### confirm_case
 
-Nombra lo que ya sabes, di que primero vas a verificar la cuenta y propón `buscar_cliente`.
+Di que ayudas con lo que pidió, con sus mismas palabras, que primero verificas la cuenta, y propón
+`buscar_cliente`. No digas que la factura subió si no lo dijo.
 
-- es: “Soy Julia. Ya sé que tu factura llegó alta. Primero verifico tu cuenta.”
-- en: “This is Julia. I know your bill came in high. First I'll verify your account.”
+- es: “Soy Julia. Te ayudo con tu factura. Primero verifico tu cuenta.”
+- en: “This is Julia. I'll help you with your bill. First I'll verify your account.”
 
 ### verify
 

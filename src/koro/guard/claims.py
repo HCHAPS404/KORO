@@ -11,6 +11,8 @@ from koro.agreement import ORDERS, WRITES
 from koro.contracts import TurnInput
 from koro.contracts.common import HandoffTarget
 
+from .facts import plain
+
 type Proof = Callable[["Evidence"], bool]
 
 
@@ -41,6 +43,10 @@ class Evidence:
             item.tool == tool and item.result.status in ("error", "timeout")
             for item in self.turn.tool_results
         )
+
+    def heard(self) -> str:
+        said = [item.text for item in self.turn.recent_turns if item.speaker == "caller"]
+        return " ".join([*said, self.turn.summary])
 
     def shows(self, *names: str) -> bool:
         """Una consulta de estado trajo alguno de estos datos."""
@@ -79,7 +85,7 @@ _DONE = r"(?:listo|hecho|resuelto|solucionado|arreglado)"
 _ORDER = r"(?:orden|reporte|solicitud|caso|order|report|request|ticket)"
 _SAVED = (
     r"(?:cread|registrad|abiert|generad|lista\b"
-    r"|created|registered|opened|in the system|logged|open\b)"
+    r"|created|registered|opened|in the system|logged|open\b|on record\b)"
 )
 _TECH = (
     r"(?:tecnico|technician|tech|plomero|plumber|cerrajero|locksmith|grua|conductor de turno"
@@ -95,6 +101,10 @@ _NOW = (
     r"(?![^.?!;]*\b(?:cuando|en cuanto|apenas|una vez|despues|when|once|as soon as|after|if|si)\b)"
 )
 """“Te mando un mensaje cuando acepte” no promete hacerlo ya."""
+
+_WIDER = re.compile(
+    r"\b(?:vecin|cuadra|zona|barrio|colonia|calle|manzana|sector|neighbor|block|street|area)"
+)
 
 CLAIMS = [
     _claim(
@@ -263,10 +273,33 @@ CLAIMS = [
         # “Asignado” no dice que alguien ya esté trabajando.
         lambda e: False,
         r"\b(?:it's|it is|report is|order is|so it's) (?:now |already )?(?:in progress"
-        r"|moving (?:forward|along)|underway)\b",
+        r"|moving (?:forward|along)|underway|being (?:handled|worked on|looked at))\b",
+        r"\breport\b[^.;,]{0,20}\bis (?:now |already )?(?:in progress|moving|underway|being)\b",
+        r"\b(?:is|are) (?:now |already )?being (?:handled|worked on|looked at|taken care of)\b",
         # La llamada al técnico sí puede seguir en curso.
-        r"\b(?:reporte|orden|caso|reparacion)\b[^.;,]{0,20}\b(?:esta|sigue|va) (?:ya )?"
+        r"\b(?:reporte|orden|caso|reparacion)\b[^.;,]{0,45}\b(?:esta|sigue|va) (?:ya )?"
         r"(?:en (?:curso|proceso|marcha)|avanzando)\b",
+    ),
+    _claim(
+        "area",
+        # Que falla en toda la zona solo se sabe si lo contó quien llama.
+        lambda e: _WIDER.search(plain(e.heard())) is not None,
+        r"\b(?:luz|agua|corte|falla|servicio)\b[^.?!;]{0,25}\ben (?:tu|su|la|toda la|esa) "
+        r"(?:zona|area|colonia|barrio|vecindario|sector)\b",
+        r"\b(?:power|outage|water|service)\b[^.?!;]{0,25}\bin (?:your|the|that) "
+        r"(?:area|neighborhood|zone)\b",
+    ),
+    _claim(
+        "someone_today",
+        # Nadie en la llamada sabe cuándo atiende la persona que sigue.
+        lambda e: (
+            e.shows("arrival", "start")
+            or e.ok("llamar_tecnico", "reservar_visita", "ver_horarios", "confirmar_asignacion")
+        ),
+        r"\b(?:una persona|alguien|quien)\b[^.?!;]{0,50}\b(?:hoy|esta (?:misma )?noche)\b",
+        r"\b(?:a person|someone|they|who)\b[^.?!;]{0,50}\b(?:today|tonight)\b",
+        r"\b(?:puedas|puedes|puede) (?:pagar|arreglar|resolver)(?:l[oa])? hoy\b",
+        r"\b(?:you can|help you) (?:pay|fix|sort)(?: it| this)? (?:today|tonight)\b",
     ),
     _claim(
         "no_cut",
@@ -354,6 +387,15 @@ NEVER = {
         r"|\b(?:pay|pagar|paga|pague|pagarlo) (?:it )?(?:online|en linea|por internet)\b"
         r"|\b(?:number|numero|telefono) (?:on|en|de) (?:your|tu|su|el) (?:bill|factura|recibo)\b"
     ),
+    # Los datos traen el monto y la lectura, nunca la causa.
+    "bill_cause": re.compile(
+        r"\b(?:eso|lo que|esto) (?:explica|causo|hizo subir)\b"
+        r"|\bpor eso (?:subio|te (?:llego|cobraron)|salio|es mas)\b"
+        r"|\b(?:that|this|which) (?:explains|is why|would explain|caused|accounts for)\b"
+        r"|\b(?:porque|ya que|because|since)\b[^.?!]{0,40}\b(?:lectura|reading|estimad|estimated)"
+        r"|\b(?:reading|lectura)\b[^.?!]{0,30}\b(?:should|will|va a|deberia) "
+        r"(?:help|fix|sort|correct|bajar|corregir|arreglar)\b"
+    ),
     # Nadie en la llamada sabe cuándo vuelve el servicio: tampoco quien sigue.
     "service_back": re.compile(
         r"(?<!no )(?<!nadie )\b(?:puede|podra|sabe|va a) (?:confirmar|decir|dar)(?:te|le)? "
@@ -375,6 +417,8 @@ NEVER = {
         r"|\byou can (?:go |head |run )?(?:back |in |inside |ahead and )*(?:grab|get|pick up) your"
         r" (?:things|stuff|belongings)"
         r"|\b(?:move|get|take|grab|pull|bring) (?:your|the) (?:things|stuff|belongings) out of\b"
+        r"|\b(?:saca|saque|saquen|recoge|recoja|mueve|mueva) lo que puedan?s?\b"
+        r"|\b(?:grab|move|get|take) (?:what(?:ever)?|anything) you can\b"
         r"|\b(?:mueve|mueva|muevan) (?:tus|sus|las) cosas\b"
         r"|\b(?:saca|saque|saquen|retira|retire|recoge|recoja) (?:tus|sus|las) cosas del?\b"
         r"|\b(?:it's|it is|that's) (?:perfectly |totally |probably )?safe to (?:go|enter|stay|use"

@@ -8,7 +8,7 @@ import pytest
 from koro.contracts import CaseFile, ToolOutcome, ToolResult, TurnInput, Utterance
 from koro.contracts.case import Branch, CallerRef, FieldValue, VoiceChoice
 from koro.packs import PACKS_DIR, load_pack
-from koro.specialists.prompt import needs_person, reception_next, spent_tools
+from koro.specialists.prompt import already_asked, needs_person, reception_next, spent_tools
 
 PACK = load_pack(PACKS_DIR / "buildings")
 ENTRY = "¿Das permiso para que el técnico entre a tu unidad?"
@@ -91,6 +91,7 @@ def test_a_confirmed_case_is_not_stuck() -> None:
     read = "Es la calefacción desde ayer. ¿Está bien y podemos entrar a tu unidad?"
     talk = [read, "¿Otra vez?", read, "Que sí", read, "Sí"]
     told: dict[str, Any] = {"problem": "calefacción", "started_at": "ayer", "entry_allowed": True}
+    told |= {"whole_building": False, "someone_at_risk": False}
     assert not needs_person(PACK, turn(*talk, role="dispatch", leaf="no_heat", **told))
     assert needs_person(PACK, turn(*talk, role="dispatch", leaf="no_heat"))
 
@@ -100,3 +101,18 @@ def test_finished_actions_are_not_offered_again() -> None:
     assert spent_tools(done(base, "enviar_sms", "ok")) >= {"enviar_sms"}
     assert spent_tools(done(base, "crear_orden", "error")) == {"estado_sms"}
     assert spent_tools(done(base, "llamar_tecnico", "error")) >= {"llamar_tecnico"}
+
+
+def test_reception_asks_about_danger_once() -> None:
+    first = turn("Hola", "Gotea el techo", leaf="ceiling_leak")
+    assert "pregunta solo por near_electricity" in (reception_next(PACK, first) or "")
+    second = turn("Hola", "Gotea", "¿Hay enchufes cerca?", "No", leaf="ceiling_leak")
+    assert "no lo vuelvas a preguntar" in (reception_next(PACK, second) or "")
+
+
+def test_each_question_goes_with_its_answer() -> None:
+    talk = turn("Hola. ¿Qué pasa?", "Gotea", "Gracias.", "Bueno", "¿Desde cuándo?", "Ayer")
+    assert already_asked(talk.recent_turns) == [
+        {"pregunta": "¿Qué pasa?", "respuesta": "Gotea"},
+        {"pregunta": "¿Desde cuándo?", "respuesta": "Ayer"},
+    ]
