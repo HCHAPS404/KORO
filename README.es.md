@@ -233,7 +233,7 @@ escucha y el costo por llamada se publicarán aquí cuando existan.
 | Guardia de calidad | Conectada al director; funciona con pruebas en español e inglés; en otros idiomas revisa solo una parte |
 | Memoria de la llamada y de quien llama | Funciona con pruebas; falta conectarla al motor |
 | Puerta de herramientas y servidores simulados | Funciona con pruebas; conectada al director; falta Twilio |
-| Banco de texto | 39 llamadas simuladas de edificios: 26 sin ninguna falla y 11 de 11 emergencias. 30 de carretera: 21 y 8 de 8. 30 municipales: 26 y 8 de 8. 30 de servicios públicos: 25 y 8 de 8. [Resultados](specs/bench.md) |
+| Banco de texto | 39 llamadas simuladas de edificios: 26 sin ninguna falla y 11 de 11 emergencias. 30 de carretera: 21 y 8 de 8. 30 municipales: 26 y 8 de 8. 30 de servicios públicos: 21 y 8 de 8. [Resultados](specs/bench.md) |
 | Otros siete paquetes | Pendiente |
 | Todo lo que falta o se puede mejorar | [Registro](specs/pending.md) |
 | Arranque local con un solo comando | Pendiente |

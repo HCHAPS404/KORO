@@ -70,6 +70,8 @@ MiniLM, porque sin él el servidor no arranca en Render.
 
 1. Render: abrir `https://render.com/deploy?repo=https://github.com/HCHAPS404/KORO/tree/RAMA` y poner
    `ANTHROPIC_API_KEY` y `TWILIO_AUTH_TOKEN`. Queda listo cuando `/health` responde.
+   Sin cuenta de Twilio todavía, en `TWILIO_AUTH_TOKEN` va un texto largo inventado: el servidor arranca y
+   rechaza las llamadas hasta poner el verdadero.
 2. Twilio: aceptar los términos de IA en Voice > Settings > Privacy & Security.
 3. Twilio: en el número, “A call comes in” con `https://DIRECCIÓN/voice` y método POST.
 4. Llamar, y leer los tiempos en los registros de Render.

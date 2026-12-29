@@ -129,7 +129,7 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | E-5 | Respuestas largas: brevedad es el puntaje más bajo del juez | Probar un tope por frase en el manual | código | B |
 | E-6 | Adelantar el turno se midió solo, sin la segunda lectura | La lectura puede retener la primera frase hasta 1,5 s | medición | A |
 | E-7 | Faltan situaciones nuevas en `final` | Las actuales ya se usaron para corregir | código | B |
-| E-8 | Opus guarda los datos 30 días y no admite retención cero | Si un cliente la exige, usar otro modelo de respaldo | equipo | C |
+| E-8 | Retención de datos de Sonnet, el modelo de respaldo desde el 29 de diciembre | Opus no admitía retención cero; falta comprobarlo en Sonnet si un cliente la exige | equipo | C |
 | E-9 | Quien llama y es técnico no tiene examen propio con mentiras | Se bloquearon algunas frases ciertas de Nora | código | B |
 | E-10 | Si el carro se fue apagando, a veces pide grúa o batería sin preguntar por la gasolina: 3 de 10 | código | B |
 | E-11 | Al hablar del servicio de otra persona, le atribuye a ella la orden propia. No revela datos ajenos | código | B |

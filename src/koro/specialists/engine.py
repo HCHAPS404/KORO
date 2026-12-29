@@ -39,7 +39,7 @@ class Settings:
         return (self.backup_after or _BACKUP_AFTER)[tier]
 
 
-DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-opus-5-6"})
+DEFAULTS = Settings(models={"fast": "claude-haiku-5-5", "capable": "claude-sonnet-5-6"})
 _BACKUP_AFTER: dict[Tier, float] = {"fast": 1.2, "capable": 3.0}
 
 FIXED = "fixed"

@@ -63,8 +63,8 @@ class Variant:
 VARIANTS = {
     "fast": Variant("claude-haiku-5-5", thinks=False),
     "fast-thinks": Variant("claude-haiku-5-5", thinks=True),
-    "sonnet": Variant("claude-sonnet-5-6", thinks=True),
-    "capable": Variant("claude-opus-5-6", thinks=True),
+    "capable": Variant("claude-sonnet-5-6", thinks=True),
+    "opus": Variant("claude-opus-5-6", thinks=True),
 }
 
 

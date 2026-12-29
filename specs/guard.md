@@ -26,7 +26,7 @@ De la más barata a la más cara. Casi todos los turnos terminan en la cuarta.
 | 3. Modelo rápido | Haiku, sin pensamiento previo | USD 0,00015 |
 | 4. Revisión | Cabecera, cada frase y cada dato anotado | Nada |
 | 5. Corrección | Haiku otra vez, con la explicación de qué falló | USD 0,00015 |
-| 6. Modelo capaz | Opus, con la misma explicación | USD 0,005 |
+| 6. Modelo capaz | Sonnet, con la misma explicación | USD 0,004 |
 | 7. Respaldo | Frase aprobada que solo dice lo comprobado | Nada |
 
 - Se corrige solo si aún no sonó nada. Si ya sonó algo, la frase mala se omite.
