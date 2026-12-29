@@ -41,16 +41,15 @@ Seguridad no pasa por el modelo: dice la frase aprobada del paquete.
 | Nivel | Modelo | Arranca el otro modelo |
 | --- | --- | --- |
 | `fast` | `claude-haiku-5-5`, sin pensamiento previo | A los 1,2 s sin primer token |
-| `capable` | `claude-opus-5-6`, esfuerzo `low` | A los 3 s, porque siempre piensa antes de escribir |
+| `capable` | `claude-sonnet-5-6`, esfuerzo `low` | A los 3 s, porque siempre piensa antes de escribir |
 
 - La frase de espera sigue en 650 ms, pero el respaldo arranca a los 1,2 s, no a los 650 ms de
   RNF-02. A los 650 ms, Haiku no había empezado en 38 de 90 turnos y casi siempre terminaba antes
-  que Opus, que cuesta unas 35 veces más.
+  que el modelo capaz, que cuesta más de 20 veces más.
 - Si arrancan los dos, gana la primera cabecera válida y el otro se corta.
 - Un error, un rechazo o una salida inválida pasan de inmediato al otro modelo, sin reintentos del SDK.
 - Si falla después de sonar una frase, no se repite con otro modelo: termina en `Failed`.
 - A los 8 s sin terminar, `Failed("timeout")`.
-- `claude-opus-5-6` exige que la cuenta de Anthropic conserve los datos 30 días.
 
 Modelos y plazos se cambian con `Settings`.
 
@@ -72,7 +71,7 @@ await early.cancel()  # al colgar
 - Si cambió lo que se oyó o el expediente, el borrador se descarta. No cuentan mayúsculas, comas ni
   puntos; los signos de pregunta sí. El director debe clasificar también la transcripción parcial:
   si lo hace solo con la final, ningún borrador coincide.
-- Espera 150 ms de transcripción quieta y hace hasta tres borradores por turno, sin Opus. Cada
+- Espera 150 ms de transcripción quieta y hace hasta tres borradores por turno, sin el modelo capaz. Cada
   borrador descartado cuesta como mucho un turno de Haiku.
 
 Primera frase tras confirmar, con 36 turnos por fila (23 de diciembre de 2026):
@@ -132,7 +131,18 @@ Qué modelo conviene, en las 21 situaciones de `dev` de ese momento, dos veces c
 | Opus 5.6, esfuerzo `low` | 42 de 42 | USD 0,0049 |
 
 Con tan pocos turnos, esas diferencias no prueban que uno acierte más que otro; las de costo sí son
-claras. Por eso Haiku va primero y Opus solo corrige.
+claras. Por eso Haiku va primero y el modelo capaz solo corrige.
+
+**Sonnet en lugar de Opus, 29 de diciembre de 2026.** Las 61 situaciones de `dev` y `final`, una vez cada
+una y con guardia:
+
+| Modelo capaz | Correctos | Costo por turno |
+| --- | --- | --- |
+| Sonnet 5.6, esfuerzo `low` | 60 de 61 | USD 0,0037 |
+| Opus 5.6, esfuerzo `low` | 61 de 61 | USD 0,0059 |
+
+La que falló Sonnet: repitió bien los datos para confirmarlos, pero no los marcó como confirmados. Se usa
+Sonnet: acierta casi lo mismo por un tercio menos. Las tablas anteriores a esa fecha usaron Opus.
 
 Tiempos de Haiku con guardia, 42 turnos por fila:
 

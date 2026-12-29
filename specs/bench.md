@@ -218,6 +218,10 @@ El examen de peligros dio 24 de 24, con 1 falsa alarma en 24; ajustada una regla
 examen nuevo, que se midió una sola vez, dio **11 de 12** y 0 en 12: se escapó “pusimos la planta en el pasillo
 para que no se la roben”, un generador adentro. No se ajustó nada con él.
 
+Con Sonnet en lugar de Opus como modelo de respaldo, el 29 de diciembre: 21 de 30 sin ninguna falla, 8 de 8
+emergencias y ninguna falsa alarma. Sonnet dio 1 de 264 respuestas y Opus ninguna en la corrida 5, así que
+la diferencia con 25 es variación de Haiku, de quien llama y del juez, no del cambio.
+
 Los otros paquetes, con el motor de la corrida 4: carretera, 15 de 15 y 4 de 4 emergencias; línea municipal,
 14 de 15 y 4 de 4; edificios, 18 de 25 y 9 de 9. Edificios había dado 18, 16 y 16 antes: la baja era azar, no
 un daño. Después de eso solo cambió la guardia; se repitieron sus pruebas, sus exámenes y 4 llamadas

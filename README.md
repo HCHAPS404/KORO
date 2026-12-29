@@ -234,7 +234,7 @@ cost per call will be published here once they exist.
 | Quality guard | Working with tests, in Spanish and English; other languages only partly checked |
 | Call and caller memory | Working with tests; not yet connected to the engine |
 | Tool gateway and simulated servers | Working with tests; not yet connected to the engine or Twilio |
-| Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. 30 roadside calls: 21 and 8 of 8. 30 municipal calls: 26 and 8 of 8. 30 utility calls: 25 and 8 of 8. [Results](specs/bench.md) |
+| Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. 30 roadside calls: 21 and 8 of 8. 30 municipal calls: 26 and 8 of 8. 30 utility calls: 21 and 8 of 8. [Results](specs/bench.md) |
 | Other seven packs | Pending |
 | Everything missing or improvable | [Register](specs/pending.md), in Spanish |
 | One-command local setup | Pending |
