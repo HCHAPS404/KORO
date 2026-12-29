@@ -7,7 +7,8 @@ El motor vive en `src/koro/` para que nombres comunes como `tools` o `memory` no
 choquen con otros paquetes de Python.
 
 Lo que falta o se puede mejorar, y lo que necesita hablantes nativos o expertos, está en
-[pending.md](pending.md). Los resultados del banco de pruebas, en [bench.md](bench.md).
+[pending.md](pending.md). Los resultados del banco de pruebas, en [bench.md](bench.md). Los diez idiomas, en
+[languages.md](languages.md).
 
 | Componente | Carpeta | Dueño |
 | --- | --- | --- |

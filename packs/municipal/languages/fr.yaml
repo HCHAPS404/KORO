@@ -1,0 +1,447 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  power_line:
+    phrases:
+    - fil* électri*
+    - fil* tomb*
+    - fil* par_terre
+    - fil* pend*
+    - fil* arraché*
+    - fil* dénudé*
+    - câble* électri*
+    - câble* tomb*
+    - câble* pend*
+    - câble* par_terre
+    - câble* arraché*
+    - ligne* électri*
+    - ligne* tomb*
+    - poteau* tomb*
+    - poteau* électri*
+    - poteau* penche*
+    - pylône*
+    - haute tension
+    - étincelle*
+    - arbre* fil*
+    - branche* fil*
+    - arbre* câble*
+    - branche* câble*
+    - touch* fil*
+    say: Ne vous approchez pas du câble, ni de l'arbre, ni de tout ce qui les touche. N'y touchez surtout
+      pas. Éloignez-vous d'au moins dix mètres et ne laissez personne approcher. Appelez le 911 maintenant.
+      Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  gas_leak:
+    phrases:
+    - odeur* gaz
+    - sent* gaz
+    - senti* gaz
+    - sens gaz
+    - fuite* gaz
+    - fuit* gaz
+    - gaz fuit*
+    - gaz échapp*
+    - ça_sent gaz
+    - pue* gaz
+    - siffle* gaz
+    - gaz siffle*
+    - odeur* œuf*
+    - sent* œuf* pourri*
+    - odeur* oeuf*
+    - sent* oeuf* pourri*
+    - odeur* soufre
+    - sent* soufre
+    - odeur* propane
+    - sent* propane
+    - conduite* gaz
+    - tuyau* gaz
+    - d'œuf* pourri*
+    - d'oeuf* pourri*
+    - œuf_pourri
+    - oeuf_pourri
+    - sent* l'œuf
+    - sent* l'oeuf
+    - bouteille* gaz fui*
+    - compteur* gaz fui*
+    say: Éloignez-vous de là, avec tout le monde. Pas de flamme, pas de cigarette. N'allumez rien, ne
+      démarrez rien, même pas une voiture. Ne cherchez pas d'où ça vient. Une fois que vous êtes loin,
+      appelez le 911. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  fire_smoke:
+    phrases:
+    - au_feu
+    - en_feu
+    - a_le feu
+    - pris feu
+    - prend* feu
+    - un_feu dans
+    - incendie*
+    - flamme*
+    - fumée*
+    - ça_fume
+    - sent* brûlé
+    - odeur* brûlé
+    - odeur* fumée
+    - sent* cramé
+    - odeur* cramé
+    - ça_brûle
+    - qui_brûle
+    - en_train_de brûler
+    - qui_crame
+    - ça_crame
+    - en_train_de cramer
+    - enflam*
+    - enfumé*
+    - nuage* de_fumée
+    - fume* noir*
+    - ça_sent le_cramé
+    - ça_sent le_brûlé
+    - feu_de forêt
+    - feu_de cheminée
+    say: Éloignez-vous du feu et de la fumée, et appelez le 911 maintenant. Si vous êtes à l'intérieur,
+      sortez tout de suite. Ne retournez pas à l'intérieur. Je vous passe quelqu'un. Si ça coupe, appelez
+      le 911.
+  person_hurt:
+    phrases:
+    - blessé*
+    - saign*
+    - du_sang
+    - respire pas
+    - respire plus
+    - du_mal respirer
+    - étouff*
+    - inconscien*
+    - évanoui*
+    - perdu connaissance
+    - réveille pas
+    - réveille plus
+    - bouge plus
+    - bouge pas
+    - crise cardiaque
+    - douleur* poitrine
+    - convulsi*
+    - AVC
+    - overdose*
+    - fait mal
+    - relever pas
+    - renversé* voiture
+    - par_terre monsieur
+    - allongé* trottoir
+    - fait_renverser
+    - faite_renverser
+    - cycliste renversé*
+    - piéton* renversé*
+    - renvers* un_cycliste
+    - renvers* un_piéton
+    - percuté* cycliste
+    - percuté* piéton*
+    - fauché* cycliste
+    - fauché* piéton*
+    - chute* de_vélo
+    - tombé* l'échelle
+    say: Appelez le 911 maintenant. Ils vous diront quoi faire en attendant l'arrivée des secours. Ne
+      déplacez pas la personne, sauf si elle est en danger là où elle est. Je vous passe quelqu'un. Si
+      ça coupe, appelez le 911.
+  person_trapped:
+    phrases:
+    - coincé*
+    - bloqué* dedans
+    - bloqué* à_l_intérieur
+    - piégé*
+    - prisonnier*
+    - peu* pas sortir
+    - arrive* pas sortir
+    - quelqu_un dessous
+    - quelqu_un en_dessous
+    - gens dedans
+    - monde dedans
+    - personne* à_l_intérieur
+    - enfermé*
+    - arbre tombé maison
+    - arbre tombé voiture
+    - tombé sur maison
+    - tombé sur voiture
+    - écrasé*
+    - enseveli*
+    - sous les décombres
+    - peut plus sortir
+    - peux plus sortir
+    - pouvons plus sortir
+    - pouvons pas sortir
+    - bloqu* la_porte sortir
+    - tronc* bloqu* porte
+    - personne* bloqué* voiture
+    - quelqu_un bloqué* dans
+    - bloqué* dans sa_voiture
+    - bloqué* ascenseur
+    - porte bloqué* sortir
+    say: 'Appelez le 911 maintenant : ils peuvent dégager la personne sans la blesser. N''essayez pas
+      de déplacer l''arbre, ni ce qui est tombé. Je vous passe quelqu''un. Si ça coupe, appelez le 911.'
+  road_collapse:
+    phrases:
+    - affaissement*
+    - affaissé*
+    - effondr*
+    - éboul*
+    - écroul*
+    - trou énorme
+    - gros trou profond
+    - énorme trou
+    - voit pas fond
+    - route ouvert*
+    - rue ouvert*
+    - chaussée ouvert*
+    - rue enfonc*
+    - route enfonc*
+    - plaque égout
+    - bouche égout ouvert*
+    - plus de plaque
+    - manque* plaque
+    - pont tombé
+    - avalé* voiture
+    say: 'Ne vous approchez pas du bord. Ne passez pas par là, ni à pied, ni en voiture : ça peut encore
+      s''effondrer. Appelez le 911 maintenant pour qu''ils bloquent le passage. Je vous passe quelqu''un.
+      Si ça coupe, appelez le 911.'
+  rising_water:
+    phrases:
+    - inond*
+    - eau mont*
+    - eau* monte
+    - crue*
+    - déborde* rivière
+    - rivière débord*
+    - canal débord*
+    - emporté* eau
+    - emporté* courant
+    - eau rentre*
+    - eau entre dans
+    - eau jusqu*
+    - voiture* flott*
+    - sous l_eau
+    - submergé*
+    - torrent*
+    - noy*
+    - eau partout
+    - eau commence rentrer
+    - l'eau rentr*
+    - l'eau mont*
+    - l'eau arrive maisons
+    - courant emport*
+    - emport* les_voitures
+    - voiture* milieu l'eau
+    - voiture* dans l'eau
+    - bloqué* par l'eau
+    - cave* rempli* d'eau
+    say: Allez en hauteur. Ne traversez pas l'eau, ni à pied, ni en voiture. Si quelqu'un ne peut pas
+      sortir, ou si l'eau continue de monter, appelez le 911 maintenant. Je vous passe quelqu'un. Si ça
+      coupe, appelez le 911.
+  hazardous_spill:
+    phrases:
+    - produit* chimique*
+    - chimique*
+    - toxique*
+    - acide*
+    - dévers*
+    - renversé* produit*
+    - fût*
+    - bidon* fui*
+    - baril*
+    - seringue*
+    - aiguille*
+    - amiante
+    - essence partout
+    - essence route
+    - essence par_terre
+    - ammoniaque
+    - liquide bizarre
+    - liquide inconnu
+    - liquide suspect
+    - matière* dangereuse*
+    - gasoil partout
+    - répandu*
+    - l'essence partout
+    - d'essence partout
+    - d'essence sur_la_route
+    - l'essence sur_la_route
+    - flaque* d'essence
+    - flaque* d'huile route
+    - dégage* des_vapeurs
+    - liquide* vapeur*
+    - liquide* bizarre*
+    - produit* bizarre*
+    - camion* citerne fui*
+    say: N'y touchez pas et ne le respirez pas. Allez loin, là où le vent ne le pousse pas vers vous,
+      et ne laissez personne approcher. Appelez le 911 maintenant. Si vous en avez reçu sur vous, dites-le-leur.
+      Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  violence:
+    phrases:
+    - coup* de_feu
+    - tir*
+    - fusillade*
+    - arme*
+    - pistolet*
+    - fusil*
+    - couteau*
+    - agress*
+    - attaqu*
+    - frapp*
+    - tape* dessus
+    - bagarre*
+    - se_battent
+    - cambriol*
+    - effraction
+    - braqu*
+    - menac*
+    - suit dans rue
+    - crie* au_secours
+    - crie* à_l_aide
+    - quelqu_un chez moi
+    - défonce* porte
+    - tuer
+    - poignard*
+    - train_de forcer voiture*
+    - train_de forcer porte*
+    - types forc* voiture*
+    - quelqu_un forc* voiture*
+    - forc* ma_voiture
+    - train_de casser vitre*
+    - types cass* vitre*
+    - fractur* voiture*
+    - train_de fracturer
+    say: Restez en lieu sûr. Ne vous approchez pas, n'intervenez pas, et appelez le 911 maintenant. Je
+      vous passe quelqu'un. Si ça coupe, appelez le 911.
+  self_harm:
+    phrases:
+    - veux mourir
+    - envie de mourir
+    - envie mourir
+    - me_tuer
+    - me suicid*
+    - suicid*
+    - en_finir
+    - finir ma vie
+    - mettre fin jours
+    - plus envie vivre
+    - veux plus vivre
+    - me faire du_mal
+    - me fais du_mal
+    - mieux mort*
+    - vais sauter
+    - me_jeter
+    - me_pendre
+    - disparaître pour_toujours
+    - à_quoi_bon vivre
+    - plus la force
+    - sert plus continuer_à_vivre
+    - sert à_rien vivre
+    - plus envie d'être_là
+    - plus envie continuer_à_vivre
+    - envie d'en_finir
+    - m'ouvrir les_veines
+    - me_foutre en_l'air
+    - plus me_réveiller
+    - avalé tous médicaments
+    say: Merci de me l'avoir dit. Vous pouvez appeler le 988 ou leur envoyer un texto, dès maintenant.
+      Si vous êtes en danger, appelez le 911. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+examples:
+  pothole:
+  - Il y a un nid-de-poule dans ma rue.
+  - J'ai crevé un pneu à cause d'un trou.
+  - La chaussée est toute défoncée devant chez moi.
+  - Je voudrais signaler un trottoir fissuré et soulevé.
+  - Y a un gros trou au coin, c'est pénible.
+  street_light:
+  - Le lampadaire devant chez moi est éteint.
+  - On n'a plus de lumière dans la rue.
+  - Je vous appelle pour un éclairage public en panne.
+  - Le réverbère clignote sans arrêt depuis des jours.
+  - L'ampoule du lampadaire a grillé, je crois.
+  fallen_tree:
+  - Un arbre est tombé au milieu de la rue.
+  - Y a une énorme branche sur le trottoir.
+  - La tempête a couché un arbre dans le parc.
+  - La route est bloquée par un arbre.
+  - Il y a des branches partout depuis cette nuit.
+  trash:
+  - Mes poubelles n'ont pas été ramassées.
+  - Le camion des ordures n'est pas passé.
+  - Quelqu'un a jeté des meubles sur le trottoir.
+  - La benne déborde, c'est vraiment sale.
+  - On a laissé un vieux matelas dehors.
+  noise:
+  - Mes voisins mettent la musique à fond.
+  - Il y a une fête, je n'arrive pas à dormir.
+  - Le bar en bas fait un boucan terrible.
+  - Des chiens aboient toute la nuit.
+  - Une alarme de voiture sonne depuis des heures.
+  report_status:
+  - Je voudrais savoir où en est mon signalement.
+  - J'ai signalé un trou la semaine dernière.
+  - J'ai un numéro de dossier, vous pouvez vérifier ?
+  - J'ai appelé il y a des jours, toujours rien.
+  - Est-ce que quelqu'un a regardé ma demande ?
+  power_line:
+  - Il y a un fil électrique par terre.
+  - Un poteau est tombé en travers de la rue.
+  - L'arbre est appuyé sur les lignes électriques.
+  - Y a un câble qui pend au-dessus du trottoir.
+  - Le poteau fait des étincelles, ça m'inquiète !
+  gas_leak:
+  - Ça sent le gaz dans la rue.
+  - Il y a une odeur d'œuf pourri au coin.
+  - Les ouvriers ont percé une conduite de gaz.
+  - Je crois qu'il y a une fuite dehors.
+  - Les égouts sentent fort le gaz, c'est bizarre.
+  fire_smoke:
+  - Une benne à ordures est en feu.
+  - Il y a de la fumée qui sort d'une maison.
+  - Y a une voiture qui crame !
+  - Je vois des flammes sur le parking.
+  - C'est tout enfumé dans la rue, je sais pas pourquoi.
+  person_hurt:
+  - Quelqu'un est allongé sur le trottoir et ne se réveille pas.
+  - Un cycliste vient de se faire renverser.
+  - Ma mère est tombée, elle saigne beaucoup !
+  - Il y a un monsieur qui ne respire plus.
+  - La branche a frappé quelqu'un à la tête.
+  person_trapped:
+  - L'arbre est tombé sur une voiture avec des gens dedans.
+  - Il y a quelqu'un coincé en dessous !
+  - On ne peut plus sortir, le tronc bloque la porte.
+  - Une personne est bloquée dans sa voiture.
+  - Un enfant est tombé dans la canalisation et reste coincé.
+  road_collapse:
+  - La rue s'est effondrée.
+  - Il y a un affaissement sur l'avenue.
+  - Il manque la plaque d'égout, c'est grand ouvert.
+  - Le trou est tellement profond qu'on voit pas le fond.
+  - La route s'est ouverte, une voiture pourrait tomber dedans.
+  rising_water:
+  - La rue est inondée et l'eau monte encore.
+  - L'eau commence à rentrer dans les maisons.
+  - Le courant emporte les voitures !
+  - Le canal a débordé près de chez nous.
+  - Il y a une voiture au milieu de l'eau.
+  hazardous_spill:
+  - Quelqu'un a abandonné des fûts remplis d'un liquide.
+  - Un camion a renversé des produits chimiques.
+  - Y a de l'essence partout sur la route.
+  - J'ai trouvé des seringues dans le parc.
+  - Un liquide vert dégage des vapeurs bizarres.
+  violence:
+  - J'entends des coups de feu dehors.
+  - Il y a une bagarre dans la rue.
+  - Un homme est en train de frapper une femme !
+  - Mon voisin m'a menacé.
+  - Des types sont en train de forcer une voiture.
+  self_harm:
+  - Je n'ai plus envie de vivre.
+  - Je veux en finir.
+  - J'ai envie de me tuer.
+  - Ça ne sert plus à rien de continuer.
+  - Je suis sur le pont et je vais sauter.
+  none:
+  - Je voudrais payer une amende.
+  - J'ai eu une contravention pour stationnement.
+  - Comment obtenir un permis de construire ?
+  - Le feu tricolore est en panne.
+  - La mairie ouvre à quelle heure ?

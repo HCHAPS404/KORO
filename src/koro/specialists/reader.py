@@ -10,7 +10,10 @@ from pydantic_core import from_json
 # “Sr. García” tampoco se corta.
 _END = re.compile(
     r"(?<!\b[SDJ]r)(?<!\b[SD]ra)(?<!\bM[rs])(?<!\bMrs)(?<!\bSt)"
-    r"[.!?…]+[\"”»)]*\s+(?=[^\sa-záéíóúñü])|[。！？]+[」』”]*"
+    r"[.!?…]+[\"”»)]*\s+(?=[^\sa-zß-öø-ÿąćęłńœśźżа-яё])"
+    # “am 4. Januar”: el alemán escribe el día con punto.
+    r"(?!(?<=\d\. )(?:Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez|Stock|Etage))"
+    r"|[。！？]+[」』”]*"
 )
 
 

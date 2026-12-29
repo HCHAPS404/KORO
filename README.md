@@ -187,7 +187,11 @@ testing an industry gets, not a different engine.
 | Detected automatically from the first sentence | Spanish, English, French, German, Japanese, Russian |
 | Declared by keypad, by voice or from history | Korean, Polish, Norwegian, Mandarin Chinese |
 
-This is the plan: each language is announced as available only after it passes the test bench.
+This is the plan: each language is announced as available only after it passes the test bench
+and a native speaker has reviewed it. Today only Spanish and English are enabled, and their
+emergency phrases still need review too. The other eight run in the text bench with phrases written by a
+model: see [languages](specs/languages.md), in
+Spanish.
 
 ## Safety and privacy
 
@@ -231,10 +235,11 @@ cost per call will be published here once they exist.
 | Utilities pack (water, power and gas): tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
 | Understanding: local classifier and a second reading with Claude | Tested on sentences written by models; real calls still missing |
 | Specialists with Claude | Tested with real Claude on 79 situations; not yet connected to the director |
-| Quality guard | Working with tests, in Spanish and English; other languages only partly checked |
+| Quality guard | Working with tests. Spanish and English are checked directly; the other eight through an internal English translation |
+| Eight more languages | 103 of 120 simulated utility calls with no fault and 32 of 32 emergencies; native review pending, so not announced |
 | Call and caller memory | Working with tests; not yet connected to the engine |
 | Tool gateway and simulated servers | Working with tests; not yet connected to the engine or Twilio |
-| Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. 30 roadside calls: 21 and 8 of 8. 30 municipal calls: 26 and 8 of 8. 30 utility calls: 21 and 8 of 8. [Results](specs/bench.md) |
+| Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. 30 roadside calls: 21 and 8 of 8. 30 municipal calls: 26 and 8 of 8. 30 utility calls: 26 and 7 of 8 (the missed one has since been fixed). [Results](specs/bench.md) |
 | Other seven packs | Pending |
 | Everything missing or improvable | [Register](specs/pending.md), in Spanish |
 | One-command local setup | Pending |

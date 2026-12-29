@@ -9,6 +9,7 @@ confianza, la urgencia y la probabilidad de peligro. Cubre RF-03 y ayuda a CA-05
 - **Confianza:** se calibra con frases que cada modelo parcial no vio.
 - **Peligro:** suma la probabilidad de todas las hojas de peligro.
 - **Empates:** una hoja urgente gana si llega al 70 % de la mejor no urgente.
+- **Diez idiomas:** suma los ejemplos de `packs/<id>/languages/`.
 - **Sin sesgo:** solo recibe el texto. No recibe idioma, acento ni voz.
 
 El spec proponía vecinos más cercanos y un clasificador por nivel. Aquí hay uno solo por hoja, y la
@@ -80,6 +81,7 @@ si hay un peligro y cuál es la situación. Devuelve `Heard`, o `None` si no con
 Mediana de 662 ms y p95 de 873 ms, con 16 a la vez. No descartó ningún peligro que las frases fijas
 hubieran visto. Sus reglas se ajustaron mirando el examen a mano, que ya no es nuevo.
 
+- Un peligro que ninguna frase delata se lee dos veces más, a la vez, y se descarta solo si las dos lo niegan.
 - El clasificador local da la primera impresión en 9 ms; la lectura la corrige.
 - `next_branch` decide si la situación cambia: no cambia con una orden en marcha ni con menos de 0,5
   de confianza.

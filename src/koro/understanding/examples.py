@@ -1,12 +1,13 @@
 """examples.yaml: cómo dice cada cosa quien llama."""
 
 from pathlib import Path
+from typing import get_args
 
 from pydantic import RootModel, ValidationError
 
 from ..contracts import Pack
 from ..contracts.common import Language, NonEmpty
-from ..packs import PackError, read_yaml
+from ..packs import PackError, read_language, read_yaml
 
 NONE = "none"
 """Etiqueta de lo que no encaja en ninguna hoja."""
@@ -19,10 +20,17 @@ class _Examples(RootModel[dict[str, dict[Language, list[NonEmpty]]]]):
 def load_examples(folder: Path, pack: Pack) -> list[tuple[str, str]]:
     """Pares (frase, hoja), de examples.yaml y, si existe, examples_generated.yaml.
 
-    El primero, escrito a mano, debe cubrir cada hoja en cada idioma del paquete.
+    El primero, escrito a mano, debe cubrir cada hoja en cada idioma del paquete. Los idiomas de
+    `languages/` cuentan aunque no se anuncien: el clasificador se entrena con todos.
     """
     labels = {leaf.id for category in pack.tree for leaf in category.leaves} | {NONE}
     written = _read(folder / "examples.yaml", labels)
+    for language in get_args(Language.__value__):
+        if added := read_language(folder, language):
+            if unknown := sorted(added.examples.keys() - labels):
+                raise PackError(f"{language}: no existen las hojas {', '.join(unknown)}")
+            for label, texts in added.examples.items():
+                written.setdefault(label, {})[language] = list(texts)
     missing = [
         f"{label}: sin ejemplos en {language}"
         for label in sorted(labels)

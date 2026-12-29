@@ -1,0 +1,431 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  power_line:
+    phrases:
+    - strømledning*
+    - strømkabel*
+    - høyspent*
+    - kraftledning*
+    - ledning* nede
+    - ledning* bakken
+    - ledning* veien
+    - ledning* henger
+    - henger ledning*
+    - kabel* henger
+    - henger kabel*
+    - løs* ledning*
+    - ledning* røk*
+    - strømstolpe*
+    - lyktestolpe* velt*
+    - stolpe* falt
+    - stolpe* velt*
+    - gnist*
+    - gnistr*
+    - tre* ledning*
+    - gren* ledning*
+    - strømførende
+    say: Ikke gå nær ledningen, treet eller noe som er borti dem. Ikke rør noe av det. Gå minst ti meter
+      unna, og hold andre unna. Ring 911 nå. Jeg setter deg over til et menneske. Hvis samtalen blir brutt,
+      ring 911.
+  gas_leak:
+    phrases:
+    - lukt* gass
+    - lukt* gassen
+    - gasslukt*
+    - gass_lukt*
+    - gasslekkasje*
+    - gass_lekkasje*
+    - lekk* gass*
+    - gass* lekk*
+    - gassrør*
+    - gass* sive*
+    - siver gass*
+    - gass* suser
+    - gass* freser
+    - lukt* råtne egg
+    - råtne_egg
+    - lukt* svovel
+    - lukt* propan
+    - propan* lekk*
+    - stink* gass*
+    say: Kom deg bort derfra, og få med deg alle. Ikke tenn noe. Ikke slå på eller start noe, ikke engang
+      en bil. Ikke let etter lekkasjen. Når du er langt unna, ring 911. Jeg setter deg over til et menneske.
+      Hvis samtalen blir brutt, ring 911.
+  fire_smoke:
+    phrases:
+    - brann
+    - brenner
+    - brann i
+    - det brant
+    - tatt fyr
+    - tar fyr
+    - står fyr
+    - flammer
+    - flammene
+    - lukt* røyk
+    - lukt* brent
+    - svidd* lukt*
+    - lukt* svidd
+    - røyk* fra
+    - kommer røyk*
+    - mye røyk
+    - masse røyk
+    - ser røyk
+    - røyk i
+    - ryker fra
+    - det ryker
+    - røykutvikling*
+    - fullt røyk
+    say: Kom deg bort fra brannen og røyken, og ring 911 nå. Er du inne, gå ut med en gang. Ikke gå inn
+      igjen. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+  person_hurt:
+    phrases:
+    - skadet
+    - skada
+    - blør
+    - blod*
+    - puster ikke
+    - ikke pust*
+    - får_ikke puste
+    - bevisstløs*
+    - besvim*
+    - svimt* av
+    - våkner ikke
+    - brystsmerte*
+    - vondt brystet
+    - hjerteinfarkt*
+    - hjerneslag*
+    - krampe*
+    - overdose*
+    - slo hodet
+    - påkjørt
+    - ligger bakken
+    - rører_seg ikke
+    - kommer_seg ikke opp
+    - kveles
+    - ikke våkner
+    - ikke våkne
+    - får ikke våknet
+    - ligger fortauet
+    - falt slått_seg
+    - slått_seg stygt
+    - slått_seg hodet
+    - noen slått_seg
+    - falt i hullet
+    - falt ned slått*
+    say: Ring 911 nå. De forteller deg hva du skal gjøre til hjelpen kommer. Ikke flytt personen, med
+      mindre det er farlig å bli liggende der. Jeg setter deg over til et menneske. Hvis samtalen blir
+      brutt, ring 911.
+  person_trapped:
+    phrases:
+    - fastklemt*
+    - innesperr*
+    - sitter fast
+    - står fast inne
+    - klem* fast
+    - kommer ikke ut
+    - kommer_oss ikke ut
+    - slipper ikke ut
+    - folk inni
+    - noen inni
+    - noen inne i
+    - noen under
+    - ligger under
+    - tre* på huset
+    - tre* over bilen
+    - tre* på bilen
+    - falt på huset
+    - falt på bilen
+    - velta over meg
+    - fanget
+    - tre* over bil*
+    - falt over bil*
+    - bil* med folk tre*
+    - unge* havnet avløp*
+    - barn* havnet avløp*
+    - unge* kommer ikke opp
+    - barn* kommer ikke opp
+    - unge* nedi kum*
+    - barn* nedi kum*
+    - noen nedi kum*
+    - havnet nedi kum*
+    say: Ring 911 nå. De kan få personen trygt ut. Ikke prøv å flytte treet eller det som har falt ned.
+      Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+  road_collapse:
+    phrases:
+    - synkehull*
+    - synke_hull*
+    - veien rast*
+    - gata rast*
+    - gaten rast*
+    - veien kollaps*
+    - veien gitt etter
+    - asfalten gitt etter
+    - veien synker
+    - gata synker
+    - kumlokk* mangler
+    - mangler kumlokk*
+    - kumlokk* borte
+    - åpen kum*
+    - kummen åpen
+    - uten lokk
+    - svært hull veien
+    - ikke se bunnen
+    - ser ikke bunnen
+    - bru* rast*
+    - veiras*
+    - veien sprukket opp
+    - ikke ser bunnen
+    - hull* så dypt
+    - veien åpnet_seg
+    - gata åpnet_seg
+    - gaten åpnet_seg
+    - asfalten åpnet_seg
+    - bakken åpnet_seg
+    - hull veien bil*
+    say: Ikke gå nær kanten. Ikke ta deg over der, verken til fots eller med bil. Mer kan rase ut. Ring
+      911 nå, så de kan sperre av. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring
+      911.
+  rising_water:
+    phrases:
+    - flom*
+    - oversvøm*
+    - vannet stiger
+    - stiger vannet
+    - vann* stige*
+    - står under vann
+    - vann* inn i
+    - renner vann* inn
+    - fosser inn
+    - vannet opp til
+    - vannet går opp
+    - biler flyter
+    - bilen flyter
+    - tatt av vannet
+    - tatt av strømmen
+    - skylt bort
+    - vann* overalt
+    - elva går over
+    - vannet fosser
+    - under vann
+    - over sine bredder
+    - over sine breder
+    - gått over breddene
+    - elv* over bredd*
+    - strøm* bil* flytter_seg
+    - bil* flytter_seg vann*
+    - strømmen tar bil*
+    - bil* dras med strøm*
+    say: Kom deg opp til et høyere sted. Ikke kryss vannet, verken til fots eller med bil. Hvis noen ikke
+      kommer seg ut, eller vannet fortsetter å stige, ring 911 nå. Jeg setter deg over til et menneske.
+      Hvis samtalen blir brutt, ring 911.
+  hazardous_spill:
+    phrases:
+    - kjemikalie*
+    - giftig*
+    - gift* lekk*
+    - syre
+    - tønne*
+    - fat lekk*
+    - sprøyter
+    - sprøytespiss*
+    - brukte_sprøyte*
+    - farlig avfall
+    - farlig stoff
+    - asbest*
+    - bensin*
+    - diesel*
+    - ammoniakk*
+    - oljesøl*
+    - sølt* olje
+    - ukjent væske
+    - rar væske
+    - utslipp*
+    - kjemisk*
+    - væske damper
+    - væske ryker
+    - væske bobler
+    - væske freser
+    - grønn* væske
+    - væske svir
+    - damper fra væske*
+    - renner væske ukjent*
+    say: Ikke rør det, og ikke pust det inn. Gå langt bort, til et sted der vinden ikke blåser det mot
+      deg, og hold andre unna. Ring 911 nå. Har du fått noe av det på deg, si det til dem. Jeg setter
+      deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+  violence:
+    phrases:
+    - pistol*
+    - våpen*
+    - skudd*
+    - skyter
+    - skyting*
+    - kniv*
+    - slår meg
+    - slo meg
+    - slår henne
+    - angrep*
+    - angrip*
+    - overfall*
+    - bryt* seg inn
+    - innbrudd*
+    - inntrenger*
+    - noen i leiligheten
+    - følger etter meg
+    - truer*
+    - truet
+    - slåss*
+    - slåsskamp*
+    - skrik* hjelp
+    - drepe meg
+    - slår en_dame
+    - slår ei_dame
+    - slår dama
+    - mann* slår dame*
+    - mann* slår kvinne*
+    - slår en_kvinne
+    - slår et_barn
+    - slår en_mann
+    - banker opp
+    - blir banket
+    - sparker ligger
+    say: Hold deg på et trygt sted. Ikke gå nær, og ikke grip inn. Ring 911 nå. Jeg setter deg over til
+      et menneske. Hvis samtalen blir brutt, ring 911.
+  self_harm:
+    phrases:
+    - vil dø
+    - vil bare dø
+    - lyst å dø
+    - ønsker å dø
+    - ta livet
+    - tar livet
+    - tatt livet
+    - selvmord*
+    - ende livet
+    - avslutte livet
+    - ikke leve
+    - orker ikke leve
+    - skade meg selv
+    - skader meg selv
+    - bedre uten meg
+    - bedre om død
+    - gjøre slutt på
+    - skal hoppe
+    - ikke mer å leve
+    - få slutt_på alt
+    - gjøre ende_på alt
+    - vil slutt_på alt
+    - vits å leve
+    - vits fortsette leve*
+    - ikke vits_i å_fortsette
+    - orker ikke fortsette
+    - orker ikke mer
+    - vil ikke våkne
+    - vil bare forsvinne
+    say: Takk for at du sier det til meg. Du kan ringe eller sende melding til 988 nå. Er du i fare, ring
+      911. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+examples:
+  pothole:
+  - Det er et stort hull i veien utenfor
+  - Jeg ønsker å melde fra om et hull i asfalten
+  - Asfalten er helt oppsprukket i gata vår
+  - Punkterte på et sånt dumt hull, altså
+  - Fortauet har sprekker og stikker opp, noen kan snuble
+  street_light:
+  - Gatelyset utenfor her virker ikke
+  - Lykta på hjørnet har gått
+  - Det er helt mørkt i gata vår
+  - Gatelampa står og blinker hele tiden
+  - Jeg vil melde en defekt gatebelysning
+  fallen_tree:
+  - Et tre har blåst over ende i gata
+  - Det ligger en diger grein på fortauet
+  - Veien er sperret av et tre
+  - Stormen har tatt et tre i parken
+  - Det er greiner strødd overalt her
+  trash:
+  - Søpla mi ble ikke hentet
+  - Søppelbilen kom aldri i dag
+  - Noen har dumpet møbler på fortauet
+  - Konteineren renner over, det ser ikke ut
+  - Det ligger en gammel madrass og slenger her
+  noise:
+  - Naboene spiller musikk på full guffe
+  - Det er fest, og jeg får ikke sove
+  - Utestedet under meg bråker noe helt vanvittig
+  - Hundene bjeffer hele natta
+  - En bilalarm har ulet i flere timer
+  report_status:
+  - Jeg lurer på hvordan det går med saken min
+  - Jeg meldte inn et hull forrige uke
+  - Jeg har et saksnummer her
+  - Har noen sett på det jeg meldte?
+  - Ringte for flere dager siden, ingenting har skjedd
+  power_line:
+  - Det ligger en ledning nede i gata
+  - En strømstolpe har gått over ende
+  - Treet ligger oppå strømledningene
+  - Det henger en kabel over fortauet
+  - Det gnistrer fra stolpen, jeg blir redd
+  gas_leak:
+  - Det lukter gass ute i gata
+  - Det stinker råtne egg borte på hjørnet
+  - Gravemaskinen har truffet et gassrør
+  - Jeg tror det er en gasslekkasje her
+  - Det lukter gass fra kloakken
+  fire_smoke:
+  - Det brenner i en søppelcontainer
+  - Det kommer røyk ut av et hus
+  - Det har tatt fyr i parken
+  - En bil står i full fyr!
+  - Jeg ser flammer borte på parkeringsplassen
+  person_hurt:
+  - Det ligger en på fortauet som ikke våkner
+  - Noen har falt i hullet og slått seg
+  - En syklist er blitt påkjørt
+  - Mamma snublet og blør ganske mye
+  - Han puster ikke, hjelp meg!
+  person_trapped:
+  - Treet falt over en bil med folk i
+  - Det er noen som ligger fastklemt under
+  - Vi kommer ikke ut, stammen sperrer døra
+  - En person sitter fast inne i bilen
+  - En unge har havnet i avløpet og kommer ikke opp
+  road_collapse:
+  - Gata har rast sammen
+  - Det er et synkehull i veien
+  - Kumlokket er borte, det er helt åpent
+  - Hullet er så dypt at jeg ikke ser bunnen
+  - Veien har åpnet seg, en bil får plass nedi
+  rising_water:
+  - Gata er oversvømt, og vannet stiger fortsatt
+  - Vannet renner inn i husene
+  - Strømmen er så sterk at bilene flytter seg
+  - Elva har gått over sine bredder
+  - Vannet står helt opp til bilvinduene
+  hazardous_spill:
+  - Noen har satt fra seg tønner med væske
+  - En lastebil har sølt kjemikalier
+  - Det er bensin utover hele veien
+  - Jeg fant brukte sprøyter i parken
+  - Det er en grønn væske som damper
+  violence:
+  - Jeg hører skudd utenfor
+  - Det er slåsskamp ute i gata
+  - En mann står og slår en dame
+  - Det er en fyr med pistol her
+  - Naboen har truet meg, jeg er redd
+  self_harm:
+  - Jeg orker ikke å leve mer
+  - Jeg vil bare få slutt på alt
+  - Jeg har tenkt å ta livet mitt
+  - Det er ikke noe vits i å fortsette
+  - Jeg står på brua og skal hoppe
+  none:
+  - Jeg vil gjerne betale en bot
+  - Har fått parkeringsbot, hva gjør jeg?
+  - Hvordan søker jeg om byggetillatelse?
+  - Når åpner rådhuset?
+  - Kan jeg få snakke med ordføreren?

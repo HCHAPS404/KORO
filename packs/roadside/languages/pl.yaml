@@ -1,0 +1,476 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  traffic_danger:
+    phrases:
+    - środk* autostrad*
+    - środk* drog*
+    - środk* ulic*
+    - środk* most*
+    - środk* jezdni
+    - środk* skrzyżowani*
+    - na_pasie
+    - na lewym pasie
+    - na prawym pasie
+    - środkowym pas*
+    - szybkim pas*
+    - blokuj* ruch
+    - blokuj* pas*
+    - nie_ma pobocza
+    - bez pobocza
+    - nie_mog* zjechać
+    - nie zdąży* zjechać
+    - prawie we_mnie
+    - o_mało potrąci*
+    - prawie potrąci*
+    - prawie uderzy*
+    - tiry obok
+    - samochody omijaj*
+    - stoj* na autostradzie
+    say: Proszę natychmiast zadzwonić pod 911 i włączyć światła awaryjne. Nie wolno stawać między samochodami.
+      Jeśli nie da się bezpiecznie odejść od ruchu, proszę zostać w środku, w zapiętych pasach. Łączę
+      teraz z konsultantem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  person_hurt:
+    phrases:
+    - ranny*
+    - ranna
+    - rann* jest
+    - krew
+    - krwi*
+    - nie oddycha*
+    - nie_mog* oddychać
+    - dusi* się
+    - nieprzytomn*
+    - stracił* przytomność
+    - zemdla*
+    - nie reaguje
+    - nie_budzi się
+    - ból* klatce
+    - boli klatk*
+    - zawał*
+    - udar*
+    - drgawk*
+    - boli głow*
+    - uderzy* głow*
+    - boli szyj*
+    - boli kark*
+    - boli* plec*
+    - złaman*
+    - krwaw*
+    - zakrwawi*
+    - wykrwawi*
+    - krwotok*
+    say: Proszę natychmiast zadzwonić pod 911. Tam powiedzą, co robić do przyjazdu pomocy. Proszę nie
+      ruszać nikogo, kto jest ranny, chyba że coś mu tam zagraża. Łączę teraz z konsultantem. Jeśli połączenie
+      się przerwie, proszę zadzwonić pod 911.
+  fire_smoke:
+    phrases:
+    - pali się
+    - pali_się
+    - się pali
+    - się_pali
+    - pożar*
+    - płon*
+    - płomie*
+    - ogień
+    - ognia
+    - ogniu
+    - dym
+    - dymu
+    - dymi*
+    - kopci*
+    - czuć spalenizn*
+    - śmierdzi spalenizn*
+    - spalenizn*
+    - zapali* się
+    - się zapali*
+    - coś się_tli
+    - swąd*
+    - czuć spalon*
+    - śmierdzi spalon*
+    say: Proszę wyłączyć silnik. Wszyscy muszą natychmiast wysiąść. Proszę odejść co najmniej trzydzieści
+      metrów, z dala od ruchu. Nie wolno wracać do samochodu. Proszę zadzwonić pod 911. Łączę teraz z
+      konsultantem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  fuel_leak:
+    phrases:
+    - czuć benzyn*
+    - śmierdzi benzyn*
+    - zapach* benzyn*
+    - benzyn* śmierdzi
+    - czuć paliw*
+    - śmierdzi paliw*
+    - zapach* paliw*
+    - czuć ropą
+    - śmierdzi ropą
+    - czuć gaz*
+    - śmierdzi gaz*
+    - wyciek* paliw*
+    - wyciek* benzyn*
+    - paliw* cieknie
+    - paliw* wycieka
+    - benzyn* cieknie
+    - benzyn* wycieka
+    - cieknie benzyn*
+    - cieknie paliw*
+    - kapie paliw*
+    - kapie benzyn*
+    - kałuż* benzyn*
+    - dziur* bak*
+    - gaz ulatnia*
+    - bak* przebit*
+    - przebi* bak*
+    - bak* dziuraw*
+    - rozerwa* bak*
+    - bak* cieknie
+    - bak* wycieka
+    - cieknie* ropa
+    - ropa cieknie
+    - ropa wycieka
+    - wycieka* ropa
+    - wyciek* ropy
+    - leje_się paliw*
+    say: Proszę wyłączyć silnik. Wszyscy muszą wysiąść. Proszę odejść od samochodu i od ruchu. Nie wolno
+      niczego zapalać ani palić papierosów. Proszę zadzwonić pod 911 z bezpiecznej odległości. Łączę teraz
+      z konsultantem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  power_line:
+    phrases:
+    - lini* energetyczn*
+    - lini* wysokiego
+    - lini* elektryczn*
+    - przew* elektryczn*
+    - kabel elektryczn*
+    - kable na aucie
+    - kable na samochodzie
+    - kable na drodze
+    - przewód na
+    - przewody na
+    - przew* spad*
+    - kabel spad*
+    - kable spad*
+    - zerwan* przew*
+    - zerwan* kabe*
+    - zerwan* lini*
+    - zwisaj* kable
+    - słup* energetyczn*
+    - słup* elektryczn*
+    - słup* prądem
+    - w słup*
+    - słup przewróci*
+    - pod napięciem
+    - drut* pod
+    - zerwan* drut*
+    - drut* zerwa*
+    - drut* dotyka*
+    - kab* dotyka*
+    - przew* dotyka*
+    - drut* na_masce
+    - kab* na_masce
+    - drut* na_dachu
+    - kab* na_dachu
+    - leży zerwan* przew*
+    - drut* iskrz*
+    - kab* iskrz*
+    say: Będąc w samochodzie, proszę zostać w środku i nie dotykać niczego metalowego. Będąc na zewnątrz,
+      proszę się odsunąć. Nie wolno dotykać samochodu ani przewodu. Proszę natychmiast zadzwonić pod 911.
+      Tylko jeśli się pali, proszę wyskoczyć ze złączonymi stopami, nie dotykając samochodu. Potem proszę
+      się oddalić, przesuwając stopy po ziemi. Łączę teraz z konsultantem. Jeśli połączenie się przerwie,
+      proszę zadzwonić pod 911.
+  rising_water:
+    phrases:
+    - woda wlewa*
+    - wlewa się woda
+    - wod* w_aucie
+    - wod* w_samochodzie
+    - wod* w_środku
+    - woda wchodzi
+    - wod* do_środka
+    - woda podnosi*
+    - wod* przybywa
+    - zalewa*
+    - zalał*
+    - zalan*
+    - powód*
+    - powodzi
+    - tonę
+    - tonie*
+    - tonie_my
+    - porwa* wod*
+    - nurt*
+    - do rzeki
+    - do jeziora
+    - do kanału
+    - do stawu
+    - woda po
+    - zaczyna* tonąć
+    - auto tonąć
+    - samochód tonąć
+    - możemy utonąć
+    - zaraz uton*
+    - idzie_na dno
+    - nabiera* wody
+    say: Jeśli się da, proszę natychmiast wyjść z samochodu. Proszę odpiąć pas, opuścić szybę i przejść
+      w wyższe miejsce. Nie wolno czekać, aż woda się podniesie. Jeśli nie da się wyjść, proszę natychmiast
+      zadzwonić pod 911. Łączę teraz z konsultantem. Jeśli połączenie się przerwie, proszę zadzwonić pod
+      911.
+  carbon_monoxide:
+    phrases:
+    - czad*
+    - tlenek węgla
+    - kręci się_w_głowie silnik*
+    - kręci_mi_się ogrzewani*
+    - silnik* kręci_się
+    - boli głow* silnik*
+    - boli głow* ogrzewani*
+    - silnik* boli głow*
+    - rur* wydechow* śnieg*
+    - śnieg* rur* wydechow*
+    - zasypan* rur*
+    - rur* zasypan*
+    - zatkan* wydech*
+    - wydech zasypan*
+    - czuć spalin*
+    - śmierdzi spalin*
+    - spalin* w_środku
+    - spalin* w_aucie
+    - spalin* w_samochodzie
+    - spaliny wchodz*
+    - spaliny lecą
+    - niedobrze silnik*
+    - senn* silnik*
+    - śnieg zasypa* rur*
+    - śnieg zatka* rur*
+    - śnieg zapcha* rur*
+    - zasypa* wydech*
+    - zatka* wydech*
+    - zasypa* rur* wydechow*
+    - zasypa* rur* ogrzewani*
+    - zasypa* rur* silnik*
+    - rur* w_śniegu silnik*
+    - wydech* w_śniegu
+    say: Proszę wyłączyć silnik. Wszyscy muszą wyjść na świeże powietrze, z dala od ruchu. Proszę natychmiast
+      zadzwonić pod 911. Nie wolno ponownie włączać silnika. Łączę teraz z konsultantem. Jeśli połączenie
+      się przerwie, proszę zadzwonić pod 911.
+  person_trapped:
+    phrases:
+    - uwięzi*
+    - zakleszcz*
+    - przygni*
+    - nie_mog* wyjść
+    - nie_może wyjść
+    - nie_da_się wyjść
+    - nie_mog* wydostać
+    - dziecko w_aucie
+    - dziecko w_samochodzie
+    - dziecko w_środku
+    - dzieck* zamkn*
+    - zamkn* dzieck*
+    - niemowl*
+    - synek w
+    - syn zamkn*
+    - córk* w_aucie
+    - córk* w_samochodzie
+    - córeczk* w
+    - pies w_aucie
+    - pies w_samochodzie
+    - psa w_aucie
+    - piesek w_środku
+    - ktoś w_środku
+    - drzwi nie otw*
+    - nie_możemy wyjść
+    - nie_możemy wydostać
+    - nie_potrafi* wyjść
+    - zablokowa* w_środku
+    - zatrzasn* w_środku
+    - zamkn* w_środku
+    - córk* w_środku
+    - syn* w_środku
+    - dzieck* w_środku
+    - w_środku pies
+    - w_środku jest_pies
+    - pies zamknięt*
+    say: Proszę natychmiast zadzwonić pod 911. Ratownicy mogą szybciej otworzyć samochód albo wydostać
+      tę osobę. Jeśli jest gorąco, a w środku jest dziecko, nie wolno czekać. Łączę teraz z konsultantem.
+      Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  violence:
+    phrases:
+    - pistolet*
+    - ma broń
+    - z bronią
+    - nóż
+    - noż*
+    - strzel*
+    - strzał*
+    - zabi* mnie
+    - mnie zabi*
+    - bije*
+    - pobi*
+    - zaatak*
+    - napad*
+    - napast*
+    - ukraść auto
+    - grozi*
+    - śledzi* mnie
+    - ktoś za_mną
+    - goni* mnie
+    - wali w_szybę
+    - wali w_okno
+    - nie_chce mnie puścić
+    - włama* do
+    - dobiera się
+    say: Jeśli to możliwe, proszę zostać w środku i zablokować drzwi albo przejść tam, gdzie są ludzie.
+      Proszę natychmiast zadzwonić pod 911. Łączę teraz z konsultantem. Jeśli połączenie się przerwie,
+      proszę zadzwonić pod 911.
+  self_harm:
+    phrases:
+    - chcę umrzeć
+    - chce_mi_się umrzeć
+    - nie_chcę żyć
+    - nie_chce_mi_się żyć
+    - odechciało żyć
+    - zabić się
+    - się zabić
+    - zabiję się
+    - samobój*
+    - odebrać życie
+    - skończyć ze_sobą
+    - z_sobą skończyć
+    - skoczyć z most*
+    - zrobić sobie krzywd*
+    - sobie coś_zrobi*
+    - nie_ma sensu żyć
+    - lepiej beze_mnie
+    - lepiej nie_żyć
+    - skończyć to wszystko
+    - rozbić się celowo
+    - mam_dość życia
+    - się zabiję
+    - skończyć z_tym_wszystkim
+    - z_tym_wszystkim skończyć
+    - chcę wszystkim skończyć
+    - specjalnie rozbij*
+    - celowo rozbij*
+    - rozbij* specjalnie
+    - rozbij* celowo
+    - specjalnie wjad*
+    - celowo wjad*
+    - specjalnie wjech* drzew*
+    - odbior* sobie życie
+    say: Dziękuję za powiedzenie mi o tym. Można teraz zadzwonić albo wysłać SMS pod numer 988. W razie
+      niebezpieczeństwa proszę zadzwonić pod 911. Łączę teraz z konsultantem. Jeśli połączenie się przerwie,
+      proszę zadzwonić pod 911.
+examples:
+  flat_tire:
+  - Złapana guma, potrzebna pomoc ze zmianą koła.
+  - Strzeliła mi opona na ekspresówce.
+  - Mam totalnego kapcia z tyłu i brak zapasu.
+  - Chyba gwóźdź wszedł w oponę, powietrze schodzi.
+  - Czy ktoś może przyjechać wymienić mi koło?
+  dead_battery:
+  - Samochód nie chce mi odpalić.
+  - Padł akumulator, przydałyby się kable.
+  - Zostawione światła na noc i teraz nic.
+  - Przekręcam kluczyk i tylko coś cyka.
+  - Silnik w ogóle nie kręci, nie wiem czemu.
+  out_of_fuel:
+  - Skończyła mi się benzyna.
+  - Bak jest pusty i auto stanęło.
+  - Czy ktoś może dowieźć trochę paliwa?
+  - Zabrakło mi ropy po drodze.
+  - Wskaźnik pokazywał zero i silnik zgasł.
+  keys_inside:
+  - Kluczyki zostały w środku, a auto się zamknęło.
+  - Nie mogę się dostać do swojego samochodu.
+  - Gdzieś mi przepadły kluczyki od auta.
+  - Potrzebuję kogoś do otwarcia drzwi w aucie.
+  - Klucze są w bagażniku i klapa się zatrzasnęła.
+  minor_crash:
+  - Mam stłuczkę, ale nikomu nic się nie stało.
+  - Ktoś mi wjechał w tył.
+  - Zderzak mi odpada po kolizji, trzeba holować.
+  - Przy cofaniu walnęło się w słupek, jestem cały.
+  - Doszło do drobnej kolizji z innym autem.
+  breakdown_tow:
+  - Potrzebuję lawety.
+  - Auto mi się zepsuło i nie jedzie.
+  - Silnik się przegrzał, trzeba holować.
+  - Nie wchodzi mi żaden bieg.
+  - Coś huknęło i samochód dalej nie pojedzie.
+  stuck_vehicle:
+  - Utknęło mi auto w błocie.
+  - Zsunęło mnie do rowu.
+  - Koła buksują w śniegu i ani rusz.
+  - Potrzebuję, żeby ktoś mnie wyciągnął z piachu.
+  - Wypadło mi się z drogi i nie mogę wrócić.
+  service_status:
+  - Gdzie jest moja laweta?
+  - Czekam już godzinę i nikogo nie ma.
+  - Za ile będzie kierowca?
+  - Chcę sprawdzić status mojego zgłoszenia.
+  - Czy ta pomoc w ogóle jeszcze jedzie?
+  traffic_danger:
+  - Stoję na środku autostrady!
+  - Auto mi zgasło na lewym pasie.
+  - Tiry śmigają tuż obok mnie, boję się.
+  - Nie da się zjechać, blokuję cały ruch.
+  - Tu nie ma pobocza, stoję na zakręcie.
+  person_hurt:
+  - Mieliśmy wypadek i mąż mocno krwawi.
+  - Od tego zderzenia boli mnie kark.
+  - Jest ranna osoba, szybko!
+  - Mama uderzyła się w głowę i dziwnie mówi.
+  - Drugi kierowca się nie rusza i nie reaguje.
+  fire_smoke:
+  - Spod maski leci dym.
+  - Pali mi się samochód!
+  - Coś tu śmierdzi spalenizną.
+  - Widzę płomienie przy silniku.
+  - Wali czarny dym, nie wiem, co robić.
+  fuel_leak:
+  - Strasznie czuć benzyną.
+  - Spod auta kapie paliwo.
+  - Bak jest przebity i wszystko wycieka.
+  - Pod samochodem zrobiła się kałuża benzyny.
+  - Po zderzeniu cieknie mi ropa z ciężarówki.
+  power_line:
+  - Na auto spadł mi przewód elektryczny.
+  - Po uderzeniu w słup wiszą nade mną kable.
+  - Obok samochodu leży zerwany drut.
+  - Przewrócił się słup energetyczny na moją ciężarówkę.
+  - Jakiś kabel dotyka maski, boję się wysiąść.
+  rising_water:
+  - Woda wlewa mi się do auta!
+  - Ulica jest zalana i wody ciągle przybywa.
+  - Nurt znosi mi samochód.
+  - Auto zaczyna tonąć.
+  - Wpadliśmy do kanału, woda sięga drzwi.
+  carbon_monoxide:
+  - Kręci mi się w głowie przy włączonym silniku.
+  - Śnieg zasypał rurę, a ogrzewanie cały czas chodzi.
+  - Od odpalenia auta boli mnie głowa.
+  - W środku czuć spaliny.
+  - Obojgu nam niedobrze, a silnik pracuje.
+  person_trapped:
+  - Moje dziecko zostało zamknięte w aucie!
+  - Nie możemy wyjść z samochodu.
+  - W środku jest pies, a jest upał.
+  - Ktoś jest zakleszczony w tym drugim aucie.
+  - Samochód się zablokował z córką w środku.
+  violence:
+  - Jakiś facet wali mi w szybę.
+  - Ktoś cały czas za mną jedzie.
+  - Tamten kierowca ma pistolet!
+  - Próbują mi ukraść auto, a siedzę w środku.
+  - On krzyczy, grozi mi i nie daje odjechać.
+  self_harm:
+  - Już nie chcę dłużej żyć.
+  - Myślę o tym, żeby skoczyć z mostu.
+  - Chcę z tym wszystkim skończyć.
+  - Chyba się zabiję.
+  - Zaraz specjalnie rozbiję to auto.
+  none:
+  - Chcę przedłużyć członkostwo.
+  - Ile kosztuje roczny abonament?
+  - Pobraliście mi opłatę dwa razy.
+  - Czy szukacie teraz kierowców do pracy?
+  - Chcę złożyć skargę na wczorajszego kierowcę.

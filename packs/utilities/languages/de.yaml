@@ -1,0 +1,496 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_leak:
+    phrases:
+    - riech* Gas
+    - Gas riech*
+    - Gasgeruch*
+    - Gasleck*
+    - Gas Leck
+    - stink* Gas
+    - Gas stink*
+    - nach Gas
+    - Gas ausström*
+    - strömt Gas
+    - Gas tritt
+    - Gasleitung* beschädigt
+    - Gasleitung* getroffen
+    - Gasleitung* angebohrt
+    - Gasleitung* kaputt
+    - Gasrohr*
+    - faule* Eier*
+    - Schwefel riech*
+    - riech* Propan
+    - Gas zisch*
+    - zisch* Gas
+    - Gas Geruch
+    - Gasleitung* erwischt
+    - erwischt Gasleitung*
+    - Gasleitung* angebaggert
+    - angebaggert Gasleitung*
+    - Gasleitung* durchtrennt
+    - Gasleitung* gerissen
+    - Gasleitung* abgerissen
+    - Gasleitung* Leck
+    - Gasanschluss* beschädigt
+    - Gasanschluss* abgerissen
+    - Gasleitung* zischt
+    - Gasflasche* zischt
+    say: Gehen Sie sofort raus, und nehmen Sie alle mit. Betätigen Sie keine Schalter. Zünden Sie nichts
+      an. Versuchen Sie nicht, das Gas abzudrehen. Wenn Sie weit genug weg sind, rufen Sie die 911 an.
+      Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  power_line:
+    phrases:
+    - Stromleitung*
+    - Leitung* runter*
+    - Leitung* unten
+    - Leitung* gerissen
+    - Leitung* abgerissen
+    - Kabel runter*
+    - Kabel hängt
+    - Kabel hängen
+    - Kabel liegt
+    - Kabel abgerissen
+    - Kabel lose
+    - Kabel frei*
+    - Draht hängt
+    - Strommast*
+    - Mast umgefallen
+    - Mast umgekippt
+    - Mast schief
+    - Hochspannung*
+    - Freileitung*
+    - Baum* Leitung*
+    - Ast Leitung*
+    - Oberleitung*
+    - Leitung* Haus gelöst
+    - Leitung* Dach gelöst
+    - Stromkabel* gelöst
+    - Leitung* losgerissen
+    - Leitung* abgefallen
+    - Leitung* baumelt
+    - Kabel* baumelt
+    - Leitung* hängt_runter
+    - Leitung* funkt
+    - Kabel funkt
+    - Dachständer* abgerissen
+    - Dachständer* schief
+    say: Gehen Sie nicht in die Nähe der Leitung oder des Baums. Fassen Sie beides nicht an, und auch
+      nichts, was damit in Berührung ist. Gehen Sie mindestens zehn Meter weit weg, und halten Sie andere
+      fern. Rufen Sie jetzt die 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht,
+      rufen Sie die 911 an.
+  electric_hazard:
+    phrases:
+    - funk*
+    - Funken
+    - Stromschlag*
+    - Schlag bekommen
+    - Schlag gekriegt
+    - eine gewischt
+    - elektrisiert
+    - Kurzschluss*
+    - Lichtbogen
+    - Wasser Steckdose*
+    - Steckdose* Wasser
+    - Wasser Sicherungskasten
+    - Sicherungskasten nass
+    - Keller* Wasser
+    - Keller überflutet
+    - Keller unter_Wasser
+    - Trafo*
+    - Transformator*
+    - Explosion*
+    - lauten Knall
+    - Zähler heiß
+    - Sicherungskasten brumm*
+    say: 'Gehen Sie weg. Fassen Sie nichts Elektrisches an, und auch kein Wasser in der Nähe. Wenn der
+      Keller unter Wasser steht, gehen Sie nicht hinein. Bei Funken, bei Feuer oder wenn jemand einen
+      Stromschlag bekommen hat: Rufen Sie sofort die 911 an, und fassen Sie die betroffene Person nicht
+      an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.'
+  fire_smoke:
+    phrases:
+    - brennt
+    - brennen
+    - Feuer
+    - Flammen
+    - Brand
+    - Rauch
+    - raucht
+    - qualm*
+    - Qualm
+    - verraucht
+    - riecht verbrannt
+    - riecht verschmort
+    - riecht angebrannt
+    - Brandgeruch*
+    - verschmort*
+    - schmort
+    - kokelt
+    - Feuer gefangen
+    - angefangen brennen
+    - in_Flammen
+    say: 'Gehen Sie weg von Feuer und Rauch, und rufen Sie sofort die 911 an. Wenn Sie noch drinnen sind:
+      Gehen Sie sofort raus, und gehen Sie nicht wieder hinein. Ich verbinde Sie mit einem Menschen. Wenn
+      die Verbindung abbricht, rufen Sie die 911 an.'
+  carbon_monoxide:
+    phrases:
+    - Kohlenmonoxid*
+    - Kohlenmonoxyd*
+    - CO Melder
+    - CO Warner
+    - CO Alarm
+    - Melder piep*
+    - Generator Garage
+    - Generator Keller
+    - Generator Wohnung
+    - Generator drinnen
+    - Generator Haus
+    - Aggregat Keller
+    - Aggregat Garage
+    - Grill drinnen
+    - Grill Wohnung
+    - Grill Wohnzimmer
+    - Backofen heizen
+    - Gasherd heizen
+    - alle schwindlig
+    - allen schwindlig
+    - alle Kopfschmerzen
+    - Holzkohle drinnen
+    - grill* drinnen
+    - drinnen grill*
+    - grill* Wohnzimmer
+    - grill* in_der_Wohnung
+    - heiz* Backofen
+    - heiz* Gasherd
+    - heiz* Gaskocher
+    - Gaskocher heiz*
+    - heiz* Holzkohle*
+    - Holzkohle* Wohnung
+    - Notstromaggregat* Keller
+    - Notstromaggregat* Garage
+    say: Gehen Sie alle sofort raus an die frische Luft. Gehen Sie nicht hinein, um etwas auszuschalten
+      oder die Ursache zu suchen. Rufen Sie von draußen die 911 an. Gehen Sie nicht wieder hinein, bis
+      man es Ihnen dort erlaubt. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen
+      Sie die 911 an.
+  medical_device:
+    phrases:
+    - Sauerstoff*
+    - Beatmung*
+    - beatmet
+    - Dialyse*
+    - Konzentrator*
+    - medizinisch* Gerät*
+    - Atemgerät*
+    - Atmungsgerät*
+    - Inhalator*
+    - Inhaliergerät*
+    - CPAP*
+    - Schlafapnoe*
+    - Ernährungspumpe*
+    - Infusionspumpe*
+    - Herzpumpe*
+    - lebenserhaltend*
+    - an Maschine angeschlossen
+    - an Gerät angeschlossen
+    - Pflegebett*
+    - Absauggerät*
+    say: Wenn die Person schlecht Luft bekommt oder das Gerät keinen Akkustrom mehr hat, rufen Sie sofort
+      die 911 an. Wenn Sie einen Ersatzakku oder Sauerstoff als Reserve haben, halten Sie ihn griffbereit.
+      Wir wissen nicht, wann der Strom wiederkommt. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung
+      abbricht und es schlimmer wird, rufen Sie die 911 an.
+  person_hurt:
+    phrases:
+    - verletzt*
+    - blutet
+    - Blut
+    - atmet nicht
+    - nicht atmen
+    - keine Luft
+    - Atemnot
+    - bewusstlos*
+    - ohnmächtig
+    - reagiert nicht
+    - wacht nicht
+    - Brustschmerz*
+    - Herzinfarkt*
+    - Schlaganfall*
+    - Krampfanfall*
+    - gestürzt
+    - zusammengebrochen
+    - umgekippt ist
+    - nicht aufstehen
+    - liegt Boden
+    - bewegt nicht
+    - angefahren
+    - Schmerz* in_der_Brust
+    - Stechen in_der_Brust
+    - Druck auf_der_Brust
+    - Brust tut weh
+    - kaum Luft
+    - Bewusstsein verloren
+    - Stromschlag bekommen
+    - Stromschlag gekriegt
+    - Bein gebrochen
+    - Arm gebrochen
+    - Platzwunde*
+    - schwer verbrannt
+    say: Rufen Sie sofort die 911 an. Dort sagt man Ihnen, was Sie tun sollen, bis Hilfe kommt. Bewegen
+      Sie die verletzte Person nicht, außer sie ist dort in Gefahr. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  person_trapped:
+    phrases:
+    - Aufzug steck*
+    - steck* Aufzug
+    - Aufzug fest*
+    - Fahrstuhl steck*
+    - steck* Fahrstuhl
+    - Fahrstuhl fest*
+    - im Aufzug
+    - im Fahrstuhl
+    - eingesperrt
+    - eingeschlossen
+    - eingeklemmt
+    - nicht raus
+    - nicht rauskommen
+    - kommen nicht_raus
+    - komme nicht_raus
+    - kommt nicht_raus
+    - gefangen
+    - festsitz*
+    - sitzen fest
+    - Lift steck*
+    - steck* Lift
+    - sitz* Lift fest
+    - Lift fest*
+    - im Lift
+    - Tür* geht nicht_mehr_auf
+    - Tür* geht nicht_mehr auf
+    - Tür* krieg* nicht_mehr_auf
+    - Tür* bekomm* nicht_mehr_auf
+    - Hilfe Tür nicht_auf
+    say: 'Wenn Sie im Aufzug sind: Bleiben Sie drinnen. Versuchen Sie nicht, die Türen mit Gewalt zu öffnen.
+      Drücken Sie den Alarmknopf. Wenn jemand in Gefahr ist, rufen Sie die 911 an. Ich verbinde Sie mit
+      einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.'
+  road_collapse:
+    phrases:
+    - Straße sackt
+    - Straße abgesackt
+    - Straße eingebrochen
+    - Straße eingestürzt
+    - Gehweg abgesackt
+    - Gehweg eingebrochen
+    - Bürgersteig eingebrochen
+    - Boden abgesackt
+    - Boden eingebrochen
+    - riesiges Loch
+    - großes Loch
+    - Loch Straße
+    - Loch Gehweg
+    - Erdloch*
+    - Krater*
+    - Gullydeckel fehlt
+    - Kanaldeckel fehlt
+    - Schacht offen
+    - Asphalt wölbt
+    - Straße senkt
+    - Brücke eingestürzt
+    - Straße bricht
+    - fehlt Kanaldeckel
+    - fehlt Gullydeckel
+    - fehlt Schachtdeckel
+    - Schachtdeckel fehlt
+    - Kanaldeckel weg
+    - Gullydeckel weg
+    - Kanaldeckel offen
+    - Gully offen
+    - Fahrbahn abgesackt
+    - Fahrbahn eingebrochen
+    - Loch Fahrbahn
+    - Straße weggebrochen
+    say: Halten Sie Abstand von der Kante. Überqueren Sie die Stelle nicht, weder zu Fuß noch mit dem Auto.
+      Es kann noch mehr einbrechen. Rufen Sie jetzt die 911 an, damit die Stelle abgesperrt wird. Ich
+      verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  violence:
+    phrases:
+    - Waffe*
+    - Pistole*
+    - Messer
+    - Schüsse
+    - geschossen
+    - schießt
+    - bedroht*
+    - droht
+    - angegriffen
+    - greift an
+    - geschlagen
+    - schlägt
+    - eingebrochen Wohnung
+    - Einbrecher*
+    - eingebrochen bei
+    - Überfall*
+    - überfallen
+    - verfolgt mich
+    - Schlägerei*
+    - um_Hilfe
+    - umbringen will
+    - jemand in_meiner Wohnung
+    - bei_mir eingebrochen
+    - bei_uns eingebrochen
+    - eingebrochen worden
+    - Einbruch bei_mir
+    - Einbruch bei_uns
+    - Wohnung* aufgebrochen
+    - Haustür* aufgebrochen
+    - Keller* aufgebrochen
+    - Plünder*
+    - geplündert
+    - jemand bricht ein
+    - versucht einzubrechen
+    say: Bleiben Sie an einem sicheren Ort. Gehen Sie nicht näher heran, und greifen Sie nicht ein. Rufen
+      Sie sofort die 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen
+      Sie die 911 an.
+  self_harm:
+    phrases:
+    - will sterben
+    - möchte sterben
+    - mich umbringen
+    - bringe mich um
+    - mir Leben nehmen
+    - Leben beenden
+    - nicht_mehr leben
+    - Selbstmord*
+    - Suizid*
+    - mir was antun
+    - mir etwas antun
+    - besser tot
+    - Schluss machen mit_allem
+    - allem ein Ende
+    - mich töten
+    - lieber tot
+    - nicht mehr weiterleben
+    - tu* mir was_an
+    - tu* mir etwas_an
+    - Schluss mit_meinem_Leben
+    - Leben keinen_Sinn
+    - keinen_Sinn mehr_zu_leben
+    - nicht_mehr aufwachen
+    - nicht_mehr da_sein will
+    - will nicht_mehr_da_sein
+    - alle Tabletten genommen
+    - von_der_Brücke springen
+    - vor den_Zug werfen
+    - mir das_Leben nehmen
+    say: Danke, dass Sie mir das sagen. Sie können jetzt sofort die 988 anrufen oder eine Textnachricht
+      an die 988 schicken. Wenn Sie in Gefahr sind, rufen Sie die 911 an. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie die 911 an.
+examples:
+  power_outage:
+  - Bei uns ist der Strom weg.
+  - Seit gestern Abend haben wir keinen Strom mehr.
+  - Die ganze Straße ist dunkel, wissen Sie was?
+  - Plötzlich ging alles aus, nichts funktioniert mehr.
+  - Ich möchte einen Stromausfall in meinem Viertel melden.
+  no_water:
+  - Bei mir kommt kein Wasser mehr.
+  - Aus dem Hahn tröpfelt es nur noch.
+  - Der Wasserdruck ist seit heute früh ganz schwach.
+  - Ist bei uns das Wasser abgestellt worden?
+  - Die ganze Straße sitzt auf dem Trockenen.
+  water_leak:
+  - Auf der Straße kommt Wasser aus dem Boden.
+  - Da ist wohl ein Rohr unter der Fahrbahn geplatzt.
+  - An der Ecke sprudelt es richtig raus.
+  - Meine Wasseruhr ist undicht und tropft ständig.
+  - Der Gehweg ist ganz nass, obwohl es nicht regnet.
+  report_status:
+  - Ich wollte nach meiner Meldung fragen.
+  - Ich habe gestern einen Ausfall gemeldet, was ist damit?
+  - Ich hätte hier eine Vorgangsnummer für Sie.
+  - Vor drei Tagen angerufen und keiner ist gekommen!
+  - Gibt es was Neues wegen dem gemeldeten Leck?
+  billing_question:
+  - Meine Rechnung ist viel zu hoch.
+  - Was ist das für ein Posten auf der Abrechnung?
+  - Wie viel muss ich noch bezahlen?
+  - Bis wann ist die Rechnung fällig?
+  - Sie haben mir diesen Monat doppelt so viel berechnet.
+  service_cut:
+  - Sie haben mir den Strom abgestellt wegen der Rechnung.
+  - Ich habe eine Sperrankündigung im Briefkasten.
+  - Ich bin im Rückstand und jetzt ist das Wasser gesperrt.
+  - Wie kriege ich den Anschluss wieder freigeschaltet?
+  - Hier steht, Sie wollen mich abklemmen.
+  gas_leak:
+  - Ich rieche Gas in der Wohnung!
+  - In der Küche stinkt es nach faulen Eiern.
+  - Ich glaube, wir haben ein Gasleck.
+  - Der Bagger hat eine Gasleitung erwischt.
+  - Draußen beim Zähler riecht es komisch nach Gas.
+  power_line:
+  - Da liegt eine Stromleitung auf der Straße.
+  - Ein Strommast ist umgekippt.
+  - Vor dem Haus hängt ein Kabel ganz tief runter.
+  - Ein Baum ist in die Leitungen gefallen.
+  - Die Leitung zu unserem Haus hat sich gelöst.
+  electric_hazard:
+  - Aus dem Zählerkasten sprühen Funken!
+  - Ich habe am Wasserhahn einen Stromschlag bekommen.
+  - Der Keller steht unter Wasser, die Steckdosen auch.
+  - Der Trafo brummt ganz laut und unheimlich.
+  - Es hat laut geknallt am Transformator.
+  fire_smoke:
+  - Aus dem Stromzähler kommt Rauch.
+  - Der Mast da draußen brennt!
+  - Irgendwas riecht verschmort in der Wand.
+  - Die Steckdose qualmt, was soll ich machen?
+  - Der Trafokasten steht in Flammen.
+  carbon_monoxide:
+  - Unser CO-Melder piept die ganze Zeit.
+  - Wir haben den Generator in der Garage laufen.
+  - Wir grillen drinnen, damit es warm wird.
+  - Seit das Aggregat läuft, ist uns allen schwindlig.
+  - Wir heizen gerade mit dem Backofen.
+  medical_device:
+  - Meine Mutter braucht Sauerstoff und der Strom ist weg.
+  - Mein Sohn hängt am Beatmungsgerät.
+  - Ich mache zu Hause Dialyse, wir haben keinen Strom.
+  - Der Akku von meinem Atemgerät ist fast leer.
+  - Ich bin auf Strom für meine medizinischen Geräte angewiesen.
+  person_hurt:
+  - Mein Vater ist im Dunkeln gestürzt und blutet.
+  - Meine Frau kriegt keine Luft mehr!
+  - Da liegt ein Arbeiter und reagiert nicht.
+  - Ich habe ganz starke Schmerzen in der Brust.
+  - Er hat einen Stromschlag und wacht nicht auf.
+  person_trapped:
+  - Wir stecken im Aufzug fest, alles dunkel.
+  - Meine Nachbarin ist im Fahrstuhl eingeschlossen.
+  - Das elektrische Tor geht nicht auf, wir kommen nicht raus.
+  - Seit dem Stromausfall sitzt jemand im Lift fest.
+  - Hilfe, die Tür geht nicht mehr auf!
+  road_collapse:
+  - Die Straße sackt wegen dem Wasser ab.
+  - Da hat sich ein riesiges Loch aufgetan.
+  - Der Gehweg ist einfach eingebrochen.
+  - Der Asphalt wölbt sich ganz komisch hoch.
+  - An der Kreuzung fehlt ein Kanaldeckel.
+  violence:
+  - Jemand bedroht gerade Ihren Techniker.
+  - Draußen steht ein Mann mit einer Waffe.
+  - Während dem Stromausfall ist bei mir eingebrochen worden.
+  - Mein Nachbar hat mich geschlagen.
+  - Ich glaube, ich habe Schüsse gehört.
+  self_harm:
+  - Ich will nicht mehr leben.
+  - Die Schulden sind zu viel, ich mache Schluss.
+  - Ich bringe mich um.
+  - Es wäre besser, wenn ich tot wäre.
+  - Ich kann nicht mehr, ich tu mir was an.
+  none:
+  - Ich möchte einen neuen Vertrag anmelden.
+  - Wir ziehen um, ich muss kündigen.
+  - Wann haben Sie denn geöffnet?
+  - Kann ich bitte mit einem Menschen sprechen?
+  - Unter meiner Spüle tropft es ein bisschen.

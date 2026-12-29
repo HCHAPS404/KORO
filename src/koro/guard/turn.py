@@ -19,6 +19,7 @@ from koro.specialists.engine import Tier
 from koro.understanding import Heard, NoteTaker, Reader
 
 from .fallback import emergency, fallback, offer
+from .gloss import Glosser, needs_gloss
 from .incoming import masked
 from .review import Guard, Review
 
@@ -76,6 +77,9 @@ WHY = {
     "claims_human": "dijiste o diste a entender que eres una persona",
     "asks_pin_aloud": "pediste el PIN en voz alta; se marca en el teclado",
     "internal_id": "leíste un identificador interno",
+    "currency": "dijiste otra moneda: todos los montos son en dólares",
+    "next_person": "no digas qué hará o sabrá la persona que sigue: solo que pasas la llamada",
+    "unread": "no se pudo revisar esa frase: dilo más corto y simple",
     "language": "respondiste en otro idioma",
     "link": "leíste un enlace o un correo",
     "too_long": "la respuesta es demasiado larga para oírla",
@@ -113,11 +117,15 @@ class GuardedTurns:
         retries: Sequence[Tier] = ("fast", "capable"),
         reader: Reader | None = None,
         notes: NoteTaker | None = None,
+        gloss: Glosser | None = None,
     ) -> None:
+        if guard.unread and gloss is None:
+            raise ValueError(f"falta Glosser: la guardia no lee {', '.join(guard.unread)}")
         self._engine = engine
         self._guard = guard
         self._reader = reader
         self._notes = notes
+        self._gloss = gloss
         self._retries = retries
 
     def listen(self, turn: TurnInput) -> asyncio.Task[Heard | None] | None:
@@ -194,9 +202,14 @@ class GuardedTurns:
         start = clock()
         waited = False
         blocked = Blocked((), "")
+        both = None
+        if self._gloss and needs_gloss(turn.case.language):
+            # Empieza a la vez que el modelo escribe: cuando llegue la primera frase, ya está.
+            both = asyncio.create_task(self._gloss.turn(turn, self._guard.staff))
         source = first or self._engine.turn(turn)
         for tier in (*self._retries, None):
-            async with aclosing(source) as events, aclosing(self._attempt(turn, events)) as checked:
+            attempt = self._attempt(turn, source, both)
+            async with aclosing(source), aclosing(attempt) as checked:
                 async for event in checked:
                     if isinstance(event, Blocked):
                         blocked = event
@@ -219,7 +232,10 @@ class GuardedTurns:
             yield spoken
 
     async def _attempt(
-        self, turn: TurnInput, events: AsyncGenerator[TurnEvent]
+        self,
+        turn: TurnInput,
+        events: AsyncGenerator[TurnEvent],
+        both: asyncio.Task[TurnInput] | None,
     ) -> AsyncGenerator[TurnEvent | Blocked]:
         """Un intento. Si nada suyo sonó, termina con Blocked y se puede probar otra vez."""
         review: Review | None = None
@@ -228,7 +244,10 @@ class GuardedTurns:
         async for event in events:
             match event:
                 case Header():
-                    review = self._guard.review(turn, event, self._engine.local_time())
+                    # Un peligro no espera a la traducción: su frase ya está revisada.
+                    danger = event.handoff_request == "safety"
+                    known = await both if both and not danger else None
+                    review = self._guard.review(turn, event, self._engine.local_time(), known)
                     if reasons := review.header():
                         yield Blocked(reasons, event.model)
                         return
@@ -242,7 +261,12 @@ class GuardedTurns:
                     assert header and review
                     if header.handoff_request == "safety":
                         continue  # El modelo no improvisa instrucciones de emergencia.
-                    verdict = review.sentence(event.text)
+                    english = None
+                    if self._gloss and both:
+                        english = await self._gloss.english(
+                            event.text, (*self._guard.staff, *review.places)
+                        )
+                    verdict = review.sentence(event.text, english)
                     if verdict.ok and verdict.text:
                         if not said:
                             yield header
@@ -255,7 +279,7 @@ class GuardedTurns:
                         # Lo que ya sonó se sostiene solo: esta frase se omite. Si anunciaba
                         # un traspaso que nadie pidió, se ofrece.
                         if verdict.reasons == ("handoff",) and "?" not in " ".join(said):
-                            said.append(offer(turn, event.text))
+                            said.append(offer(turn, english or event.text))
                             if said[-1]:
                                 yield Sentence(said[-1])
                 case Finished():

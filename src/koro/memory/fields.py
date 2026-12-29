@@ -2,7 +2,7 @@
 
 import re
 
-from koro.agreement import ORDERS
+from koro.agreement import ORDERS, as_marks
 from koro.contracts import CaseFile, FieldUpdate, Pack, Utterance
 from koro.contracts.case import FieldValue
 from koro.contracts.common import Scalar
@@ -12,17 +12,28 @@ from koro.packs import case_fields
 _EMPTY = {"sin_dato", "no_confirmada", "no_confirmado", "desconocido", "desconocida"}
 _EMPTY |= {"unknown", "none", "null", "n/a", "na"}
 _REFUSES = re.compile(
-    r"^\W*(?:no|nope|nah|espera|espere|un momento|wait|hold on|cambia|mejor|actually)\b"
+    r"^\W*(?:no|nope|nah|espera|espere|un momento|wait|hold on|cambia|mejor|actually"
+    r"|non|nein|nie|nei|нет|attendez|moment|warten|czekaj|vent|подождите)\b"
+    r"|^\W*(?:いいえ|いえ|違|待|아니|아뇨|잠깐|不|没有|等)"
 )
 _DENIES = re.compile(
     r"\b(?:no|nada|nadie|ningun\w*|ni|tampoco|sin|firme|bien|normal|not|nope|nah|none|nobody"
-    r"|nothing|neither|never|without|firm|solid|fine|\w+n't)\b"
+    r"|nothing|neither|never|without|firm|solid|fine|\w+n't"
+    r"|non|pas|rien|personne|aucune?|nein|nicht|nichts|kein\w*|niemand|nie|nikt|zaden|zadn\w*|brak"
+    r"|nei|ikke|ingen|ingenting|нет|не|никто|ничего|никак\w*)\b"
+    r"|いいえ|いえ|ない|ません|無|아니|아뇨|없|안 |않|没|不|无"
 )
 _DOUBTS = re.compile(
     r"\bno (?:lo )?(?:se|sabria|estoy segur\w)\b|\bni idea\b"
     r"|\bno (?:clue|idea)\b|\b(?:don't|do not) know\b|\bnot (?:really )?sure\b"
+    r"|\b(?:sais|suis) pas(?: sure?)?\b|\b(?:weiß|weiss) (?:ich )?(?:es )?nicht\b|\bnicht sicher\b"
+    r"|\bnie (?:wiem|jestem pew\w+)|\bvet (?:jeg )?ikke\b|\bikke sikker\b|\bне (?:знаю|уверен\w*)"
+    r"|[分わ]か?ら(?:ない|ん|りません)|[分わ]か?りません|知りません|모르|잘 모"
+    r"|不太?(?:知道|清楚|确定)"
 )
 _YES = {"true": True, "si": True, "yes": True, "false": False, "no": False}
+_YES |= dict.fromkeys(("oui", "ja", "tak", "да", "はい", "네", "예", "是"), True)
+_YES |= dict.fromkeys(("non", "nein", "nie", "nei", "нет", "いいえ", "아니요", "否", "不是"), False)
 
 
 def merge(
@@ -64,8 +75,9 @@ def merge(
 
 
 def _denied(recent: list[Utterance]) -> bool:
+    """“Ni idea, no soy plomero” no niega nada: quien duda no contó que no haya peligro."""
     said = [plain(item.text) for item in recent if item.speaker == "caller"][-2:]
-    return any(_DENIES.search(_DOUBTS.sub(" ", text)) for text in said)
+    return any(_DENIES.search(text) and not _DOUBTS.search(text) for text in said)
 
 
 def _answered_about(pack: Pack, danger: str, recent: list[Utterance]) -> bool:
@@ -92,7 +104,7 @@ def _answers(recent: list[Utterance]) -> bool:
     if len(recent) < 2 or recent[-1].speaker != "caller":
         return False
     asked = recent[-2]
-    return asked.speaker == "koro" and (asked.interrupted or "?" in asked.text.replace("？", "?"))
+    return asked.speaker == "koro" and (asked.interrupted or "?" in as_marks(asked.text))
 
 
 def _typed(value: Scalar, kind: str) -> Scalar | None:

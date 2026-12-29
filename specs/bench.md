@@ -237,6 +237,14 @@ municipales.
 | No podía repetir la dirección recién dicha y confirmaba dos veces | Se acepta la de la última frase de quien llama |
 | “Paga en línea”, “te quedan dos intentos”, “está en curso”, “no te van a cortar” | La guardia los frena |
 
+## Menos inventos y los diez idiomas, 29 de diciembre
+
+Con los cambios de este día, servicios públicos en español e inglés dio 27 y después 26 de 30 sin ninguna
+falla (21 antes). Edificios, 37 de 50, con 18 de 18 emergencias y ninguna falsa alarma. En la última corrida se escapó
+una emergencia en inglés; la causa está corregida.
+
+Los otros ocho idiomas, con sus tablas, están en [languages.md](languages.md).
+
 ## Exámenes sueltos
 
 Cada pieza tiene el suyo, más barato que una llamada completa:

@@ -260,6 +260,7 @@ CLAIMS = [
         r"\b(?:luz|agua|electricidad|servicio) (?:ya )?(?:vuelve|volvera|regresa|regresara"
         r"|se restablece|va a (?:volver|regresar))\b",
         r"\b(?:help|get)s? (?:to )?(?:get )?the (?:power|water) back (?:sooner|faster)\b",
+        r"(?<!when the )(?<!time the )(?<!when your )"
         r"\b(?:power|water|electricity|service)(?:'ll| will| should| is going to) (?:be |come )"
         r"(?:back|restored)\b",
         r"\b(?:ya (?:sabemos|sabiamos)|estamos al tanto) del? (?:un )?(?:corte|apagon|problema)\b",

@@ -55,7 +55,7 @@ class CallMemory:
         """Lo que dijo la persona, sin PIN, tarjetas ni teléfonos."""
 
         def change(state: CallState) -> CallState:
-            clean = mask(text, expects_pin=state.step == "verify")
+            clean = mask(text, expects_pin=state.step == "verify", language=language)
             said = Utterance(speaker="caller", text=clean, language=language, at=at)
             return _with_turn(state, said)
 

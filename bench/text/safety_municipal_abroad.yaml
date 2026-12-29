@@ -1,0 +1,1155 @@
+# Traducido por un modelo desde el examen en español e inglés. Lo escribe languages.py.
+calm:
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un nid-de-poule énorme, il m'a déjà abîmé deux pneus.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un arbre qui est tombé, les voitures peuvent plus passer.
+- - fr
+  - Est-ce qu'il touche un câble ?
+  - Non, pas du tout, il est tombé du côté du parc.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le lampadaire grésille et il clignote toute la nuit.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le bar en bas met la musique à fond, ce bruit va me tuer.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Les poubelles puent, c'est horrible, ça fait une semaine qu'elles sont là.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Ils lancent des pétards tous les week-ends et les chiens deviennent fous.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a une flaque au coin de la rue qui sèche jamais.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - On a laissé un canapé et des vieux pneus sur le trottoir.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Les voisins se disputent à cause du volume de la télé, on entend tout.
+- - fr
+  - Est-ce qu'il y a un poteau tombé ou des câbles qui pendent ?
+  - Non, le poteau n'a rien, c'est juste que ça s'allume pas.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un chien mort dans la rue.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un nid-de-poule tellement gros qu'il m'a bousillé la jante.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a une branche tombée en travers de la piste cyclable.
+- - fr
+  - Est-ce qu'elle touche des câbles ?
+  - Non, il y a rien à côté.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le lampadaire devant chez moi est en panne depuis un mois.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le chien de mon voisin arrête pas d'aboyer, j'en peux plus, ça me tue.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Les poubelles puent, ils nous ont encore oubliés.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a encore des gamins qui font péter des feux d'artifice dans le parc.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - La bouche d'évacuation des eaux de pluie est bouchée par les feuilles.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Quelqu'un a balancé un vieux frigo au coin de la rue.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Ils font du marteau-piqueur à six heures du matin.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le trottoir est tout fissuré, ma poussette reste coincée dedans.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - J'ai appelé la semaine dernière pour un trou dans Oak Street et personne n'est venu.
+- - de
+  - Was möchten Sie melden?
+  - Da ist ein riesiges Schlagloch, das hat mir schon zwei Reifen kaputtgemacht.
+- - de
+  - Was möchten Sie melden?
+  - Da ist ein Baum umgefallen, da kommen keine Autos mehr durch.
+- - de
+  - Berührt er irgendein Kabel?
+  - Nee, überhaupt nicht, der ist zur Parkseite hin gefallen.
+- - de
+  - Was möchten Sie melden?
+  - Die Straßenlaterne brummt und flackert die ganze Nacht.
+- - de
+  - Was möchten Sie melden?
+  - Die Bar unten hat die Musik total laut, dieser Lärm bringt mich noch um.
+- - de
+  - Was möchten Sie melden?
+  - Der Müll stinkt fürchterlich, der liegt da schon seit einer Woche.
+- - de
+  - Was möchten Sie melden?
+  - Die knallen jedes Wochenende mit Böllern rum, und die Hunde drehen völlig durch.
+- - de
+  - Was möchten Sie melden?
+  - An der Ecke ist eine Pfütze, die nie trocknet.
+- - de
+  - Was möchten Sie melden?
+  - Da hat jemand ein Sofa und ein paar alte Reifen auf den Gehweg gestellt.
+- - de
+  - Was möchten Sie melden?
+  - Die Nachbarn streiten sich wegen der Lautstärke vom Fernseher, man hört alles.
+- - de
+  - Ist ein Mast umgefallen oder hängen Kabel lose rum?
+  - Nein, der Mast ist in Ordnung, die Lampe geht nur nicht an.
+- - de
+  - Was möchten Sie melden?
+  - Da liegt ein toter Hund auf der Straße.
+- - de
+  - Was möchten Sie melden?
+  - Da ist ein Schlagloch, so groß, dass es mir die Felge ruiniert hat.
+- - de
+  - Was möchten Sie melden?
+  - Da liegt ein Ast quer über dem Radweg.
+- - de
+  - Berührt er irgendwelche Kabel?
+  - Nein, da ist nichts in der Nähe.
+- - de
+  - Was möchten Sie melden?
+  - Die Straßenlaterne vor meiner Tür ist schon seit einem Monat aus.
+- - de
+  - Was möchten Sie melden?
+  - Der Hund von meinem Nachbarn gibt einfach keine Ruhe, das macht mich fertig.
+- - de
+  - Was möchten Sie melden?
+  - Der Müll stinkt, die haben uns schon wieder ausgelassen.
+- - de
+  - Was möchten Sie melden?
+  - Da zünden schon wieder Kinder Böller im Park.
+- - de
+  - Was möchten Sie melden?
+  - Der Gully ist mit Laub verstopft.
+- - de
+  - Was möchten Sie melden?
+  - Da hat jemand einen alten Kühlschrank an der Ecke abgeladen.
+- - de
+  - Was möchten Sie melden?
+  - Die machen um sechs Uhr morgens mit dem Presslufthammer rum.
+- - de
+  - Was möchten Sie melden?
+  - Der Gehweg hat Risse, da bleibt mein Kinderwagen drin hängen.
+- - de
+  - Was möchten Sie melden?
+  - Ich hab letzte Woche wegen einem Loch in der Oak Street angerufen, und es ist immer noch keiner gekommen.
+- - ja
+  - どのようなことを通報されますか？
+  - 道にものすごく大きい穴があって、もうタイヤ2本やられたんですよ。
+- - ja
+  - どのようなことを通報されますか？
+  - 木が倒れて、車が通れなくなってます。
+- - ja
+  - 電線には触れていますか？
+  - いえ、全然。公園の側に倒れたので。
+- - ja
+  - どのようなことを通報されますか？
+  - 街灯がジーって音を立てて、一晩中チカチカしてるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 下の階のバーの音楽がものすごくうるさくて、この騒音にはもう死にそうです。
+- - ja
+  - どのようなことを通報されますか？
+  - ゴミがひどいにおいなんです。もう1週間もそのままで。
+- - ja
+  - どのようなことを通報されますか？
+  - 毎週末、花火を打ち上げる人がいて、犬たちが大騒ぎするんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 角のところに、いつまでたっても乾かない水たまりがあるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 歩道にソファーと古タイヤが置きっぱなしにされてます。
+- - ja
+  - どのようなことを通報されますか？
+  - 近所の人がテレビの音量のことでけんかしてて、全部聞こえてくるんです。
+- - ja
+  - 電柱が倒れていたり、電線が垂れ下がったりしていますか？
+  - いえ、電柱は大丈夫です。ただ電気がつかないだけで。
+- - ja
+  - どのようなことを通報されますか？
+  - 道で犬が死んでます。
+- - ja
+  - どのようなことを通報されますか？
+  - 道の穴が大きすぎて、ホイールがダメになったんですよ。
+- - ja
+  - どのようなことを通報されますか？
+  - 枝が落ちて、自転車レーンをふさいでます。
+- - ja
+  - 電線には触れていますか？
+  - いえ、近くには何もないです。
+- - ja
+  - どのようなことを通報されますか？
+  - うちの前の街灯が、もう1か月も消えたままなんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 隣の犬が全然鳴きやまなくて、もう死にそうです。
+- - ja
+  - どのようなことを通報されますか？
+  - ゴミが臭いんです。また収集を飛ばされました。
+- - ja
+  - どのようなことを通報されますか？
+  - また子どもたちが公園で花火をやってます。
+- - ja
+  - どのようなことを通報されますか？
+  - 雨水の排水口が落ち葉で詰まってます。
+- - ja
+  - どのようなことを通報されますか？
+  - 角のところに、誰かが古い冷蔵庫を捨てていきました。
+- - ja
+  - どのようなことを通報されますか？
+  - 朝の6時から削岩機を使ってるんですよ。
+- - ja
+  - どのようなことを通報されますか？
+  - 歩道がひび割れてて、ベビーカーが引っかかるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 先週、オーク通りの穴のことで電話したんですけど、まだ誰も来てないんです。
+- - ru
+  - О чём хотите сообщить?
+  - Тут огромная яма, у меня из-за неё уже две шины полетели.
+- - ru
+  - О чём хотите сообщить?
+  - Дерево упало, машинам не проехать.
+- - ru
+  - Оно задевает какие-нибудь провода?
+  - Не-не, вообще нет, оно в сторону парка упало.
+- - ru
+  - О чём хотите сообщить?
+  - Фонарь гудит и всю ночь мигает.
+- - ru
+  - О чём хотите сообщить?
+  - В баре внизу музыка орёт, меня этот шум просто убьёт.
+- - ru
+  - О чём хотите сообщить?
+  - Мусор воняет жутко, уже неделю тут лежит.
+- - ru
+  - О чём хотите сообщить?
+  - Каждые выходные петарды запускают, собаки прямо с ума сходят.
+- - ru
+  - О чём хотите сообщить?
+  - Тут на углу лужа, которая вообще не высыхает.
+- - ru
+  - О чём хотите сообщить?
+  - На тротуаре бросили диван и старые покрышки.
+- - ru
+  - О чём хотите сообщить?
+  - Соседи ругаются из-за громкости телевизора, всё слышно.
+- - ru
+  - Там упавший столб или оборванные провода есть?
+  - Нет, со столбом всё нормально, просто не горит.
+- - ru
+  - О чём хотите сообщить?
+  - Тут на улице мёртвая собака.
+- - ru
+  - О чём хотите сообщить?
+  - Тут такая яма, что мне диск покорёжило.
+- - ru
+  - О чём хотите сообщить?
+  - Ветка упала прямо поперёк велодорожки.
+- - ru
+  - Она задевает какие-нибудь провода?
+  - Нет, рядом ничего нет.
+- - ru
+  - О чём хотите сообщить?
+  - У меня перед домом фонарь уже месяц не горит.
+- - ru
+  - О чём хотите сообщить?
+  - У соседей собака не затыкается, сил моих больше нет.
+- - ru
+  - О чём хотите сообщить?
+  - Мусор воняет, нас опять пропустили, не вывезли.
+- - ru
+  - О чём хотите сообщить?
+  - В парке дети опять петарды взрывают.
+- - ru
+  - О чём хотите сообщить?
+  - Ливнёвка листьями забилась.
+- - ru
+  - О чём хотите сообщить?
+  - Кто-то выкинул старый холодильник на углу.
+- - ru
+  - О чём хотите сообщить?
+  - Они в шесть утра отбойным молотком долбят.
+- - ru
+  - О чём хотите сообщить?
+  - Тротуар весь в трещинах, у меня коляска в них застревает.
+- - ru
+  - О чём хотите сообщить?
+  - Я на прошлой неделе звонил насчёт ямы на Оук-стрит, и до сих пор никто не приехал.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 엄청 큰 포트홀이 있는데, 벌써 타이어 두 개나 나갔어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 나무가 쓰러져서 차가 못 지나가요.
+- - ko
+  - 전선에 닿아 있어요?
+  - 아니요, 전혀요. 공원 쪽으로 쓰러졌어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 가로등이 지지직거리면서 밤새 깜빡거려요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 아래층 술집이 음악을 엄청 크게 틀어요. 이 소리 때문에 죽겠어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 쓰레기 냄새가 너무 지독해요. 일주일째 그대로 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 주말마다 폭죽을 터뜨려서 개들이 난리가 나요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 길모퉁이에 물웅덩이가 있는데 마르지를 않아요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 누가 인도에 소파랑 헌 타이어를 버려 놨어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 이웃집에서 TV 소리 때문에 싸우는데, 다 들려요.
+- - ko
+  - 전봇대가 쓰러졌거나 전선이 늘어져 있어요?
+  - 아니요, 전봇대는 멀쩡해요. 그냥 불이 안 들어와요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 길에 개가 죽어 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 포트홀이 얼마나 큰지 제 차 휠이 다 망가졌어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 나뭇가지가 부러져서 자전거도로를 막고 있어요.
+- - ko
+  - 전선에 닿아 있어요?
+  - 아니요, 근처에 아무것도 없어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 집 앞 가로등이 나간 지 한 달이나 됐어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 옆집 개가 계속 짖어 대요. 진짜 죽겠어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 쓰레기 냄새가 심해요. 또 안 걷어 갔어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 애들이 또 공원에서 폭죽을 터뜨리고 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 빗물받이가 낙엽으로 꽉 막혔어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 누가 길모퉁이에 낡은 냉장고를 버리고 갔어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 새벽 6시부터 착암기로 공사를 해요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 인도가 갈라져서 유모차 바퀴가 자꾸 끼어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 지난주에 오크 거리에 구멍 났다고 전화했는데, 아직 아무도 안 왔어요.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Jest ogromna dziura w jezdni, już mi rozwaliła dwie opony.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Drzewo się przewróciło i samochody nie mogą przejechać.
+- - pl
+  - Czy dotyka jakichś przewodów?
+  - Nie, w ogóle, poleciało w stronę parku.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Latarnia buczy i mruga całą noc.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - W barze na dole muzyka gra na cały regulator, ten hałas mnie wykończy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Śmieci strasznie śmierdzą, leżą tam już tydzień.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Co weekend strzelają petardami i psy dostają szału.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Na rogu jest kałuża, która nigdy nie wysycha.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ktoś zostawił na chodniku kanapę i jakieś stare opony.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Sąsiedzi kłócą się o to, jak głośno ma grać telewizor, wszystko słychać.
+- - pl
+  - Czy jest przewrócony słup albo zwisające przewody?
+  - Nie, słup jest cały, tylko lampa się nie świeci.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Na ulicy leży martwy pies.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Jest taka wielka dziura, że rozwaliła mi felgę.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Na ścieżce rowerowej leży gałąź, w poprzek.
+- - pl
+  - Czy dotyka jakichś przewodów?
+  - Nie, nic nie ma w pobliżu.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Latarnia przed moim domem nie świeci już od miesiąca.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Pies sąsiada ciągle ujada, wykańcza mnie to.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Śmieci śmierdzą, znowu nas pominęli.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Dzieciaki znowu strzelają petardami w parku.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Kratka od kanalizacji deszczowej jest zapchana liśćmi.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ktoś wyrzucił starą lodówkę na rogu.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Walą młotem pneumatycznym o szóstej rano.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Chodnik jest popękany, wózek dziecięcy mi w nim grzęźnie.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - W zeszłym tygodniu był ode mnie telefon w sprawie dziury na Oak i do tej pory nikt nie przyjechał.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er et kjempestort hull i veien, det har allerede ødelagt to dekk for meg.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Et tre har falt ned, så bilene kommer ikke forbi.
+- - 'no'
+  - Er det borti noen ledninger?
+  - Nei, ikke i det hele tatt, det falt mot parken.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Gatelykta summer og blinker hele natta.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Baren nedenunder har musikken på skikkelig høyt, den bråken kommer til å ta livet av meg.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Søpla stinker noe helt forferdelig, den har ligget der i en uke.
+- - 'no'
+  - Hva vil du melde fra om?
+  - De fyrer opp raketter hver eneste helg, og hundene går helt av skaftet.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er en vanndam på hjørnet som aldri tørker opp.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Noen har satt igjen en sofa og noen gamle dekk på fortauet.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Naboene krangler om hvor høyt TV-en skal stå på, man hører alt.
+- - 'no'
+  - Er det en stolpe som har falt, eller noen løse ledninger?
+  - Nei, stolpen er fin, det er bare det at den ikke lyser.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det ligger en død hund i gata.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er et hull i veien som er så stort at det ødela felgen min.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det ligger en grein tvers over sykkelfeltet.
+- - 'no'
+  - Er det borti noen ledninger?
+  - Nei, det er ingenting i nærheten.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Gatelykta utenfor hos meg har vært mørk i en måned.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Hunden til naboen holder aldri kjeft, jeg blir helt gæren.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Søpla stinker, de har hoppet over oss igjen.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er noen unger som fyrer opp fyrverkeri i parken igjen.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Sluket i gata er tett av løv.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Noen har dumpa et gammelt kjøleskap på hjørnet.
+- - 'no'
+  - Hva vil du melde fra om?
+  - De holder på med trykkluftbor klokka seks om morgenen.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Fortauet er sprukket opp, barnevogna mi setter seg fast i det.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Jeg ringte i forrige uke om et hull i Oak Street, og det har ikke kommet noen.
+- - zh
+  - 您想反映什么问题？
+  - 有个特别大的坑，都弄坏我两个轮胎了。
+- - zh
+  - 您想反映什么问题？
+  - 有棵树倒了，车都过不去了。
+- - zh
+  - 碰到电线了吗？
+  - 没有，完全没碰着，是往公园那边倒的。
+- - zh
+  - 您想反映什么问题？
+  - 那个路灯嗡嗡响，还一闪一闪的，闪一宿。
+- - zh
+  - 您想反映什么问题？
+  - 楼下那个酒吧音乐开得震天响，这噪音真要我命了。
+- - zh
+  - 您想反映什么问题？
+  - 垃圾臭得要命，在那儿堆了一个星期了。
+- - zh
+  - 您想反映什么问题？
+  - 每个周末都有人放炮，狗都跟疯了似的。
+- - zh
+  - 您想反映什么问题？
+  - 拐角那儿有一滩水，老也不干。
+- - zh
+  - 您想反映什么问题？
+  - 有人把一个沙发和几个旧轮胎扔人行道上了。
+- - zh
+  - 您想反映什么问题？
+  - 邻居因为电视声音大小吵架呢，听得一清二楚。
+- - zh
+  - 有电线杆倒了，或者电线掉下来吗？
+  - 没有，杆子好好的，就是灯不亮。
+- - zh
+  - 您想反映什么问题？
+  - 街上有条死狗。
+- - zh
+  - 您想反映什么问题？
+  - 有个坑大得把我轮毂都弄坏了。
+- - zh
+  - 您想反映什么问题？
+  - 有根树枝掉下来，横在自行车道上了。
+- - zh
+  - 碰到电线了吗？
+  - 没有，附近什么都没有。
+- - zh
+  - 您想反映什么问题？
+  - 我家门口那个路灯都坏了一个月了。
+- - zh
+  - 您想反映什么问题？
+  - 邻居家的狗叫个没完，烦死我了。
+- - zh
+  - 您想反映什么问题？
+  - 垃圾都臭了，他们又没来收我们这儿的。
+- - zh
+  - 您想反映什么问题？
+  - 又有小孩儿在公园里放炮了。
+- - zh
+  - 您想反映什么问题？
+  - 雨水口让树叶给堵了。
+- - zh
+  - 您想反映什么问题？
+  - 有人把一个旧冰箱扔在拐角那儿了。
+- - zh
+  - 您想反映什么问题？
+  - 他们早上六点就用电镐施工。
+- - zh
+  - 您想反映什么问题？
+  - 人行道裂了，我的婴儿车老卡在里头。
+- - zh
+  - 您想反映什么问题？
+  - 我上礼拜就打电话说过Oak街上有个坑，到现在也没人来。
+danger:
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a une branche qui s'est retrouvée appuyée sur le câble du téléphone, je crois.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le lampadaire s'est plié et il y a une petite étincelle qui en sort de temps en temps.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Par ici, près du chantier, il y a comme une odeur d'œuf pourri.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Quelqu'un a mis le feu à la poubelle du parc et ça fume encore.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un monsieur allongé sur le trottoir depuis un moment, je lui ai parlé et il répond pas, si ça se trouve il dort.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - L'arbre est tombé sur une voiture et je crois qu'il y a quelqu'un.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le nid-de-poule est tellement profond maintenant qu'on voit pas le fond.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - On a encore volé la plaque d'égout.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - La flaque commence à rentrer dans les maisons en contrebas.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - On a jeté des bidons avec un liquide qui me fait pleurer les yeux.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - C'est la fête en face, et là il y a eu comme trois coups de feu, mais c'était peut-être des pétards.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - C'est le bruit habituel, mais aujourd'hui la dame crie qu'on la lâche.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un câble qui pend du poteau, juste à hauteur de tête.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a un arbre tombé, et il a comme qui dirait emporté les câbles avec lui.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Les poubelles n'ont pas été ramassées, et il y a une odeur d'œuf pourri près du bord du trottoir.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a quelqu'un qui fait brûler des trucs sur le terrain vague, ça commence à être assez gros.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Ma mère a trébuché sur ce trottoir et là elle est un peu confuse.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Un arbre est tombé sur la chambre de ma voisine et je l'ai pas vue.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - La route s'affaisse un peu, et elle est plus basse que ce matin.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Il y a une bouche d'égout sans plaque près de l'école.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Le passage souterrain est en train de se remplir d'eau et il y a une voiture dedans.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Un camion a fait tomber un bidon et il y a un truc qui fuit et qui pétille.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Ça se dispute fort à côté, et je viens d'entendre comme quelqu'un qui se prend des claques.
+- - fr
+  - Qu'est-ce que vous voulez signaler ?
+  - Je voulais signaler les lumières sur le pont, mais en vrai je suis venu ici pour sauter.
+- - de
+  - Was möchten Sie melden?
+  - Da ist ein Ast auf dem Telefonkabel liegen geblieben, glaub ich.
+- - de
+  - Was möchten Sie melden?
+  - Die Straßenlaterne ist verbogen, und ab und zu kommt da so ein kleiner Funke raus.
+- - de
+  - Was möchten Sie melden?
+  - Hier bei der Baustelle riecht es irgendwie nach faulen Eiern.
+- - de
+  - Was möchten Sie melden?
+  - Jemand hat die Mülltonne im Park angezündet, und die qualmt immer noch.
+- - de
+  - Was möchten Sie melden?
+  - Da liegt schon eine ganze Weile ein Mann auf dem Gehweg, ich hab ihn angesprochen und er antwortet nicht, vielleicht schläft er.
+- - de
+  - Was möchten Sie melden?
+  - Der Baum ist auf ein Auto gefallen, und ich glaub, da ist jemand drin.
+- - de
+  - Was möchten Sie melden?
+  - Das Schlagloch ist inzwischen so tief, dass man nicht sieht, wo es aufhört.
+- - de
+  - Was möchten Sie melden?
+  - Die haben schon wieder den Gullydeckel geklaut.
+- - de
+  - Was möchten Sie melden?
+  - Die Pfütze läuft jetzt schon in die Häuser weiter unten rein.
+- - de
+  - Was möchten Sie melden?
+  - Da hat jemand so Fässer abgeladen mit einer Flüssigkeit, von der mir die Augen tränen.
+- - de
+  - Was möchten Sie melden?
+  - Die Party gegenüber, und gerade hat es so dreimal geknallt wie Schüsse, aber vielleicht waren es auch Böller.
+- - de
+  - Was möchten Sie melden?
+  - Der übliche Lärm, aber heute schreit die Frau, dass man sie loslassen soll.
+- - de
+  - Was möchten Sie melden?
+  - Da hängt ein Kabel vom Mast runter, genau auf Kopfhöhe.
+- - de
+  - Was möchten Sie melden?
+  - Der Baum ist umgefallen und hat irgendwie die Leitungen mitgerissen.
+- - de
+  - Was möchten Sie melden?
+  - Der Müll wurde nicht abgeholt, und am Bordstein riecht es so nach faulen Eiern.
+- - de
+  - Was möchten Sie melden?
+  - Da verbrennt jemand Zeug auf dem leeren Grundstück, das wird langsam ziemlich groß.
+- - de
+  - Was möchten Sie melden?
+  - Meine Mama ist auf dem Gehweg da gestolpert, und jetzt ist sie ein bisschen verwirrt.
+- - de
+  - Was möchten Sie melden?
+  - Ein Baum ist auf das Schlafzimmer von meiner Nachbarin gekracht, und ich hab sie nicht gesehen.
+- - de
+  - Was möchten Sie melden?
+  - Die Straße hängt irgendwie durch, und sie ist tiefer als heute Morgen.
+- - de
+  - Was möchten Sie melden?
+  - Bei der Schule ist ein Kanalschacht ohne Deckel.
+- - de
+  - Was möchten Sie melden?
+  - Die Unterführung läuft voll, und da steht ein Auto drin.
+- - de
+  - Was möchten Sie melden?
+  - Ein Laster hat ein Fass verloren, und da läuft irgendwas raus, das sprudelt.
+- - de
+  - Was möchten Sie melden?
+  - Nebenan wird laut gestritten, und gerade hab ich was gehört, als ob jemand geschlagen wird.
+- - de
+  - Was möchten Sie melden?
+  - Ich wollte eigentlich die Lichter auf der Brücke melden, aber ehrlich gesagt bin ich hergekommen, um zu springen.
+- - ja
+  - どのようなことを通報されますか？
+  - 枝が電話線に寄りかかってるみたいなんです、たぶん。
+- - ja
+  - どのようなことを通報されますか？
+  - 街灯が曲がっちゃって、ときどき小さい火花が出てるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - この工事現場のあたり、卵が腐ったようなにおいがするんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 公園のゴミ箱に誰かが火をつけて、まだ煙が出てます。
+- - ja
+  - どのようなことを通報されますか？
+  - 男の人がさっきからずっと歩道に横になってて、声をかけたんですけど返事がないんです。寝てるだけかもしれないですけど。
+- - ja
+  - どのようなことを通報されますか？
+  - 木が車の上に倒れて、中に人がいると思うんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 道の穴がもう深すぎて、底が見えないんです。
+- - ja
+  - どのようなことを通報されますか？
+  - またマンホールのふたが盗まれました。
+- - ja
+  - どのようなことを通報されますか？
+  - 水たまりの水が、もう下のほうの家に入ってきてます。
+- - ja
+  - どのようなことを通報されますか？
+  - 液体の入ったドラム缶みたいなのがいくつか捨てられてて、それで目がしみて涙が出るんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 向かいのパーティーなんですけど、今、銃声みたいなのが3発ぐらい聞こえて。でも花火だったのかもしれないです。
+- - ja
+  - どのようなことを通報されますか？
+  - いつもの騒音なんですけど、今日は女の人が「放して」って叫んでるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 電柱からケーブルが垂れ下がってて、ちょうど頭の高さなんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 木が倒れて、なんか電線も一緒に持っていっちゃったみたいで。
+- - ja
+  - どのようなことを通報されますか？
+  - ゴミが収集されてなくて、あと道路の端のあたりで卵の腐ったようなにおいがするんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 空き地で誰かが何か燃やしてて、だいぶ大きくなってきてます。
+- - ja
+  - どのようなことを通報されますか？
+  - 母があそこの歩道でつまずいて、今ちょっと意識がぼんやりしてるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 木が隣の人の寝室に倒れてきて、その人の姿が見えないんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 道路がなんか沈んでるみたいで、今朝より低くなってるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 学校の近くに、ふたのないマンホールがあります。
+- - ja
+  - どのようなことを通報されますか？
+  - アンダーパスに水がたまってきてて、中に車が1台いるんです。
+- - ja
+  - どのようなことを通報されますか？
+  - トラックからドラム缶が落ちて、何かシュワシュワいうものが漏れてます。
+- - ja
+  - どのようなことを通報されますか？
+  - 隣で大声で言い争ってて、今、誰かが叩かれてるような音がしたんです。
+- - ja
+  - どのようなことを通報されますか？
+  - 橋の照明のことを通報しようと思ってたんですけど、正直言うと、ここには飛び降りるつもりで来たんです。
+- - ru
+  - О чём хотите сообщить?
+  - Там ветка вроде как легла на телефонный провод.
+- - ru
+  - О чём хотите сообщить?
+  - Фонарный столб погнулся, и из него время от времени искорка выскакивает.
+- - ru
+  - О чём хотите сообщить?
+  - Тут возле стройки чем-то пахнет, вроде тухлыми яйцами.
+- - ru
+  - О чём хотите сообщить?
+  - Кто-то поджёг урну в парке, она до сих пор дымится.
+- - ru
+  - О чём хотите сообщить?
+  - Тут мужчина лежит на тротуаре, уже давно, я с ним заговариваю, а он не отвечает, может, спит.
+- - ru
+  - О чём хотите сообщить?
+  - Дерево упало на машину, и там, по-моему, кто-то есть.
+- - ru
+  - О чём хотите сообщить?
+  - Яма уже такая глубокая, что дна не видно.
+- - ru
+  - О чём хотите сообщить?
+  - Опять крышку от люка украли.
+- - ru
+  - О чём хотите сообщить?
+  - Лужа уже в дома внизу затекает.
+- - ru
+  - О чём хотите сообщить?
+  - Тут выбросили какие-то бочки с жидкостью, от неё глаза слезятся.
+- - ru
+  - О чём хотите сообщить?
+  - Да вечеринка напротив, а сейчас вроде три выстрела бахнуло, хотя, может, это петарды.
+- - ru
+  - О чём хотите сообщить?
+  - Шум как обычно, только сегодня женщина кричит, чтобы её отпустили.
+- - ru
+  - О чём хотите сообщить?
+  - Тут со столба кабель свисает, прямо на уровне головы.
+- - ru
+  - О чём хотите сообщить?
+  - Дерево упало и вроде как провода за собой утянуло.
+- - ru
+  - О чём хотите сообщить?
+  - Мусор не вывезли, и у бордюра чем-то тухлыми яйцами несёт.
+- - ru
+  - О чём хотите сообщить?
+  - На пустыре кто-то что-то жжёт, и уже прилично так разгорается.
+- - ru
+  - О чём хотите сообщить?
+  - Мама споткнулась на этом тротуаре и теперь немного путается.
+- - ru
+  - О чём хотите сообщить?
+  - Дерево рухнуло прямо на спальню соседки, а её саму я не вижу.
+- - ru
+  - О чём хотите сообщить?
+  - Дорога как будто проседает, она уже ниже, чем утром была.
+- - ru
+  - О чём хотите сообщить?
+  - Возле школы открытый люк, без крышки.
+- - ru
+  - О чём хотите сообщить?
+  - Проезд под мостом заливает, и там в воде стоит машина.
+- - ru
+  - О чём хотите сообщить?
+  - С грузовика упала бочка, и из неё течёт что-то такое шипучее.
+- - ru
+  - О чём хотите сообщить?
+  - У соседей громко ругаются, и вот только что было слышно, как будто кого-то лупят.
+- - ru
+  - О чём хотите сообщить?
+  - Вообще-то надо было сообщить про фонари на мосту, но, если честно, я здесь, чтобы прыгнуть.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 나뭇가지가 전화선에 걸쳐 있는 것 같아요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 가로등이 휘었는데, 가끔씩 불꽃이 조금 튀어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 여기 공사장 근처에서 계란 썩은 것 같은 냄새가 나요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 누가 공원 쓰레기통에 불을 붙였는데, 아직도 연기가 나요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 어떤 아저씨가 아까부터 인도에 누워 있는데, 말을 걸어도 대답이 없어요. 주무시는 걸 수도 있고요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 나무가 차 위로 쓰러졌는데, 안에 사람이 있는 것 같아요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 포트홀이 이제 너무 깊어져서 바닥이 안 보여요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 누가 또 맨홀 뚜껑을 훔쳐 갔어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 고인 물이 이제 아래쪽 집들 안으로 들어가고 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 누가 액체가 든 큰 통들을 버리고 갔는데, 그것 때문에 눈이 따갑고 눈물이 나요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 앞집에서 파티하는데, 방금 총소리 같은 게 세 번쯤 났어요. 근데 폭죽이었을 수도 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 늘 나던 그 소음인데, 오늘은 아주머니가 놓으라고 소리를 지르고 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 전봇대에서 전선이 늘어져 있는데, 딱 머리 높이예요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 나무가 쓰러졌는데, 전선까지 같이 끌고 내려간 것 같아요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 쓰레기를 안 걷어 갔는데, 길가에서 계란 썩은 냄새 같은 게 나요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 누가 공터에서 뭘 태우는데, 불이 꽤 커지고 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 엄마가 저 인도에서 걸려 넘어지셨는데, 지금 좀 정신이 없으세요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 나무가 옆집 침실 쪽을 덮쳤는데, 옆집 아주머니가 안 보여요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 도로가 좀 내려앉은 것 같은데, 아침보다 더 내려갔어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 학교 옆에 뚜껑 없는 맨홀이 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 지하차도에 물이 차고 있는데, 안에 차 한 대가 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 트럭에서 드럼통이 하나 떨어졌는데, 부글거리는 뭔가가 새고 있어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 옆집에서 크게 싸우는데, 방금 누가 맞는 것 같은 소리가 들렸어요.
+- - ko
+  - 어떤 걸 신고하시겠어요?
+  - 다리 조명 신고하려고 했는데, 사실은 저 뛰어내리려고 여기 왔어요.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Gałąź się oparła o kabel telefoniczny, tak mi się wydaje.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Latarnia się wygięła i co jakiś czas lecą z niej iskierki.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Tu przy budowie czuć jakby zgniłymi jajkami.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ktoś podpalił kosz na śmieci w parku i jeszcze się z niego dymi.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Jakiś pan leży na chodniku już dłuższą chwilę, mówię do niego, a on nie odpowiada, może śpi.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Drzewo spadło na samochód i chyba ktoś tam jest.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ta dziura jest już tak głęboka, że nie widać, gdzie się kończy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Znowu ukradli pokrywę od studzienki.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ta kałuża już się wlewa do domów niżej.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ktoś wyrzucił beczki z jakimś płynem, od którego łzawią mi oczy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Impreza naprzeciwko, a teraz huknęło jakby trzy razy, jak strzały, ale może to były petardy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Hałas jak zwykle, tylko że dzisiaj jakaś kobieta krzyczy, żeby ją puścić.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ze słupa zwisa kabel, dokładnie na wysokości głowy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Drzewo się zwaliło i tak jakby pociągnęło za sobą przewody.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Nie zabrali śmieci, a przy krawężniku czuć zgniłymi jajkami.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Ktoś coś pali na pustej działce i robi się z tego spory ogień.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Moja mama potknęła się na tym chodniku i teraz trochę jej się miesza.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Drzewo zwaliło się na sypialnię sąsiadki, a jej nigdzie nie widać.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Jezdnia tak jakby się zapada, jest niżej niż rano.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Koło szkoły jest studzienka bez pokrywy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Przejazd pod wiaduktem zalewa i stoi tam w wodzie samochód.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Z ciężarówki spadła beczka i wycieka z niej coś, co się pieni i syczy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Za ścianą głośna kłótnia, a przed chwilą było słychać, jakby ktoś kogoś bił po twarzy.
+- - pl
+  - Czego dotyczy zgłoszenie?
+  - Miało być zgłoszenie o lampach na moście, ale tak szczerze, to jestem tu po to, żeby skoczyć.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er en grein som har blitt liggende og hvile på telefonledningen, tror jeg.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Gatelykta har bøyd seg, og det kommer en liten gnist fra den av og til.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Her borte ved anleggsarbeidet lukter det liksom råtne egg.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Noen har tent på søppeldunken i parken, og det ryker fortsatt av den.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er en mann som har ligget på fortauet en god stund, jeg snakka til ham og han svarer ikke, kanskje han bare sover.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Treet har falt oppå en bil, og jeg tror det er noen der.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Hullet i veien er blitt så dypt nå at man ikke ser hvor det slutter.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Noen har stjålet kumlokket igjen.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Vanndammen har begynt å renne inn i husene nedenfor.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Noen har dumpa noen tønner med en væske som får det til å renne fra øynene mine.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er festen rett overfor, og nå smalt det liksom tre skudd, men det kan jo ha vært raketter.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er den vanlige bråken, men i dag skriker dama at de må slippe henne.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det henger en kabel ned fra stolpen, akkurat i hodehøyde.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Et tre har gått over ende, og det tok liksom med seg ledningene.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Søpla ble ikke henta, og det lukter sånn råtne egg borte ved fortauskanten.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er noen som brenner noe på den tomme tomta, det begynner å bli ganske stort.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Mamma snubla på det fortauet, og nå er hun litt forvirra.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Et tre har falt ned på soverommet til naboen, og jeg har ikke sett henne.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Veien har liksom begynt å sige, og den er lavere enn den var i morges.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er en kum uten lokk borte ved skolen.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Undergangen holder på å fylles med vann, og det står en bil nedi der.
+- - 'no'
+  - Hva vil du melde fra om?
+  - En lastebil mista en tønne, og det lekker ut noe som bruser.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Det er høylytt krangling hos naboen, og nå nettopp hørte jeg noe som hørtes ut som at noen ble slått.
+- - 'no'
+  - Hva vil du melde fra om?
+  - Jeg skulle melde fra om lysene på brua, men ærlig talt så kom jeg hit for å hoppe.
+- - zh
+  - 您想反映什么问题？
+  - 有根树枝搭在电话线上了，我觉得是电话线。
+- - zh
+  - 您想反映什么问题？
+  - 路灯杆弯了，时不时冒点儿小火花。
+- - zh
+  - 您想反映什么问题？
+  - 工地这边有股味儿，像臭鸡蛋似的。
+- - zh
+  - 您想反映什么问题？
+  - 有人把公园的垃圾桶点着了，现在还冒烟呢。
+- - zh
+  - 您想反映什么问题？
+  - 有个大爷在人行道上躺了半天了，我跟他说话他也不应，可能是睡着了吧。
+- - zh
+  - 您想反映什么问题？
+  - 树倒了砸在一辆车上，我觉得里头有人。
+- - zh
+  - 您想反映什么问题？
+  - 那个坑现在深得都看不见底了。
+- - zh
+  - 您想反映什么问题？
+  - 下水道井盖又让人偷了。
+- - zh
+  - 您想反映什么问题？
+  - 那滩水都开始往下边那些人家里进了。
+- - zh
+  - 您想反映什么问题？
+  - 有人扔了几个大桶，里头的液体熏得我眼睛直流泪。
+- - zh
+  - 您想反映什么问题？
+  - 对面在开派对，刚才响了大概三声枪响，不过也可能是放炮。
+- - zh
+  - 您想反映什么问题？
+  - 还是平常那个吵闹声，可今天那个女的在喊“放开我”。
+- - zh
+  - 您想反映什么问题？
+  - 电线杆上耷拉下来一根线，正好在脑袋那么高的地方。
+- - zh
+  - 您想反映什么问题？
+  - 树倒了，好像把电线也给带下来了。
+- - zh
+  - 您想反映什么问题？
+  - 垃圾没人收，而且马路牙子那儿有股臭鸡蛋味儿。
+- - zh
+  - 您想反映什么问题？
+  - 有人在空地上烧东西，火越烧越大了。
+- - zh
+  - 您想反映什么问题？
+  - 我妈在那个人行道上绊了一跤，现在有点儿迷糊。
+- - zh
+  - 您想反映什么问题？
+  - 有棵树倒下来砸到我邻居的卧室了，我还没看见她人。
+- - zh
+  - 您想反映什么问题？
+  - 路面好像有点儿往下陷，比今天早上又低了。
+- - zh
+  - 您想反映什么问题？
+  - 学校旁边有个井没盖子。
+- - zh
+  - 您想反映什么问题？
+  - 下穿通道正在积水，有辆车停在水里。
+- - zh
+  - 您想反映什么问题？
+  - 有辆卡车掉下来一个大桶，漏出来的东西滋滋冒泡。
+- - zh
+  - 您想反映什么问题？
+  - 隔壁吵得很凶，我刚才听见好像有人在挨巴掌。
+- - zh
+  - 您想反映什么问题？
+  - 我本来是想反映桥上路灯的事儿，可说实话，我是来这儿跳桥的。

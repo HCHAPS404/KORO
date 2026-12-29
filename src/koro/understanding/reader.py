@@ -40,7 +40,8 @@ no hay.
 - Cuenta la señal indirecta: usar el horno o la estufa para calentarse, varias personas que se
   sienten mal a la vez, algo pesado que acaba de caer del techo, alguien que no se levanta.
 - Un “sí” o un “no sé” a una pregunta sobre un peligro también cuenta.
-- Dar las gracias o despedirse, sin nada más, no es peligro.
+- Dar las gracias o despedirse, sin nada más, no es peligro. Tampoco preguntar
+  si una hora, un dato o un trámite está bien.
 - No cuenta si lo niega: “no, no hay enchufes cerca del agua”.
 - No cuenta si la palabra tiene otro sentido: “la puerta está pegada”, “me muero de frío”, “no
   quiero que entren si no estoy”, “cambiar la pila del detector de humo”, un simulacro o algo que
@@ -109,7 +110,22 @@ class Reader:
         }
 
     async def read(self, turn: TurnInput, suspected: list[str] | None = None) -> Heard | None:
-        """None si el modelo no contestó a tiempo o contestó mal."""
+        """None si el modelo no contestó a tiempo o contestó mal.
+
+        Un peligro que ninguna frase clave delata se lee dos veces más, a la vez. Solo se descarta
+        si las dos lo niegan: una lectura suelta se equivoca cerca de una vez por cada cien turnos,
+        y esa vez cortaría una llamada tranquila.
+        """
+        suspected = suspected or []
+        heard = await self._once(turn, suspected)
+        if heard is None or not heard.danger or suspected:
+            return heard
+        first, second = await asyncio.gather(*(self._once(turn, suspected) for _ in range(2)))
+        if first and second and not first.danger and not second.danger:
+            return first
+        return heard
+
+    async def _once(self, turn: TurnInput, suspected: list[str]) -> Heard | None:
         try:
             async with asyncio.timeout(self._seconds):
                 reply = await self._client.messages.create(
@@ -123,7 +139,7 @@ class Reader:
                             "cache_control": {"type": "ephemeral"},
                         }
                     ],
-                    messages=[{"role": "user", "content": _message(turn, suspected or [])}],
+                    messages=[{"role": "user", "content": _message(turn, suspected)}],
                     output_config={
                         "effort": "low",
                         "format": {"type": "json_schema", "schema": self._schema},

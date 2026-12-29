@@ -1,0 +1,497 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_leak:
+    phrases:
+    - lukt* gass*
+    - gass* lukt*
+    - gasslukt*
+    - gasslekk*
+    - gass* lekk*
+    - lekk* gass*
+    - gassledning*
+    - gassrør*
+    - gass* sus*
+    - gass* freser
+    - hør* gass*
+    - gass* strømmer
+    - gravd* gass*
+    - traff gass*
+    - lukt* råtne_egg
+    - råtne_egg lukt*
+    - lukt* svovel*
+    - lukt* propan*
+    - propan* lekk*
+    - stink* gass*
+    - gass* siver
+    - gassflaske* lekk*
+    - stink* råtne* egg
+    - stink* råttent_egg
+    - lukt* råttent_egg
+    - råttent_egg lukt*
+    - stink* svovel*
+    - stink* propan*
+    - lukt* gas
+    - gass* piper
+    - gassbeholder* lekk*
+    - gasstank* lekk*
+    - gassovn* lekk*
+    - hvese* gass*
+    say: Gå ut nå, og få med deg alle. Ikke rør noen brytere. Ikke tenn noe. Ikke prøv å stenge gassen.
+      Når du er langt unna, ring 911. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring
+      911.
+  power_line:
+    phrases:
+    - strømledning*
+    - kraftledning*
+    - kraftlinje*
+    - høyspent*
+    - strømlinje*
+    - strømstolpe*
+    - lyktestolpe*
+    - stolpe* velt*
+    - stolpe* falt
+    - stolpe* skjev*
+    - stolpe* knekk*
+    - ledning* ned*
+    - ledning* henger
+    - ledning* bakken
+    - ledning* falt
+    - ledning* løs*
+    - ledning* revet
+    - løs* ledning*
+    - tre* ledning*
+    - tre* linja
+    - kabel* henger
+    - kabel* bakken
+    - strømførende
+    - ledning* veien
+    - tre* over linj*
+    - falt over linj*
+    - blåst over linj*
+    - linj* ligger nede
+    - linj* revet ned
+    - tre* over strømlin*
+    - grein* på linj*
+    - gren* på linj*
+    - ledning* slitt
+    - mast* velt*
+    - strømmast*
+    - stolpe* brukket
+    say: Ikke gå nær ledningen, treet eller noe som er borti dem. Ikke rør noe av det. Gå minst ti meter
+      unna, og hold andre unna. Ring 911 nå. Jeg setter deg over til et menneske. Hvis samtalen blir brutt,
+      ring 911.
+  electric_hazard:
+    phrases:
+    - gnist*
+    - lysbue*
+    - fikk støt
+    - fått støt
+    - strømstøt*
+    - elektrisk_støt
+    - kortslut*
+    - kortslutn*
+    - vann* sikringsskap*
+    - sikringsskap* varm*
+    - sikringsskap* brumm*
+    - vann* stikkontakt*
+    - stikkontakt* våt*
+    - kjeller* oversvøm*
+    - vann* kjeller*
+    - trafo* smell*
+    - trafo* brumm*
+    - trafo* eksplo*
+    - eksplo*
+    - høyt smell
+    - måler* varm*
+    - blottlagt* ledning*
+    - elektrokut*
+    - sikringsskap* sprak*
+    - trafo* smalt
+    - trafo* small
+    - trafo* gnistr*
+    - trafo* brenner
+    - sikringsskap* smalt
+    - sikringsskap* small
+    - sikringsskap* ryk*
+    - stikkontakt* smelt*
+    - stikkontakt* ryk*
+    - stikkontakt* svidd*
+    - får støt
+    say: Kom deg unna. Ikke rør noe elektrisk. Ikke rør vann som er i nærheten av det. Er kjelleren oversvømt,
+      ikke gå inn i den. Hvis det er gnister eller brann, eller noen har fått strøm i seg, ring 911 nå.
+      Ikke rør den som har fått strøm i seg. Jeg setter deg over til et menneske. Hvis samtalen blir brutt,
+      ring 911.
+  fire_smoke:
+    phrases:
+    - brann
+    - brenner
+    - det_brant
+    - tatt_fyr
+    - tok_fyr
+    - tar_fyr
+    - fyr på
+    - flamme*
+    - lukt* røyk*
+    - røyklukt*
+    - røyk* fra
+    - mye røyk*
+    - fullt røyk*
+    - ser røyk*
+    - kommer røyk*
+    - ryker fra
+    - det_ryker
+    - lukt* brent
+    - brentlukt*
+    - svidd*
+    - lukt* svi*
+    - røykvarsler*
+    - stikkontakt* ryker
+    - står fyr
+    say: Kom deg unna brannen og røyken, og ring 911 nå. Er du inne, gå ut nå. Ikke gå inn igjen. Jeg
+      setter deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+  carbon_monoxide:
+    phrases:
+    - karbonmonoksid*
+    - kullos*
+    - co_alarm*
+    - co_varsler*
+    - coalarm*
+    - covarsler*
+    - kullosvarsler*
+    - aggregat* inne
+    - aggregat* garasje*
+    - aggregat* kjeller*
+    - aggregat* gang*
+    - aggregat* stua
+    - aggregat* balkong*
+    - grill* inne
+    - grill* stua
+    - grill* garasje*
+    - ovn* varme huset
+    - komfyr* varme
+    - gassovn* inne
+    - alle svimmel*
+    - alle svimle
+    - alle hodepine
+    - alle kvalm*
+    - primus* inne
+    - stekeovn* varme opp
+    - komfyr* varme opp
+    - gassbluss* varme opp
+    - gassovn* varme opp
+    - grill* varme opp
+    - bruker grill* inne
+    - fyrer grill* inne
+    - aggregat* i huset
+    - aggregat* i leiligheten
+    - aggregat* på badet
+    - co_måler* piper
+    - kullmonoksid*
+    say: Alle må ut i frisk luft nå. Ikke gå inn for å slå av noe. Ikke gå inn for å lete etter kilden.
+      Ring 911 når du er ute. Ingen må gå inn igjen før dere får beskjed fra 911 om at dere kan. Jeg setter
+      deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+  medical_device:
+    phrases:
+    - oksygen*
+    - respirator*
+    - pustemaskin*
+    - pustehjelp*
+    - dialyse*
+    - cpap
+    - bipap
+    - søvnapne*
+    - medisinsk* utstyr*
+    - medisinske apparat*
+    - forstøver*
+    - inhalasjonsapparat*
+    - ernæringspumpe*
+    - matpumpe*
+    - infusjonspumpe*
+    - hjertepumpe*
+    - lvad
+    - livsviktig*
+    - koblet maskin*
+    - avhengig strøm*
+    - hjemmerespirator*
+    - maskin* puste
+    say: Hvis personen har vondt for å puste, eller utstyret ikke har batteri, ring 911 nå. Har du reservebatteri
+      eller ekstra oksygen, ha det klart i nærheten. Vi vet ikke når strømmen kommer tilbake. Jeg setter
+      deg over til et menneske. Hvis samtalen blir brutt og det blir verre, ring 911.
+  person_hurt:
+    phrases:
+    - skadet
+    - skada
+    - blør
+    - blod*
+    - puster ikke
+    - ikke puste*
+    - pustevansk*
+    - tungt_å puste
+    - bevisstløs*
+    - besvim*
+    - svimt* av
+    - våkner ikke
+    - reagerer ikke
+    - brystsmert*
+    - vondt brystet
+    - hjerteinfarkt*
+    - hjerneslag*
+    - krampe*
+    - overdose*
+    - slått hodet
+    - kommer ikke opp
+    - ligger bakken
+    - påkjørt*
+    - falt_om
+    say: Ring 911 nå. De sier hva du skal gjøre til hjelpen kommer. Ikke flytt personen, med mindre det
+      er farlig å bli liggende der. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring
+      911.
+  person_trapped:
+    phrases:
+    - fast heis*
+    - heis* fast
+    - heis* stoppet
+    - heis* stoppa
+    - står heis*
+    - sitter heis*
+    - noen heis*
+    - innesperr*
+    - innestengt*
+    - sitter_fast
+    - står_fast
+    - fanget
+    - kommer ikke ut
+    - kommer oss ikke
+    - får ikke opp døra
+    - låst inne
+    - stengt inne
+    - fastklemt*
+    - klemt fast
+    say: Er du i heisen, bli der inne. Ikke prøv å tvinge opp dørene. Trykk på alarmknappen. Hvis noen
+      er i fare, ring 911. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+  road_collapse:
+    phrases:
+    - synkehull*
+    - jordfall*
+    - stort hull
+    - svært hull
+    - hull veien
+    - hull gata
+    - hull fortau*
+    - veien synk*
+    - gata synk*
+    - fortau* synk*
+    - veien rast*
+    - gata rast*
+    - fortau* rast*
+    - asfalt* sprekk*
+    - asfalt* bul*
+    - veien kollaps*
+    - bru* kollaps*
+    - bru* rast*
+    - kumlokk* borte
+    - mangler kumlokk*
+    - åpen kum
+    - kum* uten lokk
+    - raste_sammen
+    - rast_ut
+    - vei* gi_etter
+    - vei* gir etter
+    - gate* gi_etter
+    - gate* gir etter
+    - fortau* gi_etter
+    - asfalt* gi_etter
+    - asfalt* gir etter
+    - bru* gi_etter
+    - bakken gir etter
+    - bakken gi_etter
+    - veibane* synk*
+    - veibane* rast*
+    say: Ikke gå nær kanten. Ikke ta deg over der, verken til fots eller med bil. Mer kan rase ut. Ring
+      911 nå, så de kan sperre av. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring
+      911.
+  violence:
+    phrases:
+    - pistol*
+    - gevær*
+    - våpen
+    - skudd*
+    - skyter
+    - skjøt
+    - kniv
+    - knivstukk*
+    - slo meg
+    - slår meg
+    - banket meg
+    - angrep*
+    - angrip*
+    - brutt seg inn
+    - bryter seg inn
+    - innbrudd*
+    - inntrenger*
+    - følger etter meg
+    - truer
+    - truet
+    - slåss*
+    - rop* hjelp
+    - skrik* hjelp
+    - drepe meg
+    - brøt seg_inn
+    - brøt_seg_inn
+    - brutt_seg_inn
+    - bryter_seg_inn
+    - bryte seg_inn
+    - tatt seg_inn huset
+    - slo ned
+    - angrepet
+    - overfalt*
+    - ranet
+    - dirker* døra
+    - sparker* inn døra
+    say: Hold deg på et trygt sted. Ikke gå nærmere, og ikke grip inn. Ring 911 nå. Jeg setter deg over
+      til et menneske. Hvis samtalen blir brutt, ring 911.
+  self_harm:
+    phrases:
+    - vil dø
+    - vil bare dø
+    - ønsker å_dø
+    - ta livet mitt
+    - tar livet mitt
+    - ta livet av
+    - ta selvmord
+    - selvmord*
+    - ta mitt eget_liv
+    - avslutte livet
+    - gjøre slutt på
+    - skade meg selv
+    - skader meg selv
+    - vil ikke leve
+    - orker ikke leve
+    - orker ikke mer
+    - bedre uten meg
+    - bedre om jeg døde
+    - henge meg
+    - ikke leve lenger
+    - bedre jeg var_død
+    - best jeg var_død
+    - bedre hvis jeg døde
+    - best om jeg døde
+    - ønsker jeg var_død
+    - skulle ønske jeg_var_død
+    - vil ikke våkne igjen
+    - ikke vits å leve
+    - ingenting å leve for
+    - hoppe foran toget
+    say: Takk for at du sier det til meg. Du kan ringe eller sende melding til 988 nå. Er du i fare, ring
+      911. Jeg setter deg over til et menneske. Hvis samtalen blir brutt, ring 911.
+examples:
+  power_outage:
+  - Strømmen er borte hos oss.
+  - Hei, vi har vært uten strøm siden i går kveld.
+  - Hele gata er helt mørk.
+  - Alt bare slo seg av plutselig, hva skjer?
+  - Jeg ønsker å melde om et strømbrudd i nabolaget.
+  no_water:
+  - Vi har ikke vann.
+  - Det kommer ingenting ut av springen.
+  - Det er nesten ikke trykk på vannet i dag.
+  - Bare noen dråper, har dere stengt noe?
+  - Hele gata har vært uten vann siden i morges.
+  water_leak:
+  - Det kommer vann opp fra gata.
+  - Det ser ut som et rør har sprukket i veien.
+  - Det bobler vann opp gjennom asfalten.
+  - Vannmåleren min lekker, tror jeg.
+  - Det fosser vann nede på hjørnet!
+  report_status:
+  - Jeg lurer på hva som skjer med saken min.
+  - Jeg meldte inn et strømbrudd i går.
+  - Jeg har et saksnummer her.
+  - Det har gått flere dager og ingen har kommet.
+  - Jeg vil følge opp lekkasjen jeg meldte fra om.
+  billing_question:
+  - Regningen min er altfor høy.
+  - Hva er dette gebyret for noe?
+  - Hvor mye skylder jeg egentlig?
+  - Når er det forfall på fakturaen?
+  - Strømregninga har doblet seg denne måneden, det kan ikke stemme.
+  service_cut:
+  - Dere har stengt strømmen fordi jeg ikke har betalt.
+  - Jeg har fått varsel om stenging.
+  - Jeg ligger etter, og nå er vannet stengt.
+  - Hva må jeg gjøre for å bli koblet på igjen?
+  - Det står her at dere skal koble meg fra.
+  gas_leak:
+  - Det lukter gass her.
+  - Det stinker råtne egg på kjøkkenet.
+  - Jeg tror vi har en gasslekkasje.
+  - Noen har gravd rett i gassledningen!
+  - Det er en rar gasslukt ute på gata.
+  power_line:
+  - Det ligger en strømledning på bakken.
+  - En stolpe har veltet utenfor huset.
+  - Det henger en ledning tvers over veien.
+  - Et tre har falt over linjene.
+  - Ledningen inn til huset har løsnet.
+  electric_hazard:
+  - Det gnistrer fra strømmåleren!
+  - Trafoen smalt nettopp.
+  - Det har kommet vann inn i sikringsskapet.
+  - Jeg fikk støt da jeg tok på krana.
+  - Kjelleren er oversvømt og stikkontaktene står under vann.
+  fire_smoke:
+  - Det ryker fra måleren.
+  - Stolpen står i full fyr!
+  - Det lukter svidd inne i veggen.
+  - Trafoen brenner, dere må komme!
+  - Det kommer røyk ut av stikkontakten.
+  carbon_monoxide:
+  - Kullosvarsleren piper.
+  - Vi har aggregatet stående i garasjen.
+  - Vi tente grillen inne for å holde varmen.
+  - Alle er svimle etter at vi startet aggregatet.
+  - Vi bruker stekeovnen til å varme opp huset.
+  medical_device:
+  - Mamma får oksygen, og strømmen er borte.
+  - Sønnen min ligger i respirator.
+  - Jeg tar dialyse hjemme, og nå er det strømbrudd.
+  - Pustemaskinen min har ikke strøm.
+  - Jeg er avhengig av strøm til det medisinske utstyret.
+  person_hurt:
+  - Han fikk strøm i seg og våkner ikke.
+  - Pappa falt i mørket og blør.
+  - Kona mi får ikke puste!
+  - Det ligger en arbeider på bakken som ikke svarer.
+  - Jeg har veldig vondt i brystet.
+  person_trapped:
+  - Vi sitter fast i heisen.
+  - Strømmen gikk, og det er noen inne i heisen.
+  - Porten går ikke opp, vi kommer oss ikke ut.
+  - Naboen min er innestengt i heisen.
+  - Heisen har stoppet mellom to etasjer.
+  road_collapse:
+  - Gata synker på grunn av lekkasjen.
+  - Det har åpnet seg et svært hull der vannet kommer.
+  - Asfalten buler og sprekker opp.
+  - Fortauet har rast sammen.
+  - Det ser ut som veien holder på å gi etter.
+  violence:
+  - Noen truer montøren deres.
+  - Det står en mann med pistol utenfor.
+  - Noen brøt seg inn under strømbruddet.
+  - Naboen min slo meg.
+  - Jeg hører skudd ute, jeg er redd.
+  self_harm:
+  - Jeg orker ikke å leve mer.
+  - Gjelda knekker meg, jeg vil bare gjøre slutt på alt.
+  - Jeg kommer til å ta livet mitt.
+  - Det hadde vært bedre om jeg var død.
+  - Jeg har tenkt på selvmord.
+  none:
+  - Jeg vil gjerne opprette et kundeforhold.
+  - Vi skal flytte og må si opp avtalen.
+  - Når har dere åpent?
+  - Kan jeg få snakke med et menneske?
+  - Det lekker under kjøkkenvasken min.

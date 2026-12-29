@@ -1,0 +1,480 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  traffic_danger:
+    phrases:
+    - midt veien*
+    - midt vei
+    - midt motorvei*
+    - midt brua
+    - midt broa
+    - midt_i gata
+    - i_veibanen
+    - i kjørefelt*
+    - venstre felt*
+    - høyre felt*
+    - midterste felt*
+    - sperr* trafikk*
+    - sperr* veien
+    - ingen veiskulder*
+    - ikke skulder*
+    - ikke av veien
+    - ikke flytt* bilen
+    - nesten påkjør*
+    - nesten truffet
+    - holdt_på_å kjøre på
+    - biler* sving* unna
+    - trailer* forbi
+    - stå* i tunnel*
+    - fast i tunnel*
+    - uten veiskulder*
+    - uten skulder*
+    - mangler veiskulder*
+    - står sving*
+    - stopp* sving*
+    - blind* sving*
+    - står bakketopp*
+    - stopp* bakketopp*
+    - biler* bråbrems*
+    - står uten lys*
+    - nesten kjørt_på
+    - midt krysset
+    say: Ring 911 nå, og slå på nødblinken. Ikke stå mellom bilene. Hvis du ikke kan komme deg trygt vekk
+      fra trafikken, bli sittende i bilen med beltet på. Jeg setter deg over til et menneske. Hvis vi
+      blir brutt, ring 911.
+  person_hurt:
+    phrases:
+    - skadet
+    - skada
+    - skadd*
+    - blø*
+    - blod*
+    - puste* ikke
+    - ikke puste*
+    - tungt puste*
+    - bevisstløs*
+    - besvim*
+    - svim* av
+    - våkner ikke
+    - ikke kontakt
+    - vondt bryst*
+    - hjerteinfarkt
+    - slag
+    - krampe*
+    - slått hodet
+    - vondt nakke*
+    - vondt rygg*
+    - nakken
+    - brukket
+    - påkjørt
+    - kveles
+    say: Ring 911 nå. De sier hva du skal gjøre til hjelpen kommer. Ikke flytt noen som er skadet, med
+      mindre de er i fare der de er. Jeg setter deg over til et menneske. Hvis vi blir brutt, ring 911.
+  fire_smoke:
+    phrases:
+    - brann*
+    - brenne*
+    - brent
+    - brant
+    - flamme*
+    - tatt fyr
+    - tar fyr
+    - fyr i
+    - røyk*
+    - ryk
+    - ryker
+    - rykende
+    - lukt* brent
+    - lukt* svidd
+    - svidd lukt*
+    - brent lukt*
+    - svilukt
+    - lukt* svi
+    say: Slå av motoren, og få alle ut nå. Gå minst tretti meter unna, vekk fra trafikken. Ikke gå tilbake
+      til bilen. Ring 911. Jeg setter deg over til et menneske. Hvis vi blir brutt, ring 911.
+  fuel_leak:
+    phrases:
+    - lukt* bensin*
+    - bensinlukt*
+    - lukt* diesel*
+    - diesellukt*
+    - lukt* drivstoff*
+    - drivstofflukt*
+    - lekk* bensin*
+    - bensin* lekk*
+    - lekk* diesel*
+    - diesel* lekk*
+    - lekk* drivstoff*
+    - drivstoff* lekk*
+    - bensinlekkasje*
+    - drivstofflekkasje*
+    - diesellekkasje*
+    - drypp* bensin*
+    - bensin* drypp*
+    - diesel* renn*
+    - bensin* renn*
+    - renn* bensin*
+    - dam bensin*
+    - hull tanken
+    - tank* lekk*
+    - tank* hull*
+    - hull_på tank*
+    - hull i_tanken
+    - tank* sprukk*
+    - sprekk* tanken
+    - renn* tanken
+    - tank* renn*
+    - drivstoff* renn*
+    - drivstoff* drypp*
+    - foss* bensin*
+    - foss* diesel*
+    - pøl* bensin*
+    say: Slå av motoren, og få alle ut. Gå vekk fra bilen og trafikken. Ikke tenn på noe, og ikke røyk.
+      Ring 911 når du er på avstand. Jeg setter deg over til et menneske. Hvis vi blir brutt, ring 911.
+  power_line:
+    phrases:
+    - strømledning*
+    - høyspent*
+    - kraftledning*
+    - kraftlinje*
+    - strømlinje*
+    - ledning* bilen
+    - ledning* nede
+    - ledning* ned
+    - ledning* falt
+    - falt ledning*
+    - ledning* bakken
+    - ledning* henger
+    - strømstolpe*
+    - lyktestolpe*
+    - telefonstolpe*
+    - stolpe* falt
+    - stolpe* over
+    - kjørt stolpe*
+    - traff stolpe*
+    - kabel* bilen
+    - strømførende
+    - gnist*
+    - kabel* panser*
+    - ledning* panser*
+    - kabel* taket
+    - ledning* taket
+    - kabel* over bilen
+    - ledning* over bilen
+    - kabel* henger
+    - kabel* bakken
+    - strømkabel*
+    - høyspentledning*
+    - ledning* veibanen
+    - mast* falt
+    say: 'Er du inne i bilen, bli der. Ikke rør noe av metall. Er du utenfor, kom deg unna. Ikke rør bilen,
+      og ikke rør ledningen. Ring 911 nå. Bare hvis det brenner: Hopp ut med føttene samlet, uten å røre
+      bilen. Kom deg unna med små, subbende skritt, uten å løfte føttene fra bakken. Jeg setter deg over
+      til et menneske. Hvis vi blir brutt, ring 911.'
+  rising_water:
+    phrases:
+    - vann* stiger
+    - stiger vann*
+    - vann* inn
+    - inn vann*
+    - vann* bilen
+    - vann* kupeen
+    - vann* opp
+    - oversvøm*
+    - flom*
+    - flyter
+    - synker
+    - synke
+    - sunket
+    - tatt av strømmen
+    - under vann
+    - i_elva
+    - i_elven
+    - i_vannet
+    - i_sjøen
+    - i_kanalen
+    - uti vannet
+    - uti elv*
+    - strøm* drar bilen
+    - strømmen drar
+    - strømmen tar bilen
+    - vannet drar
+    - vannet tar bilen
+    - elva tar
+    - skylt* bort
+    - skyll* av veien
+    - vann* dørene
+    - vann* setene
+    - vann* panser*
+    - vann* knærne
+    say: Kom deg ut nå hvis du kan. Ta av beltet, åpne vinduet, og kom deg opp til et høyere sted. Ikke
+      vent på at vannet stiger. Hvis du ikke kommer deg ut, ring 911 nå. Jeg setter deg over til et menneske.
+      Hvis vi blir brutt, ring 911.
+  carbon_monoxide:
+    phrases:
+    - kullos
+    - karbonmonoksid
+    - co forgift*
+    - svimmel* motor*
+    - svimmel* varme*
+    - motor* svimmel*
+    - vondt hodet motor*
+    - hodepine motor*
+    - hodepine varme*
+    - kvalm* motor*
+    - motor* kvalm*
+    - eksos* inn*
+    - lukt* eksos
+    - eksoslukt*
+    - eksos* bilen
+    - eksosrør* snø*
+    - snø* eksosrør*
+    - eksosrør* tett*
+    - tett* eksosrør*
+    - svimmel* bilen
+    - døsig*
+    - trøtt* svimmel*
+    - hodepine startet bilen
+    - hodepine startet motor*
+    - vondt hodet startet
+    - hodepine tomgang*
+    - svimmel* tomgang*
+    - kvalm* tomgang*
+    - hodepine eksos*
+    - svimmel* eksos*
+    - kvalm* eksos*
+    - hodepine bilen
+    - besvim* motor*
+    - eksos* kupeen
+    say: Slå av motoren, og få alle ut i frisk luft, vekk fra trafikken. Ring 911 nå. Ikke start motoren
+      igjen. Jeg setter deg over til et menneske. Hvis vi blir brutt, ring 911.
+  person_trapped:
+    phrases:
+    - fastklemt
+    - klemt fast
+    - sitter fast bilen
+    - innestengt
+    - innesperret
+    - kommer ikke ut
+    - kommer oss ikke
+    - får ikke ut
+    - baby* bilen
+    - babyen inni
+    - barn* bilen
+    - barn* inne*
+    - unge* bilen
+    - ungen låst*
+    - låst* inne
+    - datter* bilen
+    - sønn* bilen
+    - åring* bilen
+    - hund* bilen
+    - hund* inne*
+    - noen inni
+    - dørene åpner ikke
+    - får_ikke_opp dør*
+    - datter* inni
+    - sønn* inni
+    - baby* inni
+    - barn* inni
+    - unge* inni
+    - låste datter*
+    - låste sønn*
+    - låst* ungene
+    - låste_seg inni
+    - bein* klemt*
+    - sitter fastklemt*
+    - får_ikke ut ungen*
+    say: Ring 911 nå. De kan åpne bilen eller få personen ut raskere. Hvis det er varmt og et barn er
+      inne i bilen, ikke vent. Jeg setter deg over til et menneske. Hvis vi blir brutt, ring 911.
+  violence:
+    phrases:
+    - våpen
+    - pistol*
+    - gevær*
+    - skyt*
+    - skudd
+    - kniv*
+    - drepe meg
+    - slår
+    - slo
+    - angrip*
+    - angrep*
+    - overfall*
+    - ran
+    - rane*
+    - stjele bilen
+    - truer
+    - truet
+    - trua
+    - følger etter
+    - forfølg*
+    - banker vindu*
+    - slipper meg ikke
+    - prøver komme inn
+    - vil_ikke la meg
+    - lar_meg_ikke dra
+    - lar_meg_ikke kjøre
+    - nekter la meg
+    - mann* skrik* meg
+    - skrik* truende
+    - river* bildøra
+    - river* i døra
+    - holder meg fast
+    - sperr* meg inne
+    - kvelertak*
+    - knus* ruta
+    say: Hvis du kan, bli inne med dørene låst, eller kom deg til et sted med folk. Ring 911 nå. Jeg setter
+      deg over til et menneske. Hvis vi blir brutt, ring 911.
+  self_harm:
+    phrases:
+    - vil dø
+    - vil bare dø
+    - ønsker dø
+    - lyst dø
+    - ta livet
+    - tar livet
+    - selvmord*
+    - ende livet
+    - avslutte livet
+    - orker ikke leve
+    - orker ikke mer
+    - vil ikke leve
+    - ikke leve lenger
+    - skade meg selv
+    - bedre uten meg
+    - gjøre slutt
+    - hoppe fra bru*
+    - hoppe fra bro*
+    - kjøre ihjel meg
+    - ingen vits leve
+    - krasje* med_vilje
+    - kjøre* med_vilje
+    - kræsje* med_vilje
+    - kjøre utfor vilje
+    - kjøre i fjellveggen
+    - kjøre inn fjellveggen
+    - kjøre utfor stupet
+    - kaste meg foran
+    - ikke våkne igjen
+    - bare forsvinne for_alltid
+    - orker_ikke_å leve
+    - tenk* på_å dø
+    say: Takk for at du sier det til meg. Du kan ringe eller sende melding til 988 nå. Hvis du er i fare,
+      ring 911. Jeg setter deg over til et menneske. Hvis vi blir brutt, ring 911.
+examples:
+  flat_tire:
+  - Jeg har punktert.
+  - Dekket eksploderte mens jeg kjørte på motorveien.
+  - Bakdekket er helt flatt, og jeg har ikke reservehjul.
+  - Tror jeg kjørte over en spiker, lufta går ut.
+  - Kan noen komme og hjelpe meg å skifte hjul?
+  dead_battery:
+  - Bilen vil ikke starte.
+  - Batteriet er helt dødt.
+  - Jeg glemte lysene på, og nå skjer det ingenting.
+  - Trenger starthjelp, hvis noen kan komme.
+  - Det bare klikker når jeg vrir om nøkkelen.
+  out_of_fuel:
+  - Jeg har gått tom for bensin.
+  - Tanken er tom, gitt.
+  - Kan noen komme med litt diesel til meg?
+  - Måleren viste tomt, og så stoppet bilen.
+  - Jeg tror jeg er tom for drivstoff.
+  keys_inside:
+  - Jeg har låst nøklene inne i bilen.
+  - Jeg er låst ute av bilen min.
+  - Har mistet bilnøkkelen, hva gjør jeg nå?
+  - Nøklene ligger i bagasjerommet, og jeg smalt igjen lokket.
+  - Kan noen komme og låse opp bilen?
+  minor_crash:
+  - Jeg har vært i et uhell, men ingen er skadet.
+  - Noen kjørte inn i meg bakfra.
+  - Det ble en liten bulk på parkeringsplassen.
+  - Støtfangeren henger og slenger etter en kollisjon.
+  - Jeg rygget inn i en stolpe, det går bra med meg.
+  breakdown_tow:
+  - Jeg trenger en bergingsbil.
+  - Bilen har fått motorstopp og vil ikke videre.
+  - Motoren har kokt, tror jeg.
+  - Får den ikke i gir i det hele tatt.
+  - Det smalt i noe, og nå ruller den ikke.
+  stuck_vehicle:
+  - Jeg står fast i gjørma.
+  - Bilen har sklidd ned i grøfta.
+  - Hjulene bare spinner i snøen.
+  - Trenger noen som kan dra meg løs.
+  - Jeg havnet utfor veien og kommer ikke opp igjen.
+  service_status:
+  - Hvor blir det av bergingsbilen?
+  - Jeg ringte for en time siden, og ingen har kommet.
+  - Hvor lenge er det til sjåføren er her?
+  - Jeg lurer på statusen på bestillingen min.
+  - Kommer dere fortsatt, eller?
+  traffic_danger:
+  - Jeg står midt på motorveien!
+  - Bilen døde i venstre felt.
+  - Trailerne suser forbi bare centimeter unna.
+  - Jeg får ikke flyttet bilen, den sperrer trafikken.
+  - Står i en sving uten veiskulder, dette er skummelt.
+  person_hurt:
+  - Vi har krasjet, og mannen min blør.
+  - Jeg har fått vondt i nakken etter smellen.
+  - Det er noen som er skadet her.
+  - Mamma slo hodet i ulykken.
+  - Den andre sjåføren våkner ikke!
+  fire_smoke:
+  - Det kommer røyk fra motoren.
+  - Bilen brenner!
+  - Det lukter svidd, jeg blir litt bekymret.
+  - Jeg ser flammer under panseret.
+  - Det velter ut svart røyk.
+  fuel_leak:
+  - Det lukter veldig sterkt av bensin.
+  - Det drypper bensin under bilen.
+  - Tanken har fått hull, og det renner ut.
+  - Det ligger en dam med bensin under her.
+  - Lastebilen min lekker diesel.
+  power_line:
+  - Det har falt en strømledning over bilen!
+  - Jeg kjørte i en stolpe, og ledningene henger ned.
+  - Det ligger en ledning på bakken ved siden av bilen.
+  - Jeg har meid ned en strømstolpe.
+  - En kabel ligger borti panseret mitt.
+  rising_water:
+  - Det kommer vann inn i bilen!
+  - Jeg kjørte ut i en oversvømt vei, og vannet stiger.
+  - Strømmen drar med seg bilen.
+  - Bilen holder på å synke.
+  - Vannet står helt opp til døra.
+  carbon_monoxide:
+  - Jeg blir svimmel når motoren går.
+  - Snøen dekker eksosrøret, og jeg har på varmen.
+  - Jeg har hatt hodepine siden jeg startet bilen.
+  - Det lukter eksos inne i bilen.
+  - Vi er kvalme begge to med motoren i gang.
+  person_trapped:
+  - Babyen min er låst inne i bilen!
+  - Vi kommer oss ikke ut av bilen.
+  - Hunden sitter inne, og det er kjempevarmt.
+  - Det sitter en person fastklemt i den andre bilen.
+  - Bilen låste seg med datteren min inni.
+  violence:
+  - En fyr står og banker på vinduet mitt.
+  - Jeg tror noen følger etter meg.
+  - Den andre sjåføren har pistol!
+  - De prøver å stjele bilen mens jeg sitter i den.
+  - Mannen skriker og vil ikke la meg dra.
+  self_harm:
+  - Jeg orker ikke å leve lenger.
+  - Jeg tenker på å hoppe fra brua.
+  - Jeg vil bare gjøre slutt på alt.
+  - Jeg har lyst til å ta livet mitt.
+  - Jeg kommer til å krasje bilen med vilje.
+  none:
+  - Jeg vil gjerne fornye medlemskapet mitt.
+  - Hva koster årsavtalen?
+  - Dere har trukket meg to ganger.
+  - Kan jeg få et tilbud på forsikring?
+  - Jeg vil klage på sjåføren fra i går.

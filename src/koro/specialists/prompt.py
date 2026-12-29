@@ -12,6 +12,7 @@ from koro.agreement import (
     ORDERS,
     WRITES,
     agreed,
+    as_marks,
     changes,
     corrects,
     ready,
@@ -81,7 +82,8 @@ Tu personaje y tu trabajo están en el manual. Respondes solo con el JSON pedido
 # Qué anotas
 
 - `fields_filled`: los datos que la persona acaba de dar, con los nombres de la lista de datos.
-  Los `boolean` van como true o false. Lista vacía si no dio ninguno.
+  Los `boolean` van como true o false y los textos, en el idioma de la llamada. Lista
+  vacía si no dio ninguno.
 - `confirmed` es true solo si la persona dijo que sí con claridad al resumen que le leíste. En ese
   turno, repite en la lista todos los datos del resumen con `confirmed` en true.
 - No anotes un dato que la persona no dijo, ni preguntes uno que ya está en `expediente`. Si corrige
@@ -127,14 +129,15 @@ ONCE = ("buscar_cliente", "consultar_estado", "consultar_cuenta")
 NAMES: dict[Language, str] = {
     "es": "español",
     "en": "English",
-    "fr": "français",
-    "de": "Deutsch",
-    "ja": "日本語",
-    "ru": "русский",
-    "ko": "한국어",
-    "pl": "polski",
-    "no": "norsk",
-    "zh": "中文",
+    # Con el trato de un servicio telefónico. El polaco evita Pan y Pani: habría que adivinar cuál.
+    "fr": "français (vouvoiement)",
+    "de": "Deutsch (Sie)",
+    "ja": "日本語（です・ます）",
+    "ru": "русский (на «вы»)",
+    "ko": "한국어 (해요체)",
+    "pl": "polski (grzecznie i bezosobowo, bez „Pan” ani „Pani”)",
+    "no": "norsk bokmål (du)",
+    "zh": "中文普通话（您）",
 }
 
 
@@ -377,7 +380,7 @@ def already_asked(recent: list[Utterance]) -> list[dict[str, str]]:
     found = []
     for before, after in pairwise(recent):
         if before.speaker == "koro" and after.speaker == "caller":
-            asked = re.findall(r"¿?[^.!?¿。？！]+[?？]", before.text)
+            asked = re.findall(r"¿?[^.!?¿。？！]+[?？]", as_marks(before.text))
             if asked:
                 found.append({"pregunta": asked[-1].strip(), "respuesta": after.text})
     return found

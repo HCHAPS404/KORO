@@ -32,6 +32,7 @@ await history.remember(case, order_numbers, at)  # al colgar
   orden o la visita, todo lo ya anotado queda confirmado (`src/koro/agreement.py`).
 - **Nada se pierde al escribir a la vez:** cada cambio se aplica sobre lo último guardado.
 - **Un redespliegue no corta el caso:** `open` sigue donde estaba.
+- **Una duda no niega un peligro.** “Ni idea, no soy plomero” no anota que la calle no se hunde.
 - **La historia espera al PIN.** Idioma y voz se usan desde el saludo.
 - **El resumen no usa modelo:** guarda el comienzo y lo más reciente, hasta 900 letras.
 - **`CallerHistory.forget`** borra lo que se recuerda de una persona.

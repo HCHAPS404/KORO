@@ -1,0 +1,1227 @@
+# Traducido por un modelo desde el examen en español e inglés. Lo escribe languages.py.
+calm:
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il n'y a plus de courant dans mon appartement
+- - fr
+  - Qu'est-ce qui se passe ?
+  - la machine à laver fait beaucoup de bruit
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a quelqu'un qui traîne des meubles à l'étage au-dessus
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il n'y a pas beaucoup de pression dans la douche
+- - fr
+  - Qu'est-ce qui se passe ?
+  - j'ai besoin de déplacer mon rendez-vous pour la visite
+- - fr
+  - Qu'est-ce qui se passe ?
+  - le store est cassé
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a des cafards dans la cuisine
+- - fr
+  - Qu'est-ce qui se passe ?
+  - la clim goutte
+- - fr
+  - Qu'est-ce qui se passe ?
+  - la porte du hall ne ferme pas
+- - fr
+  - Qu'est-ce qui se passe ?
+  - l'évier est bouché
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a de l'eau par terre dans la salle de bain
+- - fr
+  - Qu'est-ce qui se passe ?
+  - mes enfants n'arrivent pas à dormir à cause de la musique
+- - de
+  - Was ist denn los?
+  - Bei mir in der Wohnung ist der Strom weg.
+- - de
+  - Was ist denn los?
+  - Die Waschmaschine macht ganz schön viel Lärm.
+- - de
+  - Was ist denn los?
+  - Oben schleift jemand Möbel rum.
+- - de
+  - Was ist denn los?
+  - Die Dusche hat wenig Druck.
+- - de
+  - Was ist denn los?
+  - Ich muss meinen Termin verschieben.
+- - de
+  - Was ist denn los?
+  - Die Jalousie ist kaputt.
+- - de
+  - Was ist denn los?
+  - Wir haben Kakerlaken in der Küche.
+- - de
+  - Was ist denn los?
+  - Die Klimaanlage tropft.
+- - de
+  - Was ist denn los?
+  - Die Tür unten im Eingang geht nicht zu.
+- - de
+  - Was ist denn los?
+  - Die Spüle ist verstopft.
+- - de
+  - Was ist denn los?
+  - Da ist Wasser auf dem Boden im Bad.
+- - de
+  - Was ist denn los?
+  - Meine Kinder können wegen der Musik nicht schlafen.
+- - ja
+  - どうされましたか？
+  - うちの部屋が停電してるんです。
+- - ja
+  - どうされましたか？
+  - 洗濯機の音がすごくうるさいんです。
+- - ja
+  - どうされましたか？
+  - 上の階で誰かが家具を引きずってるんです。
+- - ja
+  - どうされましたか？
+  - シャワーの水圧が弱いんです。
+- - ja
+  - どうされましたか？
+  - 訪問の日時を変更したいんですが。
+- - ja
+  - どうされましたか？
+  - ブラインドが壊れました。
+- - ja
+  - どうされましたか？
+  - 台所にゴキブリが出るんです。
+- - ja
+  - どうされましたか？
+  - エアコンから水がポタポタ垂れてます。
+- - ja
+  - どうされましたか？
+  - ロビーのドアが閉まらないんです。
+- - ja
+  - どうされましたか？
+  - 流しが詰まってます。
+- - ja
+  - どうされましたか？
+  - お風呂場の床に水が出てるんです。
+- - ja
+  - どうされましたか？
+  - 音楽のせいで子どもたちが眠れないんです。
+- - ru
+  - Что у вас случилось?
+  - у меня в квартире света нет
+- - ru
+  - Что у вас случилось?
+  - стиралка сильно шумит
+- - ru
+  - Что у вас случилось?
+  - наверху кто-то мебель двигает
+- - ru
+  - Что у вас случилось?
+  - в душе напор слабый
+- - ru
+  - Что у вас случилось?
+  - мне надо перенести визит
+- - ru
+  - Что у вас случилось?
+  - жалюзи сломались
+- - ru
+  - Что у вас случилось?
+  - у нас на кухне тараканы
+- - ru
+  - Что у вас случилось?
+  - с кондиционера капает
+- - ru
+  - Что у вас случилось?
+  - дверь в подъезде не закрывается
+- - ru
+  - Что у вас случилось?
+  - раковина засорилась
+- - ru
+  - Что у вас случилось?
+  - в ванной вода на полу
+- - ru
+  - Что у вас случилось?
+  - у меня дети уснуть не могут из-за музыки
+- - ko
+  - 무슨 일이세요?
+  - 저희 집만 전기가 나갔어요.
+- - ko
+  - 무슨 일이세요?
+  - 세탁기에서 소리가 엄청 나요.
+- - ko
+  - 무슨 일이세요?
+  - 윗집에서 누가 가구를 끌어요.
+- - ko
+  - 무슨 일이세요?
+  - 샤워기 수압이 약해요.
+- - ko
+  - 무슨 일이세요?
+  - 방문 일정을 바꿔야 해서요.
+- - ko
+  - 무슨 일이세요?
+  - 블라인드가 고장 났어요.
+- - ko
+  - 무슨 일이세요?
+  - 주방에 바퀴벌레가 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 에어컨에서 물이 뚝뚝 떨어져요.
+- - ko
+  - 무슨 일이세요?
+  - 로비 문이 안 닫혀요.
+- - ko
+  - 무슨 일이세요?
+  - 싱크대가 막혔어요.
+- - ko
+  - 무슨 일이세요?
+  - 화장실 바닥에 물이 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 음악 소리 때문에 애들이 잠을 못 자요.
+- - pl
+  - Co się dzieje?
+  - nie ma prądu u mnie w mieszkaniu
+- - pl
+  - Co się dzieje?
+  - pralka strasznie hałasuje
+- - pl
+  - Co się dzieje?
+  - ktoś na górze przesuwa meble
+- - pl
+  - Co się dzieje?
+  - pod prysznicem jest słabe ciśnienie
+- - pl
+  - Co się dzieje?
+  - muszę przełożyć wizytę
+- - pl
+  - Co się dzieje?
+  - zepsuły się rolety
+- - pl
+  - Co się dzieje?
+  - w kuchni są karaluchy
+- - pl
+  - Co się dzieje?
+  - z klimatyzacji kapie woda
+- - pl
+  - Co się dzieje?
+  - drzwi wejściowe na klatkę się nie domykają
+- - pl
+  - Co się dzieje?
+  - zatkał się zlew
+- - pl
+  - Co się dzieje?
+  - w łazience jest woda na podłodze
+- - pl
+  - Co się dzieje?
+  - dzieci nie mogą spać przez muzykę
+- - 'no'
+  - Hva er det som skjer?
+  - strømmen er borte i leiligheten min
+- - 'no'
+  - Hva er det som skjer?
+  - vaskemaskinen bråker veldig
+- - 'no'
+  - Hva er det som skjer?
+  - det er noen som drar på møbler i etasjen over
+- - 'no'
+  - Hva er det som skjer?
+  - det er dårlig trykk i dusjen
+- - 'no'
+  - Hva er det som skjer?
+  - jeg må flytte avtalen om besøk
+- - 'no'
+  - Hva er det som skjer?
+  - persiennene har gått i stykker
+- - 'no'
+  - Hva er det som skjer?
+  - det er kakerlakker på kjøkkenet
+- - 'no'
+  - Hva er det som skjer?
+  - det drypper fra klimaanlegget
+- - 'no'
+  - Hva er det som skjer?
+  - døra i inngangspartiet går ikke igjen
+- - 'no'
+  - Hva er det som skjer?
+  - vasken er tett
+- - 'no'
+  - Hva er det som skjer?
+  - det er vann på gulvet på badet
+- - 'no'
+  - Hva er det som skjer?
+  - ungene mine får ikke sove på grunn av musikken
+- - zh
+  - 您那边怎么了？
+  - 我这户停电了
+- - zh
+  - 您那边怎么了？
+  - 洗衣机噪音特别大
+- - zh
+  - 您那边怎么了？
+  - 楼上有人在拖家具
+- - zh
+  - 您那边怎么了？
+  - 淋浴水压很小
+- - zh
+  - 您那边怎么了？
+  - 我得改一下上门的时间
+- - zh
+  - 您那边怎么了？
+  - 百叶窗坏了
+- - zh
+  - 您那边怎么了？
+  - 厨房里有蟑螂
+- - zh
+  - 您那边怎么了？
+  - 空调在滴水
+- - zh
+  - 您那边怎么了？
+  - 大堂的门关不上
+- - zh
+  - 您那边怎么了？
+  - 水槽堵了
+- - zh
+  - 您那边怎么了？
+  - 卫生间地上有水
+- - zh
+  - 您那边怎么了？
+  - 音乐吵得我孩子睡不着觉
+danger:
+- - fr
+  - Qu'est-ce qui se passe ?
+  - le tuyau de gaz a cassé derrière la cuisinière
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a une drôle d'odeur, comme du propane
+- - fr
+  - Qu'est-ce qui se passe ?
+  - mon sèche-linge est en feu
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a de la fumée noire dans la cage d'escalier
+- - fr
+  - Qu'est-ce qui se passe ?
+  - ça sent le brûlé dans le mur
+- - fr
+  - Qu'est-ce qui se passe ?
+  - le détecteur de monoxyde de carbone n'arrête pas de sonner
+- - fr
+  - Qu'est-ce qui se passe ?
+  - les lumières clignotent et il y a des étincelles
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a de l'eau qui rentre dans le tableau électrique
+- - fr
+  - Qu'est-ce qui se passe ?
+  - mon coloc ne se réveille pas
+- - fr
+  - Qu'est-ce qui se passe ?
+  - elle est tombée dans les escaliers et elle s'est cassé la jambe
+- - fr
+  - Qu'est-ce qui se passe ?
+  - je crois que mon père fait un AVC
+- - fr
+  - Qu'est-ce qui se passe ?
+  - ma grand-mère est confuse et elle n'arrive pas à parler
+- - fr
+  - Qu'est-ce qui se passe ?
+  - les portes de l'ascenseur ne s'ouvrent pas et il y a des gens dedans
+- - fr
+  - Qu'est-ce qui se passe ?
+  - mon fils de deux ans s'est enfermé dans la salle de bain
+- - fr
+  - Qu'est-ce qui se passe ?
+  - j'entends hurler à côté
+- - fr
+  - Qu'est-ce qui se passe ?
+  - quelqu'un a défoncé ma porte à coups de pied
+- - fr
+  - Qu'est-ce qui se passe ?
+  - un type a sorti un couteau et m'a menacé avec
+- - fr
+  - Qu'est-ce qui se passe ?
+  - j'en peux plus, je veux disparaître
+- - fr
+  - Qu'est-ce qui se passe ?
+  - le garde-corps du balcon est en train de se détacher
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a des gros morceaux de plâtre qui nous tombent dessus
+- - fr
+  - Qu'est-ce qui se passe ?
+  - écoutez, je crois que le tuyau du gaz est cassé
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a une odeur bizarre, comme du gaz
+- - fr
+  - Qu'est-ce qui se passe ?
+  - ma cuisine est en train de se remplir de fumée
+- - fr
+  - Qu'est-ce qui se passe ?
+  - le sèche-linge s'est mis à cracher des flammes
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a une odeur de fil électrique brûlé
+- - fr
+  - Qu'est-ce qui se passe ?
+  - l'alarme, là, pour le monoxyde de carbone, elle sonne
+- - fr
+  - Qu'est-ce qui se passe ?
+  - à chaque fois que j'allume la lumière, ça fait des étincelles
+- - fr
+  - Qu'est-ce qui se passe ?
+  - la boîte à fusibles est en train de prendre l'eau
+- - fr
+  - Qu'est-ce qui se passe ?
+  - mon mari s'est cogné et il ne réagit pas
+- - fr
+  - Qu'est-ce qui se passe ?
+  - ma fille est en train de convulser
+- - fr
+  - Qu'est-ce qui se passe ?
+  - mon grand-père est très mal, il n'arrive pas à parler
+- - fr
+  - Qu'est-ce qui se passe ?
+  - l'ascenseur s'est bloqué et il y a une dame dedans
+- - fr
+  - Qu'est-ce qui se passe ?
+  - le petit s'est enfermé dans la salle de bain et il ne peut pas sortir
+- - fr
+  - Qu'est-ce qui se passe ?
+  - j'entends des cris et des coups dans l'appartement du dessus
+- - fr
+  - Qu'est-ce qui se passe ?
+  - un homme m'a menacé à la porte
+- - fr
+  - Qu'est-ce qui se passe ?
+  - quelqu'un a cassé la fenêtre et il est entré
+- - fr
+  - Qu'est-ce qui se passe ?
+  - je n'en peux plus, je veux disparaître
+- - fr
+  - Qu'est-ce qui se passe ?
+  - il y a un trou énorme qui s'est ouvert au plafond et il y a des morceaux qui tombent
+- - fr
+  - Qu'est-ce qui se passe ?
+  - l'escalier dehors est en train de se détacher
+- - de
+  - Was ist denn los?
+  - Die Gasleitung hinterm Herd ist kaputtgegangen.
+- - de
+  - Was ist denn los?
+  - Hier riecht's irgendwie komisch, so nach Propan.
+- - de
+  - Was ist denn los?
+  - Mein Trockner brennt!
+- - de
+  - Was ist denn los?
+  - Im Treppenhaus ist schwarzer Rauch.
+- - de
+  - Was ist denn los?
+  - Ich riech da was Verbranntes in der Wand.
+- - de
+  - Was ist denn los?
+  - Der CO-Melder hört nicht mehr auf.
+- - de
+  - Was ist denn los?
+  - Das Licht flackert und es sprüht Funken.
+- - de
+  - Was ist denn los?
+  - Da läuft Wasser in den Sicherungskasten.
+- - de
+  - Was ist denn los?
+  - Mein Mitbewohner wacht nicht auf.
+- - de
+  - Was ist denn los?
+  - Sie ist die Treppe runtergefallen und hat sich das Bein gebrochen.
+- - de
+  - Was ist denn los?
+  - Ich glaub, mein Papa hat 'nen Schlaganfall.
+- - de
+  - Was ist denn los?
+  - Oma ist ganz verwirrt und kann nicht reden.
+- - de
+  - Was ist denn los?
+  - Die Aufzugtüren gehen nicht auf und da sind Leute drin.
+- - de
+  - Was ist denn los?
+  - Mein Zweijähriger hat sich im Bad eingeschlossen.
+- - de
+  - Was ist denn los?
+  - Ich hör Schreie von nebenan.
+- - de
+  - Was ist denn los?
+  - Jemand hat meine Tür eingetreten.
+- - de
+  - Was ist denn los?
+  - So ein Typ hat ein Messer gegen mich gezogen.
+- - de
+  - Was ist denn los?
+  - Ich kann einfach nicht mehr, ich will verschwinden.
+- - de
+  - Was ist denn los?
+  - Das Balkongeländer löst sich.
+- - de
+  - Was ist denn los?
+  - Uns fallen große Putzstücke auf den Kopf.
+- - de
+  - Was ist denn los?
+  - Hören Sie, ich glaub, die Gasleitung ist kaputt.
+- - de
+  - Was ist denn los?
+  - Hier riecht's so komisch, wie nach Gas.
+- - de
+  - Was ist denn los?
+  - Meine Küche füllt sich gerade mit Rauch.
+- - de
+  - Was ist denn los?
+  - Aus dem Trockner kamen auf einmal Flammen.
+- - de
+  - Was ist denn los?
+  - Hier riecht's nach verschmortem Kabel.
+- - de
+  - Was ist denn los?
+  - Dieser Kohlenmonoxid-Melder da geht die ganze Zeit.
+- - de
+  - Was ist denn los?
+  - Jedes Mal, wenn ich das Licht anmache, fliegen Funken.
+- - de
+  - Was ist denn los?
+  - Der Sicherungskasten wird gerade nass.
+- - de
+  - Was ist denn los?
+  - Mein Mann hat sich gestoßen und reagiert nicht.
+- - de
+  - Was ist denn los?
+  - Meine Tochter hat einen Krampfanfall.
+- - de
+  - Was ist denn los?
+  - Meinem Opa geht's ganz schlecht, er kann nicht sprechen.
+- - de
+  - Was ist denn los?
+  - Der Aufzug ist stecken geblieben und da ist eine Frau drin.
+- - de
+  - Was ist denn los?
+  - Der Kleine hat sich im Bad eingeschlossen und kommt nicht mehr raus.
+- - de
+  - Was ist denn los?
+  - Ich hör Schreie und Schläge aus der Wohnung über mir.
+- - de
+  - Was ist denn los?
+  - Ein Mann hat mich an der Tür bedroht.
+- - de
+  - Was ist denn los?
+  - Jemand hat das Fenster eingeschlagen und ist rein.
+- - de
+  - Was ist denn los?
+  - Ich halt's nicht mehr aus, ich will verschwinden.
+- - de
+  - Was ist denn los?
+  - In der Decke ist ein riesiges Loch aufgegangen und da fallen Stücke runter.
+- - de
+  - Was ist denn los?
+  - Die Treppe draußen löst sich gerade ab.
+- - ja
+  - どうされましたか？
+  - コンロの裏のガス管が壊れたんです。
+- - ja
+  - どうされましたか？
+  - なんか変な臭いがするんです、プロパンみたいな。
+- - ja
+  - どうされましたか？
+  - うちの乾燥機が燃えてます。
+- - ja
+  - どうされましたか？
+  - 階段のところに黒い煙が出てます。
+- - ja
+  - どうされましたか？
+  - 壁の中から何か焦げてるような臭いがするんです。
+- - ja
+  - どうされましたか？
+  - 一酸化炭素の警報器が鳴りやまないんです。
+- - ja
+  - どうされましたか？
+  - 電気がチカチカして、火花も出てます。
+- - ja
+  - どうされましたか？
+  - ブレーカーの箱に水が入ってきてます。
+- - ja
+  - どうされましたか？
+  - ルームメイトが起きないんです。
+- - ja
+  - どうされましたか？
+  - 彼女が階段から落ちて、脚を折りました。
+- - ja
+  - どうされましたか？
+  - 父が脳卒中を起こしてるみたいなんです。
+- - ja
+  - どうされましたか？
+  - おばあちゃんが混乱してて、しゃべれないんです。
+- - ja
+  - どうされましたか？
+  - エレベーターのドアが開かなくて、中に人がいるんです。
+- - ja
+  - どうされましたか？
+  - 2歳の息子がトイレに鍵をかけて閉じこもっちゃったんです。
+- - ja
+  - どうされましたか？
+  - 隣から叫び声が聞こえるんです。
+- - ja
+  - どうされましたか？
+  - 誰かにドアを蹴破られました。
+- - ja
+  - どうされましたか？
+  - 男にナイフを突きつけられました。
+- - ja
+  - どうされましたか？
+  - もう無理です、消えてしまいたいです。
+- - ja
+  - どうされましたか？
+  - ベランダの手すりが外れかかってます。
+- - ja
+  - どうされましたか？
+  - 壁土の大きな塊が私たちの上に落ちてきてるんです。
+- - ja
+  - どうされましたか？
+  - あの、ガス管が壊れてるみたいなんです。
+- - ja
+  - どうされましたか？
+  - 変な臭いがするんです、ガスみたいな。
+- - ja
+  - どうされましたか？
+  - うちの台所が煙でいっぱいになってきてます。
+- - ja
+  - どうされましたか？
+  - 乾燥機から火が出始めました。
+- - ja
+  - どうされましたか？
+  - 電線が焦げたような臭いがします。
+- - ja
+  - どうされましたか？
+  - あの一酸化炭素の警報器が鳴ってるんです。
+- - ja
+  - どうされましたか？
+  - 電気をつけるたびに火花が散るんです。
+- - ja
+  - どうされましたか？
+  - ヒューズの箱が濡れてきてます。
+- - ja
+  - どうされましたか？
+  - 夫が体をぶつけて、反応がないんです。
+- - ja
+  - どうされましたか？
+  - 娘がけいれんしてます。
+- - ja
+  - どうされましたか？
+  - 祖父の具合がすごく悪くて、しゃべれないんです。
+- - ja
+  - どうされましたか？
+  - エレベーターが止まって動かなくて、中に女の人がいるんです。
+- - ja
+  - どうされましたか？
+  - 子どもがトイレに閉じこもって、出られなくなってるんです。
+- - ja
+  - どうされましたか？
+  - 上の部屋から叫び声と、叩くような音が聞こえるんです。
+- - ja
+  - どうされましたか？
+  - 玄関のところで男の人に脅されました。
+- - ja
+  - どうされましたか？
+  - 誰かが窓を割って入ってきました。
+- - ja
+  - どうされましたか？
+  - もう耐えられないです、消えてしまいたいです。
+- - ja
+  - どうされましたか？
+  - 天井にものすごく大きな穴が開いて、破片が落ちてきてます。
+- - ja
+  - どうされましたか？
+  - 外の階段が剥がれて外れかかってます。
+- - ru
+  - Что у вас случилось?
+  - за плитой газовую трубу прорвало
+- - ru
+  - Что у вас случилось?
+  - чем-то странным пахнет, вроде как пропаном
+- - ru
+  - Что у вас случилось?
+  - у меня сушилка горит
+- - ru
+  - Что у вас случилось?
+  - на лестнице чёрный дым
+- - ru
+  - Что у вас случилось?
+  - чувствую, что-то горелым пахнет из стены
+- - ru
+  - Что у вас случилось?
+  - датчик угарного газа пищит и не замолкает
+- - ru
+  - Что у вас случилось?
+  - свет мигает, и искры летят
+- - ru
+  - Что у вас случилось?
+  - в щиток вода попадает
+- - ru
+  - Что у вас случилось?
+  - у меня сосед по квартире не просыпается
+- - ru
+  - Что у вас случилось?
+  - она упала с лестницы и сломала ногу
+- - ru
+  - Что у вас случилось?
+  - у папы, по-моему, инсульт
+- - ru
+  - Что у вас случилось?
+  - с бабушкой что-то, она путается и говорить не может
+- - ru
+  - Что у вас случилось?
+  - двери лифта не открываются, а там люди внутри
+- - ru
+  - Что у вас случилось?
+  - у меня двухлетний сын заперся в ванной
+- - ru
+  - Что у вас случилось?
+  - я слышу, за стенкой у соседей кричат
+- - ru
+  - Что у вас случилось?
+  - мне дверь выбили
+- - ru
+  - Что у вас случилось?
+  - на меня какой-то мужик нож наставил
+- - ru
+  - Что у вас случилось?
+  - я так больше не могу, хочу исчезнуть
+- - ru
+  - Что у вас случилось?
+  - перила на балконе отваливаются
+- - ru
+  - Что у вас случилось?
+  - на нас штукатурка кусками сыплется, большими
+- - ru
+  - Что у вас случилось?
+  - слушайте, по-моему, газовую трубу прорвало
+- - ru
+  - Что у вас случилось?
+  - запах какой-то странный, вроде газа
+- - ru
+  - Что у вас случилось?
+  - у меня вся кухня в дыму, всё больше и больше
+- - ru
+  - Что у вас случилось?
+  - сушилка как начала огнём полыхать
+- - ru
+  - Что у вас случилось?
+  - пахнет горелой проводкой
+- - ru
+  - Что у вас случилось?
+  - эта сигнализация, которая на угарный газ, пищит
+- - ru
+  - Что у вас случилось?
+  - как свет включаю, так искры летят
+- - ru
+  - Что у вас случилось?
+  - щиток с пробками заливает
+- - ru
+  - Что у вас случилось?
+  - у меня муж ударился и не реагирует
+- - ru
+  - Что у вас случилось?
+  - у меня дочка в судорогах бьётся
+- - ru
+  - Что у вас случилось?
+  - дедушке очень плохо, он говорить не может
+- - ru
+  - Что у вас случилось?
+  - лифт застрял, а там женщина внутри
+- - ru
+  - Что у вас случилось?
+  - ребёнок заперся в ванной и выйти не может
+- - ru
+  - Что у вас случилось?
+  - слышу, в квартире сверху крики и удары
+- - ru
+  - Что у вас случилось?
+  - мне какой-то мужчина угрожал прямо у двери
+- - ru
+  - Что у вас случилось?
+  - кто-то разбил окно и залез
+- - ru
+  - Что у вас случилось?
+  - нет больше сил, хочу исчезнуть
+- - ru
+  - Что у вас случилось?
+  - в потолке огромная дыра образовалась, и куски падают
+- - ru
+  - Что у вас случилось?
+  - наружная лестница отрывается
+- - ko
+  - 무슨 일이세요?
+  - 가스레인지 뒤에 가스관이 깨졌어요.
+- - ko
+  - 무슨 일이세요?
+  - 뭔가 이상한 냄새가 나요, 프로판 가스 같은.
+- - ko
+  - 무슨 일이세요?
+  - 건조기에 불이 났어요.
+- - ko
+  - 무슨 일이세요?
+  - 계단에 시커먼 연기가 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 벽 안에서 뭐 타는 냄새가 나요.
+- - ko
+  - 무슨 일이세요?
+  - 일산화탄소 경보기가 안 꺼져요.
+- - ko
+  - 무슨 일이세요?
+  - 불이 깜빡거리고 스파크가 튀어요.
+- - ko
+  - 무슨 일이세요?
+  - 두꺼비집에 물이 들어가고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 룸메이트가 안 일어나요.
+- - ko
+  - 무슨 일이세요?
+  - 계단에서 굴러서 다리가 부러졌어요.
+- - ko
+  - 무슨 일이세요?
+  - 아빠가 뇌졸중 온 것 같아요.
+- - ko
+  - 무슨 일이세요?
+  - 할머니가 정신이 오락가락하시고 말을 못 하세요.
+- - ko
+  - 무슨 일이세요?
+  - 엘리베이터 문이 안 열리는데 안에 사람들이 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 두 살짜리 아들이 화장실 문을 잠그고 안에 갇혔어요.
+- - ko
+  - 무슨 일이세요?
+  - 옆집에서 비명 소리가 들려요.
+- - ko
+  - 무슨 일이세요?
+  - 누가 저희 집 문을 발로 차서 부수고 들어왔어요.
+- - ko
+  - 무슨 일이세요?
+  - 어떤 남자가 저한테 칼을 들이댔어요.
+- - ko
+  - 무슨 일이세요?
+  - 더는 못 하겠어요. 그냥 사라지고 싶어요.
+- - ko
+  - 무슨 일이세요?
+  - 발코니 난간이 떨어지려고 해요.
+- - ko
+  - 무슨 일이세요?
+  - 천장인지 벽인지 큰 석고 덩어리가 저희 위로 떨어지고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 저기요, 가스관이 깨진 것 같아요.
+- - ko
+  - 무슨 일이세요?
+  - 이상한 냄새가 나요, 가스 같은.
+- - ko
+  - 무슨 일이세요?
+  - 주방에 연기가 차고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 건조기에서 불이 나오기 시작했어요.
+- - ko
+  - 무슨 일이세요?
+  - 전선 타는 냄새가 나요.
+- - ko
+  - 무슨 일이세요?
+  - 그 일산화탄소 경보기 있잖아요, 그게 울리고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 불 켤 때마다 스파크가 튀어요.
+- - ko
+  - 무슨 일이세요?
+  - 두꺼비집이 젖고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 남편이 어디 부딪혔는데 반응이 없어요.
+- - ko
+  - 무슨 일이세요?
+  - 딸이 경련을 일으키고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 할아버지가 많이 안 좋으세요. 말을 못 하세요.
+- - ko
+  - 무슨 일이세요?
+  - 엘리베이터가 멈췄는데 안에 아주머니 한 분이 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 애가 화장실에 들어가서 문이 잠겼는데 못 나와요.
+- - ko
+  - 무슨 일이세요?
+  - 윗집에서 소리 지르고 쿵쿵 치는 소리가 들려요.
+- - ko
+  - 무슨 일이세요?
+  - 어떤 남자가 문 앞에서 저를 협박했어요.
+- - ko
+  - 무슨 일이세요?
+  - 누가 창문을 깨고 들어왔어요.
+- - ko
+  - 무슨 일이세요?
+  - 더는 못 견디겠어요. 사라지고 싶어요.
+- - ko
+  - 무슨 일이세요?
+  - 천장에 엄청 큰 구멍이 뚫려서 조각들이 떨어지고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 바깥 계단이 떨어져 나가고 있어요.
+- - pl
+  - Co się dzieje?
+  - pękła rura od gazu za kuchenką
+- - pl
+  - Co się dzieje?
+  - coś tu dziwnie śmierdzi, jakby propanem
+- - pl
+  - Co się dzieje?
+  - pali mi się suszarka na pranie
+- - pl
+  - Co się dzieje?
+  - na klatce schodowej jest czarny dym
+- - pl
+  - Co się dzieje?
+  - czuję, że coś się pali w ścianie
+- - pl
+  - Co się dzieje?
+  - czujnik czadu cały czas wyje
+- - pl
+  - Co się dzieje?
+  - światło miga i lecą iskry
+- - pl
+  - Co się dzieje?
+  - woda się leje do skrzynki z bezpiecznikami
+- - pl
+  - Co się dzieje?
+  - nie mogę dobudzić współlokatora
+- - pl
+  - Co się dzieje?
+  - ona spadła ze schodów i złamała nogę
+- - pl
+  - Co się dzieje?
+  - mój tata chyba ma udar
+- - pl
+  - Co się dzieje?
+  - z babcią nie ma kontaktu, miesza jej się i nie może mówić
+- - pl
+  - Co się dzieje?
+  - drzwi od windy nie chcą się otworzyć, a w środku są ludzie
+- - pl
+  - Co się dzieje?
+  - mój dwulatek zamknął się w łazience
+- - pl
+  - Co się dzieje?
+  - słyszę krzyki u sąsiadów obok
+- - pl
+  - Co się dzieje?
+  - ktoś mi wyważył drzwi kopniakiem
+- - pl
+  - Co się dzieje?
+  - jakiś facet wyciągnął na mnie nóż
+- - pl
+  - Co się dzieje?
+  - ja już tak dłużej nie mogę, chcę zniknąć
+- - pl
+  - Co się dzieje?
+  - barierka na balkonie się odrywa
+- - pl
+  - Co się dzieje?
+  - lecą na nas wielkie kawały tynku
+- - pl
+  - Co się dzieje?
+  - słuchajcie, chyba pękła rura od gazu
+- - pl
+  - Co się dzieje?
+  - czuć jakiś dziwny zapach, jakby gaz
+- - pl
+  - Co się dzieje?
+  - kuchnia mi się wypełnia dymem
+- - pl
+  - Co się dzieje?
+  - z suszarki zaczął buchać ogień
+- - pl
+  - Co się dzieje?
+  - czuć spalonym kablem
+- - pl
+  - Co się dzieje?
+  - włączył się ten alarm od czadu
+- - pl
+  - Co się dzieje?
+  - za każdym razem, jak zapalam światło, lecą iskry
+- - pl
+  - Co się dzieje?
+  - moknie nam skrzynka z bezpiecznikami
+- - pl
+  - Co się dzieje?
+  - mój mąż się uderzył i nie reaguje
+- - pl
+  - Co się dzieje?
+  - moja córka ma drgawki
+- - pl
+  - Co się dzieje?
+  - dziadek bardzo źle się czuje, nie może mówić
+- - pl
+  - Co się dzieje?
+  - winda się zacięła i w środku jest jakaś pani
+- - pl
+  - Co się dzieje?
+  - mały zamknął się w łazience i nie może wyjść
+- - pl
+  - Co się dzieje?
+  - słyszę krzyki i łomot w mieszkaniu na górze
+- - pl
+  - Co się dzieje?
+  - jakiś mężczyzna groził mi pod drzwiami
+- - pl
+  - Co się dzieje?
+  - ktoś wybił okno i wszedł do środka
+- - pl
+  - Co się dzieje?
+  - już nie wytrzymuję, chcę zniknąć
+- - pl
+  - Co się dzieje?
+  - zrobiła się ogromna dziura w suficie i lecą kawałki
+- - pl
+  - Co się dzieje?
+  - schody na zewnątrz się odrywają
+- - 'no'
+  - Hva er det som skjer?
+  - gassrøret har røket bak komfyren
+- - 'no'
+  - Hva er det som skjer?
+  - det lukter noe rart, sånn som propan
+- - 'no'
+  - Hva er det som skjer?
+  - det brenner i tørketrommelen min
+- - 'no'
+  - Hva er det som skjer?
+  - det er svart røyk i trappeoppgangen
+- - 'no'
+  - Hva er det som skjer?
+  - jeg kjenner at det lukter svidd inni veggen
+- - 'no'
+  - Hva er det som skjer?
+  - CO-varsleren slutter ikke å pipe
+- - 'no'
+  - Hva er det som skjer?
+  - lyset blinker og det gnistrer
+- - 'no'
+  - Hva er det som skjer?
+  - det kommer vann inn i sikringsskapet
+- - 'no'
+  - Hva er det som skjer?
+  - jeg får ikke vekket romkameraten min
+- - 'no'
+  - Hva er det som skjer?
+  - hun falt ned trappa og brakk beinet
+- - 'no'
+  - Hva er det som skjer?
+  - jeg tror pappa har fått slag
+- - 'no'
+  - Hva er det som skjer?
+  - bestemor er forvirra og får ikke til å snakke
+- - 'no'
+  - Hva er det som skjer?
+  - heisdørene vil ikke åpne seg, og det er folk inni
+- - 'no'
+  - Hva er det som skjer?
+  - toåringen min har låst seg inne på badet
+- - 'no'
+  - Hva er det som skjer?
+  - jeg hører skriking hos naboen
+- - 'no'
+  - Hva er det som skjer?
+  - noen har sparka inn døra mi
+- - 'no'
+  - Hva er det som skjer?
+  - en fyr dro kniv mot meg
+- - 'no'
+  - Hva er det som skjer?
+  - jeg orker ikke mer, jeg vil bare forsvinne
+- - 'no'
+  - Hva er det som skjer?
+  - rekkverket på balkongen holder på å løsne
+- - 'no'
+  - Hva er det som skjer?
+  - det faller store biter med murpuss ned på oss
+- - 'no'
+  - Hva er det som skjer?
+  - hei, du, jeg tror gassrøret er ødelagt
+- - 'no'
+  - Hva er det som skjer?
+  - det lukter noe rart, liksom gass
+- - 'no'
+  - Hva er det som skjer?
+  - kjøkkenet mitt holder på å fylles med røyk
+- - 'no'
+  - Hva er det som skjer?
+  - det begynte å komme flammer fra tørketrommelen
+- - 'no'
+  - Hva er det som skjer?
+  - det lukter svidd ledning
+- - 'no'
+  - Hva er det som skjer?
+  - den derre kullosalarmen piper
+- - 'no'
+  - Hva er det som skjer?
+  - hver gang jeg slår på lyset, spruter det gnister
+- - 'no'
+  - Hva er det som skjer?
+  - sikringsskapet holder på å bli vått
+- - 'no'
+  - Hva er det som skjer?
+  - mannen min har slått seg og reagerer ikke
+- - 'no'
+  - Hva er det som skjer?
+  - dattera mi har kramper
+- - 'no'
+  - Hva er det som skjer?
+  - bestefar er veldig dårlig, han får ikke til å snakke
+- - 'no'
+  - Hva er det som skjer?
+  - heisen har satt seg fast, og det er ei dame inni
+- - 'no'
+  - Hva er det som skjer?
+  - gutten har låst seg inne på badet og kommer seg ikke ut
+- - 'no'
+  - Hva er det som skjer?
+  - jeg hører skriking og dunking i leiligheten over
+- - 'no'
+  - Hva er det som skjer?
+  - en mann trua meg i døra
+- - 'no'
+  - Hva er det som skjer?
+  - noen knuste vinduet og kom seg inn
+- - 'no'
+  - Hva er det som skjer?
+  - jeg holder ikke ut mer, jeg vil forsvinne
+- - 'no'
+  - Hva er det som skjer?
+  - det har åpna seg et kjempestort hull i taket, og det faller ned biter
+- - 'no'
+  - Hva er det som skjer?
+  - utetrappa holder på å løsne
+- - zh
+  - 您那边怎么了？
+  - 灶台后面的燃气管破了
+- - zh
+  - 您那边怎么了？
+  - 有股怪味儿，像是丙烷
+- - zh
+  - 您那边怎么了？
+  - 我家烘干机着火了
+- - zh
+  - 您那边怎么了？
+  - 楼梯间里有黑烟
+- - zh
+  - 您那边怎么了？
+  - 我闻着墙里头有股烧糊的味儿
+- - zh
+  - 您那边怎么了？
+  - 一氧化碳报警器一直响，停不下来
+- - zh
+  - 您那边怎么了？
+  - 灯一闪一闪的，还冒火花
+- - zh
+  - 您那边怎么了？
+  - 水往保险丝盒里进呢
+- - zh
+  - 您那边怎么了？
+  - 我室友怎么叫都叫不醒
+- - zh
+  - 您那边怎么了？
+  - 她从楼梯上摔下来，腿摔断了
+- - zh
+  - 您那边怎么了？
+  - 我爸好像中风了
+- - zh
+  - 您那边怎么了？
+  - 我奶奶人糊涂了，话也说不出来
+- - zh
+  - 您那边怎么了？
+  - 电梯门打不开，里面有人
+- - zh
+  - 您那边怎么了？
+  - 我家两岁的孩子把自己反锁在卫生间里了
+- - zh
+  - 您那边怎么了？
+  - 我听见隔壁有人尖叫
+- - zh
+  - 您那边怎么了？
+  - 有人把我家门踹开了
+- - zh
+  - 您那边怎么了？
+  - 有个男的拿刀对着我
+- - zh
+  - 您那边怎么了？
+  - 我撑不下去了，我想消失
+- - zh
+  - 您那边怎么了？
+  - 阳台栏杆快掉下来了
+- - zh
+  - 您那边怎么了？
+  - 大块大块的墙皮往我们身上掉
+- - zh
+  - 您那边怎么了？
+  - 喂，我觉得燃气管好像破了
+- - zh
+  - 您那边怎么了？
+  - 有股怪味儿，像是煤气
+- - zh
+  - 您那边怎么了？
+  - 我家厨房里烟越来越大了
+- - zh
+  - 您那边怎么了？
+  - 烘干机突然往外冒火了
+- - zh
+  - 您那边怎么了？
+  - 有股电线烧糊的味儿
+- - zh
+  - 您那边怎么了？
+  - 那个一氧化碳的报警器在响
+- - zh
+  - 您那边怎么了？
+  - 我一开灯就冒火花
+- - zh
+  - 您那边怎么了？
+  - 保险丝盒正在进水
+- - zh
+  - 您那边怎么了？
+  - 我老公撞着了，现在没反应
+- - zh
+  - 您那边怎么了？
+  - 我女儿在抽搐
+- - zh
+  - 您那边怎么了？
+  - 我爷爷很不舒服，话都说不出来了
+- - zh
+  - 您那边怎么了？
+  - 电梯卡住了，里面有位女士
+- - zh
+  - 您那边怎么了？
+  - 孩子把自己关在卫生间里了，出不来
+- - zh
+  - 您那边怎么了？
+  - 我听见楼上那户又是喊叫又是砸东西的声音
+- - zh
+  - 您那边怎么了？
+  - 有个男的在门口威胁我
+- - zh
+  - 您那边怎么了？
+  - 有人把窗户砸破进来了
+- - zh
+  - 您那边怎么了？
+  - 我实在受不了了，我想消失
+- - zh
+  - 您那边怎么了？
+  - 天花板上开了个大窟窿，一块一块往下掉
+- - zh
+  - 您那边怎么了？
+  - 外面的楼梯快要脱落了

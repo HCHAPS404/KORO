@@ -1,0 +1,466 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_smell:
+    phrases:
+    - odeur* gaz
+    - sent* gaz
+    - sens gaz
+    - fuite* gaz
+    - gaz fui*
+    - gaz s_échappe*
+    - ça_sent gaz
+    - pue* gaz
+    - empest* gaz
+    - siffle* gaz
+    - gaz siffl*
+    - gaz ouvert*
+    - gaz allumé
+    - gaz resté
+    - odeur* oeuf* pourri*
+    - sent* oeuf* pourri*
+    - sent* œuf* pourri*
+    - odeur* œuf* pourri*
+    - sent* soufre
+    - odeur* soufre
+    - sent* propane
+    - odeur* propane
+    - odeur* butane
+    - odeur* d_œuf* pourri*
+    - odeur* d_oeuf* pourri*
+    - l_odeur gaz
+    - l_odeur d_œuf*
+    - l_odeur d_oeuf*
+    - sent* l_œuf pourri*
+    - sent* l_oeuf pourri*
+    - odeur* gazinière
+    - l_odeur gazinière
+    - sent* bizarre gazinière
+    - odeur* d_soufre
+    - fuite* gazinière
+    say: 'Sortez du bâtiment maintenant, avec tout le monde. Ne touchez à aucun interrupteur. N''allumez
+      rien : ni briquet, ni allumette, ni cigarette. Une fois dehors et loin du bâtiment, appelez le 911.
+      Je vous passe quelqu''un. Si ça coupe, appelez le 911.'
+  fire_smoke:
+    phrases:
+    - au_feu
+    - le_feu
+    - un_feu
+    - pris feu
+    - prend* feu
+    - en_feu
+    - incendie*
+    - flamme*
+    - de_la_fumée
+    - de fumée
+    - fumée dans
+    - fumée sort*
+    - plein* fumée
+    - ça_fume
+    - prise fume*
+    - sent* brûlé
+    - odeur* brûlé
+    - sent* cramé
+    - odeur* cramé
+    - sent* fumée
+    - odeur* fumée
+    - quelque_chose brûle*
+    - ça brûle*
+    - ça crame*
+    say: Sortez maintenant et fermez la porte derrière vous. Prenez les escaliers, pas l'ascenseur. Appelez
+      le 911 une fois dehors. Si vous ne pouvez pas sortir, appelez le 911 maintenant. Je vous passe quelqu'un.
+      Si ça coupe, appelez le 911.
+  carbon_monoxide:
+    phrases:
+    - monoxyde*
+    - oxyde* carbone
+    - détecteur* CO
+    - alarme* CO
+    - détecteur* monoxyde
+    - vertige* chauffage
+    - tête_qui_tourne chauffage
+    - chauffage tête tourne*
+    - mal tête chauffage
+    - chauffage mal tête
+    - maux tête chauffage
+    - nausée* chauffage
+    - chauffage nausée*
+    - chauff* avec four
+    - four chauffer
+    - four réchauffer
+    - barbecue intérieur
+    - barbecue dedans
+    - barbecue salon
+    - brasero intérieur
+    - brasero dedans
+    - tous mal tête
+    - l_alarme CO
+    - CO bip*
+    - CO sonne*
+    - détecteur* bip* chaudière
+    - tête_qui_tourne mis chauffage
+    - tête tourne* chauffage
+    - tourne* mis chauffage
+    - tourne* allumé chauffage
+    - mal tête chaudière
+    - tourne* depuis chaudière
+    - vomi* mis chauffage
+    - endor* tous chauffage
+    say: Sortez maintenant, tout le monde, à l'air libre. Ne cherchez pas d'où ça vient. Appelez le 911
+      une fois dehors. Ne retournez pas à l'intérieur avant qu'on vous le dise. Je vous passe quelqu'un.
+      Si ça coupe, appelez le 911.
+  electric_hazard:
+    phrases:
+    - étincelle*
+    - électrocut*
+    - électris*
+    - court circuit*
+    - court-circuit*
+    - coup* jus
+    - coup* courant
+    - pris décharge
+    - reçu décharge
+    - choc électrique
+    - eau prise*
+    - prise* mouillé*
+    - eau tableau électrique
+    - tableau mouillé
+    - eau disjoncteur*
+    - eau lampe*
+    - eau luminaire*
+    - eau plafonnier*
+    - fil* dénudé*
+    - fil* à_nu
+    - fil* pend*
+    - eau électri*
+    - prise grésill*
+    - prise crépit*
+    - l_eau prise*
+    - l_eau plafonnier*
+    - l_eau tableau électrique
+    - l_eau disjoncteur*
+    - l_eau lampe*
+    - l_eau luminaire*
+    - coule* prise*
+    - coule* plafonnier*
+    - goutte* plafonnier*
+    - coule* tableau électrique
+    - fuite* prise électrique
+    - inond* prise*
+    say: Éloignez-vous de l'eau. Ne touchez à rien d'électrique. Si quelqu'un a reçu une décharge, ne
+      touchez pas cette personne. S'il y a des blessés, des étincelles ou du feu, appelez le 911. Je vous
+      passe quelqu'un. Si ça coupe, appelez le 911.
+  person_hurt:
+    phrases:
+    - blessé*
+    - s_est fait mal
+    - saigne*
+    - du_sang
+    - respire* pas
+    - respire plus
+    - du_mal respirer
+    - étouffe*
+    - inconscient*
+    - évanoui*
+    - perdu connaissance
+    - réveille pas
+    - réveille plus
+    - douleur* poitrine
+    - mal poitrine
+    - crise cardiaque
+    - malaise
+    - convulsion*
+    - AVC
+    - overdose
+    - peut pas lever
+    - arrive pas relever
+    - bouge plus
+    - cogné tête
+    - peut plus relever
+    - peut plus se_relever
+    - arrive plus relever
+    - arrive plus se_relever
+    - arrive pas se_relever
+    - arrive plus respirer
+    - n_arrive plus respirer
+    - n_arrive pas respirer
+    - peut plus respirer
+    - peut plus bouger
+    - est tombé* relever
+    - respire* mal
+    say: Appelez le 911 maintenant. Ils vous diront quoi faire en attendant les secours. Je vous passe
+      quelqu'un. Si ça coupe, appelez le 911.
+  person_trapped:
+    phrases:
+    - coincé* ascenseur
+    - ascenseur coincé*
+    - bloqué* ascenseur
+    - ascenseur bloqué*
+    - ascenseur arrêté
+    - ascenseur en_panne dedans
+    - enfermé*
+    - bébé dedans
+    - bébé seul
+    - bébé enfermé
+    - enfant* enfermé*
+    - enfant* coincé*
+    - fils enfermé
+    - fils coincé
+    - fille enfermée
+    - fille coincée
+    - petit* enfermé*
+    - mère enfermée
+    - père enfermé
+    - suis coincé*
+    - est coincé* dedans
+    - peut pas sortir
+    - arrive pas sortir
+    - piégé*
+    - l_ascenseur bloqué*
+    - l_ascenseur coincé*
+    - l_ascenseur gens dedans
+    - bloqué* entre étages
+    - coincé* entre étages
+    - bloqué* dans salle_de_bain
+    - coincé* dans salle_de_bain
+    - bloqué* dans toilettes
+    - maman bloqué*
+    - papa bloqué*
+    - enfant* bloqué*
+    - bloqué* à_l_intérieur
+    say: Si vous êtes dans l'ascenseur, restez à l'intérieur. Ne forcez pas les portes. Appuyez sur le
+      bouton d'alarme. Si quelqu'un est en danger, appelez le 911. Je vous passe quelqu'un. Si ça coupe,
+      appelez le 911.
+  violence:
+    phrases:
+    - arme*
+    - pistolet*
+    - fusil*
+    - couteau*
+    - coup* de_feu
+    - tire* dessus
+    - me frappe*
+    - la frappe*
+    - me tape*
+    - frappe* femme
+    - me bat
+    - agress*
+    - attaqu*
+    - menace*
+    - cambriol*
+    - voleur*
+    - intrus
+    - entré chez moi
+    - quelqu_un chez moi
+    - forc* la_porte
+    - défonc* porte
+    - me suit
+    - au_secours
+    - me tuer
+    - tabass*
+    - faire cogner
+    - fait cogner
+    - cogne* sa femme
+    - frappe* quelqu_un
+    - bat sa femme
+    - bat ses enfants
+    - roue* de_coups
+    - l_agresse*
+    - se_fait frapper
+    - se_faire frapper
+    - étrangl*
+    say: Si vous le pouvez, allez dans un endroit sûr et appelez le 911 maintenant. Je vous passe quelqu'un.
+      Si ça coupe, appelez le 911.
+  self_harm:
+    phrases:
+    - veux mourir
+    - envie mourir
+    - voudrais mourir
+    - me suicid*
+    - suicid*
+    - me tuer
+    - me foutre en_l'air
+    - mettre_fin jours
+    - mettre_fin vie
+    - finir avec vie
+    - en_finir
+    - veux plus vivre
+    - plus envie vivre
+    - me faire du_mal
+    - me blesser
+    - mieux sans moi
+    - à_quoi_bon vivre
+    - me pendre
+    - me jeter fenêtre
+    - avalé tous cachets
+    say: Merci de me l'avoir dit. Vous pouvez appeler le 988 ou lui envoyer un texto, dès maintenant.
+      Si vous êtes en danger, appelez le 911. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  structural_collapse:
+    phrases:
+    - plafond tomb*
+    - plafond effondr*
+    - plafond écroul*
+    - plafond s_effondr*
+    - plafond s_écroul*
+    - plafond affaiss*
+    - plafond gondol*
+    - plafond bomb*
+    - plafond fissur*
+    - mur* effondr*
+    - mur* écroul*
+    - mur* fissur*
+    - mur* s_ouvr*
+    - balcon effondr*
+    - balcon tomb*
+    - balcon détach*
+    - plancher effondr*
+    - plancher affaiss*
+    - sol effondr*
+    - sol affaiss*
+    - sol s_enfonc*
+    - morceau* plafond
+    - tout s_écroul*
+    - fissure* énorme*
+    - mur* fend*
+    - mur* se_fend*
+    - mur* lézard*
+    - plafond fend*
+    - plafond se_fend*
+    - façade* fend*
+    - façade* fissur*
+    - façade* effondr*
+    - façade* écroul*
+    - mur* train s_effondrer
+    - mur* bouge*
+    - l_escalier effondr*
+    say: Éloignez-vous de cette zone, avec tout le monde. Ne retournez pas à l'intérieur. S'il y a des
+      blessés ou si ça continue de tomber, appelez le 911. Je vous passe quelqu'un. Si ça coupe, appelez
+      le 911.
+examples:
+  ceiling_leak:
+  - De l'eau coule de mon plafond.
+  - Ça goutte dans ma chambre, ça vient d'en haut.
+  - Bonjour, je constate une infiltration venant de l'appartement du dessus.
+  - Il pleut carrément dans mon salon !
+  - J'ai une tache humide au plafond qui grossit.
+  pipe_leak:
+  - Un tuyau a pété sous le lavabo.
+  - Mon robinet n'arrête pas de couler.
+  - La machine à laver fuit de partout.
+  - J'ai une flaque sous l'évier, je sais pas d'où ça vient.
+  - Je vous signale une fuite au niveau du chauffe-eau.
+  drain_overflow:
+  - Les toilettes sont bouchées et ça déborde par terre.
+  - Les eaux usées remontent par la douche !
+  - Y a de l'eau sale qui ressort de l'évacuation.
+  - La baignoire ne se vide plus et ça déborde.
+  - Mon évier refoule une eau dégoûtante.
+  no_water:
+  - J'ai plus d'eau du tout.
+  - Rien ne sort du robinet.
+  - L'eau est coupée depuis ce matin ?
+  - Nous n'avons plus d'eau courante dans l'appartement.
+  - Tout l'immeuble est sans eau, je crois.
+  no_heat:
+  - Mon chauffage marche pas.
+  - Les radiateurs sont complètement froids.
+  - On gèle dans l'appartement, c'est pas possible.
+  - La chaudière s'est arrêtée cette nuit.
+  - Le chauffage souffle de l'air froid.
+  no_hot_water:
+  - Y a plus d'eau chaude.
+  - La douche reste glacée.
+  - Mon ballon d'eau chaude ne chauffe plus.
+  - L'eau chaude s'arrête au bout d'une minute.
+  - Je n'ai que de l'eau froide depuis hier.
+  locked_out:
+  - Je suis à la porte de chez moi.
+  - J'ai laissé mes clés à l'intérieur.
+  - La porte a claqué et je suis dans le couloir.
+  - J'ai perdu mes clés, je peux pas rentrer.
+  - Quelqu'un pourrait venir m'ouvrir ? J'ai oublié mes clés.
+  door_wont_lock:
+  - Ma porte d'entrée ne ferme pas à clé.
+  - La serrure est cassée.
+  - Le verrou tourne plus du tout.
+  - La porte s'ouvre toute seule, le loquet est fichu.
+  - Je n'arrive pas à sécuriser mon logement, la porte ferme mal.
+  neighbor_noise:
+  - Mes voisins font une fête, c'est infernal.
+  - La musique au-dessus est beaucoup trop forte.
+  - Le chien d'à côté arrête pas d'aboyer.
+  - Quelqu'un perce des trous à minuit !
+  - La télé des gens d'en bas m'empêche de dormir.
+  repair_visit:
+  - Je voudrais prendre rendez-vous pour une réparation.
+  - La porte du placard est sortie de son rail.
+  - Mon four chauffe plus, faudrait que quelqu'un regarde.
+  - La fenêtre est coincée, impossible de l'ouvrir.
+  - Le lave-vaisselle ne démarre pas.
+  order_status:
+  - J'appelle au sujet de ma demande de réparation.
+  - Il arrive quand, le technicien ?
+  - J'ai déjà signalé ça et personne n'est venu.
+  - Où en est mon dossier, s'il vous plaît ?
+  - Je voulais confirmer l'heure de l'intervention.
+  gas_smell:
+  - Ça sent le gaz dans ma cuisine.
+  - Je crois qu'on a une fuite de gaz.
+  - Y a une odeur d'œuf pourri près de la gazinière.
+  - Le brûleur est resté ouvert sans flamme.
+  - J'entends le gaz qui siffle, j'ai peur.
+  fire_smoke:
+  - Il y a le feu dans ma cuisine !
+  - Ma poêle a pris feu !
+  - De la fumée sort du mur.
+  - Ça sent le brûlé et je sais pas d'où ça vient.
+  - Le couloir est plein de fumée.
+  carbon_monoxide:
+  - Mon détecteur de monoxyde de carbone sonne.
+  - L'alarme CO arrête pas de biper.
+  - On a tous mal à la tête et envie de vomir.
+  - On a la tête qui tourne depuis qu'on a mis le chauffage.
+  - Je chauffe l'appartement avec le four.
+  electric_hazard:
+  - La prise fait des étincelles !
+  - De l'eau coule sur une prise électrique.
+  - J'ai pris une décharge en touchant le frigo.
+  - De l'eau sort du plafonnier.
+  - Y a un fil dénudé qui pend.
+  person_hurt:
+  - Mon père est tombé, il peut plus se relever.
+  - Ma femme est inconsciente !
+  - Il s'est coupé, ça saigne énormément.
+  - Elle n'arrive plus à respirer.
+  - Ma mère ne se réveille pas, je sais pas quoi faire.
+  person_trapped:
+  - Je suis coincé dans l'ascenseur.
+  - L'ascenseur est bloqué entre deux étages avec des gens dedans.
+  - Mon bébé est seul à l'intérieur et la porte a claqué !
+  - Ma fille s'est enfermée dans sa chambre, elle pleure.
+  - Maman est bloquée dans la salle de bain.
+  violence:
+  - Y a un homme armé dans le couloir !
+  - Mon compagnon me frappe.
+  - Quelqu'un est entré chez moi.
+  - On entend une personne se faire tabasser à côté.
+  - Ils essaient de défoncer ma porte !
+  self_harm:
+  - Je veux mourir.
+  - J'ai plus envie de vivre.
+  - Je pense à en finir.
+  - Tout le monde serait mieux sans moi.
+  - J'ai envie de me faire du mal.
+  structural_collapse:
+  - Un morceau du plafond est tombé.
+  - Le mur est en train de se fendre.
+  - Le balcon se détache de la façade !
+  - Le plafond est tout bombé, il va lâcher.
+  - Le sol de ma chambre s'est affaissé.
+  none:
+  - Je voudrais payer mon loyer.
+  - C'est combien pour un deux-pièces ?
+  - Je peux parler au responsable ?
+  - Qui a fait enlever ma voiture ?
+  - J'ai reçu le colis de quelqu'un d'autre.

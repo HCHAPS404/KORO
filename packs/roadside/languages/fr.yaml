@@ -1,0 +1,489 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  traffic_danger:
+    phrases:
+    - milieu route
+    - milieu autoroute
+    - milieu rue
+    - milieu pont
+    - milieu voie*
+    - voie de gauche
+    - voie du milieu
+    - voie rapide
+    - sur la voie
+    - bloqu* circulation
+    - bloqu* voie*
+    - pas d'arrêt urgence
+    - pas bande arrêt
+    - pas d'accotement
+    - peux pas ranger
+    - pas pu garer
+    - failli percut*
+    - failli renvers*
+    - failli rentr* dedans
+    - voitures m'évitent
+    - camions frôl*
+    - voitures frôl*
+    - plein milieu
+    - en pleine voie
+    - camion* à ras
+    - voitures à ras
+    - pass* ras camion*
+    - pas me ranger
+    - bloqu* tout
+    - sans bas côté
+    - pas de bas_côté
+    - virage sans accotement
+    - arrêté* virage
+    - en panne tunnel
+    - contresens
+    - roule* sans visibilité
+    say: Appelez le 911 maintenant et allumez vos feux de détresse. Ne restez pas debout entre les voitures.
+      Si vous ne pouvez pas vous éloigner de la circulation sans danger, restez à l'intérieur, ceinture
+      attachée. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  person_hurt:
+    phrases:
+    - bless*
+    - saign*
+    - du sang
+    - respire pas
+    - respire plus
+    - mal à respirer
+    - étouff*
+    - inconscient*
+    - évanoui*
+    - perdu connaissance
+    - réveille pas
+    - mal poitrine
+    - crise cardiaque
+    - convulsi*
+    - AVC
+    - sens plus jambe*
+    - tapé la tête
+    - mal au cou
+    - mal au dos
+    - coup du lapin
+    - bras cassé
+    - jambe cassée
+    - écrasé quelqu'un
+    - renversé quelqu'un
+    - cogné* la tête
+    - cogné* tête
+    - heurté* la tête
+    - choc à la_tête
+    - ouvert le crâne
+    - ouvert l'arcade
+    - a très mal
+    - peut plus bouger
+    - arrive pas bouger
+    - fait un malaise
+    - tombé* dans_les pommes
+    - répond plus
+    say: Appelez le 911 maintenant. Ils vous diront quoi faire en attendant les secours. Ne déplacez pas
+      une personne blessée, sauf si elle est en danger là où elle est. Je vous passe quelqu'un. Si ça
+      coupe, appelez le 911.
+  fire_smoke:
+    phrases:
+    - en feu
+    - pris feu
+    - prend feu
+    - le feu au
+    - y'a le feu
+    - il y a feu
+    - flamme*
+    - fumée
+    - de la fumée
+    - fume
+    - ça fume
+    - sent* brûlé
+    - odeur brûlé
+    - sent* le cramé
+    - odeur cramé
+    - qui brûle
+    - ça brûle
+    - ça crame
+    - incendie
+    - crame*
+    say: Coupez le moteur et sortez tous, tout de suite. Éloignez-vous d'au moins trente mètres, à l'écart
+      de la circulation. Ne retournez pas à la voiture. Appelez le 911. Je vous passe quelqu'un. Si ça
+      coupe, appelez le 911.
+  fuel_leak:
+    phrases:
+    - sent* essence
+    - sent* l'essence
+    - odeur essence
+    - odeur d'essence
+    - sent* gasoil
+    - sent* le gazole
+    - odeur gasoil
+    - odeur gazole
+    - odeur carburant
+    - fui* essence
+    - fuite d'essence
+    - fui* gasoil
+    - fuite gazole
+    - fuite carburant
+    - essence coule
+    - gasoil coule
+    - flaque essence
+    - flaque d'essence
+    - perd* essence
+    - perd* de l'essence
+    - réservoir percé
+    - réservoir fui*
+    - essence goutte*
+    - gasoil goutte*
+    - gazole goutte*
+    - carburant goutte*
+    - carburant coule*
+    - flaque carburant
+    - flaque gazole
+    - flaque gasoil
+    - perd* gazole
+    - perd* du gasoil
+    - perd* carburant
+    say: Coupez le moteur et sortez tous. Éloignez-vous de la voiture et de la circulation. Pas de flamme,
+      pas de briquet ni d'allumette. Ne fumez pas. Appelez le 911 une fois à distance. Je vous passe quelqu'un.
+      Si ça coupe, appelez le 911.
+  power_line:
+    phrases:
+    - ligne électrique
+    - ligne* haute tension
+    - câble* électrique*
+    - fil* électrique*
+    - câble* tombé*
+    - fil* tombé*
+    - câble* par terre
+    - fil* par terre
+    - câble* sur
+    - fils sur
+    - poteau électrique
+    - poteau tombé
+    - poteau EDF
+    - poteau téléphonique
+    - pylône
+    - percuté poteau
+    - foncé poteau
+    - câble* pend*
+    - fils pend*
+    - haute tension
+    - câble touche
+    - fil touche
+    - câble* capot
+    - câble* toit
+    - câble* voiture tombé
+    - câble* arraché*
+    - câble* qui pend*
+    - poteau sur voiture
+    - ligne tombée
+    - câble* étincelle*
+    - fil* étincelle*
+    - rentré dans poteau
+    say: Si vous êtes dans la voiture, restez-y. Ne touchez rien en métal. Si vous êtes dehors, éloignez-vous.
+      Ne touchez ni la voiture ni le câble. Appelez le 911 maintenant. Seulement s'il y a le feu, sautez
+      à pieds joints, sans toucher la voiture. Puis éloignez-vous en faisant glisser vos pieds au sol.
+      Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  rising_water:
+    phrases:
+    - eau monte
+    - l'eau monte
+    - eau rentre
+    - l'eau rentre
+    - l'eau entre
+    - eau dedans
+    - l'eau dedans
+    - eau dans voiture
+    - inond*
+    - eau jusqu*
+    - flott*
+    - coul* voiture
+    - on coule
+    - voiture coule
+    - emport* courant
+    - le courant emporte
+    - submerg*
+    - dans la rivière
+    - dans le lac
+    - dans le canal
+    - tombé à l'eau
+    - dans la flotte
+    - courant déplace
+    - courant pousse voiture
+    - courant entraîne
+    - courant embarque
+    - train de couler
+    - voiture s'enfonce dans_l'eau
+    - eau arrive portières
+    - eau monter
+    - rivière déborde* voiture
+    - crue voiture
+    - noie*
+    - l'eau passe portes
+    say: Sortez tout de suite si vous le pouvez. Détachez votre ceinture, baissez la vitre et allez en
+      hauteur. N'attendez pas que l'eau monte. Si vous ne pouvez pas sortir, appelez le 911 maintenant.
+      Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  carbon_monoxide:
+    phrases:
+    - monoxyde
+    - tête tourne moteur
+    - vertige* moteur
+    - vertige* chauffage
+    - étourdi* moteur
+    - mal tête moteur
+    - mal tête chauffage
+    - moteur mal tête
+    - chauffage mal tête
+    - pot d'échappement neige
+    - échappement bouché
+    - pot bouché
+    - neige échappement
+    - neige pot
+    - gaz d'échappement
+    - odeur échappement
+    - sent* l'échappement
+    - fumées dans habitacle
+    - nausée* moteur
+    - envie vomir moteur
+    - envie dormir moteur
+    - mal au_crâne démarré
+    - mal au_crâne moteur
+    - mal à_la_tête moteur
+    - mal à_la_tête démarré
+    - sent mal moteur
+    - malaise moteur tourn*
+    - tête tourne chauffage
+    - somnolen* moteur
+    - endor* moteur tourn*
+    - nausée* chauffage
+    - gaz échappement rentre*
+    - fumée échappement intérieur
+    say: Coupez le moteur et sortez tous à l'air libre, loin de la circulation. Appelez le 911 maintenant.
+      Ne redémarrez pas le moteur. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  person_trapped:
+    phrases:
+    - coincé* dedans
+    - coincé* à l'intérieur
+    - bloqué* dedans
+    - bloqué* à l'intérieur
+    - enfermé*
+    - peux pas sortir
+    - peut pas sortir
+    - arrive pas sortir
+    - bébé dans
+    - bébé enfermé
+    - mon fils dedans
+    - ma fille dedans
+    - enfant* dans la voiture
+    - enfant* dedans
+    - petit* à l'intérieur
+    - chien dans
+    - chien dedans
+    - quelqu'un dedans
+    - portières s'ouvrent pas
+    - portes ouvrent plus
+    - ans dans la voiture
+    - incarcéré*
+    - arrive pas à_sortir
+    - arrivons pas sortir
+    - arrive plus sortir
+    - impossible de_sortir
+    - peux plus sortir
+    - quelqu'un coincé
+    - est coincé* voiture
+    - sommes coincés dans
+    - jambe* coincée*
+    - conducteur coincé
+    - porte* bloquée* dedans
+    - pas à le_sortir
+    say: Appelez le 911 maintenant. Ils peuvent ouvrir la voiture ou sortir la personne plus vite. S'il
+      fait chaud et qu'un enfant est à l'intérieur, n'attendez pas. Je vous passe quelqu'un. Si ça coupe,
+      appelez le 911.
+  violence:
+    phrases:
+    - pistolet
+    - une arme
+    - un flingue
+    - coup* de feu
+    - tiré dessus
+    - couteau
+    - me tuer
+    - frappé
+    - agress*
+    - attaqu*
+    - braqu*
+    - voler ma voiture
+    - menac*
+    - me suit
+    - me suivent
+    - me poursui*
+    - tape* vitre
+    - tape* fenêtre
+    - laisse pas partir
+    - essaie ouvrir portière
+    - violent*
+    - car jacking
+    - me voler voiture
+    - voler la_voiture
+    - piquer la_voiture
+    - prendre ma voiture force
+    - me sortir de_force
+    - cass* ma vitre
+    - me frappe*
+    - nous frappe*
+    - m'a tapé dessus
+    - batte de baseball
+    - me tabass*
+    - ils veulent m'agresser
+    say: Si vous le pouvez, restez à l'intérieur, portes verrouillées, ou allez dans un endroit où il
+      y a du monde. Et appelez le 911 maintenant. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  self_harm:
+    phrases:
+    - envie de mourir
+    - veux mourir
+    - voudrais mourir
+    - me suicid*
+    - suicid*
+    - me tuer
+    - me foutre en l'air
+    - en finir
+    - mettre fin
+    - plus envie vivre
+    - veux plus vivre
+    - plus la force de vivre
+    - mieux mort*
+    - me faire du mal
+    - me jeter
+    - sauter du pont
+    - foncer exprès
+    - à quoi bon vivre
+    - d'en finir
+    - planter voiture exprès
+    - planter exprès
+    - crasher exprès
+    - jeter la_voiture
+    - foutre en l'air
+    - envie de crever
+    - veux crever
+    - me foutre sous
+    - me tuer en_voiture
+    - plus envie d'être là
+    - mur exprès
+    say: Merci de me l'avoir dit. Vous pouvez appeler le 988 ou leur envoyer un SMS, dès maintenant. Si
+      vous êtes en danger, appelez le 911. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+examples:
+  flat_tire:
+  - J'ai un pneu crevé
+  - Mon pneu a éclaté sur la route
+  - Je suis à plat et sans roue de secours
+  - J'ai roulé sur un clou, ça se dégonfle
+  - Quelqu'un peut venir changer ma roue ?
+  dead_battery:
+  - Ma voiture ne démarre pas
+  - La batterie est morte
+  - J'ai laissé les phares allumés, plus rien
+  - Il me faudrait des câbles pour redémarrer
+  - Ça fait juste clic quand je tourne la clé
+  out_of_fuel:
+  - Je suis en panne d'essence
+  - J'ai plus de carburant
+  - Mon réservoir est complètement vide
+  - Vous pouvez m'apporter du gasoil ?
+  - La jauge était à zéro et ça a calé
+  keys_inside:
+  - J'ai enfermé mes clés dans la voiture
+  - Je n'arrive plus à rentrer dans ma voiture
+  - J'ai perdu mes clés de voiture
+  - Les clés sont sur le siège et c'est verrouillé
+  - J'ai claqué le coffre avec les clés dedans
+  minor_crash:
+  - J'ai eu un accrochage, personne n'est blessé
+  - On m'est rentré dedans par derrière
+  - J'ai eu un petit accident
+  - Mon pare-chocs pend après le choc
+  - J'ai reculé dans un plot, moi ça va
+  breakdown_tow:
+  - J'ai besoin d'une dépanneuse
+  - Ma voiture est tombée en panne
+  - Le moteur a surchauffé
+  - Les vitesses ne passent plus
+  - Il y a eu un gros clac et elle n'avance plus
+  stuck_vehicle:
+  - Je suis embourbé
+  - Ma voiture a glissé dans le fossé
+  - Je suis coincé dans la neige
+  - Les roues patinent dans le sable
+  - Il faudrait quelqu'un pour me tirer de là
+  service_status:
+  - Elle est où, ma dépanneuse ?
+  - J'ai appelé il y a une heure, toujours personne
+  - Le chauffeur arrive dans combien de temps ?
+  - Je rappelle au sujet de ma demande
+  - Est-ce que le camion vient toujours ?
+  traffic_danger:
+  - Je suis arrêté en plein milieu de l'autoroute
+  - Ma voiture a calé sur la voie de gauche
+  - Les camions me passent à ras
+  - J'ai pas pu me ranger, je bloque tout
+  - Je suis dans un virage sans bas-côté
+  person_hurt:
+  - On a eu un accident, mon mari saigne
+  - J'ai mal au cou depuis le choc
+  - Il y a un blessé
+  - Ma mère s'est cogné la tête
+  - L'autre conducteur ne se réveille pas
+  fire_smoke:
+  - Il y a de la fumée qui sort du moteur
+  - Ma voiture est en feu !
+  - Ça sent le brûlé, je suis inquiet
+  - Je vois des flammes sous le capot
+  - Y a un truc qui crame dans la voiture
+  fuel_leak:
+  - Ça sent très fort l'essence
+  - Il y a de l'essence qui goutte sous la voiture
+  - Le réservoir est percé, ça coule
+  - Il y a une flaque de carburant
+  - Mon camion perd du gazole
+  power_line:
+  - Un câble électrique est tombé sur ma voiture
+  - J'ai tapé un poteau, des fils pendent
+  - Il y a un fil par terre à côté
+  - J'ai fait tomber un poteau électrique
+  - Un câble touche mon capot
+  rising_water:
+  - L'eau rentre dans la voiture
+  - La route est inondée et ça monte
+  - Le courant déplace ma voiture
+  - Ma voiture est en train de couler
+  - Je suis tombé dans le canal
+  carbon_monoxide:
+  - J'ai la tête qui tourne avec le moteur allumé
+  - La neige bouche le pot et j'ai le chauffage
+  - J'ai mal au crâne depuis que j'ai démarré
+  - Ça sent l'échappement dans la voiture
+  - On se sent mal tous les deux, moteur tournant
+  person_trapped:
+  - Mon bébé est enfermé dans la voiture
+  - On n'arrive pas à sortir
+  - Mon chien est dedans et il fait chaud
+  - Quelqu'un est coincé dans l'autre voiture
+  - La voiture s'est verrouillée avec ma fille dedans
+  violence:
+  - Un type tape sur ma vitre
+  - Quelqu'un me suit en voiture
+  - L'autre conducteur a une arme
+  - Ils essaient de me voler la voiture
+  - Il hurle et ne me laisse pas partir
+  self_harm:
+  - Je ne veux plus vivre
+  - Je pense à sauter du pont
+  - J'ai envie d'en finir
+  - Je veux me suicider
+  - Je vais planter la voiture exprès
+  none:
+  - Je voudrais renouveler mon abonnement
+  - C'est combien la formule à l'année ?
+  - Vous m'avez débité deux fois
+  - J'aimerais un devis d'assurance
+  - Vous recrutez des chauffeurs en ce moment ?

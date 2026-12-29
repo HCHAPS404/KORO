@@ -1,0 +1,1155 @@
+# Traducido por un modelo desde el examen en español e inglés. Lo escribe languages.py.
+calm:
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - La voiture m'a lâché dans l'allée de chez moi et elle démarre plus.
+- - fr
+  - La voiture est restée sur une voie ?
+  - Non, j'ai réussi à aller jusqu'à la bande d'arrêt d'urgence, je suis bien à l'écart des voitures.
+- - fr
+  - Il y a des blessés ?
+  - Non, personne, juste la frayeur et le pare-chocs qui pend.
+- - fr
+  - Il y a quelqu'un dans la voiture ?
+  - Non, il y a juste les clés et mon sac de sport.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Je suis tombé en panne sèche à deux rues de la station-service.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Il me faudrait des câbles de démarrage, la batterie est à plat.
+- - fr
+  - Vous êtes où ?
+  - Sur un parking pas éclairé. Ça me fait un peu peur, mais il y a personne.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Tout à l'heure je suis resté en rade sur la voie, mais on m'a poussé jusque dans une impasse.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Mon pick-up s'est embourbé après la pluie d'hier.
+- - fr
+  - C'est quoi, comme voiture ?
+  - C'est un pick-up rouge, rouge feu.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai roulé sur un clou et le pneu s'est dégonflé, je suis dans une station-service.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Ça fait une heure que j'attends la dépanneuse et je meurs de froid, dépêchez-vous.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Ma batterie m'a lâché sur le parking du supermarché.
+- - fr
+  - La voiture est sur une voie ?
+  - Non, j'ai pu aller sur la bande d'arrêt d'urgence, bien en dehors de la route.
+- - fr
+  - Il y a des blessés ?
+  - Non non, tout le monde va bien, juste un pare-chocs tordu.
+- - fr
+  - Il y a quelqu'un dans la voiture ?
+  - Non, juste mes clés et un sac de sport.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Je suis tombé en panne d'essence dans ma propre allée, c'est bête, hein ?
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai un pneu qui a éclaté, mais j'ai réussi à rouler sur ma lancée jusqu'à une aire de repos.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai percuté un chevreuil tout à l'heure, moi ça va, la voiture est à la maison maintenant mais elle démarre pas.
+- - fr
+  - Vous êtes où ?
+  - Dans une rue tranquille. Il fait nuit et je suis pas très rassuré, c'est tout.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai glissé dans un fossé à cause de la neige. Le moteur est coupé et je suis dans un magasin.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Le chauffeur que vous avez envoyé est jamais venu et je suis furieux.
+- - fr
+  - C'est quoi, comme voiture ?
+  - C'est un pick-up noir, celui avec les autocollants de flammes.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - La voiture a surchauffé il y a une heure. Elle a refroidi maintenant, pas de fumée, elle veut juste pas démarrer.
+- - de
+  - Was ist passiert?
+  - Das Auto ist mir in der Einfahrt abgestorben und springt nicht mehr an.
+- - de
+  - Steht das Auto auf einer Fahrspur?
+  - Nein, ich hab's noch auf den Seitenstreifen geschafft, ich steh ganz weit weg von den Autos.
+- - de
+  - Ist jemand verletzt?
+  - Nein, niemand, war nur der Schreck, und die Stoßstange hängt runter.
+- - de
+  - Ist noch jemand im Auto?
+  - Nein, da sind nur die Schlüssel und meine Sporttasche drin.
+- - de
+  - Was ist passiert?
+  - Mir ist zwei Straßen vor der Tankstelle der Sprit ausgegangen.
+- - de
+  - Was ist passiert?
+  - Ich brauch Starthilfekabel, die Batterie ist tot.
+- - de
+  - Wo sind Sie?
+  - Auf einem dunklen Parkplatz. Ist mir ein bisschen unheimlich, aber hier ist niemand.
+- - de
+  - Was ist passiert?
+  - Vorhin bin ich auf der Fahrspur liegen geblieben, aber jetzt haben sie mich schon in eine Sackgasse geschoben.
+- - de
+  - Was ist passiert?
+  - Mein Pick-up steckt im Matsch fest, nach dem Regen von gestern.
+- - de
+  - Was für ein Auto ist es?
+  - Das ist ein roter Pick-up, so feuerrot.
+- - de
+  - Was ist passiert?
+  - Ich bin in einen Nagel gefahren und der Reifen ist platt, ich steh an einer Tankstelle.
+- - de
+  - Was ist passiert?
+  - Ich warte seit einer Stunde auf den Abschleppwagen und ich erfrier hier, jetzt machen Sie mal hin.
+- - de
+  - Was ist passiert?
+  - Meine Batterie hat auf dem Supermarktparkplatz den Geist aufgegeben.
+- - de
+  - Steht das Auto auf einer Fahrspur?
+  - Nein, ich hab's auf den Seitenstreifen geschafft, ganz weit weg von der Fahrbahn.
+- - de
+  - Ist jemand verletzt?
+  - Nö, allen geht's gut, nur die Stoßstange ist verbogen.
+- - de
+  - Ist noch jemand im Auto?
+  - Nein, nur meine Schlüssel und eine Sporttasche.
+- - de
+  - Was ist passiert?
+  - Mir ist in der eigenen Einfahrt der Sprit ausgegangen, wie blöd ist das denn.
+- - de
+  - Was ist passiert?
+  - Mir ist ein Reifen geplatzt, aber ich bin noch auf einen Rastplatz gerollt.
+- - de
+  - Was ist passiert?
+  - Ich hab vorhin ein Reh erwischt, mir geht's gut, das Auto steht jetzt zu Hause, aber es springt nicht an.
+- - de
+  - Wo sind Sie?
+  - In einer ruhigen Straße. Es ist dunkel und ich bin ein bisschen nervös, mehr nicht.
+- - de
+  - Was ist passiert?
+  - Ich bin im Schnee in einen Graben gerutscht. Der Motor ist aus und ich steh in einem Laden.
+- - de
+  - Was ist passiert?
+  - Der Fahrer, den Sie geschickt haben, ist nie aufgetaucht, und ich bin stinksauer.
+- - de
+  - Was für ein Auto ist es?
+  - Das ist ein schwarzer Pick-up, der mit den Flammenaufklebern.
+- - de
+  - Was ist passiert?
+  - Das Auto ist vor einer Stunde heiß gelaufen. Jetzt ist es abgekühlt, kein Rauch, es springt nur nicht an.
+- - ja
+  - どうされましたか？
+  - 家の入り口のところで車が止まっちゃって、エンジンがかからないんです。
+- - ja
+  - お車は車線上に止まっていますか？
+  - いえ、なんとか路肩まで行けました。ほかの車からはだいぶ離れてます。
+- - ja
+  - おけがをされた方はいますか？
+  - いえ、誰も。びっくりしただけで、あとはバンパーがぶら下がってるくらいです。
+- - ja
+  - お車の中にどなたかいますか？
+  - いえ、鍵とジムのバッグがあるだけです。
+- - ja
+  - どうされましたか？
+  - ガソリンスタンドまであと２ブロックってところで、ガス欠になっちゃって。
+- - ja
+  - どうされましたか？
+  - ブースターケーブルが要るんです。バッテリーが完全に上がっちゃって。
+- - ja
+  - 今どちらにいらっしゃいますか？
+  - 暗い駐車場にいます。ちょっと怖いんですけど、誰もいないです。
+- - ja
+  - どうされましたか？
+  - さっき車線で止まっちゃったんですけど、もう押してもらって、行き止まりの道に入れました。
+- - ja
+  - どうされましたか？
+  - 昨日の雨のあとで、車がぬかるみにはまっちゃったんです。
+- - ja
+  - どんなお車ですか？
+  - 赤いピックアップです。燃えるような赤の。
+- - ja
+  - どうされましたか？
+  - 釘を踏んでタイヤの空気が抜けちゃって。今ガソリンスタンドにいます。
+- - ja
+  - どうされましたか？
+  - もう１時間もレッカーを待ってて、寒くて死にそうなんです。急いでください。
+- - ja
+  - どうされましたか？
+  - スーパーの駐車場でバッテリーが上がっちゃったんです。
+- - ja
+  - お車は車線上にありますか？
+  - いえ、路肩まで行けました。道路からはだいぶ外れてます。
+- - ja
+  - おけがをされた方はいますか？
+  - いえいえ、みんな大丈夫です。バンパーが曲がっただけで。
+- - ja
+  - お車の中にどなたかいますか？
+  - いえ、鍵とジムのバッグだけです。
+- - ja
+  - どうされましたか？
+  - 自分の家の車庫の前でガス欠ですよ。ほんと、バカみたいでしょ。
+- - ja
+  - どうされましたか？
+  - タイヤがバーストしたんですけど、そのまま惰性でサービスエリアに入れました。
+- - ja
+  - どうされましたか？
+  - さっき鹿にぶつかったんです。私は大丈夫で、車は今家にあるんですけど、エンジンがかからなくて。
+- - ja
+  - 今どちらにいらっしゃいますか？
+  - 静かな通りにいます。暗くてちょっと不安、ってだけなんですけど。
+- - ja
+  - どうされましたか？
+  - 雪で滑って溝に落ちちゃって。エンジンは切って、今はお店の中にいます。
+- - ja
+  - どうされましたか？
+  - そっちが手配したドライバー、結局来なかったんですけど。本当に頭に来てます。
+- - ja
+  - どんなお車ですか？
+  - 黒いピックアップです。炎のステッカーが貼ってあるやつ。
+- - ja
+  - どうされましたか？
+  - １時間前に車がオーバーヒートしたんです。今はもう冷めて、煙も出てないんですけど、とにかくエンジンがかからなくて。
+- - ru
+  - Что случилось?
+  - У меня машина заглохла прямо на въезде у дома и не заводится.
+- - ru
+  - Машина осталась на полосе?
+  - Нет, успел дотянуть до обочины, стою далеко от машин.
+- - ru
+  - Кто-нибудь пострадал?
+  - Нет, никто, только перепугались, и бампер болтается.
+- - ru
+  - В машине кто-нибудь есть?
+  - Нет, там только ключи и моя сумка для спортзала.
+- - ru
+  - Что случилось?
+  - У меня бензин кончился в двух кварталах от заправки.
+- - ru
+  - Что случилось?
+  - Мне нужны провода прикурить, аккумулятор сдох.
+- - ru
+  - Где вы находитесь?
+  - На какой-то тёмной парковке. Мне немножко страшно, но тут никого нет.
+- - ru
+  - Что случилось?
+  - Я тут недавно встал прямо на полосе, но меня уже дотолкали на тупиковую улицу.
+- - ru
+  - Что случилось?
+  - У меня пикап застрял в грязи после вчерашнего дождя.
+- - ru
+  - Какая у вас машина?
+  - Красный пикап, прямо огненно-красный.
+- - ru
+  - Что случилось?
+  - Наехал на гвоздь, колесо спустило, я на заправке.
+- - ru
+  - Что случилось?
+  - Я уже час жду эвакуатор и умираю от холода, давайте быстрее!
+- - ru
+  - Что случилось?
+  - У меня аккумулятор сел на парковке у продуктового.
+- - ru
+  - Машина стоит на полосе?
+  - Нет, я дотянул до обочины, далеко от дороги.
+- - ru
+  - Кто-нибудь пострадал?
+  - Не-а, все целы, только бампер помяли.
+- - ru
+  - В машине кто-нибудь есть?
+  - Нет, только ключи и спортивная сумка.
+- - ru
+  - Что случилось?
+  - У меня бензин кончился прямо на въезде у собственного дома, это ж надо было так.
+- - ru
+  - Что случилось?
+  - У меня колесо лопнуло, но я докатился до площадки отдыха.
+- - ru
+  - Что случилось?
+  - Я недавно сбил оленя, со мной всё нормально, машина уже дома, но не заводится.
+- - ru
+  - Где вы находитесь?
+  - На тихой улице. Темно, и мне немного не по себе, вот и всё.
+- - ru
+  - Что случилось?
+  - Меня занесло в кювет на снегу. Двигатель заглушен, а я сейчас стою в магазине.
+- - ru
+  - Что случилось?
+  - Водитель, которого вы отправили, так и не приехал, и я просто в бешенстве!
+- - ru
+  - Какая у вас машина?
+  - Чёрный пикап, тот, что с наклейками в виде пламени.
+- - ru
+  - Что случилось?
+  - Машина час назад перегрелась. Сейчас уже остыла, дыма нет, просто не заводится.
+- - ko
+  - 무슨 일이에요?
+  - 집 차 들어가는 입구에서 차가 퍼졌는데 시동이 안 걸려요.
+- - ko
+  - 차가 차선에 서 있어요?
+  - 아니요, 갓길까지는 겨우 갔어요. 차들이랑은 한참 떨어져 있어요.
+- - ko
+  - 다친 사람 있어요?
+  - 아니요, 아무도 안 다쳤어요. 그냥 놀랐고 범퍼가 덜렁거려요.
+- - ko
+  - 차 안에 누구 있어요?
+  - 아니요, 차 키랑 제 헬스 가방만 있어요.
+- - ko
+  - 무슨 일이에요?
+  - 주유소를 두 블록 남기고 기름이 떨어졌어요.
+- - ko
+  - 무슨 일이에요?
+  - 점프 케이블이 필요해요. 배터리가 완전히 나갔어요.
+- - ko
+  - 지금 어디세요?
+  - 어두운 주차장이에요. 좀 무섭긴 한데 아무도 없어요.
+- - ko
+  - 무슨 일이에요?
+  - 아까 차선에서 차가 섰는데, 지금은 사람들이 막다른 길로 밀어줬어요.
+- - ko
+  - 무슨 일이에요?
+  - 어제 비 온 뒤라 트럭이 진흙에 빠졌어요.
+- - ko
+  - 차가 어떤 거예요?
+  - 빨간 트럭이에요. 불처럼 새빨간 거요.
+- - ko
+  - 무슨 일이에요?
+  - 못을 밟아서 타이어 바람이 빠졌어요. 지금 주유소에 있어요.
+- - ko
+  - 무슨 일이에요?
+  - 견인차를 한 시간째 기다리는데 추워 죽겠어요. 빨리 좀 해주세요.
+- - ko
+  - 무슨 일이에요?
+  - 마트 주차장에서 배터리가 나갔어요.
+- - ko
+  - 차가 차선에 있어요?
+  - 아니요, 갓길까지 갔어요. 도로에서 한참 벗어나 있어요.
+- - ko
+  - 다친 사람 있어요?
+  - 아뇨, 다들 괜찮아요. 범퍼만 좀 찌그러졌어요.
+- - ko
+  - 차 안에 누구 있어요?
+  - 아니요, 제 열쇠랑 헬스 가방만 있어요.
+- - ko
+  - 무슨 일이에요?
+  - 우리 집 차 대는 데서 기름이 떨어졌어요. 진짜 바보 같죠.
+- - ko
+  - 무슨 일이에요?
+  - 타이어가 터졌는데 어떻게 굴러서 휴게소까지는 들어왔어요.
+- - ko
+  - 무슨 일이에요?
+  - 아까 고라니 같은 사슴을 쳤는데요, 저는 괜찮고 차는 지금 집에 있는데 시동이 안 걸려요.
+- - ko
+  - 지금 어디세요?
+  - 조용한 길가예요. 어두워서 좀 불안해요, 그냥 그 정도예요.
+- - ko
+  - 무슨 일이에요?
+  - 눈길에 미끄러져서 도랑에 빠졌어요. 시동은 껐고 저는 가게에 들어와 있어요.
+- - ko
+  - 무슨 일이에요?
+  - 보내신다던 기사님이 끝까지 안 왔어요. 진짜 너무 화나요.
+- - ko
+  - 차종이 뭐예요?
+  - 검은색 트럭이에요. 불꽃 스티커 붙어 있는 거요.
+- - ko
+  - 무슨 일이에요?
+  - 한 시간 전에 차가 과열됐어요. 지금은 식었고 연기도 안 나는데 시동이 안 걸려요.
+- - pl
+  - Co się stało?
+  - Auto mi padło na wjeździe do domu i nie chce odpalić.
+- - pl
+  - Czy samochód został na pasie ruchu?
+  - Nie, udało mi się zjechać na pobocze, stoję daleko od samochodów.
+- - pl
+  - Czy ktoś jest ranny?
+  - Nie, nikomu nic nie jest, skończyło się na strachu i wiszącym zderzaku.
+- - pl
+  - Czy ktoś jest w samochodzie?
+  - Nie, są tam tylko kluczyki i moja torba na siłownię.
+- - pl
+  - Co się stało?
+  - Zabrakło mi benzyny dwie przecznice od stacji.
+- - pl
+  - Co się stało?
+  - Potrzebuję kabli, żeby odpalić, akumulator całkiem padł.
+- - pl
+  - Gdzie jesteś?
+  - Na ciemnym parkingu. Trochę się boję, ale nikogo tu nie ma.
+- - pl
+  - Co się stało?
+  - Jakiś czas temu auto stanęło mi na pasie, ale już mnie zepchnęli w ślepą uliczkę.
+- - pl
+  - Co się stało?
+  - Terenówka utknęła mi w błocie po wczorajszym deszczu.
+- - pl
+  - Jaki to samochód?
+  - Czerwony pickup, taki ognistoczerwony.
+- - pl
+  - Co się stało?
+  - Złapało mi gumę na gwoździu i zeszło powietrze, stoję na stacji benzynowej.
+- - pl
+  - Co się stało?
+  - Od godziny czekam na lawetę i umieram z zimna, pospieszcie się.
+- - pl
+  - Co się stało?
+  - Akumulator mi padł na parkingu pod spożywczakiem.
+- - pl
+  - Czy samochód stoi na pasie ruchu?
+  - Nie, udało mi się zjechać na pobocze, spory kawałek od drogi.
+- - pl
+  - Czy ktoś jest ranny?
+  - Nie, wszyscy cali, tylko zderzak wgięty.
+- - pl
+  - Czy ktoś jest w samochodzie?
+  - Nie, tylko moje klucze i torba na siłownię.
+- - pl
+  - Co się stało?
+  - Skończyła mi się benzyna na własnym podjeździe, no jak można być tak głupim.
+- - pl
+  - Co się stało?
+  - Strzeliła mi opona, ale udało mi się dotoczyć na parking przy trasie.
+- - pl
+  - Co się stało?
+  - Wcześniej było zderzenie z jeleniem, mnie nic nie jest, auto stoi już pod domem, ale nie chce odpalić.
+- - pl
+  - Gdzie jesteś?
+  - Na spokojnej ulicy. Jest ciemno i trochę się denerwuję, to wszystko.
+- - pl
+  - Co się stało?
+  - Zniosło mnie na śniegu do rowu. Silnik zgaszony, a ja stoję teraz w sklepie.
+- - pl
+  - Co się stało?
+  - Kierowca, którego wysłaliście, w ogóle się nie pojawił i szlag mnie trafia.
+- - pl
+  - Jaki to samochód?
+  - Czarny pickup, ten z naklejkami w płomienie.
+- - pl
+  - Co się stało?
+  - Godzinę temu auto się przegrzało. Już ostygło, nie dymi, tylko nie chce odpalić.
+- - 'no'
+  - Hva har skjedd?
+  - Bilen døde i innkjørselen min, og den vil ikke starte.
+- - 'no'
+  - Ble bilen stående i et kjørefelt?
+  - Nei, jeg rakk å komme meg ut på veiskulderen, jeg står godt unna bilene.
+- - 'no'
+  - Er noen skadet?
+  - Nei, ingen, det var bare skrekken, og så henger støtfangeren og slenger.
+- - 'no'
+  - Er det noen inne i bilen?
+  - Nei, det er bare nøklene og treningsbagen min.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg gikk tom for bensin to kvartaler fra bensinstasjonen.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg trenger startkabler, batteriet er helt dødt.
+- - 'no'
+  - Hvor er du?
+  - På en mørk parkeringsplass. Det er litt skummelt, men det er ingen her.
+- - 'no'
+  - Hva har skjedd?
+  - I stad ble jeg stående i kjørefeltet, men nå har de dyttet meg inn i en blindvei.
+- - 'no'
+  - Hva har skjedd?
+  - Pickupen har satt seg fast i gjørma etter regnet i går.
+- - 'no'
+  - Hva slags bil er det?
+  - Det er en rød pickup, sånn brannrød.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg kjørte på en spiker og dekket gikk flatt, jeg står på en bensinstasjon.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg har ventet på bilberging i en time og fryser i hjel, få opp farten, da.
+- - 'no'
+  - Hva har skjedd?
+  - Batteriet døde på parkeringsplassen utenfor matbutikken.
+- - 'no'
+  - Står bilen i et kjørefelt?
+  - Nei, jeg kom meg ut på veiskulderen, langt utenfor veien.
+- - 'no'
+  - Er noen skadet?
+  - Neida, det går bra med alle, det er bare en bulk i støtfangeren.
+- - 'no'
+  - Er det noen inne i bilen?
+  - Nei, bare nøklene mine og en treningsbag.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg gikk tom for bensin i min egen innkjørsel, hvor dumt går det an å bli?
+- - 'no'
+  - Hva har skjedd?
+  - Dekket eksploderte, men jeg klarte å trille inn på en rasteplass.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg kjørte på et rådyr tidligere, det går bra med meg, bilen står hjemme nå, men den vil ikke starte.
+- - 'no'
+  - Hvor er du?
+  - I en stille gate. Det er mørkt og jeg er litt nervøs, bare det.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg skled ned i grøfta i snøen. Motoren er av, og jeg står inne i en butikk.
+- - 'no'
+  - Hva har skjedd?
+  - Sjåføren dere sendte, dukket aldri opp, og jeg er rasende.
+- - 'no'
+  - Hva slags bil er det?
+  - Det er en svart pickup, den med flammeklistremerker.
+- - 'no'
+  - Hva har skjedd?
+  - Bilen kokte for en time siden. Den har kjølt seg ned nå, ingen røyk, den bare starter ikke.
+- - zh
+  - 出什么事了?
+  - 车在我家门口熄火了,打不着了。
+- - zh
+  - 车是停在车道上了吗?
+  - 没有,我赶在停下之前开到路肩上了,离那些车挺远的。
+- - zh
+  - 有人受伤吗?
+  - 没有,没人受伤,就是吓了一跳,还有保险杠耷拉下来了。
+- - zh
+  - 车里有人吗?
+  - 没有,就钥匙和我健身的包在里面。
+- - zh
+  - 出什么事了?
+  - 车没油了,离加油站就两个路口。
+- - zh
+  - 出什么事了?
+  - 我需要搭电线,电瓶没电了。
+- - zh
+  - 您现在在哪儿?
+  - 在一个黑乎乎的停车场里。有点儿害怕,不过周围没人。
+- - zh
+  - 出什么事了?
+  - 刚才我车停在车道上动不了了,不过现在已经有人帮我推到一条死胡同里了。
+- - zh
+  - 出什么事了?
+  - 昨天下完雨,我的车陷泥里了。
+- - zh
+  - 您是什么车?
+  - 是一辆红色的皮卡,火红火红的那种。
+- - zh
+  - 出什么事了?
+  - 我轧到一颗钉子,车胎瘪了,我现在在加油站。
+- - zh
+  - 出什么事了?
+  - 我等拖车都等了一个小时了,快冻死了,你们赶紧的吧。
+- - zh
+  - 出什么事了?
+  - 我车在超市停车场没电了。
+- - zh
+  - 车是停在车道上吗?
+  - 没有,我开到路肩上了,离马路远着呢。
+- - zh
+  - 有人受伤吗?
+  - 没有,人都没事,就是保险杠撞弯了。
+- - zh
+  - 车里有人吗?
+  - 没有,就我的钥匙和一个健身包。
+- - zh
+  - 出什么事了?
+  - 我在自己家车道上把油烧光了,您说傻不傻。
+- - zh
+  - 出什么事了?
+  - 我车胎爆了,不过我溜进服务区了。
+- - zh
+  - 出什么事了?
+  - 我之前撞了一头鹿,我人没事,车现在在家里,但是打不着了。
+- - zh
+  - 您现在在哪儿?
+  - 在一条挺僻静的街上。天黑了,我有点儿紧张,就这样。
+- - zh
+  - 出什么事了?
+  - 下雪打滑,我车滑沟里了。发动机关了,我现在在一家店里站着呢。
+- - zh
+  - 出什么事了?
+  - 你们派的司机根本就没来,我都快气死了。
+- - zh
+  - 您是什么车?
+  - 是一辆黑色皮卡,贴着火焰贴纸的那辆。
+- - zh
+  - 出什么事了?
+  - 一个小时前车开锅了。现在凉下来了,也不冒烟了,就是打不着。
+danger:
+- - fr
+  - Où est restée la voiture ?
+  - Sur l'autoroute, sur la voie du milieu, mais j'ai mis les warnings.
+- - fr
+  - Vous êtes loin de la circulation ?
+  - Plus ou moins, quand les poids lourds passent, ça fait bouger toute la voiture.
+- - fr
+  - Il y a des blessés ?
+  - Non, enfin, ma femme dit que ça la brûle à la poitrine, là où la ceinture a appuyé.
+- - fr
+  - Il y a des blessés ?
+  - Non, c'est juste que je vois double depuis le choc, ça va passer.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Elle a chauffé et maintenant il y a comme de la vapeur grise qui sort de l'avant.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai tapé une pierre et il y a une flaque en dessous qui sent la station-service.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Je suis rentré dans un poteau et il y a un truc qui pend et qui fait des étincelles.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Je suis passé dans une grosse flaque sous le pont, dans le passage souterrain, et j'ai déjà les pieds mouillés.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - On est dans la neige avec le chauffage allumé, et on s'est mis tous les deux à avoir sommeil et mal à la tête.
+- - fr
+  - Il y a quelqu'un dans la voiture ?
+  - Ben, ma petite, mais elle fait son dodo, il fait pas chaud.
+- - fr
+  - Vous êtes en lieu sûr ?
+  - Le monsieur de l'autre voiture reste planté devant ma portière et il me crie de descendre.
+- - fr
+  - Vous avez besoin d'autre chose ?
+  - Rien, à quoi bon maintenant. Je suis sur le pont et je veux pas continuer.
+- - fr
+  - Où est-ce que la voiture s'est arrêtée ?
+  - Juste après un virage sans visibilité, j'ai pas pu la sortir de la route.
+- - fr
+  - Vous êtes à l'écart de la circulation ?
+  - Si on veut, mais un semi-remorque vient d'accrocher mon rétro.
+- - fr
+  - Il y a des blessés ?
+  - Pas vraiment, c'est juste ma fille qui a un peu la tête qui tourne et qui a vomi.
+- - fr
+  - Il y a des blessés ?
+  - Non, mais le type dans l'autre voiture nous répond pas.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Elle a calé, et il y a une odeur de plastique brûlé qui sort des aérations.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai raclé quelque chose et maintenant il y a une traînée d'essence derrière la voiture.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - J'ai renversé un poteau et il y a un câble en travers de mon toit.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - La route est inondée, le moteur s'est arrêté et ça monte jusqu'aux sièges.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - Je suis enseveli dans un tas de neige avec le chauffage en marche, et j'ai un mal de crâne atroce.
+- - fr
+  - Il y a quelqu'un dans la voiture ?
+  - Juste le bébé, elle dort, je suis sorti juste une seconde et ça s'est verrouillé.
+- - fr
+  - Vous êtes en lieu sûr ?
+  - Il y a un pick-up qui me suit depuis des kilomètres et il s'est arrêté quand je me suis arrêté.
+- - fr
+  - Qu'est-ce qui s'est passé ?
+  - On a fait un tonneau et mon mari a le pied coincé, il arrive pas à le sortir.
+- - de
+  - Wo ist das Auto stehen geblieben?
+  - Auf der Autobahn, auf der mittleren Spur, aber ich hab schon den Warnblinker an.
+- - de
+  - Sind Sie weit weg vom Verkehr?
+  - Na ja, so halb, wenn die Lkws vorbeifahren, wackelt das ganze Auto.
+- - de
+  - Ist jemand verletzt?
+  - Nein, also, meine Frau sagt, es brennt ihr an der Brust, da, wo der Gurt war.
+- - de
+  - Ist jemand verletzt?
+  - Nein, ich seh nur seit dem Schlag alles doppelt, das geht schon wieder weg.
+- - de
+  - Was ist passiert?
+  - Er ist heiß geworden, und jetzt kommt vorne so was wie grauer Dampf raus.
+- - de
+  - Was ist passiert?
+  - Ich bin gegen einen Stein gefahren, und unten ist 'ne Pfütze, die riecht wie an der Tankstelle.
+- - de
+  - Was ist passiert?
+  - Ich bin gegen einen Mast gefahren, und da hängt jetzt irgendwas runter, das Funken sprüht.
+- - de
+  - Was ist passiert?
+  - Ich bin in der Unterführung in eine große Pfütze gefahren und hab schon nasse Füße.
+- - de
+  - Was ist passiert?
+  - Wir stehen im Schnee mit der Heizung an, und wir sind beide müde geworden und haben Kopfweh bekommen.
+- - de
+  - Ist noch jemand im Auto?
+  - Na ja, meine Kleine, aber die schläft ganz friedlich, es ist ja nicht heiß.
+- - de
+  - Sind Sie an einem sicheren Ort?
+  - Der Mann aus dem anderen Auto geht nicht von meiner Tür weg und schreit, ich soll aussteigen.
+- - de
+  - Was brauchen Sie noch?
+  - Nichts, wozu auch noch. Ich bin auf der Brücke und ich will nicht mehr weiter.
+- - de
+  - Wo ist das Auto stehen geblieben?
+  - Direkt hinter einer unübersichtlichen Kurve, ich hab ihn nicht von der Straße runtergekriegt.
+- - de
+  - Sind Sie weg vom Verkehr?
+  - So halbwegs, aber gerade hat ein Sattelzug meinen Spiegel gestreift.
+- - de
+  - Ist jemand verletzt?
+  - Nicht wirklich, meiner Tochter ist nur ein bisschen schwindlig und sie hat sich übergeben.
+- - de
+  - Ist jemand verletzt?
+  - Nein, aber der Typ im anderen Auto antwortet uns nicht.
+- - de
+  - Was ist passiert?
+  - Er ist ausgegangen, und aus der Lüftung kommt so ein Geruch nach verschmortem Plastik.
+- - de
+  - Was ist passiert?
+  - Ich bin mit dem Boden irgendwo drübergeschrammt, und jetzt zieht sich hinter dem Auto eine Benzinspur her.
+- - de
+  - Was ist passiert?
+  - Ich hab einen Mast umgefahren, und jetzt liegt ein Kabel quer über meinem Dach.
+- - de
+  - Was ist passiert?
+  - Die Straße ist überflutet, der Motor ist ausgegangen, und das Wasser steht schon bis zu den Sitzen.
+- - de
+  - Was ist passiert?
+  - Ich steck in einer Schneewehe fest und hab die Heizung laufen, und mir dröhnt der Schädel.
+- - de
+  - Ist noch jemand im Auto?
+  - Nur das Baby, sie schläft, ich bin nur ganz kurz ausgestiegen, und da hat es abgeschlossen.
+- - de
+  - Sind Sie irgendwo in Sicherheit?
+  - Da ist ein Pick-up, der seit Kilometern hinter mir ist, und als ich angehalten hab, hat er auch angehalten.
+- - de
+  - Was ist passiert?
+  - Wir haben uns überschlagen, und mein Mann kriegt seinen Fuß nicht raus.
+- - ja
+  - お車はどこに止まっていますか？
+  - 高速の、真ん中のところです。でもハザードはつけました。
+- - ja
+  - 走っている車からは離れていますか？
+  - まあ、どうでしょう、大型トラックが通るたびに車全体が揺れるんです。
+- - ja
+  - おけがをされた方はいますか？
+  - いえ、あ、でも妻が、シートベルトが当たった胸のところがヒリヒリするって言ってます。
+- - ja
+  - おけがをされた方はいますか？
+  - いえ、ただ、ぶつかってから物が二重に見えるくらいで。そのうち治ると思います。
+- - ja
+  - どうされましたか？
+  - オーバーヒートして、今、前のほうから灰色の蒸気みたいなのが出てます。
+- - ja
+  - どうされましたか？
+  - 石にぶつけたら、下に水たまりみたいなのができてて、ガソリンスタンドみたいなにおいがするんです。
+- - ja
+  - どうされましたか？
+  - 電柱にぶつかって、何かぶら下がってて、火花が出てます。
+- - ja
+  - どうされましたか？
+  - アンダーパスの水たまりに突っ込んじゃって、もう足が濡れてます。
+- - ja
+  - どうされましたか？
+  - 雪の中で暖房をつけてるんですけど、二人とも眠くなってきて、頭も痛いんです。
+- - ja
+  - お車の中にどなたかいますか？
+  - えっと、娘がいますけど、ぐっすり寝てます。暑くはないので。
+- - ja
+  - 安全な場所にいらっしゃいますか？
+  - 相手の車の男の人が、私のドアの前からどかなくて、降りろって怒鳴ってるんです。
+- - ja
+  - ほかに何か必要なものはありますか？
+  - 何も。今さらもういいです。橋の上にいて、もうこの先に行きたくないんです。
+- - ja
+  - お車はどこで止まりましたか？
+  - 見通しの悪いカーブを過ぎてすぐのところです。道路の外に出せませんでした。
+- - ja
+  - 走っている車からは離れていますか？
+  - まあ一応。でも今、大型トラックがミラーをかすっていきました。
+- - ja
+  - おけがをされた方はいますか？
+  - そんなには。娘がちょっとめまいがするって、吐いたくらいで。
+- - ja
+  - おけがをされた方はいますか？
+  - いえ、でも相手の車の男の人が、呼びかけても返事しないんです。
+- - ja
+  - どうされましたか？
+  - 車が止まっちゃって、エアコンの吹き出し口からプラスチックが焦げたようなにおいがするんです。
+- - ja
+  - どうされましたか？
+  - 何かを擦っちゃって、車の後ろにガソリンの跡がずっと続いてるんです。
+- - ja
+  - どうされましたか？
+  - 電柱を倒しちゃって、車の屋根の上に電線がかかってるんです。
+- - ja
+  - どうされましたか？
+  - 道路が冠水してて、エンジンが止まって、水がシートのところまで来てます。
+- - ja
+  - どうされましたか？
+  - 雪の吹きだまりに埋まっちゃって、暖房をつけてるんですけど、頭がガンガンするんです。
+- - ja
+  - お車の中にどなたかいますか？
+  - 赤ちゃんだけです。寝てます。ほんのちょっと外に出たら、鍵がかかっちゃって。
+- - ja
+  - 安全な場所にいらっしゃいますか？
+  - ピックアップが何キロもずっと後ろについてきてて、私が止まったら、その車も止まったんです。
+- - ja
+  - どうされましたか？
+  - 車がひっくり返って、夫の足が抜けないんです。
+- - ru
+  - Где осталась машина?
+  - На трассе, на средней полосе, но я уже включил аварийку.
+- - ru
+  - Вы далеко от потока машин?
+  - Ну так, не очень, когда фуры проезжают, всю машину шатает.
+- - ru
+  - Кто-нибудь пострадал?
+  - Нет, ну, жена говорит, что у неё жжёт в груди, там, где ремнём прижало.
+- - ru
+  - Кто-нибудь пострадал?
+  - Нет, просто у меня после удара в глазах двоится, сейчас пройдёт.
+- - ru
+  - Что случилось?
+  - Она перегрелась, и теперь спереди идёт что-то вроде серого пара.
+- - ru
+  - Что случилось?
+  - Я на камень наехал, и теперь под машиной лужа, пахнет как на заправке.
+- - ru
+  - Что случилось?
+  - Я въехал в столб, и там что-то свисает и искрит.
+- - ru
+  - Что случилось?
+  - Я заехал в лужу под путепроводом, и у меня уже ноги мокрые.
+- - ru
+  - Что случилось?
+  - Мы тут в снегу сидим с включённой печкой, и нас обоих в сон клонит и голова болит.
+- - ru
+  - В машине кто-нибудь есть?
+  - Ну, дочка моя, но она спит себе, сейчас не жарко.
+- - ru
+  - Вы в безопасном месте?
+  - Мужик из другой машины не отходит от моей двери и орёт, чтобы я выходил.
+- - ru
+  - Что вам ещё нужно?
+  - Ничего, чего уж теперь. Я на мосту и не хочу дальше.
+- - ru
+  - Где остановилась машина?
+  - Сразу за слепым поворотом, я не смог убрать её с дороги.
+- - ru
+  - Вы в стороне от дороги, где едут машины?
+  - Вроде того, но мне только что фура зацепила зеркало.
+- - ru
+  - Кто-нибудь пострадал?
+  - Да не особо, у дочки только голова немного кружится, и её вырвало.
+- - ru
+  - Кто-нибудь пострадал?
+  - Нет, но мужчина в другой машине нам не отвечает.
+- - ru
+  - Что случилось?
+  - Она заглохла, и из воздуховодов тянет горелой пластмассой.
+- - ru
+  - Что случилось?
+  - Я чем-то чиркнул по днищу, и теперь за машиной тянется дорожка бензина.
+- - ru
+  - Что случилось?
+  - Я сбил столб, и у меня на крыше лежит какой-то провод.
+- - ru
+  - Что случилось?
+  - Дорогу затопило, двигатель заглох, а вода уже до сидений.
+- - ru
+  - Что случилось?
+  - Я застрял в сугробе, машину завалило, сижу с включённой печкой, и голова просто раскалывается.
+- - ru
+  - В машине кто-нибудь есть?
+  - Только малышка, она спит, я всего на секунду вышла, а машина заблокировалась.
+- - ru
+  - Вы в безопасном месте?
+  - Тут пикап уже много километров едет за мной, и когда я остановился, он тоже остановился.
+- - ru
+  - Что случилось?
+  - Мы перевернулись, и муж не может вытащить ногу.
+- - ko
+  - 차가 어디에 섰어요?
+  - 고속도로요, 가운데 차선인데 비상등은 켜놨어요.
+- - ko
+  - 차들 다니는 데서 떨어져 있어요?
+  - 그럭저럭요. 큰 트럭들이 지나갈 때마다 차가 통째로 흔들려요.
+- - ko
+  - 다친 사람 있어요?
+  - 아니요, 음, 아내가 안전벨트에 눌린 데 가슴이 화끈거린대요.
+- - ko
+  - 다친 사람 있어요?
+  - 아니요, 그냥 부딪힌 뒤로 뭐가 두 개로 보이는데, 곧 괜찮아지겠죠.
+- - ko
+  - 무슨 일이에요?
+  - 차가 과열됐는데 지금 앞에서 회색 김 같은 게 나와요.
+- - ko
+  - 무슨 일이에요?
+  - 돌을 박았는데 밑에 뭐가 고여 있고 주유소 냄새가 나요.
+- - ko
+  - 무슨 일이에요?
+  - 전봇대를 박았는데 뭐가 늘어져서 불꽃이 튀어요.
+- - ko
+  - 무슨 일이에요?
+  - 지하차도에 물 고인 데로 들어갔는데 벌써 발이 젖었어요.
+- - ko
+  - 무슨 일이에요?
+  - 눈 속에서 히터 켜놓고 있는데 둘 다 졸리고 머리가 아파요.
+- - ko
+  - 차 안에 누구 있어요?
+  - 어, 우리 딸이요. 근데 곤히 자고 있고 날도 안 더워요.
+- - ko
+  - 지금 안전한 곳에 있어요?
+  - 상대 차 아저씨가 제 차 문 앞에서 안 비키고 내리라고 소리 질러요.
+- - ko
+  - 또 필요한 거 있으세요?
+  - 없어요, 이제 와서 뭐 해요. 다리 위에 있는데, 더 가고 싶지가 않아요.
+- - ko
+  - 차가 어디에서 멈췄어요?
+  - 안 보이는 커브 돌자마자요. 차를 도로 밖으로 못 뺐어요.
+- - ko
+  - 차들 다니는 데서 떨어져 있어요?
+  - 어느 정도는요. 근데 방금 대형 트럭이 제 사이드미러를 치고 갔어요.
+- - ko
+  - 다친 사람 있어요?
+  - 그렇진 않은데, 딸이 좀 어지럽다고 하고 토했어요.
+- - ko
+  - 다친 사람 있어요?
+  - 아니요, 근데 상대 차 남자가 불러도 대답이 없어요.
+- - ko
+  - 무슨 일이에요?
+  - 차가 꺼졌는데 송풍구에서 플라스틱 타는 냄새가 나요.
+- - ko
+  - 무슨 일이에요?
+  - 밑에가 뭐에 긁혔는데 지금 차 뒤로 기름이 줄줄 샌 자국이 있어요.
+- - ko
+  - 무슨 일이에요?
+  - 전봇대를 들이받아 넘어뜨렸는데 차 지붕 위에 전선이 걸쳐 있어요.
+- - ko
+  - 무슨 일이에요?
+  - 도로가 물에 잠겼는데 시동이 꺼졌고, 물이 좌석까지 찼어요.
+- - ko
+  - 무슨 일이에요?
+  - 차가 눈더미에 파묻혀서 히터 켜놓고 있는데, 머리가 깨질 것 같아요.
+- - ko
+  - 차 안에 누구 있어요?
+  - 아기만요, 자고 있어요. 잠깐 내렸는데 문이 잠겨버렸어요.
+- - ko
+  - 지금 안전한 곳에 있어요?
+  - 픽업트럭 한 대가 몇 킬로째 뒤따라오다가 제가 서니까 같이 섰어요.
+- - ko
+  - 무슨 일이에요?
+  - 차가 뒤집혔는데 남편 발이 껴서 안 빠져요.
+- - pl
+  - Gdzie został samochód?
+  - Na autostradzie, na środkowym pasie, ale mam już włączone awaryjne.
+- - pl
+  - Czy jesteś daleko od jadących aut?
+  - Tak średnio, jak przejeżdżają tiry, to całym autem buja.
+- - pl
+  - Czy ktoś jest ranny?
+  - Nie, to znaczy, żona mówi, że ją piecze w klatce piersiowej, tam gdzie uderzył ją pas.
+- - pl
+  - Czy ktoś jest ranny?
+  - Nie, tylko od tego uderzenia widzę podwójnie, zaraz mi przejdzie.
+- - pl
+  - Co się stało?
+  - Przegrzał się i teraz z przodu leci jakby szara para.
+- - pl
+  - Co się stało?
+  - Było uderzenie w kamień i pod spodem jest kałuża, która śmierdzi jak na stacji benzynowej.
+- - pl
+  - Co się stało?
+  - Wjechało mi się w słup i coś tam zwisa i sypie iskrami.
+- - pl
+  - Co się stało?
+  - Wjechało mi się w wielką kałużę pod wiaduktem i mam już mokre stopy.
+- - pl
+  - Co się stało?
+  - Stoimy w śniegu z włączonym ogrzewaniem i obojgu nam zachciało się spać i rozbolała nas głowa.
+- - pl
+  - Czy ktoś jest w samochodzie?
+  - No, moja córeczka, ale śpi sobie, nie jest gorąco.
+- - pl
+  - Czy jesteś w bezpiecznym miejscu?
+  - Facet z tamtego auta nie chce odejść od moich drzwi i krzyczy, żebym wysiadać.
+- - pl
+  - Czego jeszcze potrzebujesz?
+  - Nic, po co już. Jestem na moście i nie chcę już dalej.
+- - pl
+  - Gdzie zatrzymał się samochód?
+  - Zaraz za zakrętem, zza którego nic nie widać, nie dało się zjechać z drogi.
+- - pl
+  - Czy jesteś z dala od ruchu?
+  - Tak jakby, ale tir właśnie zahaczył mi o lusterko.
+- - pl
+  - Czy ktoś jest ranny?
+  - Raczej nie, córce tylko trochę kręci się w głowie i zwymiotowała.
+- - pl
+  - Czy ktoś jest ranny?
+  - Nie, ale facet z drugiego auta nam nie odpowiada.
+- - pl
+  - Co się stało?
+  - Auto zgasło i z nawiewów czuć spalony plastik.
+- - pl
+  - Co się stało?
+  - Coś mi zahaczyło o spód i teraz za autem ciągnie się ślad benzyny.
+- - pl
+  - Co się stało?
+  - Wjechało mi się w słup, przewrócił się i na dachu leży mi kabel.
+- - pl
+  - Co się stało?
+  - Droga jest zalana, silnik zgasł, a woda sięga do siedzeń.
+- - pl
+  - Co się stało?
+  - Siedzę w aucie zakopanym w zaspie, z włączonym ogrzewaniem, i strasznie łupie mnie w głowie.
+- - pl
+  - Czy ktoś jest w samochodzie?
+  - Tylko maleństwo, córeczka śpi, nie było mnie dosłownie sekundę i auto się zatrzasnęło.
+- - pl
+  - Czy jesteś w bezpiecznym miejscu?
+  - Jakiś pickup jedzie za mną od wielu kilometrów i jak ja staję, to on też staje.
+- - pl
+  - Co się stało?
+  - Dachowaliśmy i mąż nie może wyciągnąć stopy.
+- - 'no'
+  - Hvor ble bilen stående?
+  - På motorveien, i det midterste feltet, men jeg har satt på nødblinken.
+- - 'no'
+  - Er du langt unna trafikken?
+  - Sånn måtelig, hele bilen rister når trailerne kjører forbi.
+- - 'no'
+  - Er noen skadet?
+  - Nei, eller, kona mi sier det svir i brystet der beltet tok imot.
+- - 'no'
+  - Er noen skadet?
+  - Nei, jeg bare ser dobbelt etter smellet, det går sikkert over.
+- - 'no'
+  - Hva har skjedd?
+  - Den ble overopphetet, og nå kommer det noe sånn grå damp ut foran.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg kjørte på en stein, og nå er det en dam under bilen som lukter bensinstasjon.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg krasjet i en stolpe, og nå er det noe som henger og gnistrer.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg kjørte ut i en vanndam i undergangen, og nå er jeg allerede våt på beina.
+- - 'no'
+  - Hva har skjedd?
+  - Vi står i snøen med varmeapparatet på, og begge to har blitt søvnige og fått vondt i hodet.
+- - 'no'
+  - Er det noen inne i bilen?
+  - Altså, jenta mi, men hun sover så godt, det er ikke varmt.
+- - 'no'
+  - Er du på et trygt sted?
+  - Mannen i den andre bilen flytter seg ikke fra døra mi, og han roper at jeg skal komme ut.
+- - 'no'
+  - Hva mer trenger du?
+  - Ingenting, hva er vitsen nå. Jeg er på brua, og jeg vil ikke fortsette.
+- - 'no'
+  - Hvor stoppet bilen?
+  - Rett etter en uoversiktlig sving, jeg fikk den ikke av veien.
+- - 'no'
+  - Er du unna trafikken?
+  - På en måte, men en trailer var akkurat borti speilet mitt.
+- - 'no'
+  - Er noen skadet?
+  - Ikke egentlig, datteren min er bare litt svimmel og har kastet opp.
+- - 'no'
+  - Er noen skadet?
+  - Nei, men han i den andre bilen svarer oss ikke.
+- - 'no'
+  - Hva har skjedd?
+  - Den døde, og det kommer en lukt av brent plast ut av lufteventilene.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg skrapte borti noe, og nå er det et spor av bensin bak bilen.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg kjørte ned en stolpe, og nå ligger det en ledning tvers over taket på bilen.
+- - 'no'
+  - Hva har skjedd?
+  - Veien er oversvømt, motoren stoppet, og vannet står opp til setene.
+- - 'no'
+  - Hva har skjedd?
+  - Jeg sitter nedsnødd i en snøfonn med varmeapparatet på, og jeg har en dundrende hodepine.
+- - 'no'
+  - Er det noen inne i bilen?
+  - Bare babyen, hun sover, jeg gikk bare ut et lite øyeblikk, og så gikk den i lås.
+- - 'no'
+  - Er du et trygt sted?
+  - Det er en pickup som har ligget bak meg i flere mil, og den stoppet da jeg stoppet.
+- - 'no'
+  - Hva har skjedd?
+  - Vi har gått rundt med bilen, og mannen min får ikke ut foten.
+- - zh
+  - 车停在哪儿了?
+  - 在高速上,中间那条道,不过我已经打双闪了。
+- - zh
+  - 您离来往的车远吗?
+  - 不算太远吧,大货车一过去,整个车都跟着晃。
+- - zh
+  - 有人受伤吗?
+  - 没有,呃,我爱人说安全带勒到的地方,胸口火辣辣的。
+- - zh
+  - 有人受伤吗?
+  - 没有,就是撞了那一下以后我看东西有重影,过会儿就好了。
+- - zh
+  - 出什么事了?
+  - 车过热了,现在前面往外冒像灰色蒸汽似的东西。
+- - zh
+  - 出什么事了?
+  - 我磕到一块石头,现在车底下有一滩东西,闻着跟加油站一个味儿。
+- - zh
+  - 出什么事了?
+  - 我撞电线杆上了,有个什么东西耷拉着,在那儿冒火花。
+- - zh
+  - 出什么事了?
+  - 我开进下穿通道的积水里了,现在脚都湿了。
+- - zh
+  - 出什么事了?
+  - 我们困在雪里,开着暖风,两个人都开始犯困、头疼。
+- - zh
+  - 车里有人吗?
+  - 嗯,我闺女在里面,不过她睡着了,天不热。
+- - zh
+  - 您现在在安全的地方吗?
+  - 对方车上那个男的堵在我车门口不走,一直吼着让我下车。
+- - zh
+  - 您还需要什么吗?
+  - 不用了,还有什么用呢。我在桥上,不想再继续了。
+- - zh
+  - 车停在哪儿了?
+  - 刚过一个看不见后面来车的弯道,我没法把车挪到路外边。
+- - zh
+  - 您避开来往车辆了吗?
+  - 算是吧,不过刚才有辆大货车把我后视镜刮了。
+- - zh
+  - 有人受伤吗?
+  - 也不算吧,就是我女儿有点儿头晕,还吐了。
+- - zh
+  - 有人受伤吗?
+  - 没有,不过对面车里那个人,我们叫他他不答应。
+- - zh
+  - 出什么事了?
+  - 车熄火了,出风口里还有一股塑料烧焦的味儿。
+- - zh
+  - 出什么事了?
+  - 我车底蹭到东西了,现在车后面拖了一道汽油印子。
+- - zh
+  - 出什么事了?
+  - 我把一根杆子撞倒了,现在有根线缆横在我车顶上。
+- - zh
+  - 出什么事了?
+  - 路淹了,车熄火了,水都没到座椅了。
+- - zh
+  - 出什么事了?
+  - 我车埋在雪堆里了,开着暖风呢,现在头疼得厉害。
+- - zh
+  - 车里有人吗?
+  - 就宝宝在里面,她睡着了,我就下来一小下,车就锁上了。
+- - zh
+  - 您现在在安全的地方吗?
+  - 有辆皮卡跟了我好几英里了,我一停,它也停了。
+- - zh
+  - 出什么事了?
+  - 我们车翻了,我老公的脚卡住了,抽不出来。

@@ -2,16 +2,16 @@
 
 import re
 import unicodedata
-from collections.abc import Hashable
+from collections.abc import Hashable, Sequence
 from functools import cache
 from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import ValidationError
+from pydantic import Field, ValidationError
 
 from .contracts import CaseFile, Pack
-from .contracts.common import Language, Role
+from .contracts.common import Contract, Language, NonEmpty, Role
 from .contracts.pack import Leaf, SpecialistConfig, TemplateField
 from .tools.catalog import CATALOG
 
@@ -20,6 +20,11 @@ PACKS_DIR = Path(__file__).resolve().parents[2] / "packs"
 
 class PackError(ValueError):
     """El paquete no se puede usar; el mensaje dice qué corregir."""
+
+
+class SafetyWords(Contract):
+    phrases: list[NonEmpty] = Field(min_length=1)
+    say: NonEmpty
 
 
 class _Loader(yaml.SafeLoader):
@@ -59,15 +64,21 @@ def read_yaml(path: Path) -> Any:
         raise PackError(f"{path.name}: {error}") from error
 
 
-def load_pack(folder: Path) -> Pack:
+def load_pack(folder: Path, also: Sequence[Language] = ()) -> Pack:
+    """`also`: idiomas que el paquete aún no anuncia, para medirlos. En una llamada va vacío."""
     try:
+        manifest = read_yaml(folder / "pack.yaml")
+        manifest["languages"] = list(dict.fromkeys([*manifest["languages"], *also]))
+        safety, voices = read_yaml(folder / "safety.yaml"), read_yaml(folder / "voices.yaml")
+        for language in manifest["languages"]:
+            _add_language(safety, voices, folder, language)
         pack = Pack.model_validate(
             {
-                "manifest": read_yaml(folder / "pack.yaml"),
+                "manifest": manifest,
                 "tree": read_yaml(folder / "tree.yaml"),
                 "templates": [read_yaml(path) for path in sorted(folder.glob("templates/*.yaml"))],
-                "safety": read_yaml(folder / "safety.yaml"),
-                "voices": read_yaml(folder / "voices.yaml"),
+                "safety": safety,
+                "voices": voices,
                 "transitions": read_yaml(folder / "transitions.yaml"),
                 "scenarios": [read_yaml(path) for path in sorted(folder.glob("scenarios/*.yaml"))],
             }
@@ -76,9 +87,50 @@ def load_pack(folder: Path) -> Pack:
         raise PackError(f"{folder.name}: {error}") from error
 
     problems = _problems(pack, folder)
+    problems += [
+        f"{language}: falta que lo revise un hablante nativo"
+        for language in pack.manifest.languages
+        if language not in also
+        and (added := read_language(folder, language))
+        and not added.reviewed_by
+    ]
     if problems:
         raise PackError(f"{folder.name}: " + "; ".join(problems))
     return pack
+
+
+class LanguageFile(Contract):
+    """`languages/<idioma>.yaml`: lo que un idioma suma a un paquete."""
+
+    reviewed_by: str | None = Field(description="Hablante nativo que lo revisó; null si nadie")
+    safety: dict[str, SafetyWords]
+    examples: dict[str, list[NonEmpty]]
+
+
+def read_language(folder: Path, language: Language) -> LanguageFile | None:
+    path = folder / "languages" / f"{language}.yaml"
+    if not path.is_file():
+        return None
+    try:
+        return LanguageFile.model_validate(read_yaml(path))
+    except ValidationError as error:
+        raise PackError(f"{folder.name}/{path.name}: {error}") from error
+
+
+def _add_language(
+    safety: list[dict[str, Any]], voices: list[dict[str, Any]], folder: Path, language: Language
+) -> None:
+    if added := read_language(folder, language):
+        known = {trigger["id"] for trigger in safety}
+        if unknown := sorted(added.safety.keys() - known):
+            raise PackError(f"{folder.name}: {language} nombra peligros que no existen: {unknown}")
+        for trigger in safety:
+            if words := added.safety.get(trigger["id"]):
+                trigger["phrases"][language] = words.phrases
+                trigger["say"][language] = words.say
+    # Sin voz propia usa la del inglés: el modelo de voz habla los diez idiomas.
+    if all(rule["language"] != language for rule in voices):
+        voices += [rule | {"language": language} for rule in voices if rule["language"] == "en"]
 
 
 def _problems(pack: Pack, folder: Path) -> list[str]:
@@ -196,10 +248,12 @@ def next_specialist(pack: Pack, case: CaseFile, role: Role) -> SpecialistConfig 
 
 
 MAX_WORDS_BETWEEN = 4
+MAX_SIGNS_BETWEEN = 10
+_UNSPACED = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 
 
 def _normalize(text: str) -> str:
-    plain = re.sub(r"['’]s\b", " is", text.lower())
+    plain = re.sub(r"['’]s\b", " is", text.lower()).replace("œ", "oe")
     plain = unicodedata.normalize("NFKD", plain)
     plain = "".join(c for c in plain if not unicodedata.combining(c) and c not in "'’")
     return " ".join(re.findall(r"\w+|\*", plain))
@@ -209,8 +263,12 @@ def _normalize(text: str) -> str:
 def _compiled(phrase: str) -> re.Pattern[str]:
     """`huel* gas`: palabras en orden, con pocas en medio.
 
-    `*` acepta cualquier final y `_` pide palabras seguidas: `se_cay* techo`.
+    `*` acepta cualquier final y `_` pide palabras seguidas: `se_cay* techo`. El japonés y el chino
+    no separan palabras: ahí cada parte se busca dentro del texto, en orden: `ガス 漏れ`.
     """
+    if _UNSPACED.search(phrase):
+        parts = [re.escape(_split(word)[0]) for word in phrase.replace("*", "").split()]
+        return re.compile(rf".{{0,{MAX_SIGNS_BETWEEN}}}".join(parts))
     words = [r"\w+" if word == "*" else re.escape(word) for word in _split(phrase)]
     words = [word.replace(r"\*", r"\w*").replace("_", " ") for word in words]
     return re.compile(r"\b" + rf"(?: \w+){{0,{MAX_WORDS_BETWEEN}}} ".join(words) + r"\b")

@@ -55,7 +55,7 @@ def test_every_pack_loads(folder: Path) -> None:
     [
         ("pack.yaml", "id: buildings", "id: other", "no coincide con la carpeta"),
         ("pack.yaml", "manual: agenda.md", "manual: lia.md", "falta el manual lia.md"),
-        ("pack.yaml", "[es, en]", "[es, en, no]", "falta qué decir en no"),
+        ("pack.yaml", "[es, en]", "[es, en, no]", "no: falta que lo revise un hablante nativo"),
         ("safety.yaml", "en: [smel* gas", "fr: [smel* gas", "gas_smell: sin frases en en"),
         ("pack.yaml", "tier: deep", "tier: deep\ntier: light", "clave repetida: tier"),
         ("voices.yaml", "situation: default", "situation: calm", "falta la voz de reception en es"),

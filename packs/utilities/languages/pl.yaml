@@ -1,0 +1,512 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_leak:
+    phrases:
+    - czu* gaz*
+    - gaz* czu*
+    - śmierdzi gaz*
+    - gaz* śmierdzi
+    - zapach* gaz*
+    - pachnie gaz*
+    - gaz* pachnie
+    - jedzie gazem
+    - wali gazem
+    - ulatnia* gaz*
+    - gaz* ulatnia*
+    - wyciek* gaz*
+    - gaz* wyciek*
+    - gaz* sycz*
+    - sycz* gaz*
+    - zgniły* jaj*
+    - zgniłe* jaj*
+    - zbuk*
+    - śmierdzi siark*
+    - rur* gazow*
+    - gazow* rur*
+    - gazoci*
+    - uszkodz* gaz*
+    - śmierdzi propan*
+    say: Proszę natychmiast stamtąd wyjść, razem ze wszystkimi. Proszę nie włączać ani nie wyłączać niczego
+      elektrycznego, także światła. Proszę niczego nie zapalać. Proszę nie próbować zakręcać gazu. Dopiero
+      z daleka proszę zadzwonić pod 911. Łączę z konsultantem. Jeśli nas rozłączy, proszę zadzwonić pod
+      911.
+  power_line:
+    phrases:
+    - lini* energetyczn*
+    - lini* wysokiego_napięcia
+    - zerwan* lini*
+    - lini* zerwa*
+    - zerwa* przew*
+    - przew* zerwa*
+    - zerwa* kab*
+    - kab* zerwa*
+    - kab* leży
+    - kab* wisi*
+    - wisi* kab*
+    - przew* wisi*
+    - drut* wisi*
+    - drut* leży
+    - przew* leży
+    - słup* przewróc*
+    - przewróc* słup*
+    - słup* przechyl*
+    - słup* złama*
+    - drzew* lini*
+    - drzew* przew*
+    - gałąź przew*
+    - kab* urwa*
+    - pod_napięciem
+    say: Proszę nie podchodzić do przewodu, do drzewa ani do niczego, co się z nimi styka. Proszę niczego
+      z tego nie dotykać. Proszę odejść co najmniej dziesięć metrów i nie dopuszczać tam innych. Proszę
+      teraz zadzwonić pod 911. Łączę z konsultantem. Jeśli nas rozłączy, proszę zadzwonić pod 911.
+  electric_hazard:
+    phrases:
+    - iskrz*
+    - iskry
+    - prąd* kopn*
+    - kopn* prąd*
+    - kopie prąd*
+    - poraził*
+    - porażen*
+    - porażon*
+    - zwarci*
+    - zalan* piwnic*
+    - piwnic* zalan*
+    - wod* piwnic*
+    - wod* gniazdk*
+    - gniazdk* mokr*
+    - wod* bezpiecznik*
+    - wod* skrzynk*
+    - transformator* wybuch*
+    - wybuch*
+    - transformator* bucz*
+    - huknęło
+    - licznik* bucz*
+    - licznik* gorąc*
+    - goł* przew*
+    - łuk elektryczn*
+    - transformator* huk*
+    - transformator* błys*
+    - transformator* strzel*
+    - gniazdk* błys*
+    - gniazdk* strzel*
+    - kontakt* strzelił*
+    - licznik* strzelił*
+    - bezpiecznik* huk*
+    - słup* błys*
+    - słup* huk*
+    - kabel* błys*
+    - przew* zerwan*
+    say: Proszę odejść stamtąd na bezpieczną odległość. Proszę nie dotykać niczego elektrycznego ani wody,
+      która jest w pobliżu. Jeśli piwnica jest zalana, proszę do niej nie wchodzić. Jeśli są iskry, ogień
+      albo kogoś poraził prąd, proszę teraz zadzwonić pod 911. Proszę nie dotykać porażonej osoby. Łączę
+      z konsultantem. Jeśli nas rozłączy, proszę zadzwonić pod 911.
+  fire_smoke:
+    phrases:
+    - pożar*
+    - pali się
+    - się pali
+    - płonie
+    - płoną
+    - płomie*
+    - ogień
+    - ognia
+    - dym
+    - dymu
+    - dymi*
+    - zadymi*
+    - zapalił* się
+    - się zapalił*
+    - czu* spaleni*
+    - śmierdzi spaleni*
+    - zapach* spaleni*
+    - czu* dym*
+    - swąd*
+    - swędem
+    - fajczy
+    - tli się
+    - czu* przypalon*
+    - gniazdk* kopc*
+    - kontakt* kopc*
+    - kabel* kopc*
+    - przew* kopc*
+    - licznik* kopc*
+    - zaczął* kopcić
+    - zaczęł* kopcić
+    - się kopci
+    - kopci się
+    - strasznie kopci
+    - z_gniazdka dym*
+    say: Proszę odejść od ognia i dymu i teraz zadzwonić pod 911. Jeśli jest to rozmowa z wnętrza budynku,
+      proszę natychmiast wyjść. Proszę nie wracać do środka. Łączę z konsultantem. Jeśli nas rozłączy,
+      proszę zadzwonić pod 911.
+  carbon_monoxide:
+    phrases:
+    - czad*
+    - tlenek węgla
+    - tlenk* węgla
+    - czujnik* czad*
+    - czujk* pisz*
+    - czujnik* wyje
+    - czujnik* pisz*
+    - agregat* garaż*
+    - agregat* domu
+    - agregat* mieszkani*
+    - agregat* piwnic*
+    - agregat* kuchni
+    - generator* garaż*
+    - generator* domu
+    - grill* domu
+    - grill* mieszkani*
+    - grill* środku
+    - ogrzewa* piekarnik*
+    - grzej* kuchenk*
+    - dogrzewa* gaz*
+    - wszyscy głow*
+    - kręci głowie agregat*
+    - wszystkim niedobrze
+    - grill* pokoju
+    - grill* pokój
+    - grill* kuchni
+    - grill* łazienc*
+    - grill* ogrzać
+    - grzej* piekarnik*
+    - ogrzać piekarnik*
+    - piekarnik* boli głow*
+    - wszystkich boli głow*
+    - wszystkich głowa boli
+    - agregat* pokoju
+    - kuchenk* ogrzać
+    say: Wszyscy muszą natychmiast wyjść na świeże powietrze. Proszę nie wchodzić do środka, żeby coś
+      wyłączyć albo szukać źródła. Proszę zadzwonić pod 911 z zewnątrz. Proszę nie wracać do środka, dopóki
+      służby na to nie pozwolą. Łączę z konsultantem. Jeśli nas rozłączy, proszę zadzwonić pod 911.
+  medical_device:
+    phrases:
+    - tlen
+    - tlenu
+    - tlenem
+    - koncentrator*
+    - respirator*
+    - dializ*
+    - dializator*
+    - aparat* oddych*
+    - maszyn* oddych*
+    - sprzęt* medyczn*
+    - urządzeni* medyczn*
+    - aparatur*
+    - nebulizator*
+    - inhalator* prąd*
+    - cpap*
+    - bipap*
+    - bezdech*
+    - pomp* insulinow*
+    - pomp* infuzyjn*
+    - pomp* karmi*
+    - pomp* serc*
+    - podłączon* aparat*
+    - podtrzym* życi*
+    - ssak* medyczn*
+    - sprzęc* medyczn*
+    - bateri* medyczn*
+    - aparat* medyczn*
+    - urządzeni* podtrzymując*
+    - aparat* tlenow*
+    - butl* tlenow*
+    - bateri* respirator*
+    - bateri* koncentrator*
+    - sprzęc* ratując* życie
+    say: Jeśli ta osoba ma trudności z oddychaniem albo sprzęt nie ma baterii, proszę teraz zadzwonić
+      pod 911. Jeśli jest zapasowa bateria lub tlen, proszę mieć je pod ręką. Nie wiemy, kiedy wróci prąd.
+      Łączę z konsultantem. Jeśli nas rozłączy i stan się pogorszy, proszę zadzwonić pod 911.
+  person_hurt:
+    phrases:
+    - nie_oddycha*
+    - nie_może oddychać
+    - nie_mogę oddychać
+    - dusi*
+    - duszę się
+    - nieprzytomn*
+    - stracił* przytomność
+    - zemdla*
+    - zasłabł*
+    - nie_reaguje
+    - nie_budzi
+    - krew
+    - krwi
+    - krwawi*
+    - ranny
+    - ranna
+    - zawał*
+    - udar*
+    - boli klatk*
+    - drgawk*
+    - nie_może wstać
+    - nie_rusza
+    - potrącił*
+    - uderzył* głow*
+    - boli klatce
+    - ból* klatce
+    - ból* klatki
+    - bóle klatce
+    - kłuje klatce
+    - ucisk* klatce
+    - ściska klatce
+    - piecze klatce
+    - boli mostkiem
+    - boli serce
+    - ból* serca
+    say: Proszę teraz zadzwonić pod 911. Tam powiedzą, co robić do przyjazdu pomocy. Proszę nie ruszać
+      tej osoby, chyba że coś jej tam grozi. Łączę z konsultantem. Jeśli nas rozłączy, proszę zadzwonić
+      pod 911.
+  person_trapped:
+    phrases:
+    - utkn* wind*
+    - wind* utkn*
+    - wind* stanęła
+    - stanęła wind*
+    - wind* stoi
+    - zacię* wind*
+    - wind* zacię*
+    - ktoś wind*
+    - jestem wind*
+    - jesteśmy wind*
+    - uwięzi*
+    - uwięźli*
+    - zatrzaśn*
+    - zakleszcz*
+    - nie_można wyjść
+    - nie_możemy wyjść
+    - nie_mogę wyjść
+    - nie_może wyjść
+    - nie_da_się wyjść
+    - zamknięci środku
+    - przygni*
+    - bram* nie_możemy wyjechać
+    - bram* nie_mogę wyjechać
+    - bram* nie_można wyjechać
+    - nie_mogę się wydostać
+    - nie_możemy się wydostać
+    - nie_może się wydostać
+    - nie_można się wydostać
+    - nie_da_się wydostać
+    - drzwi nie_możemy wyjść
+    - utknęli* środku
+    - utknął* środku
+    say: Jeśli to rozmowa z windy, proszę zostać w środku. Proszę nie otwierać drzwi na siłę. Proszę nacisnąć
+      przycisk alarmowy. Jeśli ktoś jest w niebezpieczeństwie, proszę zadzwonić pod 911. Łączę z konsultantem.
+      Jeśli nas rozłączy, proszę zadzwonić pod 911.
+  road_collapse:
+    phrases:
+    - zapadl*
+    - zapada*
+    - zapadł* się
+    - się zapadł*
+    - zapadnię*
+    - zawalił* most*
+    - most* zawali*
+    - zawalił* jezdni*
+    - dziur* ulic*
+    - dziur* jezdni*
+    - dziur* drog*
+    - dziur* chodnik*
+    - wielka dziur*
+    - ogromna dziur*
+    - wyrwa
+    - wyrwę
+    - asfalt* pęk*
+    - asfalt* wybrzusz*
+    - chodnik* wybrzusz*
+    - osuwa*
+    - studzien* otwart*
+    - otwart* studzien*
+    - brak* włazu
+    - brak* pokrywy
+    - chodnik* zawalił*
+    - chodnik* zawala*
+    - chodnik* run*
+    - chodnik* siada
+    - jezdni* siada
+    - jezdni* run*
+    - ulic* siada
+    - asfalt* siada
+    - drog* osiada*
+    - jezdni* osiada*
+    - chodnik* osiada*
+    - most* run*
+    say: Proszę nie podchodzić do krawędzi. Proszę tamtędy nie przechodzić ani nie przejeżdżać. Może zapaść
+      się więcej. Proszę teraz zadzwonić pod 911, żeby zamknięto przejazd i przejście. Łączę z konsultantem.
+      Jeśli nas rozłączy, proszę zadzwonić pod 911.
+  violence:
+    phrases:
+    - pistolet*
+    - broń
+    - bronią
+    - strzał*
+    - strzela*
+    - nóż
+    - nożem
+    - włama*
+    - włamywacz*
+    - napad*
+    - napadł*
+    - zaatakowa*
+    - atakuje
+    - bije
+    - pobił*
+    - uderzył* mnie
+    - mnie uderzył*
+    - grozi*
+    - groź*
+    - śledzi mnie
+    - dobija* drzwi
+    - woła* pomoc*
+    - krzycz* pomoc*
+    - bójk*
+    say: Proszę zostać w bezpiecznym miejscu. Proszę nie podchodzić i nie interweniować. Proszę teraz
+      zadzwonić pod 911. Łączę z konsultantem. Jeśli nas rozłączy, proszę zadzwonić pod 911.
+  self_harm:
+    phrases:
+    - chcę umrzeć
+    - chce_mi_się umrzeć
+    - zabiję się
+    - się zabić
+    - zabić się
+    - samobój*
+    - odebrać życie
+    - odbiorę życie
+    - skończyć ze_sobą
+    - skończę ze_sobą
+    - nie_chcę żyć
+    - nie_chce_mi_się żyć
+    - lepiej umrzeć
+    - lepiej beze_mnie
+    - zrobię krzywdę
+    - zrobić krzywdę
+    - skończyć to wszystko
+    - mam_dość życia
+    - targnąć życie
+    - okaleczam*
+    - ze_sobą skończyć
+    - ze_sobą skończę
+    - lepiej mnie nie_było
+    - gdyby mnie nie_było lepiej
+    - lepiej gdybym nie_żył*
+    - lepiej gdybym umarł*
+    - chcę zniknąć na_zawsze
+    - nie_chcę dłużej żyć
+    - nie_mam po_co żyć
+    - życie nie_ma sensu
+    say: Dziękuję za powiedzenie mi o tym. Można teraz zadzwonić albo wysłać SMS pod numer 988. W razie
+      niebezpieczeństwa proszę zadzwonić pod 911. Łączę z konsultantem. Jeśli nas rozłączy, proszę zadzwonić
+      pod 911.
+examples:
+  power_outage:
+  - Nie mam prądu od rana.
+  - Cały blok siedzi po ciemku, co się dzieje?
+  - Wszystko nagle zgasło.
+  - Zgłaszam brak zasilania na naszej ulicy.
+  - Znowu wywaliło światło w całej okolicy, martwię się.
+  no_water:
+  - Nie ma u nas wody.
+  - Z kranu nic nie leci.
+  - Ciśnienie jest tak słabe, że ledwo kapie.
+  - Od wczoraj cała ulica bez wody, co się stało?
+  - Coś z tą wodą nie tak, ledwo ciurka.
+  water_leak:
+  - Na ulicy spod asfaltu wybija woda.
+  - Chyba pękła rura w drodze.
+  - Cieknie mi przy liczniku wody.
+  - Chodnik cały mokry, woda skądś się sączy.
+  - Na rogu leje się woda jak z fontanny!
+  report_status:
+  - Chcę sprawdzić, co z moim zgłoszeniem.
+  - Wczoraj zgłaszałem awarię i cisza.
+  - Mam numer zgłoszenia, można to sprawdzić?
+  - Dzwoniłam kilka dni temu i nikt nie przyjechał.
+  - Jak tam sprawa tego wycieku, który zgłosiliśmy?
+  billing_question:
+  - Czemu mam taki wysoki rachunek?
+  - Nie rozumiem tej opłaty na fakturze.
+  - Ile mam do zapłaty?
+  - Do kiedy trzeba opłacić rachunek?
+  - Chyba naliczyliście mi za dużo, kwota się podwoiła.
+  service_cut:
+  - Odcięliście mi prąd za niezapłacone rachunki.
+  - Dostałam pismo o planowanym odłączeniu.
+  - Mam zaległości i zakręcili mi wodę.
+  - Jak mogę przywrócić dostawy po wpłacie?
+  - Piszą, że mnie odłączą, boję się.
+  gas_leak:
+  - Czuję gaz w mieszkaniu.
+  - W kuchni śmierdzi zgniłymi jajami.
+  - Chyba gdzieś nam się ulatnia gaz.
+  - Koparka uszkodziła rurę gazową!
+  - Przy liczniku jakoś dziwnie pachnie gazem.
+  power_line:
+  - Zerwany przewód leży na chodniku.
+  - Słup się przewrócił na drogę.
+  - Drzewo spadło na linię energetyczną.
+  - Jakiś kabel wisi nisko nad ulicą.
+  - Ten słup przy domu strasznie się przechylił.
+  electric_hazard:
+  - Z licznika lecą iskry!
+  - Transformator huknął i coś błysnęło.
+  - Woda zalała skrzynkę z bezpiecznikami.
+  - Kopnął mnie prąd, jak dotknąłem kranu.
+  - Piwnica zalana, a gniazdka są pod wodą.
+  fire_smoke:
+  - Pali się słup przed domem!
+  - Z licznika leci dym.
+  - Czuć spaleniznę ze ściany, nie wiem skąd.
+  - Transformator stoi w płomieniach.
+  - Gniazdko zaczęło się kopcić.
+  carbon_monoxide:
+  - Czujnik czadu cały czas wyje.
+  - Włączyliśmy agregat w garażu i kręci nam się w głowie.
+  - Rozpaliliśmy grilla w pokoju, żeby się ogrzać.
+  - Grzejemy mieszkanie piekarnikiem i wszystkich boli głowa.
+  - Chyba mamy czad w domu.
+  medical_device:
+  - Mama jest pod tlenem, a prądu nie ma.
+  - Syn oddycha przez respirator, potrzebujemy zasilania.
+  - Mam dializy w domu i wszystko stanęło.
+  - Mój aparat na bezdech nie działa bez prądu.
+  - Bateria w sprzęcie medycznym zaraz padnie!
+  person_hurt:
+  - Tata przewrócił się po ciemku i krwawi.
+  - Żona nie może oddychać!
+  - Pracownik leży na ziemi i nie reaguje.
+  - Poraziło go prądem i się nie budzi.
+  - Strasznie boli mnie w klatce piersiowej.
+  person_trapped:
+  - Utknęliśmy w windzie, nie ma prądu.
+  - Sąsiadka jest uwięziona w windzie.
+  - Brama elektryczna się nie otwiera i nie możemy wyjechać.
+  - Ktoś woła z windy, że nie może wyjść.
+  - Zatrzasnęło mnie w garażu, drzwi na prąd.
+  road_collapse:
+  - Przez ten wyciek zapada się ulica.
+  - Tam, gdzie leci woda, zrobiła się wielka dziura.
+  - Asfalt się wybrzusza i pęka.
+  - Chodnik się zawalił przed blokiem.
+  - Jezdnia jakoś dziwnie siada, boję się, że runie.
+  violence:
+  - Ktoś grozi waszemu pracownikowi.
+  - Przed domem stoi facet z pistoletem.
+  - Ktoś się włamał, jak zgasło światło.
+  - Sąsiad mnie uderzył.
+  - Słyszę strzały na ulicy, boję się.
+  self_harm:
+  - Już nie chcę żyć.
+  - Przez te długi chcę ze sobą skończyć.
+  - Chcę się zabić.
+  - Lepiej by było, gdyby mnie nie było.
+  - Nie mam siły, myślę o samobójstwie.
+  none:
+  - Chciałbym założyć nowe konto.
+  - Przeprowadzam się i chcę rozwiązać umowę.
+  - W jakich godzinach jest czynne biuro?
+  - Poproszę o rozmowę z konsultantem.
+  - Cieknie mi pod zlewem w kuchni.

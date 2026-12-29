@@ -15,6 +15,7 @@ RF-04 y RF-29.
 | `examples_generated.yaml` | Opcional: más ejemplos, escritos por un modelo y revisados |
 | `safety.yaml` | Por cada peligro, las frases que activan el protocolo y la respuesta aprobada |
 | `reading.md` | Lo que en este sector es o no es peligro; lo lee la segunda lectura |
+| `languages/<idioma>.yaml` | Lo que suma cada idioma que no es español ni inglés, y qué nativo lo revisó: ver [idiomas](languages.md) |
 | `voices.yaml` | Voz, ritmo y motivo por especialista, idioma y situación |
 | `transitions.yaml` | Traspasos permitidos |
 | `seed.yaml` | Clientes, PIN y órdenes inventados para los servidores simulados |
@@ -63,7 +64,8 @@ Julia, de Cuentas, usa el rol `agenda` porque el contrato no tiene uno propio y 
 - **Pasos:** cada `### id` dentro de “Pasos” es un valor de `manual_step` y `next_step`.
 - **Peligro:** cada hoja con urgencia `emergency` tiene un disparador con su mismo id, con frases
   y respuesta en todos los idiomas del paquete.
-- **Idiomas:** un idioma entra a `pack.yaml` cuando tiene frases de seguridad y voces revisadas.
+- **Idiomas:** un idioma entra a `pack.yaml` cuando tiene frases de seguridad y un nativo en `reviewed_by`.
+  `load_pack(folder, also=["fr"])` lo carga sin anunciarlo, solo para medir.
 - **YAML:** `no` es texto (el idioma noruego), `21:30` es texto y una clave repetida es un error.
 
 ## Frases de seguridad
@@ -81,8 +83,8 @@ que no se usaron para ajustarla (`bench/text/safety_unseen.yaml`), sin falsas al
 cotidianas. La meta del 100 % (CA-05) necesita la segunda red: el
 clasificador, que también puede ubicar la llamada en una hoja de peligro.
 
-El japonés y el chino no separan las palabras con espacios; habrá que adaptar la comparación antes
-de sumarlos.
+El japonés y el chino no separan las palabras con espacios: ahí se buscan los signos en orden, con hasta
+diez en medio.
 
 ## Niveles de los escenarios
 

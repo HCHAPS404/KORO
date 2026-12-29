@@ -120,7 +120,8 @@ _HOUSE = re.compile(
 def plain(text: str) -> str:
     """Minúsculas y sin tildes."""
     text = unicodedata.normalize("NFKD", text.lower().replace("’", "'"))
-    return "".join(c for c in text if not unicodedata.combining(c))
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return unicodedata.normalize("NFC", text)  # vuelve a unir las sílabas coreanas
 
 
 def in_digits(text: str) -> str:

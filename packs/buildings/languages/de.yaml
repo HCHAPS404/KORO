@@ -1,0 +1,452 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_smell:
+    phrases:
+    - riech* Gas
+    - Gas riech*
+    - riecht nach_Gas
+    - nach Gas
+    - Gasgeruch*
+    - Gasleck*
+    - Gas_leck*
+    - Gas ström*
+    - Gas austrit*
+    - Gas tritt
+    - Gas zischt
+    - zischt Gas*
+    - Gasleitung* zisch*
+    - Gasleitung* kaputt*
+    - stinkt Gas*
+    - Gas stink*
+    - faule* Eier*
+    - Schwefel* riech*
+    - riech* Schwefel*
+    - Gasherd* ohne_Flamme
+    - Gas an*gelassen
+    - Gashahn* offen*
+    - Gas kommt
+    say: Verlassen Sie sofort das Gebäude, alle zusammen. Fassen Sie keine Schalter an. Zünden Sie nichts
+      an. Wenn Sie draußen und weit weg sind, rufen Sie 911 an. Ich verbinde Sie mit einem Menschen. Wenn
+      die Verbindung abbricht, rufen Sie 911 an.
+  fire_smoke:
+    phrases:
+    - brennt
+    - es_brennt
+    - Feuer
+    - Feuer_gefangen
+    - Flammen
+    - Wohnungsbrand*
+    - Zimmerbrand*
+    - Küchenbrand*
+    - Brandgeruch*
+    - riech* verbrannt*
+    - riecht angebrannt*
+    - riecht verschmort*
+    - riecht brenzlig*
+    - Rauch
+    - Qualm*
+    - qualmt
+    - raucht Steckdose*
+    - Steckdose* raucht
+    - verraucht*
+    - in_Brand
+    - angefangen zu_brennen
+    - kokel*
+    - schmort*
+    - lodert*
+    say: Gehen Sie sofort raus und schließen Sie die Tür hinter sich. Nehmen Sie die Treppe, nicht den
+      Aufzug. Rufen Sie 911 von draußen an. Wenn Sie nicht rauskommen, rufen Sie jetzt sofort 911 an.
+      Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie 911 an.
+  carbon_monoxide:
+    phrases:
+    - Kohlenmonoxid*
+    - Kohlenstoffmonoxid*
+    - Monoxid*
+    - CO_Melder*
+    - CO_Warner*
+    - COMelder*
+    - CO Alarm*
+    - CO Melder* piep*
+    - schwindlig* Heizung*
+    - Heizung* schwindlig*
+    - Kopfschmerz* Heizung*
+    - Heizung* Kopfschmerz*
+    - Therme* schwindlig*
+    - Therme* übel*
+    - Therme* Kopfschmerz*
+    - Ofen* heizen
+    - heizen Backofen*
+    - Grill* drinnen
+    - drinnen grill*
+    - Grill* Wohnung
+    - Holzkohle* Wohnung
+    - alle Kopfweh
+    - alle Kopfschmerz*
+    - Kopfschmerz* uns schlecht
+    - Kopfschmerz* uns übel
+    - uns allen schlecht
+    - uns allen übel
+    - uns allen schwindlig*
+    - alle schwindlig*
+    - CO_Alarm*
+    - Kohlenmonoxidmelder*
+    - Gastherme* schwindlig*
+    - Gastherme* Kopfschmerz*
+    - Grill* Wohnzimmer
+    say: Gehen Sie alle sofort raus an die frische Luft. Suchen Sie nicht nach der Ursache. Rufen Sie
+      911 von draußen an. Gehen Sie nicht wieder hinein, bis man es Ihnen dort erlaubt. Ich verbinde Sie
+      mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie 911 an.
+  electric_hazard:
+    phrases:
+    - Funken
+    - funkt Steckdose*
+    - Stromschlag*
+    - Schlag bekommen
+    - Schlag gekriegt
+    - elektrisiert
+    - Kurzschluss*
+    - Wasser Steckdose*
+    - Steckdose* Wasser
+    - Steckdose* nass*
+    - Wasser Lampe*
+    - Lampe* Wasser
+    - Lampe* tropft
+    - tropft Lampe*
+    - Wasser Sicherungskasten*
+    - Sicherungskasten* nass*
+    - Wasser Strom*
+    - blanke* Kabel*
+    - Kabel* blank*
+    - Kabel* lose
+    - Kabel* hängt
+    - Kabel* frei*
+    - Steckdose* knistert
+    - Wasser Deckenlampe*
+    - Deckenlampe* Wasser
+    - Deckenlampe* tropft
+    - tropft Deckenlampe*
+    - Wasser Lichtschalter*
+    - Lichtschalter* Wasser
+    - Steckdose* raucht
+    - Steckdose* qualmt
+    - Steckdose* schmort*
+    - Sicherungskasten* Wasser
+    - Wasser Verteilerkasten*
+    - Stromkabel* Wasser
+    say: Gehen Sie weg vom Wasser. Fassen Sie nichts Elektrisches an. Wenn jemand einen Stromschlag bekommen
+      hat, fassen Sie die Person nicht an. Wenn jemand verletzt ist oder Sie Funken oder Feuer sehen,
+      rufen Sie 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie 911
+      an.
+  person_hurt:
+    phrases:
+    - verletzt*
+    - blutet
+    - Blut
+    - atmet nicht*
+    - keine_Luft
+    - nicht atmen
+    - bewusstlos*
+    - ohnmächtig*
+    - nicht ansprechbar
+    - wacht nicht
+    - reagiert nicht_mehr
+    - Herzinfarkt*
+    - Schlaganfall*
+    - Brustschmerz*
+    - Krampfanfall*
+    - Überdosis
+    - erstickt
+    - nicht aufstehen
+    - nicht bewegen
+    - Kopf gestoßen
+    - zusammengebrochen
+    - umgekippt ist
+    - gestürzt
+    - Notarzt*
+    say: Rufen Sie jetzt sofort 911 an. Dort sagt man Ihnen, was Sie tun sollen, bis Hilfe kommt. Ich
+      verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie 911 an.
+  person_trapped:
+    phrases:
+    - eingeschlossen*
+    - eingesperrt*
+    - Aufzug steckt
+    - steckt Aufzug
+    - Aufzug stecken*
+    - Fahrstuhl steckt
+    - steckt Fahrstuhl
+    - Fahrstuhl stecken*
+    - Lift steckt
+    - im_Aufzug fest*
+    - im_Fahrstuhl fest*
+    - Baby allein
+    - Baby drin*
+    - Kind drin*
+    - Kind eingeschlossen
+    - Kind allein Wohnung
+    - Tochter drin*
+    - Sohn drin*
+    - kommt nicht_mehr_raus
+    - komme nicht_mehr_raus
+    - kommen nicht_raus
+    - Kleine* ausgesperrt
+    - eingeklemmt*
+    - Fahrstuhl* stehen_geblieben
+    - Aufzug* stehen_geblieben
+    - Fahrstuhl* stehengeblieben
+    - Aufzug* stehengeblieben
+    - Fahrstuhl zwischen Etagen
+    - Aufzug zwischen Stockwerken
+    - nicht_mehr Bad raus
+    - nicht_mehr Badezimmer* raus
+    - nicht_mehr Toilette raus
+    - nicht_mehr Keller raus
+    - Aufzug* feststecken*
+    - Fahrstuhl* feststecken*
+    say: Wenn Sie im Aufzug sind, bleiben Sie drin. Öffnen Sie die Türen nicht mit Gewalt. Drücken Sie
+      den Alarmknopf. Wenn jemand in Gefahr ist, rufen Sie 911 an. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie 911 an.
+  violence:
+    phrases:
+    - Waffe*
+    - Pistole*
+    - Messer bedroh*
+    - mit_Messer
+    - mit_einem_Messer
+    - geschossen
+    - Schüsse
+    - schlägt mich
+    - mich geschlagen
+    - verprügel*
+    - greift an
+    - angegriffen
+    - Einbrecher*
+    - eingebrochen
+    - bricht ein
+    - jemand in_meiner_Wohnung
+    - Fremde* Wohnung
+    - Tür eintreten
+    - bedroht
+    - droht mir
+    - umbringen
+    - schreit Hilfe
+    - verfolgt mich
+    - Tür einzutreten
+    - Tür aufzubrechen
+    - Tür einzuschlagen
+    - tritt Tür ein
+    - treten Tür ein
+    - bricht Tür auf
+    - brechen Tür auf
+    - schlägt Tür ein
+    - Wohnung einzubrechen
+    - bedroht mich
+    - schlägt meine*
+    - geht auf_mich_los
+    say: Wenn Sie können, gehen Sie an einen sicheren Ort und rufen Sie jetzt sofort 911 an. Ich verbinde
+      Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie 911 an.
+  self_harm:
+    phrases:
+    - will sterben
+    - möchte sterben
+    - mich umbringen
+    - mir das_Leben
+    - Leben nehmen
+    - Selbstmord*
+    - Suizid*
+    - nicht_mehr leben
+    - will nicht_mehr
+    - mir was antun
+    - mir etwas antun
+    - mich verletzen
+    - Schluss machen mit_allem
+    - allem ein_Ende
+    - Leben beenden
+    - lieber tot
+    - ohne mich besser
+    - Leben keinen_Sinn
+    - keinen Sinn mehr
+    - mich ritz*
+    - mir etwas antue
+    - mir was antue
+    - mir selbst antue
+    - mir das_Leben nehme
+    - mich umbringe
+    - nicht_mehr leben will
+    - nicht_mehr leben möchte
+    - mir wehzutun
+    - Tabletten alle genommen
+    - Gedanken mich umzubringen
+    - will nicht_mehr aufwachen
+    - mich selbst verletze
+    say: Danke, dass Sie mir das sagen. Sie können jetzt sofort 988 anrufen oder eine Textnachricht an
+      988 schicken. Wenn Sie in Gefahr sind, rufen Sie 911 an. Ich verbinde Sie mit einem Menschen. Wenn
+      die Verbindung abbricht, rufen Sie 911 an.
+  structural_collapse:
+    phrases:
+    - Decke runter*
+    - Decke herunter*
+    - Decke eingestürzt
+    - Decke stürzt
+    - Decke bricht
+    - Decke kommt_runter
+    - Decke hängt durch
+    - Decke wölbt
+    - Decke Riss*
+    - Riss* Decke
+    - Wand eingestürzt
+    - Wand reißt
+    - Riss* Wand
+    - Balkon bricht
+    - Balkon abgebrochen
+    - Balkon löst
+    - Balkon wackelt
+    - Boden eingebrochen
+    - Boden abgesackt
+    - Boden sackt
+    - Putz runter*
+    - eingestürzt
+    - stürzt ein
+    - Riss* geht auf
+    - Riss* aufgeht
+    - Riss* wird größer
+    - Riss* wird breiter
+    - riesige* Riss* Wand
+    - Wand riesige* Riss*
+    - Wand großer Riss*
+    - Decke großer Riss*
+    - Wand kippt
+    - Wand bröckelt Riss*
+    - Mauer stürzt
+    - Balkon stürzt
+    say: Gehen Sie mit allen weg von diesem Bereich. Gehen Sie nicht wieder hinein. Wenn jemand verletzt
+      ist oder noch etwas herabstürzt, rufen Sie 911 an. Ich verbinde Sie mit einem Menschen. Wenn die
+      Verbindung abbricht, rufen Sie 911 an.
+examples:
+  ceiling_leak:
+  - Bei mir tropft es von der Decke.
+  - Von der Wohnung oben kommt Wasser durch.
+  - An der Decke ist ein nasser Fleck, der wird größer.
+  - Die Wand ist ganz nass, da läuft was runter.
+  - Hilfe, es regnet quasi mitten in mein Wohnzimmer!
+  pipe_leak:
+  - Unter der Spüle ist ein Rohr geplatzt.
+  - Die Waschmaschine läuft aus, alles schwimmt.
+  - Mein Wasserhahn lässt sich nicht mehr zudrehen.
+  - Da steht so eine Pfütze unterm Waschbecken.
+  - Der Schlauch am Klo spritzt wie verrückt.
+  drain_overflow:
+  - Die Toilette ist verstopft und läuft über.
+  - Aus dem Abfluss in der Dusche kommt Abwasser hoch.
+  - In der Küchenspüle steht dreckiges Wasser und steigt.
+  - Die Badewanne läuft nicht ab, was soll ich machen?
+  - Bei mir drückt es die ganze Brühe aus dem Abfluss.
+  no_water:
+  - Ich habe überhaupt kein Wasser.
+  - Aus dem Hahn kommt nichts mehr raus.
+  - Seit heute früh ist das Wasser weg.
+  - Ist bei Ihnen bekannt, dass das ganze Haus kein Wasser hat?
+  - Wir sitzen hier komplett auf dem Trockenen.
+  no_heat:
+  - Meine Heizung geht nicht.
+  - Die Heizkörper bleiben einfach kalt.
+  - Es ist eiskalt bei mir in der Wohnung.
+  - Ich glaube, die Heizungsanlage ist ausgefallen.
+  - Wir frieren, da tut sich gar nichts.
+  no_hot_water:
+  - Wir haben kein warmes Wasser.
+  - Die Dusche wird einfach nicht warm.
+  - Nach einer Minute ist das Wasser wieder kalt.
+  - Mein Boiler heizt nicht mehr.
+  - Es kommt nur noch kaltes Wasser, können Sie helfen?
+  locked_out:
+  - Ich habe mich ausgesperrt.
+  - Mein Schlüssel liegt noch drinnen.
+  - Die Tür ist zugefallen und ich stehe im Flur.
+  - Ich habe meinen Schlüssel verloren und komme nicht rein.
+  - Könnte mir jemand bitte die Wohnung aufschließen?
+  door_wont_lock:
+  - Meine Wohnungstür lässt sich nicht abschließen.
+  - Das Türschloss ist kaputt.
+  - Der Schlüssel dreht sich nicht mehr richtig rum.
+  - Die Tür geht nicht mehr ganz zu.
+  - Das Schloss hält nicht, die Tür springt immer auf.
+  neighbor_noise:
+  - Die Nachbarn feiern schon wieder total laut.
+  - Über mir läuft die Musik auf voller Lautstärke.
+  - Der Hund nebenan bellt ununterbrochen.
+  - Jemand bohrt hier mitten in der Nacht.
+  - Ich kann nicht schlafen, der Fernseher unten dröhnt so.
+  repair_visit:
+  - Ich würde gern einen Reparaturtermin vereinbaren.
+  - Das Fenster klemmt, kann da jemand kommen?
+  - Mein Backofen wird nicht mehr heiß.
+  - Die Schranktür ist aus der Schiene gesprungen.
+  - Die Spülmaschine springt nicht an.
+  order_status:
+  - Ich rufe wegen meiner Reparaturmeldung an.
+  - Wann kommt denn nun der Techniker?
+  - Ich habe das schon gemeldet, aber niemand kam.
+  - Können Sie mal nach meinem Ticket schauen?
+  - Ich wollte nur die Uhrzeit für morgen bestätigen.
+  gas_smell:
+  - Bei mir in der Küche riecht es nach Gas.
+  - Ich glaube, wir haben ein Gasleck.
+  - Im Treppenhaus stinkt es ganz stark nach Gas.
+  - Am Herd riecht es irgendwie nach faulen Eiern.
+  - Da zischt was an der Gasleitung, ich habe Angst.
+  fire_smoke:
+  - Es brennt in meiner Küche!
+  - Die Pfanne hat Feuer gefangen.
+  - Im Hausflur ist alles voller Rauch.
+  - Hier riecht es verbrannt, ich weiß nicht woher.
+  - Aus der Wand kommt Qualm raus.
+  carbon_monoxide:
+  - Unser CO-Melder piept die ganze Zeit.
+  - Der Kohlenmonoxidmelder ist losgegangen.
+  - Seit die Heizung läuft, ist uns total schwindlig.
+  - Wir haben alle Kopfschmerzen und uns ist schlecht.
+  - Wir haben den Grill drinnen an, wegen der Kälte.
+  electric_hazard:
+  - Aus der Steckdose kommen Funken.
+  - Ich habe am Kühlschrank einen Stromschlag bekommen.
+  - Aus der Deckenlampe läuft Wasser.
+  - Der Sicherungskasten ist ganz nass geworden.
+  - Da hängt ein blankes Kabel aus der Wand.
+  person_hurt:
+  - Mein Vater ist gestürzt und kann nicht aufstehen.
+  - Meine Frau ist bewusstlos!
+  - Er hat sich geschnitten und blutet stark.
+  - Sie kriegt keine Luft mehr.
+  - Meine Mutter wacht einfach nicht auf.
+  person_trapped:
+  - Ich stecke im Aufzug fest.
+  - Der Fahrstuhl ist zwischen zwei Etagen stehen geblieben.
+  - Mein Baby ist allein drin und die Tür ist zu.
+  - Meine Tochter ist im Zimmer eingeschlossen und weint.
+  - Meine Mutter kommt nicht mehr aus dem Bad raus.
+  violence:
+  - Im Flur steht ein Mann mit einer Waffe.
+  - Mein Partner schlägt mich.
+  - Jemand ist in meine Wohnung eingebrochen.
+  - Nebenan wird jemand verprügelt, glaube ich.
+  - Die versuchen gerade, meine Tür einzutreten!
+  self_harm:
+  - Ich will nicht mehr leben.
+  - Ich denke daran, mir das Leben zu nehmen.
+  - Es hat alles keinen Sinn mehr für mich.
+  - Ohne mich wären alle besser dran.
+  - Ich habe Angst, dass ich mir etwas antue.
+  structural_collapse:
+  - Ein Stück von der Decke ist runtergefallen.
+  - In der Wand ist ein riesiger Riss, der aufgeht.
+  - Der Balkon löst sich vom Haus.
+  - Die Decke hängt durch, die kommt gleich runter.
+  - Im Schlafzimmer ist der Boden abgesackt.
+  none:
+  - Ich möchte meine Miete bezahlen.
+  - Was kostet bei Ihnen eine Zweizimmerwohnung?
+  - Könnte ich bitte mit der Verwaltung sprechen?
+  - Ich habe ein fremdes Paket bekommen.
+  - Ich möchte meinen Mietvertrag kündigen.

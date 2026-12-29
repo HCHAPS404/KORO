@@ -31,19 +31,51 @@ _CORRECTS = re.compile(
 )
 
 
-_NO = re.compile(r"^\W*(?:no|nope|nah)\b", re.I)
-_INSTEAD = re.compile(
-    r"\b(?:mejor (?:no|otr[oa]|el|la|a|al|en|ll[eé]v\w+)|en realidad|actually|instead)\b", re.I
+# Los ocho idiomas que siguen los escribió un modelo: specs/pending.md, N-3.
+_NO = re.compile(
+    r"^\W*(?:no|nope|nah|non|nein|nie|nei|нет|не)\b|^\W*(?:いいえ|いえ|違|아니|아뇨|不|没有)", re.I
 )
-_DENIES = re.compile(r"\b(?:no|not|ni)\b|n't\b", re.I)
+_INSTEAD = re.compile(
+    r"\b(?:mejor (?:no|otr[oa]|el|la|a|al|en|ll[eé]v\w+)|en realidad|actually|instead"
+    r"|plutôt|en fait|lieber|eigentlich|doch|raczej|właściwie|jednak|heller|egentlig"
+    r"|лучше|вообще-то|на самом деле)\b|やっぱり|実は|それより|그냥|사실|차라리|还是|其实|改成",
+    re.I,
+)
+_DENIES = re.compile(
+    r"\b(?:no|not|ni|ne|pas|nicht|kein\w*|nie|ikke|не|нет|ни)\b|n't\b|n'|ない|ません|안 |않|没|不",
+    re.I,
+)
 _FILLER = {
     *("lleve", "lleva", "llevo", "mejor", "reali", "favor", "graci", "perdo", "quier", "tambi"),
     *("take", "taken", "pleas", "thank", "sorry", "actua", "inste", "would", "like", "just"),
     *("that", "this", "want", "bring"),
 }
 """Lo que acompaña a un cambio sin ser el dato."""
-_MAY_REPEAT = re.compile(r"\bPIN\b|algo más|anything else|\buna persona\b|\ba person\b", re.I)
+_MAY_REPEAT = re.compile(
+    r"\bPIN\b|algo más|anything else|\buna persona\b|\ba person\b"
+    r"|autre chose|noch etwas|sonst noch|coś jeszcze|noe (?:mer|annet)|ещ[её] что"
+    r"|что-(?:то|нибудь) ещ|他に|ほかに|더 (?:필요|도와)|다른|还有|别的"
+    r"|une personne|(?:einem|einer|einen) (?:Person|Mensch)|с человеком"
+    r"|z człowiekiem|et menneske|担当者|상담원|人工",
+    re.I,
+)
 """Preguntas que se pueden hacer varias veces: no piden un dato del caso."""
+
+
+_STOPS = str.maketrans("。！？", ".!?")
+_NOT_READ = re.compile(
+    r"^\W*(?:true|false|sí|si|no|yes|oui|non|ja|nein|tak|nie|nei|да|нет|はい|いいえ|네|예|아니요|是|不是|没有)\W*$"
+    r"|\bno (?:lo )?(?:sabe|sé)\b|\bnot sure\b|\bunknown\b|n't know\b|\b(?:sait|sais) pas\b"
+    r"|\bunbekannt\b|\bweiß\b.*\bnicht\b|\bnicht bekannt\b|\bnie wie(?:m|domo)?\b|\bvet ikke\b"
+    r"|\bukjent\b|\bне зна\w+|неизвестно|[分わ]か?ら(?:ない|ず)|不明|모르|모름|不知道|不清楚",
+    re.I,
+)
+"""Un sí, un no o un “no sabe” no es un texto que la persona tenga que oír tal cual."""
+
+
+def as_marks(text: str) -> str:
+    """Signos iguales en todos los idiomas. El japonés y el chino preguntan también con か y 吗."""
+    return re.sub(r"([か吗])\.", r"\1?", text.translate(_STOPS))
 
 
 def unconfirmed(pack: Pack, case: CaseFile) -> list[str]:
@@ -100,9 +132,9 @@ def agreed(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
     # KORO puede hablar dos veces seguidas: antes y después de una herramienta.
     before = recent[:-1]
     start = next((i for i in range(len(before), 0, -1) if before[i - 1].speaker != "koro"), 0)
-    read = " ".join(item.text for item in before[start:]).replace("？", "?")
+    read = " ".join(item.text for item in before[start:])
     # Quien contesta antes de que acabe la pregunta la corta, pero también la contesta.
-    asked = "?" in read or any(item.interrupted for item in before[start:])
+    asked = "?" in as_marks(read) or any(item.interrupted for item in before[start:])
     if not asked or not says_yes(answer) or _changes(case, answer):
         return False
     heard = _stems(read)
@@ -110,7 +142,9 @@ def agreed(pack: Pack, case: CaseFile, recent: list[Utterance]) -> bool:
         value
         for name in unconfirmed(pack, case)
         # El horario es un id: KORO lo lee como fecha y hora.
-        if name != "visit_slot" and isinstance(value := case.fields[name].value, str)
+        if name != "visit_slot"
+        and isinstance(value := case.fields[name].value, str)
+        and not _NOT_READ.search(value)
     ]
     return all(not _stems(text) or _stems(text) & heard for text in texts)
 
@@ -119,6 +153,7 @@ def says_yes(answer: str) -> bool:
     """El sí puede venir después de una queja: “¿Otra vez? Sí, ya te dije”."""
     if _YES.match(answer):
         return not re.fullmatch(r"\W*\w+\W*\?\W*", answer)
+    answer = answer.translate(_STOPS)
     parts = re.findall(r"[^.!?]+[.!?]*", answer)
     return any(_YES.match(part) and not part.endswith("?") for part in parts) and not any(
         _NO.match(part) for part in parts
@@ -150,7 +185,7 @@ def times_asked(recent: list[Utterance]) -> int:
 
 def _question(text: str) -> set[str]:
     """Las palabras de la última pregunta, si pide un dato."""
-    found = re.findall(r"[^.!?¿]+(?=\?)", text.replace("？", "?"))
+    found = re.findall(r"[^.!?¿]+(?=\?)", as_marks(text))
     return _stems(found[-1]) if found and not _MAY_REPEAT.search(found[-1]) else set()
 
 
@@ -169,4 +204,12 @@ def _stems(text: str) -> set[str]:
     """Comienzos de las palabras largas: “gotea” y “goteando” cuentan como la misma."""
     text = unicodedata.normalize("NFKD", text.lower())
     text = "".join(c for c in text if not unicodedata.combining(c))
-    return {word[:5] for word in re.findall(r"\w{4,}", text)}
+    # Sin esto, cada sílaba coreana queda partida en sus letras.
+    text = unicodedata.normalize("NFC", text)
+    stems = {
+        word[:5] for word in re.findall(r"[^\W\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]{4,}", text)
+    }
+    # El japonés y el chino no separan palabras, y el coreano les pega terminaciones: por pares.
+    for run in re.findall(r"[\u30a0-\u30ff\u4e00-\u9fff]{2,}|[\uac00-\ud7a3]{2,}", text):
+        stems |= {run[i : i + 2] for i in range(len(run) - 1)}
+    return stems

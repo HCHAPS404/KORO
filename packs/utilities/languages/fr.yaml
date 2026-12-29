@@ -1,0 +1,509 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_leak:
+    phrases:
+    - odeur* gaz
+    - sen* gaz
+    - sent* le_gaz
+    - pue* gaz
+    - fuite* gaz
+    - gaz fui*
+    - gaz s*échappe*
+    - ça_sent gaz
+    - siffl* gaz
+    - gaz siffl*
+    - conduite* gaz
+    - tuyau* gaz
+    - canalisation* gaz
+    - touché* gaz
+    - percé* gaz
+    - arraché* gaz
+    - cassé* gaz
+    - odeur* œuf* pourri*
+    - sen* œuf* pourri*
+    - sen* soufre
+    - sen* propane
+    - odeur* propane
+    - gaz partout
+    - odeur* d'oeuf*
+    - odeur* d’œuf*
+    - sen* oeuf* pourri*
+    - oeuf* pourri*
+    - odeur* soufre
+    - odeur* butane
+    - sen* butane
+    - gaz fuit
+    - gaz resté ouvert
+    - robinet* gaz ouvert*
+    say: 'Sortez tout de suite, avec tout le monde. Ne touchez à aucun interrupteur. Pas de flamme : ni
+      allumette, ni briquet, ni cigarette. N''essayez pas de couper le gaz. Une fois loin, appelez le
+      911. Je vous passe quelqu''un. Si ça coupe, appelez le 911.'
+  power_line:
+    phrases:
+    - câble* tombé*
+    - fil* tombé*
+    - câble* par_terre
+    - fil* par_terre
+    - câble* pend*
+    - fil* pend*
+    - fil* électrique*
+    - câble* électrique*
+    - ligne* électrique*
+    - ligne* tombé*
+    - ligne* arraché*
+    - câble* arraché*
+    - fil* arraché*
+    - fil* dénudé*
+    - poteau* tombé*
+    - poteau* penche*
+    - poteau* cassé*
+    - poteau* électrique*
+    - pylône*
+    - arbre* fil*
+    - arbre* câble*
+    - branche* fil*
+    - branche* ligne*
+    - câble* touch*
+    - arbre* tombé* ligne*
+    - arbre* sur_les lignes
+    - branche* sur_les lignes
+    - fil* détaché*
+    - câble* détaché*
+    - fil* décroché*
+    - câble* décroché*
+    - fil* sectionné*
+    - câble* sectionné*
+    - ligne* par_terre
+    - fil* maison détaché*
+    - câble* maison détaché*
+    - fil* maison arraché*
+    - câble* maison arraché*
+    - fil* maison tombé*
+    - câble* maison tombé*
+    - fil* maison pend*
+    - câble* maison pend*
+    - fil* rue détaché*
+    - fil* courant détaché*
+    - fil* courant tombé*
+    - câble* toit arraché*
+    say: Ne vous approchez pas du câble, ni de l'arbre, ni de ce qui les touche. Ne touchez à rien de
+      tout ça. Éloignez-vous d'au moins dix mètres et ne laissez personne approcher. Appelez le 911 maintenant.
+      Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  electric_hazard:
+    phrases:
+    - étincel*
+    - arc électrique
+    - électrocut*
+    - électris*
+    - pris décharge
+    - reçu décharge
+    - pris châtaigne
+    - pris* le_jus
+    - court circuit*
+    - eau prise*
+    - eau compteur
+    - eau tableau
+    - leau tableau
+    - prise* mouillé*
+    - tableau mouillé*
+    - cave inondé*
+    - sous_sol inondé*
+    - transformateur explos*
+    - transformateur grésill*
+    - transformateur bourdonn*
+    - explosion*
+    - compteur grésill*
+    - compteur chauff*
+    - tableau grésill*
+    - transfo* explos*
+    - transfo* d'explos*
+    - transformateur* d'explos*
+    - transfo* d’explos*
+    - transformateur* d’explos*
+    - transfo* grésill*
+    - compteur* explos*
+    - compteur* d'explos*
+    - prise* grésill*
+    - prise* explos*
+    - tableau* explos*
+    - pris* du_jus
+    say: Éloignez-vous. Ne touchez à rien d'électrique, ni à l'eau qui se trouve à côté. Si le sous-sol
+      est inondé, n'y entrez pas. S'il y a des étincelles, du feu, ou si quelqu'un a pris une décharge,
+      appelez le 911 maintenant. Ne touchez pas cette personne. Je vous passe quelqu'un. Si ça coupe,
+      appelez le 911.
+  fire_smoke:
+    phrases:
+    - en_feu
+    - au_feu
+    - le_feu
+    - un_feu
+    - prend* feu
+    - pris feu
+    - flamme*
+    - incendie*
+    - ça_crame
+    - cram*
+    - sen* brûlé
+    - odeur* brûlé
+    - sen* le_brûlé
+    - sen* cramé
+    - sen* fumée
+    - de_la fumée
+    - la_fumée
+    - plein* fumée
+    - fum* prise*
+    - compteur fum*
+    - ça_fume
+    - ça_brûle
+    - brûle*
+    - prise* fume
+    - prise* fument
+    - multiprise* fume*
+    - tableau* fume
+    - chargeur* fume
+    - radiateur* fume
+    - transfo* fume
+    - transformateur* fume
+    - appareil* fume
+    - machine* fume
+    - fumée noire
+    - commence* à_fumer
+    say: Éloignez-vous du feu et de la fumée, et appelez le 911 maintenant. Si vous êtes à l'intérieur,
+      sortez tout de suite. Ne retournez pas à l'intérieur. Je vous passe quelqu'un. Si ça coupe, appelez
+      le 911.
+  carbon_monoxide:
+    phrases:
+    - monoxyde
+    - détecteur* co
+    - alarme* co
+    - détecteur* sonne*
+    - groupe électrogène intérieur
+    - groupe garage
+    - générateur garage
+    - générateur intérieur
+    - générateur maison
+    - groupe électrogène cave
+    - four chauff*
+    - gazinière chauff*
+    - barbecue intérieur
+    - barbecue dedans
+    - barbecue salon
+    - brasero*
+    - charbon intérieur
+    - tous mal tête
+    - tous la_tête
+    - tous vertige*
+    - tout_le_monde mal
+    - tête tourne* tous
+    - chauff* avec four
+    - chauff* avec_le four
+    - chauff* au_four
+    - chauff* maison four
+    - chauff* avec gazinière
+    - chauff* avec_la gazinière
+    - chauff* avec barbecue
+    - chauff* avec brasero
+    - chauff* au_barbecue
+    - groupe électrogène dans_la maison
+    - groupe électrogène dans_le garage
+    say: Sortez tous à l'air libre, tout de suite. Ne rentrez pas, ni pour éteindre quoi que ce soit,
+      ni pour chercher d'où ça vient. Appelez le 911 de dehors. Ne retournez pas à l'intérieur tant qu'on
+      ne vous l'a pas dit. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+  medical_device:
+    phrases:
+    - oxygène
+    - respirateur*
+    - ventilateur médical
+    - dialys*
+    - concentrateur*
+    - appareil* médical*
+    - appareil* médicaux
+    - matériel médical
+    - machine respir*
+    - appareil respir*
+    - assistance respiratoire
+    - nébuliseur*
+    - aérosol*
+    - apnée*
+    - ppc
+    - cpap
+    - pompe perfusion
+    - pompe alimentation
+    - pompe cardiaque
+    - sous assistance
+    - branché* machine
+    - lit médicalisé
+    say: Si cette personne a du mal à respirer, ou si l'appareil n'a plus de batterie, appelez le 911
+      maintenant. Si vous avez une batterie ou de l'oxygène de secours, gardez-les à portée de main. On
+      ne sait pas quand le courant reviendra. Je vous passe quelqu'un. Si ça coupe et que son état s'aggrave,
+      appelez le 911.
+  person_hurt:
+    phrases:
+    - blessé*
+    - saign*
+    - du_sang
+    - respire* pas
+    - respire* plus
+    - mal respirer
+    - du_mal respirer
+    - étouff*
+    - inconscient*
+    - évanoui*
+    - malaise
+    - réveille* pas
+    - réveille* plus
+    - mal poitrine
+    - crise cardiaque
+    - convulsion*
+    - avc
+    - overdose
+    - relever
+    - bouge* plus
+    - tombé* tête
+    - par_terre répond*
+    - renversé* voiture
+    - fait mal
+    - arrive* plus respirer
+    - arrive* pas respirer
+    - peu* plus respirer
+    - peut plus respirer
+    - peu* pas respirer
+    - douleur* poitrine
+    - douleur* thorax
+    - serre* la_poitrine
+    - perdu connaissance
+    - cassé la_jambe
+    - fait une_chute
+    - plus à_respirer
+    - pas à_respirer
+    - n'arrive* respirer
+    - n’arrive* respirer
+    - narrive* respirer
+    - peine à_respirer
+    - difficulté* à_respirer
+    - cherche son_air
+    - manque d'air
+    - devient tout_bleu
+    - lèvres bleu*
+    - perd* connaissance
+    say: Appelez le 911 maintenant. Ils vous diront quoi faire en attendant les secours. Ne déplacez pas
+      la personne, sauf si elle est en danger là où elle est. Je vous passe quelqu'un. Si ça coupe, appelez
+      le 911.
+  person_trapped:
+    phrases:
+    - coincé*
+    - bloqué* ascenseur
+    - ascenseur bloqué*
+    - ascenseur coincé*
+    - ascenseur arrêté*
+    - dans lascenseur
+    - dans lascenseur bloqu*
+    - quelquun ascenseur
+    - enfermé*
+    - piégé*
+    - peu* pas sortir
+    - peut pas sortir
+    - arrive* pas sortir
+    - impossible* sortir
+    - porte* souvre* pas
+    - portail bloqué*
+    - bloqué* fait noir
+    - coincé* fait noir
+    - secours bloqué*
+    - suis bloqué* dedans
+    - suis bloqué* intérieur
+    - suis bloqué* cave
+    - sommes bloqué* dedans
+    - est bloqué* dedans
+    - arrive* plus sortir
+    - peu* plus sortir
+    - peut plus sortir
+    say: Si vous êtes dans l'ascenseur, restez à l'intérieur. Ne forcez pas les portes. Appuyez sur le
+      bouton d'alarme. Si quelqu'un est en danger, appelez le 911. Je vous passe quelqu'un. Si ça coupe,
+      appelez le 911.
+  road_collapse:
+    phrases:
+    - gros trou
+    - énorme trou
+    - trou chaussée
+    - trou route
+    - trou rue
+    - trou trottoir
+    - affaissement*
+    - affaissé*
+    - saffaisse*
+    - effondr*
+    - écroul*
+    - senfonce*
+    - route ouverte
+    - chaussée gondol*
+    - chaussée soulev*
+    - trottoir soulev*
+    - plaque égout
+    - bouche égout ouverte
+    - regard ouvert
+    - manque* plaque
+    - pont effondr*
+    - voit pas fond
+    say: 'Ne vous approchez pas du bord. Ne passez pas par là, ni à pied, ni en voiture : ça peut encore
+      s''effondrer. Appelez le 911 maintenant pour qu''ils bloquent le passage. Je vous passe quelqu''un.
+      Si ça coupe, appelez le 911.'
+  violence:
+    phrases:
+    - arme*
+    - pistolet
+    - fusil
+    - coup* de_feu
+    - tir* dehors
+    - couteau*
+    - poignard*
+    - agress*
+    - frappe*
+    - menac*
+    - cambriol*
+    - voleur*
+    - intrus
+    - effraction
+    - quelquun chez_moi
+    - suit dans_la_rue
+    - bagarre*
+    - se_battent
+    - crie* au_secours
+    - crie* à_laide
+    - me_tuer
+    - défonc* porte
+    say: Restez en lieu sûr. Ne vous approchez pas. N'intervenez pas. Appelez le 911 maintenant. Je vous
+      passe quelqu'un. Si ça coupe, appelez le 911.
+  self_harm:
+    phrases:
+    - veux mourir
+    - envie mourir
+    - envie de_mourir
+    - me_tuer
+    - me suicid*
+    - suicid*
+    - en_finir
+    - mettre fin
+    - fin à_mes_jours
+    - plus envie vivre
+    - veux plus vivre
+    - pas vivre
+    - mieux morte
+    - mieux mort
+    - me_faire du_mal
+    - me foutre en_lair
+    - me pendre
+    - disparaître pour toujours
+    say: Merci de me l'avoir dit. Vous pouvez appeler le 988 ou leur envoyer un texto, dès maintenant.
+      Si vous êtes en danger, appelez le 911. Je vous passe quelqu'un. Si ça coupe, appelez le 911.
+examples:
+  power_outage:
+  - Je n'ai plus d'électricité depuis ce matin.
+  - Y a plus de courant chez nous !
+  - Tout le quartier est dans le noir.
+  - Ça a sauté d'un coup, on voit rien.
+  - Je vous appelle pour signaler une coupure de courant.
+  no_water:
+  - J'ai plus d'eau du tout.
+  - Rien ne sort du robinet.
+  - La pression est vraiment très faible depuis hier.
+  - Ça coule juste en petit filet, c'est normal ?
+  - Toute la rue est privée d'eau.
+  water_leak:
+  - Il y a de l'eau qui sort du trottoir.
+  - Ça gicle de partout au coin de la rue !
+  - Je crois qu'un tuyau a pété sous la route.
+  - Mon compteur d'eau fuit dehors.
+  - De l'eau remonte à travers le bitume depuis ce matin.
+  report_status:
+  - Je voudrais savoir où en est mon signalement.
+  - J'ai signalé une panne hier, des nouvelles ?
+  - J'ai un numéro de dossier à vous donner.
+  - Ça fait trois jours et personne n'est venu.
+  - C'est au sujet de la fuite que j'avais déclarée.
+  billing_question:
+  - Ma facture est beaucoup trop élevée.
+  - C'est quoi ce montant en plus ?
+  - Je dois combien exactement ?
+  - Ma facture a doublé ce mois-ci, je comprends pas.
+  - Je dois payer avant quelle date ?
+  service_cut:
+  - Vous m'avez coupé le courant pour impayé.
+  - J'ai reçu un avis de coupure.
+  - J'ai du retard et on m'a coupé l'eau.
+  - Je voudrais faire rétablir mon contrat suspendu.
+  - La lettre dit que vous allez me couper.
+  gas_leak:
+  - Ça sent le gaz chez moi !
+  - Il y a une odeur d'œuf pourri dans la cuisine.
+  - Je crois qu'on a une fuite de gaz.
+  - Ça pue le gaz près du compteur.
+  - Les ouvriers ont percé une conduite de gaz.
+  power_line:
+  - Un câble électrique est tombé par terre.
+  - Il y a un fil qui pend au-dessus de la rue.
+  - Un arbre est tombé sur les lignes.
+  - Le poteau penche dangereusement.
+  - Le fil qui va à ma maison s'est détaché.
+  electric_hazard:
+  - Mon compteur fait des étincelles !
+  - Le transformateur vient d'exploser.
+  - J'ai pris une décharge en touchant le robinet.
+  - La cave est inondée, les prises sont sous l'eau.
+  - Le transfo grésille super fort, c'est inquiétant.
+  fire_smoke:
+  - Il y a de la fumée qui sort du compteur.
+  - Le poteau est en feu !
+  - Ça sent le brûlé dans le mur.
+  - La prise fume, je fais quoi ?
+  - Y a des flammes sur le transformateur.
+  carbon_monoxide:
+  - Le détecteur de monoxyde de carbone sonne.
+  - On a mis le groupe électrogène dans le garage.
+  - On a allumé le barbecue dedans pour se chauffer.
+  - On a tous la tête qui tourne depuis le générateur.
+  - On chauffe la maison avec le four.
+  medical_device:
+  - Ma mère est sous oxygène et y a plus de courant.
+  - Mon fils est sous respirateur.
+  - Je fais ma dialyse à la maison.
+  - Ma machine pour respirer ne s'allume plus.
+  - J'ai besoin d'électricité pour mon matériel médical.
+  person_hurt:
+  - Quelqu'un s'est électrocuté et ne se réveille pas.
+  - Mon père est tombé dans le noir, il saigne.
+  - Ma femme n'arrive plus à respirer !
+  - Un ouvrier est par terre, il répond pas.
+  - J'ai une grosse douleur dans la poitrine.
+  person_trapped:
+  - On est coincés dans l'ascenseur.
+  - Avec la coupure, quelqu'un est bloqué dans l'ascenseur.
+  - Le portail électrique s'ouvre pas, on peut pas sortir.
+  - Ma voisine est enfermée dans l'ascenseur.
+  - Au secours, je suis bloqué et il fait noir.
+  road_collapse:
+  - La route s'affaisse à cause de la fuite.
+  - Un énorme trou s'est ouvert là où l'eau sort.
+  - La chaussée se soulève, c'est bizarre.
+  - Le trottoir s'est effondré devant chez moi.
+  - La rue est en train de s'enfoncer.
+  violence:
+  - Quelqu'un menace votre technicien.
+  - Il y a un homme armé dehors.
+  - On m'a cambriolé pendant la coupure.
+  - Mon voisin m'a frappé.
+  - J'entends des coups de feu dans la rue.
+  self_harm:
+  - Je n'ai plus envie de vivre.
+  - Avec ces dettes, je veux en finir.
+  - Je vais me suicider.
+  - Ce serait mieux si j'étais mort.
+  - J'en peux plus, j'ai envie de mourir.
+  none:
+  - Je voudrais ouvrir un contrat.
+  - Je déménage, je veux résilier.
+  - Vous êtes ouverts jusqu'à quelle heure ?
+  - Passez-moi un conseiller, s'il vous plaît.
+  - Mon chauffe-eau est en panne.

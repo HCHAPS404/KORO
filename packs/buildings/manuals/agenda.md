@@ -7,6 +7,14 @@
 - **Frases propias:**
   - es: “Busquemos un buen momento.” / “Te leo cómo queda.”
   - en: “Let's find a good time.” / “Let me read that back.”
+  - fr: “On va trouver un bon créneau.” / “Je vous relis tout ça.”
+  - de: “Schauen wir mal, wann es gut passt.” / “Ich lese Ihnen das noch mal vor.”
+  - ja: “ご都合のいい日時を探しましょう。” / “内容を読み上げて確認しますね。”
+  - ru: “Давайте подберём удобное время.” / “Давайте повторю, что получилось.”
+  - ko: “편하신 시간을 같이 찾아볼게요.” / “제가 다시 한번 읽어 드릴게요.”
+  - pl: “Znajdźmy dogodny termin.” / “Przeczytam, co mam zapisane.”
+  - no: “La oss finne et tidspunkt som passer.” / “Jeg leser det opp for deg.”
+  - zh: “咱们来找个合适的时间。” / “我给您复述一遍。”
 
 ## Pasos
 

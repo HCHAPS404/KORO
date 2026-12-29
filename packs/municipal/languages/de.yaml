@@ -1,0 +1,436 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  power_line:
+    phrases:
+    - Stromleitung*
+    - Stromkabel*
+    - Oberleitung*
+    - Hochspannung*
+    - Strommast*
+    - Telefonmast*
+    - Mast umgefallen
+    - Mast umgekippt
+    - Mast schief
+    - Kabel* hängt
+    - Kabel* hängen
+    - Kabel* runter*
+    - Kabel* Boden
+    - Kabel* Straße
+    - Kabel* liegt
+    - Leitung* runtergerissen
+    - Leitung* gerissen
+    - Leitung* hängt
+    - Baum* Leitung*
+    - Ast Leitung*
+    - Funken*
+    - funkt
+    - Draht hängt
+    say: Gehen Sie nicht in die Nähe. Fassen Sie das Kabel nicht an, den Baum nicht, und auch nichts,
+      was damit in Berührung ist. Halten Sie mindestens zehn Meter Abstand, und halten Sie andere fern.
+      Rufen Sie jetzt die 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen
+      Sie die 911 an.
+  gas_leak:
+    phrases:
+    - riecht* Gas
+    - rieche* Gas
+    - Gas riech*
+    - Gasgeruch*
+    - nach Gas
+    - Gasleck*
+    - Gas leck*
+    - Gas ausström*
+    - Gas strömt
+    - Gas tritt
+    - Gas zischt
+    - Gasleitung*
+    - Gasrohr*
+    - faule* Eier*
+    - Schwefel*
+    - stinkt* Gas
+    - Propan*
+    - Gasflasche*
+    - tritt* Gas aus
+    - ström* Gas aus
+    - kommt Gas raus
+    - entweicht Gas
+    - Gas entweicht
+    - riecht* nach_Gas
+    - zischt Gasleitung
+    - Gas abdreh* nicht
+    - Gashahn* kaputt
+    - Gestank* Gas*
+    - Gas* undicht*
+    - Leitung* zischt
+    say: Gehen Sie weg von dort, zusammen mit allen anderen. Zünden Sie nichts an. Schalten Sie nichts
+      ein. Starten Sie auch kein Auto. Suchen Sie nicht nach der Ursache. Sobald Sie weit weg sind, rufen
+      Sie die 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die
+      911 an.
+  fire_smoke:
+    phrases:
+    - brennt
+    - brennen
+    - brennende*
+    - Feuer
+    - Flammen*
+    - Brand
+    - Wohnungsbrand*
+    - Rauch
+    - raucht
+    - Qualm*
+    - qualmt
+    - verbrannt riecht
+    - riecht* verbrannt
+    - riecht* angebrannt
+    - Brandgeruch*
+    - Feuer gefangen
+    - in Brand
+    - lichterloh
+    - verraucht*
+    - kokelt
+    - schmort*
+    say: 'Gehen Sie weg von Feuer und Rauch, und rufen Sie jetzt die 911 an. Wenn Sie drinnen sind: Gehen
+      Sie sofort raus. Gehen Sie nicht wieder hinein. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung
+      abbricht, rufen Sie die 911 an.'
+  person_hurt:
+    phrases:
+    - verletzt*
+    - Verletzung*
+    - blutet
+    - bluten
+    - Blut
+    - atmet nicht
+    - nicht* atmen
+    - keine Luft
+    - bewusstlos*
+    - ohnmächtig*
+    - nicht ansprechbar
+    - wacht nicht
+    - bewegt_sich nicht
+    - zusammengebrochen
+    - umgekippt Mann
+    - Herzinfarkt*
+    - Schlaganfall*
+    - Brustschmerz*
+    - Krampfanfall*
+    - angefahren
+    - überfahren
+    - nicht aufstehen
+    - liegt Boden
+    - Kopf gestoßen
+    say: Rufen Sie jetzt die 911 an. Dort sagt man Ihnen, was Sie tun sollen, bis Hilfe kommt. Bewegen
+      Sie die verletzte Person nicht, außer sie ist dort in Gefahr. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  person_trapped:
+    phrases:
+    - eingeklemmt*
+    - eingeschlossen*
+    - gefangen
+    - verschüttet*
+    - nicht raus*
+    - nicht mehr raus*
+    - kommt nicht raus*
+    - kommen nicht raus*
+    - steckt fest
+    - stecken fest
+    - festsitz*
+    - sitzt fest
+    - unter Baum
+    - Baum* Haus
+    - Baum* Auto
+    - Leute drin*
+    - jemand drin*
+    - Person* drin*
+    - eingesperrt*
+    - drunter liegt
+    - Auto* gefallen
+    say: Rufen Sie jetzt die 911 an. Die Rettungskräfte können die Person sicher befreien. Versuchen Sie
+      nicht, den Baum zu bewegen, und auch nichts anderes, was heruntergefallen ist. Ich verbinde Sie
+      mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  road_collapse:
+    phrases:
+    - Erdfall*
+    - Krater*
+    - Straße* eingebrochen
+    - Straße* eingesackt
+    - Straße* abgesackt
+    - Fahrbahn eingebrochen
+    - Fahrbahn abgesackt
+    - Boden eingebrochen
+    - Boden abgesackt
+    - eingestürzt*
+    - Einsturz*
+    - Gullydeckel fehlt
+    - Kanaldeckel fehlt
+    - Gully offen
+    - offene* Gully*
+    - offene* Schacht*
+    - Schacht offen
+    - Deckel fehlt
+    - Deckel weg
+    - riesige* Loch
+    - tiefe* Loch
+    - Loch Auto
+    - fehlt* Gullydeckel
+    - fehlt* Kanaldeckel
+    - Gullydeckel weg
+    - Loch* so tief*
+    - Loch* keinen Boden
+    - Fahrbahn* aufgerissen
+    - Straße* aufgerissen
+    - Straße* weggebrochen
+    - bricht Straße weg
+    - Boden sackt* ab
+    - Loch Fahrbahn
+    - Straße* sackt*
+    say: Halten Sie Abstand von der Kante. Überqueren Sie die Stelle nicht, weder zu Fuß noch mit dem
+      Auto. Es kann noch mehr einbrechen. Rufen Sie jetzt die 911 an, damit die Stelle abgesperrt wird.
+      Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  rising_water:
+    phrases:
+    - überflutet*
+    - Überflutung*
+    - überschwemmt*
+    - Überschwemmung*
+    - Hochwasser*
+    - Wasser steigt
+    - Wasser steigen*
+    - steigt Wasser
+    - Wasser läuft rein
+    - Wasser Keller
+    - Wasser Haus
+    - Wasser Wohnung
+    - unter Wasser
+    - steht_unter Wasser
+    - Wasser bis
+    - weggespült*
+    - mitgerissen*
+    - Sturzflut*
+    - über* Ufer
+    - Autos schwimmen
+    - vollgelaufen*
+    - läuft voll
+    - läuft Wasser Häuser
+    - Wasser in_die Häuser
+    - Wasser in_den Keller
+    - drückt* Wasser rein
+    - Strömung reißt
+    - reißt Autos mit
+    - Wasser steht* kniehoch
+    - Wasser* immer höher
+    - Pegel steigt
+    - Bach tritt*
+    - Fluss tritt*
+    - Damm bricht
+    say: Gehen Sie an eine höher gelegene Stelle. Durchqueren Sie das Wasser nicht, weder zu Fuß noch
+      mit dem Auto. Wenn jemand nicht herauskommt oder das Wasser weiter steigt, rufen Sie jetzt die 911
+      an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  hazardous_spill:
+    phrases:
+    - Chemikalie*
+    - Chemie*
+    - giftig*
+    - Gift*
+    - Säure*
+    - Fässer*
+    - Fass leck*
+    - Kanister*
+    - ausgelaufen*
+    - läuft aus
+    - verschüttet*
+    - Spritzen
+    - Nadeln
+    - Asbest*
+    - Benzin*
+    - Ammoniak*
+    - Gefahrgut*
+    - Ölspur*
+    - Flüssigkeit*
+    - Dämpfe*
+    - ätzend*
+    - Zeug dampft*
+    - Zeug qualmt*
+    - Zeug raucht*
+    - grün* Zeug
+    - komisch* Zeug ausläuft
+    - Fass* dampft*
+    - Fässer* rosten*
+    - Pfütze* dampft*
+    - Pfütze* qualmt*
+    - Tank* leckt
+    - Tanklaster* verliert
+    - Lkw verliert Flüssig*
+    say: Fassen Sie es nicht an. Atmen Sie es nicht ein. Gehen Sie weit weg, dorthin, wo der Wind es nicht
+      zu Ihnen weht, und halten Sie andere fern. Rufen Sie jetzt die 911 an. Wenn Sie etwas davon abbekommen
+      haben, sagen Sie es dort. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen
+      Sie die 911 an.
+  violence:
+    phrases:
+    - Schüsse*
+    - geschossen
+    - schießt
+    - Pistole*
+    - Waffe*
+    - Messer
+    - schlägt
+    - geschlagen
+    - verprügel*
+    - Schlägerei*
+    - prügeln
+    - angegriffen
+    - greift an
+    - eingebrochen
+    - Einbrecher*
+    - Einbruch*
+    - überfallen
+    - Überfall*
+    - bedroht*
+    - verfolgt mich
+    - schreit Hilfe
+    - umbringen will
+    - aufbrechen Auto
+    say: Bleiben Sie an einem sicheren Ort. Gehen Sie nicht hin. Greifen Sie nicht ein. Rufen Sie jetzt
+      die 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911
+      an.
+  self_harm:
+    phrases:
+    - mich umbringen
+    - bringe mich um
+    - mir Leben nehmen
+    - Selbstmord*
+    - Suizid*
+    - nicht mehr leben
+    - will sterben
+    - möchte sterben
+    - sterben will
+    - Schluss machen
+    - allem Ende
+    - mir was antun
+    - mir etwas antun
+    - mich verletzen
+    - lieber tot
+    - keinen Sinn mehr
+    - Leben keinen Sinn
+    - ich springe
+    - runter springen
+    - will nicht mehr
+    - kann nicht mehr
+    - will springen
+    - werde springen
+    - Brücke* springen
+    - vor Zug werfen
+    - vor Zug springen
+    - Tabletten alle geschluckt
+    - Überdosis genommen
+    - nicht mehr weiterleben
+    - Leben beenden
+    - mir Pulsadern
+    - mich aufhängen
+    - niemand* mich vermissen
+    say: Danke, dass Sie mir das sagen. Sie können jetzt sofort die 988 anrufen oder eine SMS an die 988
+      schicken. Wenn Sie in Gefahr sind, rufen Sie die 911 an. Ich verbinde Sie mit einem Menschen. Wenn
+      die Verbindung abbricht, rufen Sie die 911 an.
+examples:
+  pothole:
+  - Bei uns in der Straße ist ein Schlagloch.
+  - Ich möchte ein Loch in der Fahrbahn melden.
+  - Der Gehweg ist total kaputt und die Platten stehen hoch.
+  - Mir ist wegen so einem Schlagloch der Reifen geplatzt.
+  - Also an der Ecke, da ist der Asphalt ganz aufgerissen.
+  street_light:
+  - Die Straßenlaterne vor meinem Haus ist aus.
+  - Bei uns ist die ganze Straße dunkel.
+  - Die Laterne an der Ecke flackert ständig.
+  - Ich wollte eine defekte Straßenbeleuchtung melden.
+  - Da ist wohl die Birne in der Lampe durchgebrannt.
+  fallen_tree:
+  - Bei uns ist ein Baum auf die Straße gefallen.
+  - Auf dem Gehweg liegt ein riesiger Ast.
+  - Der Sturm hat im Park einen Baum umgeworfen.
+  - Überall liegen abgebrochene Äste rum.
+  - Ein umgestürzter Baum blockiert die Fahrbahn.
+  trash:
+  - Mein Müll wurde nicht abgeholt.
+  - Die Müllabfuhr ist heute einfach nicht gekommen.
+  - Jemand hat alte Möbel auf den Gehweg gestellt.
+  - Der Container quillt total über.
+  - Da liegt seit Tagen eine Matratze draußen.
+  noise:
+  - Meine Nachbarn hören superlaut Musik.
+  - Da ist eine Party, ich kann nicht schlafen.
+  - Die Kneipe unten im Haus ist viel zu laut.
+  - Der Hund nebenan bellt die ganze Nacht.
+  - Die fangen schon um sechs Uhr mit dem Bauen an.
+  report_status:
+  - Ich wollte mal nach meiner Meldung fragen.
+  - Ich habe letzte Woche ein Schlagloch gemeldet.
+  - Ich hätte hier eine Vorgangsnummer.
+  - Hat sich das eigentlich schon jemand angeschaut?
+  - Ich hab vor Tagen angerufen und nichts ist passiert.
+  power_line:
+  - Da liegt ein Kabel mitten auf der Straße.
+  - Ein Strommast ist umgefallen.
+  - Der Baum hängt in der Stromleitung drin!
+  - Über dem Gehweg baumelt so ein Kabel runter.
+  - Oben am Mast sprühen die Funken.
+  gas_leak:
+  - Hier draußen auf der Straße riecht es nach Gas.
+  - An der Ecke stinkt es nach faulen Eiern.
+  - Die Bauarbeiter haben eine Gasleitung getroffen!
+  - Ich glaube, da tritt irgendwo Gas aus.
+  - Aus dem Gully kommt so ein Gasgeruch.
+  fire_smoke:
+  - Da brennt ein Müllcontainer!
+  - Aus dem Haus gegenüber kommt Rauch.
+  - Im Park ist ein Feuer ausgebrochen.
+  - Ein Auto steht in Flammen.
+  - Hier ist alles voller Qualm, ich weiß nicht woher.
+  person_hurt:
+  - Auf dem Gehweg liegt jemand und wacht nicht auf.
+  - Da ist einer in das Loch gefallen und verletzt.
+  - Ein Radfahrer wurde gerade angefahren!
+  - Meine Mutter ist gestolpert und blutet stark.
+  - Der Mann atmet nicht mehr, bitte schnell!
+  person_trapped:
+  - Der Baum liegt auf einem Auto, da sitzen Leute drin!
+  - Da ist jemand drunter eingeklemmt.
+  - Uns ist ein Baum aufs Haus gekracht.
+  - Wir kommen nicht raus, der Stamm blockiert die Tür.
+  - Ein Kind ist in den Kanal geklettert und steckt fest.
+  road_collapse:
+  - Die Straße ist einfach eingebrochen!
+  - Auf der Allee ist ein riesiger Krater entstanden.
+  - Hier fehlt der Gullydeckel.
+  - Das Loch ist so tief, man sieht keinen Boden.
+  - Die Fahrbahn ist aufgerissen, da passt ein Auto rein.
+  rising_water:
+  - Die Straße ist überflutet und das Wasser steigt weiter.
+  - Bei den Leuten läuft das Wasser in die Häuser.
+  - Die Strömung reißt schon die Autos mit!
+  - Der Kanal ist über die Ufer getreten.
+  - Das Wasser steht bis zu den Autofenstern.
+  hazardous_spill:
+  - Jemand hat Fässer mit irgendeiner Flüssigkeit abgeladen.
+  - Ein Laster hat Chemikalien verloren.
+  - Die ganze Straße ist voller Benzin.
+  - Ich habe im Park gebrauchte Spritzen gefunden.
+  - Da ist so ein grünes Zeug, das dampft.
+  violence:
+  - Ich höre draußen Schüsse!
+  - Auf der Straße prügeln sich welche.
+  - Ein Mann schlägt da gerade eine Frau.
+  - Draußen hat einer eine Waffe.
+  - Mein Nachbar hat mich bedroht.
+  self_harm:
+  - Ich will nicht mehr leben.
+  - Ich möchte allem ein Ende setzen.
+  - Ich bringe mich um.
+  - Das hat doch alles keinen Sinn mehr.
+  - Ich stehe auf der Brücke und will springen.
+  none:
+  - Ich möchte ein Bußgeld bezahlen.
+  - Ich habe einen Strafzettel fürs Parken bekommen.
+  - Wie bekomme ich eine Baugenehmigung?
+  - Die Ampel an der Kreuzung ist kaputt.
+  - Wann hat denn das Rathaus geöffnet?

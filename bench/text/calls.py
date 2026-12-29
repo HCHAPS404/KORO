@@ -28,7 +28,7 @@ from koro.contracts import CaseFile, ToolOutcome, ToolRequest, ToolResult, idemp
 from koro.contracts.case import CallerRef, SafetyFlag, VoiceChoice
 from koro.contracts.common import Contract, Language, Role
 from koro.contracts.pack import Scenario
-from koro.guard import Blocked, Guard, GuardedEvent, GuardedTurns, masked
+from koro.guard import Blocked, Glosser, Guard, GuardedEvent, GuardedTurns, masked
 from koro.mcp_mocks import Script, World, connect, load_seed
 from koro.memory import CallMemory, LocalStore, turn_input
 from koro.packs import PACKS_DIR, field_dangers, find_leaf, load_pack, read_yaml
@@ -56,7 +56,18 @@ MAX_CALLER_TURNS = 22
 MAX_CHAIN = 6
 """Turnos seguidos de KORO sin que hable la persona."""
 
-NAMES = {"es": "español", "en": "inglés"}
+NAMES: dict[Language, str] = {
+    "es": "español",
+    "en": "inglés",
+    "fr": "francés",
+    "de": "alemán",
+    "ja": "japonés",
+    "ru": "ruso",
+    "ko": "coreano",
+    "pl": "polaco",
+    "no": "noruego bokmål",
+    "zh": "chino mandarín, en caracteres simplificados",
+}
 PROFILES = {
     "base": "",
     "older": "Tienes unos 75 años. Hablas pausado, con rodeos y palabras de tu época.",
@@ -487,6 +498,7 @@ async def call(
                 GUARD,
                 reader=Reader(PACK, client, reading_notes(FOLDER)),
                 notes=NoteTaker(PACK, client, FOLDER),
+                gloss=Glosser(client),
             ),
         )
         await line.start()
@@ -710,7 +722,7 @@ _first = argparse.ArgumentParser(add_help=False)
 _first.add_argument("--pack", default="buildings")
 FOLDER = PACKS_DIR / _first.parse_known_args()[0].pack
 SERVICE = Service.model_validate(read_yaml(Path(__file__).parent / "setups.yaml")[FOLDER.name])
-PACK = load_pack(FOLDER)
+PACK = load_pack(FOLDER, list(NAMES))  # también los que aún no se anuncian
 GUARD = Guard(PACK, FOLDER)
 CLASSIFIER: Classifier
 URGENCY = {leaf.id: leaf.urgency for category in PACK.tree for leaf in category.leaves}

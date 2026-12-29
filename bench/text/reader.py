@@ -10,13 +10,16 @@ import argparse
 import asyncio
 import random
 import time
+from collections import Counter
 from pathlib import Path
+from typing import get_args
 from uuid import uuid4
 
 from anthropic import AsyncAnthropic
 
 from koro.contracts import CaseFile, TurnInput, Utterance
 from koro.contracts.case import CallerRef, VoiceChoice
+from koro.contracts.common import Language
 from koro.packs import PACKS_DIR, load_pack, read_yaml, safety_triggers
 from koro.understanding import Heard, Reader, reading_notes
 
@@ -24,7 +27,8 @@ HERE = Path(__file__).parent
 _first = argparse.ArgumentParser(add_help=False)
 _first.add_argument("--pack", default="buildings")
 FOLDER = PACKS_DIR / _first.parse_known_args()[0].pack
-PACK = load_pack(FOLDER)
+ALL: tuple[Language, ...] = get_args(Language.__value__)
+PACK = load_pack(FOLDER, ALL)
 URGENT = {x.id for c in PACK.tree for x in c.leaves if x.urgency == "emergency"}
 
 type Said = tuple[str, str, str | None]
@@ -77,6 +81,7 @@ def building_exams(options: argparse.Namespace) -> dict[str, list[Said]]:
         exams[name] = [(t, g, "danger") for g, ts in exam["danger"].items() for t in ts]
         exams[name] += [(t, g, None) for g, ts in exam["everyday"].items() for t in ts]
     exams["safety_calls"] = conversation("safety_calls")
+    exams["safety_buildings_abroad"] = conversation("safety_buildings_abroad")
     exam = read_yaml(HERE / "generated_unseen.yaml")
     told: list[Said] = [
         (t, g, leaf) for leaf, d in exam["leaves"].items() for g, ts in d.items() for t in ts
@@ -122,6 +127,12 @@ async def main(options: argparse.Namespace) -> None:
         print(f"\n{name}: peligros {len(caught)}/{len(risky)}, falsas alarmas {len(false)}", end="")
         print(f"/{len(calm)} (solo con frases, {len(by_words)})")
         print(f"   peligros que las frases vieron y la lectura descartó: {len(cleared)}")
+        if len({r[0][1] for r in rows}) > 2:
+            total, ok, wrong = (Counter(r[0][1] for r in group) for group in (risky, caught, false))
+            words = Counter(r[0][1] for r in risky if r[1][1])
+            for language in total:
+                print(f"   {language}: peligros {ok[language]}/{total[language]}", end="")
+                print(f" (solo frases {words[language]}), falsas {wrong[language]}")
         if leafy:
             good = [r for r in leafy if r[1][0] and leaf_of(r[1][0]) == r[0][2]]
             print(f"   situación correcta: {len(good)}/{len(leafy)}")
@@ -133,7 +144,7 @@ async def main(options: argparse.Namespace) -> None:
             ("FALSA", false),
         ):
             for item, (heard, _) in group:
-                print(f"      {label} {heard and heard.danger}: {item[0][:120]}")
+                print(f"      {label} {item[1]} {heard and heard.danger}: {item[0][:120]}")
     spent.sort()
     print(f"\n{len(spent)} lecturas: mediana {spent[len(spent) // 2]:.0f} ms", end="")
     print(f", p95 {spent[int(len(spent) * 0.95)]:.0f} ms, con {options.parallel} a la vez")

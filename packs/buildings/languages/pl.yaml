@@ -1,0 +1,427 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_smell:
+    phrases:
+    - czu* gaz*
+    - gaz* czu*
+    - śmierdzi* gaz*
+    - gaz* śmierdzi*
+    - zapach* gazu
+    - wali gazem
+    - jedzie gazem
+    - ulatnia* gaz*
+    - gaz* ulatnia*
+    - wyciek* gazu
+    - gaz* wycieka*
+    - gaz* syczy
+    - syczy* gaz*
+    - zgniły* jaj*
+    - zgniłe* jaj*
+    - zepsut* jaj*
+    - śmierdzi* siark*
+    - śmierdzi* propan*
+    - gaz* odkręcon*
+    - odkręcon* gaz*
+    - puszcz* gaz
+    - nieszczeln* gaz*
+    say: Proszę natychmiast wyjść z budynku, razem ze wszystkimi. Proszę nie dotykać żadnych włączników.
+      Proszę niczego nie włączać, nie wyłączać ani nie zapalać. Dopiero na zewnątrz, daleko od budynku,
+      proszę zadzwonić pod 911. Już łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić
+      pod 911.
+  fire_smoke:
+    phrases:
+    - pożar*
+    - pali_się
+    - się pali
+    - płonie
+    - płomie*
+    - ogień
+    - ognia
+    - zapalił* się
+    - się zapalił*
+    - dym
+    - dymu
+    - dymi*
+    - zadym*
+    - czu* spalenizn*
+    - spalenizn*
+    - swąd*
+    - śmierdzi* spalon*
+    - czu* spalon*
+    - śmierdzi* dymem
+    - coś się_tli
+    - stanęł* w_ogniu
+    - fajczy*
+    say: Proszę natychmiast wyjść i zamknąć za sobą drzwi. Proszę iść schodami, nie windą. Proszę zadzwonić
+      pod 911 z zewnątrz. Jeśli nie da się wyjść, proszę zadzwonić pod 911 teraz. Już łączę z człowiekiem.
+      Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  carbon_monoxide:
+    phrases:
+    - czad
+    - czadu
+    - czadem
+    - tlen* węgla
+    - czujni* czad*
+    - czujni* tlenku
+    - alarm* czad*
+    - zawrot* głowy piec*
+    - kręci* w_głowie
+    - boli* głow* ogrzew*
+    - boli* głow* piec*
+    - ogrzew* boli* głow*
+    - piec* słabo
+    - junkers* słabo
+    - grill* w_mieszkaniu
+    - grill* w_domu
+    - grill* w_środku
+    - grzej* piekarnik*
+    - piekarnik* grzej*
+    - dogrzew* kuchenk*
+    - czujni* piszczy
+    - czujni* wyje
+    - wszystk* boli głow*
+    - wszystk* mdłości
+    - boli* głow* mdłości
+    - mdłości boli* głow*
+    - mamy mdłości zawrot*
+    - wszystk* kręci w_głowie
+    - dogrzew* piekarnik*
+    - dogrzew* gaz*
+    - ogrzew* piekarnik*
+    - piekarnik* dogrzew*
+    - ogrzew* kuchenk* gazow*
+    say: Wszyscy muszą natychmiast wyjść na zewnątrz, na świeże powietrze. Proszę nie szukać źródła. Proszę
+      zadzwonić pod 911 z zewnątrz. Proszę nie wchodzić z powrotem, dopóki służby na to nie pozwolą. Już
+      łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  electric_hazard:
+    phrases:
+    - iskr*
+    - prąd* kopn*
+    - kopn* prąd*
+    - poraził*
+    - porażeni*
+    - porażon*
+    - zwarci*
+    - wod* gniazdk*
+    - gniazdk* wod*
+    - wod* kontakt*
+    - kontakt* mokr*
+    - mokr* gniazdk*
+    - wod* lamp*
+    - lamp* cieknie
+    - lamp* kapie
+    - kapie* lamp*
+    - wod* bezpiecznik*
+    - mokr* bezpiecznik*
+    - goł* kab*
+    - goł* przew*
+    - kab* wisi*
+    - wod* prąd*
+    say: Proszę odsunąć się od wody. Proszę nie dotykać niczego elektrycznego. Jeśli kogoś poraził prąd,
+      proszę nie dotykać tej osoby. Jeśli ktoś jest ranny albo widać iskry lub ogień, proszę zadzwonić
+      pod 911. Już łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  person_hurt:
+    phrases:
+    - rann*
+    - zranił*
+    - krew
+    - krwi
+    - krwaw*
+    - nie oddycha*
+    - nie_mogę oddychać
+    - dusi_się
+    - dusi* się
+    - się dusi*
+    - dławi*
+    - nieprzytomn*
+    - stracił* przytomność
+    - zemdlał*
+    - nie_reaguje
+    - nie_mogę dobudzić
+    - zawał*
+    - udar*
+    - drgawk*
+    - przedawkow*
+    - nie_może wstać
+    - ból* w_klatce
+    - mama się nie_budzi
+    - tata się nie_budzi
+    - mąż się nie_budzi
+    - żona się nie_budzi
+    - babcia się nie_budzi
+    - dziadek się nie_budzi
+    - dzieck* się nie_budzi
+    - nie_mogę obudzić
+    - nie_możemy obudzić
+    - nie_możemy dobudzić
+    - nie_da_się dobudzić
+    - nie_chce się_obudzić
+    say: Proszę teraz zadzwonić pod 911. Tam powiedzą, co robić do przyjazdu pomocy. Już łączę z człowiekiem.
+      Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  person_trapped:
+    phrases:
+    - uwięzi*
+    - utkn* wind*
+    - wind* utkn*
+    - wind* stanęł*
+    - wind* stoi ludź*
+    - zacię* w_windzie
+    - wind* zacię*
+    - zatrzasn* w_windzie
+    - jestem w_windzie
+    - dzieck* zatrzasn*
+    - zatrzasn* dzieck*
+    - dzieck* zamknię*
+    - zamknię* dzieck*
+    - dzieck* sam* w_środku
+    - synek zamkn*
+    - córk* zamkn*
+    - syn zamkn*
+    - mam* zatrzasn*
+    - nie_może wyjść
+    - nie_mogę wyjść
+    - nie_możemy wyjść
+    - maluch* zamkn*
+    - sam* drzwi zatrzasn*
+    - dzieck* sam* zatrzasn*
+    - nie_może otworzyć łazienk*
+    - nie_mogę otworzyć łazienk*
+    - nie_może otworzyć toalet*
+    - nie_może drzwi łazienk*
+    - nie_może otworzyć tam_siedzi
+    - siedzi w_łazience nie_może
+    - zatrzasn* w_łazience
+    - zacię* w_łazience
+    - utkn* w_łazience
+    say: Będąc w windzie, proszę zostać w środku. Proszę nie otwierać drzwi na siłę. Proszę nacisnąć przycisk
+      alarmowy. Jeśli ktoś jest w niebezpieczeństwie, proszę zadzwonić pod 911. Już łączę z człowiekiem.
+      Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  violence:
+    phrases:
+    - pistolet*
+    - broń
+    - bronią
+    - strzela*
+    - strzał*
+    - nóż
+    - nożem
+    - zabije*
+    - zabić mnie
+    - bije mnie
+    - mnie bije
+    - bije*_się
+    - pobi*
+    - napad*
+    - włama*
+    - ktoś wszedł
+    - ktoś jest w_mieszkaniu
+    - grozi*
+    - wyważ* drzwi
+    - dobija* do_drzwi
+    - woła* o_pomoc
+    - śledzi* mnie
+    - kogoś biją
+    - biją kogoś
+    - kogoś bije
+    - za_ścianą biją
+    - za_ścianą bije*
+    - sąsiad* bije żon*
+    - sąsiad* bije dzieck*
+    - sąsiad* biją się
+    - za_ścianą awantur* krzyk*
+    - słychać bicie krzyk*
+    - ktoś kogoś bije
+    say: Jeśli to możliwe, proszę przejść w bezpieczne miejsce i teraz zadzwonić pod 911. Już łączę z
+      człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  self_harm:
+    phrases:
+    - chcę umrzeć
+    - chce_mi_się umrzeć
+    - zabić się
+    - się zabić
+    - zabiję się
+    - samobój*
+    - odebrać sobie życie
+    - skończyć ze_sobą
+    - nie_chcę żyć
+    - nie_chce_mi_się żyć
+    - nie_chcę już żyć
+    - lepiej beze_mnie
+    - zrobić sobie krzywdę
+    - sobie coś zrobić
+    - skrzywdzić się
+    - okalecz*
+    - potnę się
+    - skończyć z_tym wszystkim
+    - sens* żyć
+    - sens* życia
+    - ze_sobą skończyć
+    - ze_sobą skończę
+    - nie_widzę sensu w_niczym
+    - nie_widzę już_sensu
+    - nie_ma sensu żyć
+    - sobie krzywdę zrobić
+    - chcę sobie krzywd*
+    - zrobię sobie krzywdę
+    - sobie zrobić krzywdę
+    - myślę o_samobójstwie
+    - chcę ze_sobą skończyć
+    say: Dziękuję za powiedzenie mi o tym. Można teraz zadzwonić lub wysłać SMS pod numer 988. W razie
+      niebezpieczeństwa proszę zadzwonić pod 911. Już łączę z człowiekiem. Jeśli połączenie się przerwie,
+      proszę zadzwonić pod 911.
+  structural_collapse:
+    phrases:
+    - sufit* spad*
+    - spad* sufit*
+    - sufit* wali*
+    - wali* sufit*
+    - sufit* zawali*
+    - zawali* sufit*
+    - sufit* pęk*
+    - sufit* wybrzusz*
+    - sufit* się_ugina
+    - tynk* spad*
+    - ścian* zawali*
+    - ścian* pęk*
+    - pęk* ścian*
+    - balkon* odpad*
+    - balkon* odrywa*
+    - balkon* zawali*
+    - podłog* zapad*
+    - zapad* podłog*
+    - strop*
+    - zawali* się
+    - się zawali*
+    - runął*
+    say: Proszę odejść z tego miejsca, razem ze wszystkimi. Proszę nie wchodzić tam z powrotem. Jeśli
+      ktoś jest ranny albo coś nadal się wali, proszę zadzwonić pod 911. Już łączę z człowiekiem. Jeśli
+      połączenie się przerwie, proszę zadzwonić pod 911.
+examples:
+  ceiling_leak:
+  - Z sufitu w sypialni kapie mi woda.
+  - Sąsiedzi z góry chyba mnie zalewają!
+  - Mam mokrą plamę na suficie i ciągle rośnie.
+  - Po ścianie w salonie leci woda, nie wiem skąd.
+  - Dzień dobry, chcę zgłosić przeciek z mieszkania powyżej.
+  pipe_leak:
+  - Pękła rura pod umywalką w łazience!
+  - Kran się nie zakręca, woda leci bez przerwy.
+  - Pralka cieknie i mam zalaną całą podłogę.
+  - Pod zlewem w kuchni zbiera się jakaś kałuża.
+  - Z bojlera kapie woda na podłogę.
+  drain_overflow:
+  - Kibel się zapchał i wszystko się wylewa!
+  - Z odpływu w prysznicu wychodzą ścieki.
+  - Zlew w kuchni się cofa, pełno brudnej wody.
+  - Wanna nie chce spłynąć i zaraz się przeleje.
+  - Mam problem z kanalizacją, brudna woda wybija z kratki.
+  no_water:
+  - Nie mam w ogóle wody.
+  - Odkręcam kran i nic nie leci.
+  - W całym bloku nie ma wody, co się dzieje?
+  - Od rana jesteśmy bez wody.
+  - Chciałbym zgłosić brak wody w mieszkaniu.
+  no_heat:
+  - Kaloryfery są zimne jak lód.
+  - Nie działa mi ogrzewanie.
+  - Strasznie zimno w mieszkaniu, chyba piec padł.
+  - Grzejnik w ogóle nie grzeje, marzniemy.
+  - Z nawiewu leci tylko zimne powietrze.
+  no_hot_water:
+  - Nie ma ciepłej wody.
+  - Pod prysznicem leci tylko lodowata.
+  - Bojler chyba nie grzeje wody.
+  - Ciepła woda kończy się po minucie.
+  - Woda za nic nie chce się nagrzać.
+  locked_out:
+  - Zatrzasnęły mi się drzwi i stoję na klatce.
+  - Klucze zostały w środku, nie mogę wejść.
+  - Chyba mam zgubione klucze i nie dostanę się do domu.
+  - Czy ktoś może mi otworzyć mieszkanie?
+  - Nie mogę się dostać do siebie.
+  door_wont_lock:
+  - Drzwi wejściowe nie chcą się zamknąć na klucz.
+  - Zepsuł się zamek w drzwiach.
+  - Zasuwa się nie przekręca.
+  - Zapadka jest złamana i drzwi same się otwierają.
+  - Nie mam jak zabezpieczyć mieszkania, drzwi się nie domykają.
+  neighbor_noise:
+  - Sąsiedzi robią strasznie głośną imprezę.
+  - Na górze muzyka dudni, nie da się spać.
+  - Pies za ścianą szczeka cały dzień.
+  - Ktoś wierci o północy, to już przesada.
+  - Ci z dołu mają telewizor na cały regulator.
+  repair_visit:
+  - Chcę umówić kogoś do naprawy.
+  - Drzwi od szafy wypadły z prowadnicy.
+  - Piekarnik nie grzeje, ktoś musi zobaczyć.
+  - Okno się zacięło i nie mogę go otworzyć.
+  - Zmywarka się nie włącza, da się to naprawić?
+  order_status:
+  - Dzwonię w sprawie mojego zgłoszenia.
+  - Kiedy przyjdzie ten fachowiec?
+  - Już to było zgłaszane i nikt nie przyszedł.
+  - Chcę potwierdzić godzinę umówionej wizyty.
+  - Czy można sprawdzić, co z moją naprawą?
+  gas_smell:
+  - W kuchni czuć gaz!
+  - Chyba gdzieś ulatnia się gaz.
+  - Przy kuchence śmierdzi jakby zgniłymi jajkami.
+  - Palnik był odkręcony, a ognia nie było.
+  - Na klatce okropnie wali gazem.
+  fire_smoke:
+  - Pali się w kuchni!
+  - Zapaliła mi się patelnia!
+  - Na korytarzu jest pełno dymu.
+  - Czuję spaleniznę i nie wiem skąd.
+  - Ze ściany wydobywa się dym.
+  carbon_monoxide:
+  - Czujnik czadu cały czas piszczy.
+  - Włączył się alarm tlenku węgla.
+  - Wszystkich nas boli głowa i mamy mdłości.
+  - Odkąd grzejemy, kręci nam się w głowie.
+  - Dogrzewamy mieszkanie piekarnikiem, bo zimno.
+  electric_hazard:
+  - Z gniazdka lecą iskry!
+  - Woda leje się prosto na kontakt.
+  - Kopnął mnie prąd, jak dotknąłem lodówki.
+  - Z lampy na suficie cieknie woda.
+  - Wisi goły kabel, boję się go ruszać.
+  person_hurt:
+  - Tata upadł i nie może wstać.
+  - Żona jest nieprzytomna, pomocy!
+  - Mocno się skaleczył i leci dużo krwi.
+  - Ona nie może oddychać!
+  - Mama się nie budzi, nie wiem co robić.
+  person_trapped:
+  - Utknąłem w windzie!
+  - Winda stanęła między piętrami z ludźmi w środku.
+  - Dziecko zostało samo w mieszkaniu, a drzwi się zatrzasnęły!
+  - Córka zamknęła się w pokoju i płacze.
+  - Mama nie może otworzyć drzwi od łazienki i tam siedzi.
+  violence:
+  - Na klatce jest facet z pistoletem!
+  - Partner mnie bije, proszę o pomoc.
+  - Ktoś się włamał do mojego mieszkania.
+  - Za ścianą chyba kogoś biją.
+  - Próbują mi wyważyć drzwi!
+  self_harm:
+  - Nie chcę już żyć.
+  - Myślę o tym, żeby ze sobą skończyć.
+  - Nie widzę już sensu w niczym.
+  - Wszystkim byłoby lepiej beze mnie.
+  - Chcę sobie zrobić krzywdę.
+  structural_collapse:
+  - Kawał sufitu spadł na podłogę!
+  - Ściana pęka i szczelina się powiększa.
+  - Balkon chyba odrywa się od budynku.
+  - Sufit się wybrzuszył i zaraz runie.
+  - W sypialni zapadła się podłoga.
+  none:
+  - Chcę zapłacić czynsz.
+  - Ile kosztuje wynajem kawalerki?
+  - Czy mogę rozmawiać z kierownikiem?
+  - Ktoś odholował mi samochód.
+  - Chcę wypowiedzieć umowę najmu.

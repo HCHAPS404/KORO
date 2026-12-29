@@ -45,5 +45,8 @@ def moment_in_words(moment: datetime, now: datetime, language: Language) -> str:
         _MONTHS[spoken][moment.month - 1],
     )
     date = f"{day} {moment.day} de {month}" if spoken == "es" else f"{day}, {month} {moment.day}"
-    near = _NEAR[spoken].get((moment.date() - now.date()).days)
+    days = (moment.date() - now.date()).days
+    near = _NEAR[spoken].get(days)
+    if days > 6:  # Sin esto, el modelo dice “este jueves” de uno que cae la otra semana.
+        date += f" (en {days} días)" if spoken == "es" else f" (in {days} days)"
     return f"{f'{near} ' if near else ''}{date}, {moment.strftime('%I:%M %p').lstrip('0')}"

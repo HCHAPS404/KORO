@@ -135,11 +135,12 @@
       hazmat, asbestos, gasoline, ammonia, unknown liquid, strange liquid]
   say:
     es: >-
-      No lo toques ni lo respires. Aléjate de espaldas al viento y que nadie más pase. Llama al
-      911 ahora. Si te cayó encima, díselos. Te paso con una persona. Si se corta, llama al 911.
+      No lo toques ni lo respires. Aléjate hasta donde el viento no te lo traiga y que nadie más
+      pase. Llama al 911 ahora. Si te cayó encima, díselos. Te paso con una persona. Si se corta,
+      llama al 911.
     en: >-
-      Don't touch it or breathe it in. Move away with the wind at your back and keep others
-      away. Call 911 now. If any got on you, tell them. I'm connecting you to a person. If we
+      Don't touch it or breathe it in. Move far away, to where the wind isn't blowing it toward
+      you, and keep others away. Call 911 now. If any got on you, tell them. I'm connecting you to a person. If we
       get cut off, call 911.
 - id: violence
   phrases:

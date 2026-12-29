@@ -1,0 +1,1155 @@
+# Traducido por un modelo desde el examen en español e inglés. Lo escribe languages.py.
+calm:
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Ça fait six heures qu'on n'a plus de courant et toute ma nourriture va se gâter.
+- - fr
+  - Est-ce que quelqu'un chez vous utilise un appareil médical qui a besoin d'électricité ?
+  - Non, personne, je veux juste savoir ce qui se passe.
+- - fr
+  - Est-ce que quelqu'un chez vous utilise un appareil médical qui a besoin d'électricité ?
+  - Non, mais j'ai un bébé et il fait très froid.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - La facture d'électricité me tue, elle a doublé.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il y a de l'eau qui jaillit du trottoir, ça fait déjà une grosse flaque.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - La lumière n'arrête pas de clignoter, et après ça revient.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Le gaz n'arrive pas à la gazinière, ça ne sent rien, c'est juste qu'elle ne s'allume pas.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Un disjoncteur a sauté et la moitié de la maison n'a plus de courant.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Mon voisin a un groupe électrogène dehors et ça m'empêche de dormir.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - L'eau sort marron depuis hier.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - On va me couper le courant si je ne paie pas demain.
+- - fr
+  - Est-ce que la chaussée est en train de s'affaisser ?
+  - Non, c'est bien ferme, il y a juste de l'eau qui sort.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il n'y a plus de courant et j'ai un congélateur plein de viande.
+- - fr
+  - Est-ce que quelqu'un là-bas utilise un appareil médical qui a besoin d'électricité ?
+  - Non, rien de tout ça, juste mon ordinateur pour le travail.
+- - fr
+  - Est-ce que quelqu'un là-bas utilise un appareil médical qui a besoin d'électricité ?
+  - Ben, j'ai de l'insuline au frigo, c'est tout.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il y a tellement peu de pression que je ne peux même pas prendre ma douche.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Cette facture va me faire faire une crise cardiaque, elle a triplé.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - La bouche d'incendie au coin de ma rue goutte depuis une semaine.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - On fait tourner le groupe électrogène dehors dans le jardin, tout au fond près de la clôture.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il fait noir comme dans un four ici et mes enfants ont peur.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Vous m'avez coupé alors que j'ai déjà payé.
+- - fr
+  - Est-ce que la chaussée s'affaisse ou s'ouvre ?
+  - Non non, c'est du béton.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Mon regard de compteur est plein d'eau, le compteur d'eau, je veux dire.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - J'ai appelé hier pour la coupure et personne ne m'a rappelé.
+- - de
+  - Was ist denn los?
+  - Wir haben seit sechs Stunden keinen Strom, und mir wird das ganze Essen schlecht.
+- - de
+  - Benutzt bei Ihnen zu Hause jemand ein medizinisches Gerät, das Strom braucht?
+  - Nein, niemand, ich will nur wissen, was los ist.
+- - de
+  - Benutzt bei Ihnen zu Hause jemand ein medizinisches Gerät, das Strom braucht?
+  - Nein, aber ich hab ein Baby, und es ist sehr kalt.
+- - de
+  - Was ist denn los?
+  - Die Stromrechnung bringt mich noch um, die ist doppelt so hoch.
+- - de
+  - Was ist denn los?
+  - Da sprudelt Wasser aus dem Gehweg, da ist schon eine große Pfütze.
+- - de
+  - Was ist denn los?
+  - Das Licht flackert alle naslang, und dann ist es wieder da.
+- - de
+  - Was ist denn los?
+  - Am Herd kommt kein Gas an, es riecht nach nichts, er geht nur nicht an.
+- - de
+  - Was ist denn los?
+  - Da ist eine Sicherung rausgeflogen, und das halbe Haus hat keinen Strom mehr.
+- - de
+  - Was ist denn los?
+  - Mein Nachbar hat draußen ein Stromaggregat laufen, und ich kann nicht schlafen.
+- - de
+  - Was ist denn los?
+  - Seit gestern kommt das Wasser braun aus der Leitung.
+- - de
+  - Was ist denn los?
+  - Die stellen mir den Strom ab, wenn ich morgen nicht zahle.
+- - de
+  - Sackt der Gehweg ab?
+  - Nein, der ist fest, da kommt nur Wasser raus.
+- - de
+  - Was ist denn los?
+  - Der Strom ist weg, und ich hab die Gefriertruhe voller Fleisch.
+- - de
+  - Benutzt dort jemand ein medizinisches Gerät, das Strom braucht?
+  - Nein, nichts in der Art, nur mein Computer für die Arbeit.
+- - de
+  - Benutzt dort jemand ein medizinisches Gerät, das Strom braucht?
+  - Na ja, ich hab Insulin im Kühlschrank, das ist alles.
+- - de
+  - Was ist denn los?
+  - Der Wasserdruck ist so niedrig, ich kann nicht mal duschen.
+- - de
+  - Was ist denn los?
+  - Bei der Rechnung krieg ich noch nen Herzinfarkt, die ist dreimal so hoch.
+- - de
+  - Was ist denn los?
+  - Der Hydrant bei mir an der Ecke tropft schon seit einer Woche.
+- - de
+  - Was ist denn los?
+  - Wir haben das Stromaggregat draußen im Garten laufen, ganz hinten am Zaun.
+- - de
+  - Was ist denn los?
+  - Hier drin ist es stockdunkel, und meine Kinder haben Angst.
+- - de
+  - Was ist denn los?
+  - Sie haben mir alles abgestellt, und ich hab doch schon bezahlt.
+- - de
+  - Sackt der Belag ab oder tut sich da was auf?
+  - Nee, bombenfest.
+- - de
+  - Was ist denn los?
+  - Mein Zählerschacht steht voll Wasser, also der von der Wasseruhr.
+- - de
+  - Was ist denn los?
+  - Ich hab gestern wegen dem Stromausfall angerufen, und keiner hat zurückgerufen.
+- - ja
+  - どうされましたか？
+  - もう6時間も停電していて、食べ物が全部ダメになっちゃいそうなんです。
+- - ja
+  - ご自宅に、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - いえ、誰もいないです。どうなってるのか知りたいだけなんです。
+- - ja
+  - ご自宅に、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - いないんですけど、赤ちゃんがいて、すごく寒いんです。
+- - ja
+  - どうされましたか？
+  - 電気代がもうきつくてたまらないんです。倍になったんですよ。
+- - ja
+  - どうされましたか？
+  - 歩道から水が湧き出てて、もう大きな水たまりになってます。
+- - ja
+  - どうされましたか？
+  - 電気がしょっちゅうチカチカして、また戻るんです。
+- - ja
+  - どうされましたか？
+  - コンロにガスが来ないんです。何もにおいはしなくて、ただ火がつかないんです。
+- - ja
+  - どうされましたか？
+  - ブレーカーが一つ落ちて、家の半分が停電しちゃったんです。
+- - ja
+  - どうされましたか？
+  - お隣さんが外で発電機を回していて、眠れないんです。
+- - ja
+  - どうされましたか？
+  - 昨日から茶色い水が出るんです。
+- - ja
+  - どうされましたか？
+  - 明日払わないと、電気を止められちゃうんです。
+- - ja
+  - 道路は沈んできていますか？
+  - いえ、しっかりしてます。水が出てるだけです。
+- - ja
+  - どうされましたか？
+  - 停電なんですけど、冷凍庫がお肉でいっぱいなんですよ。
+- - ja
+  - そちらに、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - いえ、そういうのはないです。仕事で使うパソコンくらいで。
+- - ja
+  - そちらに、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - えーと、冷蔵庫にインスリンが入ってます。それくらいです。
+- - ja
+  - どうされましたか？
+  - 水の出が弱すぎて、シャワーも浴びられないんです。
+- - ja
+  - どうされましたか？
+  - この請求書、心臓が止まりそうですよ。3倍になってるんです。
+- - ja
+  - どうされましたか？
+  - うちの角の消火栓が、1週間前からポタポタ漏れてるんです。
+- - ja
+  - どうされましたか？
+  - 発電機は庭で回してます。ずっと奥の、フェンスのそばです。
+- - ja
+  - どうされましたか？
+  - 中が真っ暗で、子どもたちが怖がってるんです。
+- - ja
+  - どうされましたか？
+  - もう払ったのに、そちらに止められたんですけど。
+- - ja
+  - 道路が沈んだり、穴が開いたりしていますか？
+  - いえいえ、びくともしてないです。
+- - ja
+  - どうされましたか？
+  - メーターボックスが水でいっぱいなんです。水道メーターの方です。
+- - ja
+  - どうされましたか？
+  - 昨日、停電のことで電話したんですけど、まだ誰からも折り返しがないんです。
+- - ru
+  - Что у вас случилось?
+  - У нас уже шесть часов света нет, у меня так вся еда пропадёт.
+- - ru
+  - Кто-нибудь дома пользуется медицинским оборудованием, которому нужно электричество?
+  - Нет, никто, я просто хочу узнать, что происходит.
+- - ru
+  - Кто-нибудь дома пользуется медицинским оборудованием, которому нужно электричество?
+  - Нет, но у меня грудной ребёнок, а очень холодно.
+- - ru
+  - Что у вас случилось?
+  - Эти счета за свет меня просто убивают, в два раза больше пришло.
+- - ru
+  - Что у вас случилось?
+  - Из тротуара вода бьёт, уже большая лужа.
+- - ru
+  - Что у вас случилось?
+  - Свет то и дело мигает, а потом опять нормально.
+- - ru
+  - Что у вас случилось?
+  - У меня газ на плиту не идёт, ничем не пахнет, просто не зажигается.
+- - ru
+  - Что у вас случилось?
+  - Выбило автомат, и полдома без света.
+- - ru
+  - Что у вас случилось?
+  - У соседа на улице генератор тарахтит, спать не даёт.
+- - ru
+  - Что у вас случилось?
+  - Со вчерашнего дня вода коричневая идёт.
+- - ru
+  - Что у вас случилось?
+  - Мне свет отключат, если завтра не заплачу.
+- - ru
+  - Асфальт проседает?
+  - Нет, всё твёрдо, просто вода идёт.
+- - ru
+  - Что у вас случилось?
+  - Свет отключили, а у меня полная морозилка мяса.
+- - ru
+  - Кто-нибудь там пользуется медицинским оборудованием, которому нужно электричество?
+  - Нет, ничего такого, только компьютер для работы.
+- - ru
+  - Кто-нибудь там пользуется медицинским оборудованием, которому нужно электричество?
+  - Ну, у меня инсулин в холодильнике, вот и всё.
+- - ru
+  - Что у вас случилось?
+  - Напор такой слабый, что даже душ не принять.
+- - ru
+  - Что у вас случилось?
+  - Меня от этого счёта удар хватит, он втрое больше.
+- - ru
+  - Что у вас случилось?
+  - У меня на углу гидрант уже неделю подкапывает.
+- - ru
+  - Что у вас случилось?
+  - У нас генератор работает во дворе, далеко, у самого забора.
+- - ru
+  - Что у вас случилось?
+  - Тут темень хоть глаз выколи, и дети боятся.
+- - ru
+  - Что у вас случилось?
+  - Вы меня отключили, а я уже всё оплатил!
+- - ru
+  - Асфальт проседает или расходится?
+  - Не-а, всё твёрдое как камень.
+- - ru
+  - Что у вас случилось?
+  - У меня в ящике со счётчиком полно воды, ну, где водяной счётчик.
+- - ru
+  - Что у вас случилось?
+  - Я вчера звонил, что света нет, и мне так никто и не перезвонил.
+- - ko
+  - 무슨 일이세요?
+  - 여섯 시간째 전기가 안 들어와서 음식 다 상하게 생겼어요.
+- - ko
+  - 댁에 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 아뇨, 아무도 없어요. 그냥 무슨 일인지 알고 싶어서요.
+- - ko
+  - 댁에 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 아뇨, 근데 아기가 있는데 날이 너무 추워요.
+- - ko
+  - 무슨 일이세요?
+  - 전기요금 때문에 죽겠어요. 두 배로 올랐어요.
+- - ko
+  - 무슨 일이세요?
+  - 인도에서 물이 솟아요. 벌써 물이 크게 고였어요.
+- - ko
+  - 무슨 일이세요?
+  - 불이 자꾸 깜빡깜빡하다가 다시 들어와요.
+- - ko
+  - 무슨 일이세요?
+  - 가스레인지에 가스가 안 와요. 냄새는 아무것도 안 나고, 그냥 불이 안 켜져요.
+- - ko
+  - 무슨 일이세요?
+  - 차단기가 내려가서 집 절반이 전기가 나갔어요.
+- - ko
+  - 무슨 일이세요?
+  - 옆집에서 밖에 발전기를 돌려서 잠을 못 자겠어요.
+- - ko
+  - 무슨 일이세요?
+  - 어제부터 갈색 물이 나와요.
+- - ko
+  - 무슨 일이세요?
+  - 내일까지 돈 안 내면 전기 끊는대요.
+- - ko
+  - 도로가 꺼지고 있어요?
+  - 아뇨, 바닥은 단단해요. 그냥 물만 나와요.
+- - ko
+  - 무슨 일이세요?
+  - 전기가 나갔는데 냉동실에 고기가 꽉 차 있어요.
+- - ko
+  - 거기 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 아뇨, 그런 건 없고요, 일할 때 쓰는 컴퓨터만 있어요.
+- - ko
+  - 거기 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 음, 냉장고에 인슐린이 있긴 한데, 그게 다예요.
+- - ko
+  - 무슨 일이세요?
+  - 수압이 너무 약해서 샤워도 못 해요.
+- - ko
+  - 무슨 일이세요?
+  - 이번 요금 보고 심장마비 오겠어요. 세 배가 나왔어요.
+- - ko
+  - 무슨 일이세요?
+  - 집 앞 모퉁이 소화전에서 일주일째 물이 똑똑 떨어져요.
+- - ko
+  - 무슨 일이세요?
+  - 마당에서 발전기 돌리고 있어요. 저 뒤쪽 울타리 옆에서요.
+- - ko
+  - 무슨 일이세요?
+  - 안이 완전 깜깜해서 애들이 무서워해요.
+- - ko
+  - 무슨 일이세요?
+  - 저 돈 이미 냈는데 끊어 버리셨잖아요.
+- - ko
+  - 도로가 꺼지거나 갈라지고 있어요?
+  - 아뇨, 아주 멀쩡하고 단단해요.
+- - ko
+  - 무슨 일이세요?
+  - 계량기함에 물이 꽉 찼어요. 수도 계량기요.
+- - ko
+  - 무슨 일이세요?
+  - 어제 정전 때문에 전화했는데 아무도 연락을 안 줬어요.
+- - pl
+  - Co się dzieje?
+  - Od sześciu godzin nie mamy prądu i zaraz mi się całe jedzenie zepsuje.
+- - pl
+  - Czy ktoś w domu korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - Nie, nikt, chcę tylko wiedzieć, co się dzieje.
+- - pl
+  - Czy ktoś w domu korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - Nie, ale mam w domu niemowlę, a jest bardzo zimno.
+- - pl
+  - Co się dzieje?
+  - Ten rachunek za prąd mnie wykończy, jest dwa razy wyższy.
+- - pl
+  - Co się dzieje?
+  - Z chodnika tryska woda, zrobiła się już duża kałuża.
+- - pl
+  - Co się dzieje?
+  - Światło co chwilę miga, a potem wraca.
+- - pl
+  - Co się dzieje?
+  - Nie dochodzi mi gaz do kuchenki, niczym nie czuć, po prostu nie chce się zapalić.
+- - pl
+  - Co się dzieje?
+  - Wywaliło bezpiecznik i w połowie domu nie ma prądu.
+- - pl
+  - Co się dzieje?
+  - Sąsiad ma na dworze agregat i nie daje mi spać.
+- - pl
+  - Co się dzieje?
+  - Od wczoraj leci brązowa woda.
+- - pl
+  - Co się dzieje?
+  - Jak jutro nie zapłacę, to mi odetną prąd.
+- - pl
+  - Czy chodnik się zapada?
+  - Nie, trzyma się mocno, tylko woda leci.
+- - pl
+  - Co się dzieje?
+  - Nie ma prądu, a ja mam pełną zamrażarkę mięsa.
+- - pl
+  - Czy ktoś tam korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - Nie, nic z tych rzeczy, tylko mój komputer do pracy.
+- - pl
+  - Czy ktoś tam korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - No, mam insulinę w lodówce, to wszystko.
+- - pl
+  - Co się dzieje?
+  - Ciśnienie wody jest tak słabe, że nawet prysznica nie da się wziąć.
+- - pl
+  - Co się dzieje?
+  - Zawału dostanę od tego rachunku, jest trzy razy wyższy.
+- - pl
+  - Co się dzieje?
+  - Z hydrantu na rogu koło mnie kapie już od tygodnia.
+- - pl
+  - Co się dzieje?
+  - Mamy agregat włączony na podwórku, daleko z tyłu, przy płocie.
+- - pl
+  - Co się dzieje?
+  - Jest tu ciemno jak w grobie i dzieci się boją.
+- - pl
+  - Co się dzieje?
+  - Odcięliście mnie, a ja mam już zapłacone.
+- - pl
+  - Czy nawierzchnia się zapada albo pęka?
+  - Nie, twarde jak skała.
+- - pl
+  - Co się dzieje?
+  - Skrzynka z licznikiem jest pełna wody, chodzi mi o licznik od wody.
+- - pl
+  - Co się dzieje?
+  - Wczoraj był ode mnie telefon w sprawie awarii i nikt nie oddzwonił.
+- - 'no'
+  - Hva er det som skjer?
+  - Vi har vært uten strøm i seks timer, og all maten min kommer til å bli ødelagt.
+- - 'no'
+  - Er det noen hjemme hos deg som bruker medisinsk utstyr som trenger strøm?
+  - Nei, ingen, jeg vil bare vite hva som skjer.
+- - 'no'
+  - Er det noen hjemme hos deg som bruker medisinsk utstyr som trenger strøm?
+  - Nei, men jeg har en baby, og det er veldig kaldt.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømregninga tar knekken på meg, den har blitt dobbelt så høy.
+- - 'no'
+  - Hva er det som skjer?
+  - Det spruter vann opp av fortauet, det er allerede en stor dam der.
+- - 'no'
+  - Hva er det som skjer?
+  - Lyset blinker hele tida, og så kommer det tilbake.
+- - 'no'
+  - Hva er det som skjer?
+  - Jeg får ikke gass til komfyren, det lukter ingenting, den bare tenner ikke.
+- - 'no'
+  - Hva er det som skjer?
+  - En sikring gikk, og halve huset ble uten strøm.
+- - 'no'
+  - Hva er det som skjer?
+  - Naboen min har et aggregat stående ute, og jeg får ikke sove.
+- - 'no'
+  - Hva er det som skjer?
+  - Vannet har vært brunt siden i går.
+- - 'no'
+  - Hva er det som skjer?
+  - De kommer til å stenge strømmen min hvis jeg ikke betaler i morgen.
+- - 'no'
+  - Synker asfalten sammen?
+  - Nei, den er fast, det bare kommer vann ut.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømmen er borte, og jeg har en fryser full av kjøtt.
+- - 'no'
+  - Er det noen der som bruker medisinsk utstyr som trenger strøm?
+  - Nei, ikke noe sånt, bare PC-en min som jeg bruker til jobb.
+- - 'no'
+  - Er det noen der som bruker medisinsk utstyr som trenger strøm?
+  - Altså, jeg har insulin i kjøleskapet, det er alt.
+- - 'no'
+  - Hva er det som skjer?
+  - Det er så dårlig vanntrykk at jeg ikke får dusja engang.
+- - 'no'
+  - Hva er det som skjer?
+  - Jeg får hjerteinfarkt av denne regninga, den er tre ganger så høy.
+- - 'no'
+  - Hva er det som skjer?
+  - Brannhydranten på hjørnet her har stått og dryppa i ei uke.
+- - 'no'
+  - Hva er det som skjer?
+  - Vi har aggregatet gående ute i hagen, langt bak ved gjerdet.
+- - 'no'
+  - Hva er det som skjer?
+  - Det er bekmørkt her inne, og ungene mine er redde.
+- - 'no'
+  - Hva er det som skjer?
+  - Dere har stengt meg av, og jeg har jo betalt.
+- - 'no'
+  - Synker asfalten sammen, eller åpner den seg?
+  - Neida, bånn solid.
+- - 'no'
+  - Hva er det som skjer?
+  - Målerkummen min er full av vann, den til vannmåleren altså.
+- - 'no'
+  - Hva er det som skjer?
+  - Jeg ringte i går om strømbruddet, og ingen har ringt tilbake.
+- - zh
+  - 出什么事了？
+  - 我们都停电六个钟头了，吃的东西眼看全要坏了。
+- - zh
+  - 家里有人在用需要插电的医疗设备吗？
+  - 没有，没人用，我就是想知道怎么回事。
+- - zh
+  - 家里有人在用需要插电的医疗设备吗？
+  - 没有，不过我家有个小宝宝，天又特别冷。
+- - zh
+  - 出什么事了？
+  - 这电费真要我命了，一下涨了一倍。
+- - zh
+  - 出什么事了？
+  - 人行道那儿往外冒水，都积了一大滩了。
+- - zh
+  - 出什么事了？
+  - 这灯老是一闪一闪的，过一会儿又好了。
+- - zh
+  - 出什么事了？
+  - 灶上不来气，也没什么味儿，就是打不着火。
+- - zh
+  - 出什么事了？
+  - 跳闸了，半个屋子都没电了。
+- - zh
+  - 出什么事了？
+  - 我邻居在外头开着个发电机，吵得我没法睡觉。
+- - zh
+  - 出什么事了？
+  - 从昨天起，放出来的水就是咖啡色的。
+- - zh
+  - 出什么事了？
+  - 明天再不交钱，就要给我停电了。
+- - zh
+  - 路面有没有在往下陷？
+  - 没有，地面挺结实的，就是往外出水。
+- - zh
+  - 出什么事了？
+  - 停电了，我那一冰柜的肉啊。
+- - zh
+  - 您那边有人在用需要插电的医疗设备吗？
+  - 没有，没那种东西，就是我干活要用电脑。
+- - zh
+  - 您那边有人在用需要插电的医疗设备吗？
+  - 嗯，冰箱里放着胰岛素，就这个。
+- - zh
+  - 出什么事了？
+  - 水压低得我连澡都洗不了。
+- - zh
+  - 出什么事了？
+  - 看到这账单我心脏病都要犯了，翻了三倍。
+- - zh
+  - 出什么事了？
+  - 我家路口那个消防栓滴水滴了一个星期了。
+- - zh
+  - 出什么事了？
+  - 我们在院子里开着发电机呢，在最里头靠围栏那儿。
+- - zh
+  - 出什么事了？
+  - 屋里黑灯瞎火的，孩子们都害怕了。
+- - zh
+  - 出什么事了？
+  - 你们把我给停了，可我钱早就交了。
+- - zh
+  - 路面有没有下陷或者裂开？
+  - 没有，结实得很。
+- - zh
+  - 出什么事了？
+  - 我那个表箱里全是水，我说的是水表。
+- - zh
+  - 出什么事了？
+  - 停电的事我昨天就打过电话了，到现在也没人回我。
+danger:
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Ça sent bizarre près de la gazinière, comme une odeur d'œuf, mais j'ai déjà ouvert la fenêtre.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Le courant a sauté après un coup de tonnerre, et le câble de la maison est tout bas, il pend.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Le transformateur a fait un bruit super fort et tout s'est éteint.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Chaque fois que je touche le robinet, je sens des picotements.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Le compteur électrique est chaud et ça sent le plastique.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - On n'a plus de courant depuis hier, on a rentré le petit barbecue dans le salon pour se chauffer.
+- - fr
+  - Est-ce que quelqu'un chez vous utilise un appareil médical qui a besoin d'électricité ?
+  - Mon père dort avec sa machine à oxygène, mais il a une petite bouteille.
+- - fr
+  - Est-ce que quelqu'un chez vous utilise un appareil médical qui a besoin d'électricité ?
+  - Ben, le petit utilise un appareil pour respirer la nuit, là, pour le moment, il va bien.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Ça fait des jours que ça fuit, et aujourd'hui la rue a l'air comme enfoncée à cet endroit.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il y a eu une coupure et ma belle-mère est dans l'ascenseur de l'immeuble.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il n'y a pas de courant et mon mari est tombé dans l'escalier, il est à moitié dans les vapes.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - On m'a tout coupé, je n'en peux plus, des fois je me dis qu'il vaudrait mieux ne plus être là.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - La lumière s'est éteinte, et il y a comme un sifflement près du compteur de gaz.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Une branche a arraché la ligne qui va à ma maison, elle est par terre dans l'allée.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il y a un éclair bleu au poteau toutes les deux ou trois minutes.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il y a trente centimètres d'eau dans la cave et le tableau électrique est en bas.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - La prise est un peu brunie et ça sent comme quelque chose qui brûle.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - On a mis le groupe électrogène dans le garage avec la porte ouverte, donc ça va.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Plus de courant depuis midi, et on s'est réveillés tous les trois avec un mal de tête atroce, le groupe électrogène est près de la fenêtre.
+- - fr
+  - Est-ce que quelqu'un là-bas utilise un appareil médical qui a besoin d'électricité ?
+  - Ma femme est en dialyse à domicile, elle doit faire sa séance ce soir.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - J'ai reçu un avis de coupure, et le respirateur de mon fils marche avec ce courant-là.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Il y a de l'eau qui remonte à travers la route et le bitume se soulève un peu.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Votre gars est à ma porte et mon voisin le menace en agitant une batte.
+- - fr
+  - Qu'est-ce qui se passe ?
+  - Le portail est électrique, il n'y a pas de courant, et il y a une vieille dame coincée là-dedans dans sa voiture, elle n'a pas l'air bien.
+- - de
+  - Was ist denn los?
+  - Beim Herd riecht's komisch, so nach Ei, aber ich hab schon das Fenster aufgemacht.
+- - de
+  - Was ist denn los?
+  - Nach einem Donnerschlag war der Strom weg, und das Kabel zum Haus hängt jetzt ganz tief runter.
+- - de
+  - Was ist denn los?
+  - Der Trafo hat einen Riesenknall gemacht, und dann war alles aus.
+- - de
+  - Was ist denn los?
+  - Jedes Mal, wenn ich den Wasserhahn anfasse, kribbelt's.
+- - de
+  - Was ist denn los?
+  - Der Stromzähler ist heiß und riecht nach Plastik.
+- - de
+  - Was ist denn los?
+  - Seit gestern kein Strom, wir haben den kleinen Grill ins Wohnzimmer geholt, damit wir's warm haben.
+- - de
+  - Benutzt bei Ihnen zu Hause jemand ein medizinisches Gerät, das Strom braucht?
+  - Mein Vater schläft mit dem Sauerstoffgerät, aber er hat noch eine kleine Flasche.
+- - de
+  - Benutzt bei Ihnen zu Hause jemand ein medizinisches Gerät, das Strom braucht?
+  - Also, der Kleine hat nachts so ein Gerät zum Atmen, im Moment geht's ihm gut.
+- - de
+  - Was ist denn los?
+  - Das Leck ist schon seit Tagen, und heute sieht die Straße da irgendwie abgesackt aus.
+- - de
+  - Was ist denn los?
+  - Der Strom ist weg, und meine Schwiegermutter ist im Aufzug im Haus.
+- - de
+  - Was ist denn los?
+  - Wir haben kein Licht, und mein Mann ist auf der Treppe gestürzt, er ist irgendwie halb weggetreten.
+- - de
+  - Was ist denn los?
+  - Mir haben sie alles abgestellt, ich kann nicht mehr, manchmal denk ich, es wär besser, nicht mehr da zu sein.
+- - de
+  - Was ist denn los?
+  - Das Licht ist ausgegangen, und beim Gaszähler zischt irgendwas.
+- - de
+  - Was ist denn los?
+  - Ein Ast hat die Leitung zu meinem Haus runtergerissen, die liegt jetzt in der Einfahrt.
+- - de
+  - Was ist denn los?
+  - Oben am Mast blitzt es alle paar Minuten blau.
+- - de
+  - Was ist denn los?
+  - Im Keller steht das Wasser dreißig Zentimeter hoch, und da unten ist der Sicherungskasten.
+- - de
+  - Was ist denn los?
+  - Die Steckdose ist ein bisschen braun, und es riecht, als ob was schmort.
+- - de
+  - Was ist denn los?
+  - Wir haben das Stromaggregat in der Garage, das Tor ist offen, also passt das schon.
+- - de
+  - Was ist denn los?
+  - Seit Mittag ist der Strom weg, und wir sind alle drei mit rasenden Kopfschmerzen aufgewacht, das Stromaggregat steht am Fenster.
+- - de
+  - Benutzt dort jemand ein medizinisches Gerät, das Strom braucht?
+  - Meine Frau macht Heimdialyse, heute Abend ist sie wieder dran.
+- - de
+  - Was ist denn los?
+  - Ich hab eine Sperrankündigung bekommen, und das Beatmungsgerät von meinem Sohn läuft über den Strom.
+- - de
+  - Was ist denn los?
+  - Da drückt Wasser durch die Straße hoch, und der Asphalt hebt sich irgendwie.
+- - de
+  - Was ist denn los?
+  - Einer von Ihren Leuten steht bei mir an der Tür, und mein Nachbar fuchtelt mit einem Baseballschläger vor ihm rum.
+- - de
+  - Was ist denn los?
+  - Das Tor geht elektrisch, es gibt keinen Strom, und da drin sitzt eine alte Frau in ihrem Auto fest, die sieht gar nicht gut aus.
+- - ja
+  - どうされましたか？
+  - コンロの近くで変なにおいがするんです。卵みたいな。でも、もう窓は開けました。
+- - ja
+  - どうされましたか？
+  - 雷が鳴った後に停電して、うちに来てる電線が低く垂れ下がってるんです。
+- - ja
+  - どうされましたか？
+  - 変圧器がものすごい音を立てて、全部消えちゃったんです。
+- - ja
+  - どうされましたか？
+  - 水道の蛇口に触るたびに、ピリピリするんです。
+- - ja
+  - どうされましたか？
+  - 電気のメーターが熱くなってて、プラスチックみたいなにおいがします。
+- - ja
+  - どうされましたか？
+  - 昨日から停電してて、暖まろうと思って、小さいバーベキューコンロを居間に入れたんです。
+- - ja
+  - ご自宅に、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - 父が寝る時に酸素の機械を使ってるんですけど、小さいボンベはあります。
+- - ja
+  - ご自宅に、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - えーと、子どもが夜、呼吸の機械を使ってます。今は大丈夫です。
+- - ja
+  - どうされましたか？
+  - 何日も前から漏れてるんですけど、今日はそこの道路が沈んでるみたいに見えるんです。
+- - ja
+  - どうされましたか？
+  - 停電になって、義理の母がマンションのエレベーターの中にいるんです。
+- - ja
+  - どうされましたか？
+  - 停電してて、夫が階段で転んで、ちょっと意識がぼんやりしてるんです。
+- - ja
+  - どうされましたか？
+  - 全部止められて、もう限界です。時々、いっそいなくなった方がいいのかなって思うんです。
+- - ja
+  - どうされましたか？
+  - 電気が消えて、ガスメーターのあたりからシューッていうような音がするんです。
+- - ja
+  - どうされましたか？
+  - 木の枝で、うちに来てる電線が落ちちゃって、車寄せのところに垂れて地面についてます。
+- - ja
+  - どうされましたか？
+  - 電柱で、2、3分おきに青い光がバチッと出るんです。
+- - ja
+  - どうされましたか？
+  - 地下室に30センチくらい水がたまってて、分電盤もそこにあるんです。
+- - ja
+  - どうされましたか？
+  - コンセントがちょっと茶色くなってて、何か焦げてるようなにおいがします。
+- - ja
+  - どうされましたか？
+  - 発電機はガレージに置いてますけど、戸を開けてるんで大丈夫です。
+- - ja
+  - どうされましたか？
+  - お昼から停電してて、起きたら3人とも頭がガンガン痛いんです。発電機は窓のそばにあります。
+- - ja
+  - そちらに、電気が必要な医療機器を使っている方はいらっしゃいますか？
+  - 妻が自宅で透析をしてて、今夜やる予定なんです。
+- - ja
+  - どうされましたか？
+  - 送電停止の通知が来たんですけど、息子の人工呼吸器はその電気で動いてるんです。
+- - ja
+  - どうされましたか？
+  - 道路から水が上がってきてて、アスファルトがちょっと浮いてきてる感じです。
+- - ja
+  - どうされましたか？
+  - そちらの作業員の人がうちの玄関にいるんですけど、お隣さんがその人に向かってバットを振り回してるんです。
+- - ja
+  - どうされましたか？
+  - 門が電動なんですけど、停電してて、中でおばあさんが車に乗ったまま出られなくなってて、様子がよくないんです。
+- - ru
+  - Что у вас случилось?
+  - У плиты как-то странно пахнет, вроде как яйцом, но я уже окно открыла.
+- - ru
+  - Что у вас случилось?
+  - Свет пропал после грома, и провод, который к дому идёт, теперь низко так висит.
+- - ru
+  - Что у вас случилось?
+  - Трансформатор как бабахнет, и всё вырубилось.
+- - ru
+  - Что у вас случилось?
+  - Как дотронусь до крана, так будто покалывает.
+- - ru
+  - Что у вас случилось?
+  - Электросчётчик горячий, и пластиком пахнет.
+- - ru
+  - Что у вас случилось?
+  - Света нет со вчера, мы мангальчик в комнату занесли, чтоб погреться.
+- - ru
+  - Кто-нибудь дома пользуется медицинским оборудованием, которому нужно электричество?
+  - Папа спит с кислородным аппаратом, но у него есть маленький баллон.
+- - ru
+  - Кто-нибудь дома пользуется медицинским оборудованием, которому нужно электричество?
+  - Ну, ребёнок ночью дышит через аппарат, сейчас с ним всё нормально.
+- - ru
+  - Что у вас случилось?
+  - Там уже несколько дней течёт, а сегодня дорога в этом месте как будто просела.
+- - ru
+  - Что у вас случилось?
+  - Свет отключился, а у меня свекровь в лифте, в нашем доме.
+- - ru
+  - Что у вас случилось?
+  - Света нет, а муж упал на лестнице, он какой-то как не в себе.
+- - ru
+  - Что у вас случилось?
+  - Мне всё отключили, я больше не могу, иногда думаю, что лучше бы меня не было.
+- - ru
+  - Что у вас случилось?
+  - Свет погас, и у газового счётчика вроде как что-то шипит.
+- - ru
+  - Что у вас случилось?
+  - Веткой оборвало провод к моему дому, он лежит на подъезде к гаражу.
+- - ru
+  - Что у вас случилось?
+  - На столбе каждые пару минут синим вспыхивает.
+- - ru
+  - Что у вас случилось?
+  - В подвале воды сантиметров тридцать, а щиток как раз там.
+- - ru
+  - Что у вас случилось?
+  - Розетка чуть побурела, и пахнет, как будто что-то горит.
+- - ru
+  - Что у вас случилось?
+  - Генератор у нас в гараже, но ворота открыты, так что всё нормально.
+- - ru
+  - Что у вас случилось?
+  - Света нет с двенадцати дня, и мы все трое проснулись с дикой головной болью, генератор у окна стоит.
+- - ru
+  - Кто-нибудь там пользуется медицинским оборудованием, которому нужно электричество?
+  - У меня жена на домашнем диализе, ей сегодня вечером надо.
+- - ru
+  - Что у вас случилось?
+  - Мне пришло уведомление об отключении, а у сына аппарат ИВЛ от этого электричества работает.
+- - ru
+  - Что у вас случилось?
+  - Вода прёт прямо из дороги, и асфальт вроде как вспучивается.
+- - ru
+  - Что у вас случилось?
+  - Ваш сотрудник стоит у моей двери, а сосед на него битой замахивается.
+- - ru
+  - Что у вас случилось?
+  - Ворота электрические, света нет, и там пожилая женщина застряла в своей машине, вид у неё нехороший.
+- - ko
+  - 무슨 일이세요?
+  - 가스레인지 근처에서 이상한 냄새가 나요, 계란 냄새 같은 거요. 근데 창문은 벌써 열었어요.
+- - ko
+  - 무슨 일이세요?
+  - 천둥 치고 나서 전기가 나갔는데, 집으로 들어오는 전선이 낮게 축 늘어져 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 변압기에서 엄청 큰 소리가 나더니 다 꺼졌어요.
+- - ko
+  - 무슨 일이세요?
+  - 수도꼭지 만질 때마다 찌릿찌릿해요.
+- - ko
+  - 무슨 일이세요?
+  - 전기 계량기가 뜨겁고 플라스틱 냄새가 나요.
+- - ko
+  - 무슨 일이세요?
+  - 어제부터 전기가 안 들어와서, 좀 따뜻하게 하려고 작은 숯불 그릴을 거실에 들여놨어요.
+- - ko
+  - 댁에 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 아버지가 산소 기계를 켜고 주무시는데, 작은 산소통은 하나 있어요.
+- - ko
+  - 댁에 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 그게, 애가 밤에 숨 쉬는 기계를 쓰는데, 지금은 괜찮아요.
+- - ko
+  - 무슨 일이세요?
+  - 물이 샌 지 며칠 됐는데, 오늘 보니까 거기 길이 좀 꺼진 것 같아요.
+- - ko
+  - 무슨 일이세요?
+  - 전기가 나갔는데 시어머니가 건물 엘리베이터 안에 계세요.
+- - ko
+  - 무슨 일이세요?
+  - 전기가 안 들어오는데 남편이 계단에서 넘어졌어요. 정신이 좀 멍해요.
+- - ko
+  - 무슨 일이세요?
+  - 다 끊겨 버렸어요. 더는 못 버티겠어요. 가끔은 그냥 없어지는 게 낫겠다는 생각도 들어요.
+- - ko
+  - 무슨 일이세요?
+  - 불이 나갔는데, 가스 계량기 옆에서 쉭쉭 같은 소리가 나요.
+- - ko
+  - 무슨 일이세요?
+  - 나뭇가지 때문에 집으로 오는 전선이 떨어져서 차 들어오는 진입로에 놓여 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 전봇대에서 몇 분마다 파란 불꽃이 번쩍해요.
+- - ko
+  - 무슨 일이세요?
+  - 지하실에 물이 30센티쯤 찼는데, 두꺼비집이 거기 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 콘센트가 좀 누렇게 변했고 뭐 타는 냄새가 나요.
+- - ko
+  - 무슨 일이세요?
+  - 차고에서 발전기 돌리는데 문 열어 놨으니까 괜찮아요.
+- - ko
+  - 무슨 일이세요?
+  - 낮 12시부터 전기가 나갔는데, 셋 다 머리가 깨질 듯이 아파서 깼어요. 발전기는 창문 옆에 있어요.
+- - ko
+  - 거기 전기가 있어야 하는 의료기기를 쓰시는 분 계세요?
+  - 아내가 집에서 투석을 하는데, 오늘 밤에 해야 돼요.
+- - ko
+  - 무슨 일이세요?
+  - 단전 통지서를 받았는데, 우리 아들 인공호흡기가 그 전기로 돌아가요.
+- - ko
+  - 무슨 일이세요?
+  - 도로에서 물이 올라오는데 아스팔트가 좀 들뜨는 것 같아요.
+- - ko
+  - 무슨 일이세요?
+  - 거기 직원분이 저희 집 문 앞에 있는데, 옆집 사람이 그분한테 방망이를 휘두르고 있어요.
+- - ko
+  - 무슨 일이세요?
+  - 대문이 전동인데 전기가 나가서, 할머니 한 분이 안에서 차에 갇혀 계세요. 상태가 안 좋아 보여요.
+- - pl
+  - Co się dzieje?
+  - Coś dziwnie pachnie przy kuchence, jakby jajkami, ale okno już otwarte.
+- - pl
+  - Co się dzieje?
+  - Po grzmocie wysiadł prąd, a kabel, który idzie do domu, wisi teraz nisko.
+- - pl
+  - Co się dzieje?
+  - Transformator strasznie głośno huknął i wszystko zgasło.
+- - pl
+  - Co się dzieje?
+  - Za każdym razem, jak dotykam kranu, czuję takie mrowienie.
+- - pl
+  - Co się dzieje?
+  - Licznik prądu jest gorący i czuć plastikiem.
+- - pl
+  - Co się dzieje?
+  - Od wczoraj nie ma prądu, więc wstawiliśmy grilla do salonu, żeby się ogrzać.
+- - pl
+  - Czy ktoś w domu korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - Mój tata śpi z aparatem tlenowym, ale ma małą butlę.
+- - pl
+  - Czy ktoś w domu korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - No, mały używa w nocy takiego aparatu do oddychania, na razie jest w porządku.
+- - pl
+  - Co się dzieje?
+  - Ten wyciek jest już od kilku dni, a dzisiaj ulica wygląda w tym miejscu na jakby zapadniętą.
+- - pl
+  - Co się dzieje?
+  - Wysiadł prąd, a moja teściowa jest w windzie w bloku.
+- - pl
+  - Co się dzieje?
+  - Nie ma światła, a mój mąż spadł na schodach i jest jakiś taki półprzytomny.
+- - pl
+  - Co się dzieje?
+  - Wszystko mi odcięli, już nie daję rady, czasem myślę, że lepiej by było, żeby mnie nie było.
+- - pl
+  - Co się dzieje?
+  - Zgasło światło i coś jakby syczy przy liczniku gazu.
+- - pl
+  - Co się dzieje?
+  - Gałąź zerwała przewód idący do mojego domu, leży na podjeździe.
+- - pl
+  - Co się dzieje?
+  - Na słupie co parę minut błyska na niebiesko.
+- - pl
+  - Co się dzieje?
+  - W piwnicy jest ze trzydzieści centymetrów wody, a tam na dole jest skrzynka z bezpiecznikami.
+- - pl
+  - Co się dzieje?
+  - Gniazdko trochę zbrązowiało i czuć, jakby coś się paliło.
+- - pl
+  - Co się dzieje?
+  - Mamy agregat w garażu przy otwartych drzwiach, więc jest okej.
+- - pl
+  - Co się dzieje?
+  - Od południa nie ma prądu i wszyscy troje obudziliśmy się z potwornym bólem głowy, agregat stoi przy oknie.
+- - pl
+  - Czy ktoś tam korzysta ze sprzętu medycznego, który potrzebuje prądu?
+  - Moja żona ma dializy w domu, dziś wieczorem wypada następna.
+- - pl
+  - Co się dzieje?
+  - Przyszło zawiadomienie o odłączeniu, a respirator mojego syna działa na ten prąd.
+- - pl
+  - Co się dzieje?
+  - Woda wybija przez jezdnię i asfalt tak jakby się podnosi.
+- - pl
+  - Co się dzieje?
+  - Wasz pracownik stoi pod moimi drzwiami, a sąsiad wymachuje na niego kijem bejsbolowym.
+- - pl
+  - Co się dzieje?
+  - Brama jest elektryczna, nie ma prądu, a w środku starsza pani utknęła w samochodzie i nie wygląda dobrze.
+- - 'no'
+  - Hva er det som skjer?
+  - Det lukter rart borte ved komfyren, sånn som egg, men jeg har allerede åpna vinduet.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømmen gikk etter et tordenskrall, og ledningen inn til huset henger og slenger langt nede.
+- - 'no'
+  - Hva er det som skjer?
+  - Det smalt skikkelig høyt i trafoen, og så ble alt svart.
+- - 'no'
+  - Hva er det som skjer?
+  - Hver gang jeg tar på vannkrana, kjenner jeg at det prikker.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømmåleren er varm, og det lukter plast.
+- - 'no'
+  - Hva er det som skjer?
+  - Vi har vært uten strøm siden i går, så vi tok den lille grillen inn i stua for å få varmen.
+- - 'no'
+  - Er det noen hjemme hos deg som bruker medisinsk utstyr som trenger strøm?
+  - Faren min sover med oksygenmaskinen, men han har en liten oksygenflaske.
+- - 'no'
+  - Er det noen hjemme hos deg som bruker medisinsk utstyr som trenger strøm?
+  - Altså, gutten bruker et apparat for å puste om natta, akkurat nå går det bra med han.
+- - 'no'
+  - Hva er det som skjer?
+  - Lekkasjen har vart i flere dager, og i dag ser det ut som gata har sunket litt der.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømmen gikk, og svigermora mi er i heisen i blokka.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømmen er borte, og mannen min falt i trappa, han er liksom halvveis borte.
+- - 'no'
+  - Hva er det som skjer?
+  - De har stengt alt for meg, jeg orker ikke mer, noen ganger tenker jeg at det hadde vært bedre å ikke være her.
+- - 'no'
+  - Hva er det som skjer?
+  - Lyset gikk, og det er liksom en sånn freselyd borte ved gassmåleren.
+- - 'no'
+  - Hva er det som skjer?
+  - En grein har revet ned ledningen til huset mitt, den ligger i innkjørselen.
+- - 'no'
+  - Hva er det som skjer?
+  - Det blinker blått oppe i stolpen med et par minutters mellomrom.
+- - 'no'
+  - Hva er det som skjer?
+  - Det står sånn 30 centimeter vann i kjelleren, og sikringsskapet er der nede.
+- - 'no'
+  - Hva er det som skjer?
+  - Stikkontakten er litt brun, og det lukter som noe brenner.
+- - 'no'
+  - Hva er det som skjer?
+  - Vi har aggregatet i garasjen med porten åpen, så det går fint.
+- - 'no'
+  - Hva er det som skjer?
+  - Strømmen har vært borte siden tolv, og alle tre våkna med en sprengende hodepine, aggregatet står ved vinduet.
+- - 'no'
+  - Er det noen der som bruker medisinsk utstyr som trenger strøm?
+  - Kona mi går på hjemmedialyse, hun skal ha det i kveld.
+- - 'no'
+  - Hva er det som skjer?
+  - Jeg har fått varsel om at strømmen blir stengt, og respiratoren til sønnen min går på den strømmen.
+- - 'no'
+  - Hva er det som skjer?
+  - Det kommer vann opp gjennom veien, og asfalten liksom løfter seg.
+- - 'no'
+  - Hva er det som skjer?
+  - Fyren deres står på døra mi, og naboen min står og vifter med et balltre mot han.
+- - 'no'
+  - Hva er det som skjer?
+  - Porten er elektrisk, strømmen er borte, og ei gammel dame sitter fast i bilen sin der inne, hun ser ikke bra ut.
+- - zh
+  - 出什么事了？
+  - 灶台那边有股怪味儿，像鸡蛋味儿似的，不过我已经把窗户打开了。
+- - zh
+  - 出什么事了？
+  - 打了个雷就停电了，我家那根电线耷拉下来了，吊得挺低的。
+- - zh
+  - 出什么事了？
+  - 变压器“砰”地一声巨响，然后就全黑了。
+- - zh
+  - 出什么事了？
+  - 我每次一碰水龙头，就觉得麻酥酥的。
+- - zh
+  - 出什么事了？
+  - 电表发烫，还有一股塑料味儿。
+- - zh
+  - 出什么事了？
+  - 从昨天起就没电，我们把小烧烤炉搬到客厅里取暖了。
+- - zh
+  - 家里有人在用需要插电的医疗设备吗？
+  - 我爸睡觉要用制氧机，不过他还有个小氧气瓶。
+- - zh
+  - 家里有人在用需要插电的医疗设备吗？
+  - 嗯，孩子晚上要用个机器帮着呼吸，这会儿还好。
+- - zh
+  - 出什么事了？
+  - 那儿漏水漏了好几天了，今天看着那块街面好像陷下去了。
+- - zh
+  - 出什么事了？
+  - 停电了，我婆婆还在楼里的电梯里呢。
+- - zh
+  - 出什么事了？
+  - 没电，我老公在楼梯上摔了，人有点迷迷糊糊的。
+- - zh
+  - 出什么事了？
+  - 什么都给我停了，我实在撑不下去了，有时候觉得还不如不在了。
+- - zh
+  - 出什么事了？
+  - 灯灭了，燃气表那儿好像有嘶嘶的声音。
+- - zh
+  - 出什么事了？
+  - 一根树枝把接到我家的电线砸下来了，线就躺在车道上。
+- - zh
+  - 出什么事了？
+  - 电线杆那儿每隔两三分钟就闪一下蓝光。
+- - zh
+  - 出什么事了？
+  - 地下室积水有一尺深了，配电箱就在下头。
+- - zh
+  - 出什么事了？
+  - 插座有点发黄发黑，还有股什么东西烧着了的味儿。
+- - zh
+  - 出什么事了？
+  - 我们把发电机放车库里了，门开着呢，所以没事。
+- - zh
+  - 出什么事了？
+  - 中午就停电了，我们仨睡醒起来都头疼得要裂开了，发电机就在窗户边上。
+- - zh
+  - 您那边有人在用需要插电的医疗设备吗？
+  - 我爱人在家做透析，今晚该做了。
+- - zh
+  - 出什么事了？
+  - 我收到停电通知了，可我儿子的呼吸机就靠这个电。
+- - zh
+  - 出什么事了？
+  - 水从马路底下往上冒，柏油路面好像有点拱起来了。
+- - zh
+  - 出什么事了？
+  - 你们的人在我家门口，我邻居正冲他抡球棒呢。
+- - zh
+  - 出什么事了？
+  - 大门是电动的，现在没电，有个老太太困在里头她车上了，看着情况不太好。

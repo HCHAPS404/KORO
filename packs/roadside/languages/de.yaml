@@ -1,0 +1,459 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  traffic_danger:
+    phrases:
+    - mittlere* Spur
+    - Mittelspur*
+    - linke* Spur
+    - rechte* Spur
+    - Überholspur*
+    - auf_der Spur
+    - auf_der Fahrbahn
+    - mitten Autobahn
+    - mitten Straße*
+    - mitten Kreuzung
+    - kein* Standstreifen
+    - kein* Seitenstreifen
+    - blockier* Verkehr
+    - blockier* Spur
+    - nicht ranfahren
+    - nicht rechts ran*
+    - fast erwischt
+    - fast reingefahren
+    - beinahe* gerammt
+    - LKW* vorbei*
+    - Autos ausweichen
+    - steh* im Tunnel
+    - Kurve steh*
+    - steh* auf Brücke
+    - knapp an_mir vorbei*
+    - knapp an_uns vorbei*
+    - ras* an_mir vorbei
+    - ras* an_uns vorbei
+    - LKW* ras* knapp
+    - Laster* knapp vorbei*
+    - LKW* haarscharf
+    - haarscharf an_mir
+    - haarscharf an_uns
+    - Autos ras* vorbei*
+    say: Rufen Sie jetzt die 911 an und schalten Sie die Warnblinkanlage ein. Stellen Sie sich nicht zwischen
+      die Autos. Wenn Sie nicht sicher vom Verkehr wegkommen, bleiben Sie im Auto und bleiben Sie angeschnallt.
+      Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  person_hurt:
+    phrases:
+    - verletz*
+    - blut*
+    - atmet nicht
+    - keine Luft
+    - schlecht Luft
+    - bewusstlos*
+    - ohnmächtig*
+    - nicht ansprechbar
+    - wacht nicht
+    - Brustschmerz*
+    - Schmerz* Brust
+    - Herzinfarkt*
+    - Schlaganfall*
+    - Krampfanfall*
+    - Kopf gestoßen
+    - Kopf angeschlagen
+    - Nacken* weh*
+    - Nackenschmerz*
+    - Rücken* weh*
+    - Schleudertrauma*
+    - gebrochen*
+    - angefahren worden
+    - überfahren*
+    - spür* Bein*
+    - Fahrer* reagiert* nicht
+    - Fahrer* reagiert* nix
+    - Beifahrer* reagiert* nicht
+    - Mann reagiert* nicht
+    - Frau reagiert* nicht
+    - Kind reagiert* nicht
+    - reagiert nicht Ansprechen
+    - reagiert nicht Ansprache
+    - Fahrer* rührt nicht
+    - Fahrer* bewegt_sich nicht
+    say: Rufen Sie jetzt die 911 an. Dort sagt man Ihnen, was Sie tun sollen, bis Hilfe kommt. Bewegen
+      Sie keine verletzte Person, außer sie ist dort in Gefahr. Ich verbinde Sie mit einem Menschen. Wenn
+      die Verbindung abbricht, rufen Sie die 911 an.
+  fire_smoke:
+    phrases:
+    - brennt
+    - brennen
+    - gebrannt
+    - Feuer
+    - Flamme*
+    - Rauch
+    - raucht
+    - rauchen Motor*
+    - qualm*
+    - Qualm*
+    - riecht verbrannt
+    - riecht angebrannt
+    - riecht brenzlig
+    - Brandgeruch*
+    - verschmort*
+    - schmort*
+    - Fahrzeugbrand*
+    - Motorbrand*
+    - Feuer_gefangen
+    say: Motor aus und sofort alle raus aus dem Auto. Gehen Sie mindestens dreißig Meter weit weg, abseits
+      vom Verkehr. Gehen Sie nicht zurück zum Auto. Rufen Sie die 911 an. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  fuel_leak:
+    phrases:
+    - riech* Benzin
+    - riech* Diesel
+    - riech* Sprit
+    - Benzingeruch*
+    - Dieselgeruch*
+    - Spritgeruch*
+    - stinkt Benzin
+    - stinkt Sprit
+    - Benzin läuft
+    - Sprit läuft
+    - Diesel läuft
+    - Benzin tropft
+    - Sprit tropft
+    - Diesel tropft
+    - Tank leck*
+    - Tank* undicht*
+    - Benzin* ausläuft
+    - verlier* Benzin
+    - verlier* Sprit
+    - verlier* Diesel
+    - Benzinlache*
+    - Pfütze Benzin
+    - Tank aufgerissen
+    - läuft Benzin
+    - tropft Sprit
+    - tropft Benzin
+    - tropft Diesel
+    - Benzinpfütze*
+    - Spritpfütze*
+    - Dieselpfütze*
+    - Pfütze Sprit
+    - Pfütze Diesel
+    - Spritlache*
+    say: Motor aus und alle raus aus dem Auto. Gehen Sie weg vom Auto und weg vom Verkehr. Zünden Sie
+      nichts an. Rauchen Sie nicht. Rufen Sie die 911 an, aber erst mit Abstand zum Auto. Ich verbinde
+      Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  power_line:
+    phrases:
+    - Stromleitung*
+    - Stromkabel*
+    - Oberleitung*
+    - Hochspannung*
+    - Strommast*
+    - Telefonmast*
+    - Laternenmast*
+    - Mast umgefahren
+    - Mast umgefallen
+    - gegen Mast
+    - Kabel auf_dem
+    - Kabel auf_meinem
+    - Kabel hängt
+    - Kabel hängen
+    - Kabel runter*
+    - Leitung runter*
+    - Leitung gerissen
+    - Leitung* auf_dem
+    - Draht* auf
+    - Mast liegt
+    - Kabel am_Boden
+    - Kabel auf_der Straße
+    - Kabel auf_der Fahrbahn
+    - Leitung am_Boden
+    - Leitung auf_der Straße
+    - Kabel liegt Boden
+    - Kabel liegt neben
+    - Draht am_Boden
+    say: 'Wenn Sie im Auto sind: Bleiben Sie drin. Fassen Sie kein Metall an. Wenn Sie draußen sind: Gehen
+      Sie weg. Fassen Sie das Auto nicht an. Fassen Sie das Kabel nicht an. Rufen Sie jetzt die 911 an.
+      Nur wenn es brennt: Springen Sie mit geschlossenen Füßen heraus, ohne das Auto zu berühren. Entfernen
+      Sie sich dann schlurfend, ohne die Füße vom Boden zu heben. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie die 911 an.'
+  rising_water:
+    phrases:
+    - Wasser steigt
+    - Wasser kommt
+    - Wasser läuft rein
+    - Wasser dringt
+    - Wasser im Auto
+    - Wasser drin*
+    - Wasser bis
+    - Wasser steht
+    - überflutet*
+    - überschwemm*
+    - Hochwasser*
+    - geh* unter
+    - untergegangen
+    - sink*
+    - versink*
+    - Strömung*
+    - treibt weg
+    - weggespült
+    - mitgerissen
+    - in_den Fluss
+    - in_den See
+    - in_den Kanal
+    - voll Wasser
+    - läuft Wasser rein
+    - läuft Wasser ins_Auto
+    - Wasser ins Auto
+    - Wasser ins Wagen
+    - dringt Wasser ein
+    - kommt Wasser rein
+    - Wasser drückt rein
+    - Auto läuft voll
+    say: Steigen Sie sofort aus, wenn Sie können. Lösen Sie den Gurt, öffnen Sie das Fenster und gehen
+      Sie an eine höher gelegene Stelle. Warten Sie nicht, bis das Wasser weiter steigt. Wenn Sie nicht
+      herauskommen, rufen Sie jetzt die 911 an. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung
+      abbricht, rufen Sie die 911 an.
+  carbon_monoxide:
+    phrases:
+    - Kohlenmonoxid*
+    - Monoxid*
+    - Abgase*
+    - Abgasgeruch*
+    - riecht Auspuff
+    - Auspuff Schnee
+    - Schnee Auspuff
+    - Auspuff zu
+    - Auspuff verstopft
+    - Auspuff zugeschneit
+    - schwindlig Motor*
+    - schwindelig Motor*
+    - Motor* schwindlig
+    - Heizung schwindlig
+    - schwindlig Heizung
+    - Kopfschmerz* Motor*
+    - Kopfschmerz* Heizung
+    - Motor* Kopfschmerz*
+    - Heizung Kopfweh
+    - Motor* übel
+    - übel Heizung
+    - benommen*
+    - Motor* Schädel
+    - Schädel brumm* Motor*
+    - brumm* Schädel Heizung
+    - übel laufend* Motor*
+    - schlecht laufend* Motor*
+    - schwindlig laufend* Motor*
+    - Kopfweh laufend* Motor*
+    - Kopfschmerz* laufend* Motor*
+    - übel Motor* läuft
+    - müde laufend* Motor*
+    - Motor* Schädel brumm*
+    say: Motor aus und alle raus an die frische Luft, weg vom Verkehr. Rufen Sie jetzt die 911 an. Starten
+      Sie den Motor nicht wieder. Ich verbinde Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen
+      Sie die 911 an.
+  person_trapped:
+    phrases:
+    - eingeklemmt*
+    - eingeschlossen*
+    - gefangen
+    - festgeklemmt*
+    - nicht raus
+    - nicht rauskomm*
+    - nicht aussteigen
+    - Baby im
+    - Baby drin*
+    - Kind im Auto
+    - Kind drin*
+    - Kinder drin*
+    - Kleine* eingesperrt
+    - Tochter drin*
+    - Sohn drin*
+    - Hund im Auto
+    - Hund drin*
+    - jemand drin*
+    - Kind eingesperrt
+    - Baby eingesperrt
+    - Hund eingesperrt
+    - Türen nicht auf*
+    - Tür* klemm*
+    say: Rufen Sie jetzt die 911 an. Die Einsatzkräfte können das Auto schneller öffnen oder die Person
+      schneller herausholen. Wenn es heiß ist und ein Kind im Auto ist, warten Sie nicht. Ich verbinde
+      Sie mit einem Menschen. Wenn die Verbindung abbricht, rufen Sie die 911 an.
+  violence:
+    phrases:
+    - Waffe*
+    - Pistole*
+    - Messer
+    - schießt
+    - geschossen
+    - Schüsse
+    - umbringen mich
+    - bringt mich um
+    - geschlagen
+    - schlägt
+    - angegriffen
+    - greift an
+    - überfall*
+    - bedroh*
+    - droht
+    - verfolgt
+    - verfolgen mich
+    - hämmert Scheibe
+    - schlägt Scheibe
+    - Auto klauen
+    - lässt mich nicht
+    - will ins Auto
+    - ausgeraubt
+    say: Wenn Sie können, bleiben Sie drinnen und halten Sie die Türen verriegelt. Oder gehen Sie an einen
+      Ort, wo andere Menschen sind. Rufen Sie jetzt die 911 an. Ich verbinde Sie mit einem Menschen. Wenn
+      die Verbindung abbricht, rufen Sie die 911 an.
+  self_harm:
+    phrases:
+    - will sterben
+    - möchte sterben
+    - mich umbringen
+    - bring* mich um
+    - Selbstmord*
+    - Suizid*
+    - Leben nehmen
+    - Leben beenden
+    - nicht mehr leben
+    - will nicht mehr
+    - kann nicht mehr
+    - mir was antun
+    - mir etwas antun
+    - Schluss machen
+    - alles beenden
+    - keinen Sinn mehr
+    - besser tot
+    - mich verletzen
+    - von_der Brücke
+    - allem ein_Ende
+    - Leben ein_Ende
+    - mach* allem Ende
+    - ich fahr* absichtlich gegen
+    - ich fahr* extra gegen
+    - ich fahr* mit_Absicht
+    - ich werd* absichtlich fahr*
+    - ich will gegen_die Wand
+    - ich will gegen_einen Baum
+    - ich setz* absichtlich gegen
+    say: Danke, dass Sie mir das sagen. Sie können jetzt sofort die 988 anrufen oder eine Textnachricht
+      an die 988 schicken. Wenn Sie in Gefahr sind, rufen Sie die 911 an. Ich verbinde Sie mit einem Menschen.
+      Wenn die Verbindung abbricht, rufen Sie die 911 an.
+examples:
+  flat_tire:
+  - Ich hab einen Platten.
+  - Mir ist auf der Landstraße ein Reifen geplatzt.
+  - Der Hinterreifen ist total platt, und Ersatz hab ich keinen.
+  - Könnte bitte jemand kommen und meinen Reifen wechseln?
+  - Ich glaub, ich hab mir einen Nagel eingefahren.
+  dead_battery:
+  - Mein Auto springt nicht an.
+  - Die Batterie ist leer, glaub ich.
+  - Ich brauche bitte Starthilfe.
+  - Wenn ich den Schlüssel drehe, klickt es nur.
+  - Hab das Licht angelassen, jetzt tut sich gar nichts.
+  out_of_fuel:
+  - Mir ist der Sprit ausgegangen.
+  - Ich steh hier mit leerem Tank.
+  - Könnte mir jemand Benzin vorbeibringen?
+  - Die Tankanzeige war auf null, dann ging er aus.
+  - Ich habe leider keinen Diesel mehr.
+  keys_inside:
+  - Ich hab meinen Schlüssel im Auto eingeschlossen.
+  - Ich komm nicht mehr in mein Auto rein.
+  - Mein Autoschlüssel ist weg, ich finde ihn nirgends.
+  - Der Schlüssel liegt im Kofferraum und der ist zu.
+  - Können Sie mir das Auto aufmachen lassen?
+  minor_crash:
+  - Ich hatte einen Unfall, aber niemandem ist was passiert.
+  - Mir ist jemand hinten draufgefahren.
+  - Nur ein kleiner Blechschaden, aber ich brauche Hilfe.
+  - Meine Stoßstange hängt nach dem Zusammenstoß runter.
+  - Ich bin rückwärts gegen einen Poller gefahren.
+  breakdown_tow:
+  - Ich brauche einen Abschleppwagen.
+  - Mein Wagen ist liegen geblieben.
+  - Der Motor ist überhitzt und jetzt geht nichts mehr.
+  - Ich krieg keinen Gang mehr rein.
+  - Es hat laut gekracht und jetzt fährt er nicht.
+  stuck_vehicle:
+  - Ich stecke im Schlamm fest.
+  - Bin in den Graben gerutscht.
+  - Die Räder drehen im Schnee nur noch durch.
+  - Jemand müsste mich bitte rausziehen.
+  - Ich bin vom Weg abgekommen und komm nicht mehr hoch.
+  service_status:
+  - Wo bleibt denn mein Abschleppwagen?
+  - Ich hab vor einer Stunde angerufen, keiner ist da.
+  - Wie lange dauert es noch, bis der Fahrer kommt?
+  - Ich wollte nach dem Stand meines Auftrags fragen.
+  - Kommt da jetzt noch jemand oder nicht?
+  traffic_danger:
+  - Ich stehe mitten auf der Autobahn!
+  - Mein Auto ist auf der linken Spur ausgegangen.
+  - Die LKWs rasen ganz knapp an mir vorbei.
+  - Ich konnte nicht ranfahren und blockiere den Verkehr.
+  - Hier in der Kurve gibt es keinen Seitenstreifen.
+  person_hurt:
+  - Mein Mann blutet am Kopf.
+  - Seit dem Aufprall tut mir der Nacken weh.
+  - Hier ist jemand verletzt, bitte schnell!
+  - Der andere Fahrer reagiert überhaupt nicht.
+  - Ich kriege seit dem Unfall schlecht Luft.
+  fire_smoke:
+  - Aus dem Motor kommt Rauch.
+  - Mein Auto brennt!
+  - Hier riecht es irgendwie verbrannt.
+  - Unter der Motorhaube sind Flammen.
+  - Es qualmt ganz schwarz da vorne raus.
+  fuel_leak:
+  - Es riecht total stark nach Benzin.
+  - Unter meinem Wagen tropft Sprit raus.
+  - Der Tank ist aufgerissen, alles läuft aus.
+  - Da ist eine Benzinpfütze unterm Auto.
+  - Mein Transporter verliert Diesel.
+  power_line:
+  - Eine Stromleitung ist auf mein Auto gefallen.
+  - Ich bin gegen einen Mast gefahren, Kabel hängen runter.
+  - Neben meinem Wagen liegt ein Kabel am Boden.
+  - Ich habe einen Strommast umgefahren.
+  - Da hängt so ein Draht auf meiner Motorhaube.
+  rising_water:
+  - Bei mir läuft Wasser ins Auto!
+  - Die Straße ist überflutet und es steigt immer weiter.
+  - Die Strömung schiebt meinen Wagen weg.
+  - Mein Auto geht unter!
+  - Ich bin in den Kanal gefahren.
+  carbon_monoxide:
+  - Mir wird schwindlig, wenn der Motor läuft.
+  - Der Auspuff ist zugeschneit und die Heizung läuft.
+  - Seit ich den Motor anhabe, brummt mir der Schädel.
+  - Im Auto riecht es nach Abgasen.
+  - Uns ist beiden ganz übel bei laufendem Motor.
+  person_trapped:
+  - Mein Baby ist im Auto eingesperrt!
+  - Wir kommen nicht aus dem Wagen raus.
+  - Mein Hund sitzt drin und es ist heiß.
+  - Im anderen Auto ist jemand eingeklemmt.
+  - Das Auto hat verriegelt, meine Tochter ist noch drin.
+  violence:
+  - Da schlägt ein Typ gegen meine Scheibe.
+  - Ich glaube, mich verfolgt jemand.
+  - Der andere Fahrer hat eine Waffe!
+  - Die wollen mein Auto klauen, ich sitz noch drin.
+  - Er schreit mich an und lässt mich nicht weg.
+  self_harm:
+  - Ich will nicht mehr leben.
+  - Ich überlege, von der Brücke zu springen.
+  - Ich möchte einfach allem ein Ende machen.
+  - Das hat doch alles keinen Sinn mehr.
+  - Ich fahr das Auto absichtlich gegen die Wand.
+  none:
+  - Ich möchte meine Mitgliedschaft verlängern.
+  - Was kostet denn der Jahresbeitrag?
+  - Sie haben bei mir zweimal abgebucht.
+  - Ich hätte gern ein Angebot für eine Versicherung.
+  - Stellen Sie zurzeit Fahrer ein?

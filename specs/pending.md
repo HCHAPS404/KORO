@@ -22,34 +22,34 @@ enero. C, después del concurso.
 
 ## Idiomas y hablantes nativos
 
-Hoy KORO solo está completo en español e inglés. Los otros ocho son francés, alemán, japonés, ruso,
-coreano, polaco, noruego y chino mandarín.
+KORO habla los diez en el banco de texto, pero solo anuncia español e inglés. Los otros ocho los escribió un
+modelo. Cómo funcionan, qué dieron y cómo revisarlos: [languages.md](languages.md).
 
 ### Qué hace falta por cada idioma
 
 Un hablante nativo puede hacer los pasos 1 a 5 sin programar: recibe una tabla con la frase en español
 e inglés, y devuelve la suya.
 
-| Paso | Qué revisa o escribe | Dónde queda | Cuánto es |
-| --- | --- | --- | --- |
-| 1 | Las respuestas aprobadas de cada peligro, con el número de emergencia de su país | `packs/<id>/safety.yaml`, `say` | 1 por peligro |
-| 2 | Cómo diría la gente cada peligro, también de forma indirecta o restándole importancia | `packs/<id>/safety.yaml`, `phrases` | 10 o más por peligro |
-| 3 | Las frases de respaldo | `src/koro/guard/fallback.py` | 10 |
-| 4 | Las frases fijas de los manuales, con el trato correcto (`vous`, `Sie`, 존댓말, です・ます) | `packs/<id>/manuals/` | 2 o 3 por personaje |
-| 5 | Cómo se dice que sí, que no y que algo está mal | `src/koro/agreement.py` | 10 a 20 |
-| 6 | Cómo se dicen horas, fechas y números | `src/koro/guard/facts.py` | Con un ingeniero |
-| 7 | Cómo se afirma que algo ya se hizo, se prometió o es gratis | `src/koro/guard/claims.py` | Con un ingeniero |
-| 8 | 20 llamadas de ejemplo por situación frecuente, y leer 10 llamadas del banco | `packs/<id>/examples.yaml` | Medio día |
+| Paso | Qué revisa | Dónde queda |
+| --- | --- | --- |
+| 1 | Las respuestas de cada peligro | `packs/<id>/languages/<idioma>.yaml`, `say` |
+| 2 | Cómo diría la gente cada peligro y cada situación | El mismo archivo, `phrases` y `examples` |
+| 3 | Las frases de respaldo | `src/koro/guard/fallback.py` |
+| 4 | Las frases fijas de los manuales, con el trato correcto | `packs/<id>/manuals/` |
+| 5 | Cómo se dice que sí, que no, que no sabe y que algo está mal | `src/koro/agreement.py`, `src/koro/memory/fields.py` |
+| 6 | 10 llamadas del banco | Salida de `calls.py` |
 
 **Se cierra cuando** el idioma pasa el banco con 4 puntos o menos de diferencia con el español, y los
 dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo.
 
 | Id | Punto | Quién | Prioridad |
 | --- | --- | --- | --- |
-| N-1 | Los ocho idiomas no tienen frases de peligro ni manuales. De las frases de respaldo solo existe “¿puede repetir?”, escrita por un modelo | nativo | A para los 4 principales; C para el resto |
-| N-2 | La guardia lee horas y números en palabras, y hechos sin comprobar, solo en español e inglés. En los demás revisa cifras, enlaces e idioma | código y nativo | B |
-| N-3 | El sí que confirma los datos incluye palabras de los ocho idiomas, escritas por un modelo. Si falta una forma común de decir que sí, KORO vuelve a preguntar | nativo | B |
-| N-4 | Las frases de peligro se buscan por palabras separadas con espacios: en japonés y chino no sirve. Hay que cortar palabras o buscar por fragmento | código | B |
+| N-1 | Los ocho idiomas tienen frases, manuales y ejemplos, sin revisión nativa. Sin ella no se pueden anunciar | nativo | A para los 4 principales; C para el resto |
+| N-2 | La guardia los lee traducidos al inglés: 0,6 s más por turno, y no hay un examen de mentiras en esos idiomas | código y medición | A |
+| N-3 | El sí, el no y la duda en los ocho idiomas los escribió un modelo. Si falta una forma común, KORO vuelve a preguntar | nativo | B |
+| N-9 | Los ocho se midieron completos solo en servicios públicos; en los otros tres sectores, con 48 llamadas de muestra | medición | A |
+| N-10 | Carretera es el sector más flojo fuera del español y el inglés: 9 de 15, con 2 falsas alarmas en 9 llamadas tranquilas | código | A |
+| N-11 | Los nombres de calles en ruso, japonés, coreano y chino se aceptan por parecido: una calle casi igual a la real podría pasar. El número sí se comprueba exacto | código | B |
 | N-5 | Un segundo hablante de español debe revisar modismos: hoy se mezclan tú y usted en una misma llamada, y hay expresiones de España y de América | nativo | A |
 | N-6 | Un hablante nativo de inglés de Estados Unidos debe revisar todas las frases aprobadas | nativo | A |
 | N-7 | Mezclar dos idiomas en una frase (“se me dañó el heater”) no está medido | medición | B |
@@ -74,7 +74,9 @@ dos exámenes de mentiras se reescriben en ese idioma y frenan al menos lo mismo
 | S-5 | Si la segunda lectura no contesta, mandan las frases fijas | Es lo seguro. No se ha medido cuántas veces pasa con carga real | medición | A |
 | S-6 | Dar permiso de volver a un lugar dañado se bloquea por frases | Hay otras formas que la regla no conoce: en la última corrida sonó “move your things out of the bedroom”, ya corregida | código | A |
 | S-7 | Las frases de peligro de carretera salen de resultados de búsqueda, sin abrir cada página. Las de heridos, gasolina y violencia no citan fuente. En agua, las fuentes no coinciden en si salir o llamar primero | Sin resolver | experto | A |
-| S-8 | Quien está en el hombro de una autopista a veces va al protocolo aunque diga que está lejos del tráfico: 1 de 22 llamadas tranquilas | Sin resolver | código | C |
+| S-8 | Quien está en el hombro de una autopista a veces va al protocolo aunque diga que está lejos del tráfico | 1 de 22 llamadas tranquilas en español e inglés; el 29 de diciembre, también en alemán y polaco | código | B |
+| S-14 | Frases que la segunda lectura no ve en los ocho idiomas: gritos en casa del vecino, una tapa de alcantarilla robada | 19 de 888. Las mismas frases en español e inglés las ve todas | código | A |
+| S-15 | Un peligro que ninguna frase delata se lee tres veces y se descarta si dos lo niegan | Bajó las falsas alarmas; falta medir cuánto tarda y si descarta alguno real en llamadas | medición | A |
 | S-9 | Las frases de peligro municipales salen de resultados de búsqueda, sin abrir cada página. Las de fuego, heridos, atrapados, agua, alcantarilla sin tapa y violencia no citan fuente | Sin resolver | experto | A |
 | S-10 | Árbol que tapa la calle: Charlotte manda al 911 y un capitán de Sacramento al 311. Hoy se reporta como urgente, sin 911 | Sin resolver | experto | A |
 | S-11 | Las frases de peligro de servicios públicos salen de resultados de búsqueda, sin abrir cada página. Las de fuego, chispas, heridos y violencia no citan fuente, y no se halló guía federal para equipos médicos sin luz | Sin resolver | experto | A |
@@ -180,7 +182,9 @@ que sirve de ejemplo.
 | Id | Punto | Quién | Prioridad |
 | --- | --- | --- | --- |
 | D-1 | Conectar comprensión, especialistas, guardia, memoria y puerta | compañero y código | A |
-| D-2 | Pasar un `Reader` a `GuardedTurns` y empezar la lectura con `listen` apenas haya texto | compañero | A |
+| D-2 | Pasar un `Reader` a `GuardedTurns` y empezar la lectura con `listen` apenas haya texto. Pasar también `notes=NoteTaker(...)` y `gloss=Glosser(client)`; sin `gloss` no arranca un paquete con más idiomas | compañero | A |
+| D-9 | Llamar a `mask` con `language=`: sin él, no tapa un PIN dicho en ruso, japonés u otro idioma | compañero | A |
+| D-10 | `director/phrases.py` solo está en español e inglés: usar `guard/fallback.py` o agregar los otros ocho | compañero | B |
 | D-3 | Al recibir `Heard`: guardar la situación con `next_branch` y, si trae `danger`, activar ese protocolo | compañero | A |
 | D-4 | Llamar a `field_dangers` después de cada `learned`: un sí a “¿hay agua cerca de un enchufe?” es peligro aunque nadie lo nombre | compañero | A |
 | D-8 | Al terminar `pedir_ubicacion`, llamar a `CallMemory.located` | compañero | A |

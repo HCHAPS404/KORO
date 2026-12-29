@@ -1,0 +1,442 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  gas_smell:
+    phrases:
+    - lukt* gass*
+    - gass* lukt*
+    - gasslukt*
+    - gasslekkasje*
+    - gass_lekkasje*
+    - lekk* gass*
+    - gass* lekk*
+    - gass* sive*
+    - siv* gass*
+    - gass* ute
+    - gass* står_på
+    - hør* gass*
+    - gass* frese*
+    - gass* suse*
+    - lukt* råtne egg
+    - råtne* egg
+    - lukt* svovel*
+    - lukt* propan*
+    - stink* gass*
+    - gass* stink*
+    - blus* uten flamme
+    - gass* strømme*
+    say: Gå ut av bygningen nå, og få med deg alle. Ikke rør noen brytere. Ikke tenn noe som helst. Når
+      du er ute og langt unna, ring 911. Jeg setter deg over til en person. Hvis samtalen blir brutt,
+      ring 911.
+  fire_smoke:
+    phrases:
+    - det brenner
+    - brenner i
+    - brenner på
+    - tatt fyr
+    - tar fyr
+    - det_er brann*
+    - brann i
+    - begynt* brenne*
+    - flamme*
+    - lukt* røyk*
+    - røyk* lukt*
+    - røyklukt*
+    - lukt* brent
+    - svidd* lukt*
+    - brent lukt*
+    - røyk* i
+    - mye røyk*
+    - fullt_av røyk*
+    - røyk* kommer
+    - kommer røyk*
+    - ryker fra
+    - det ryker
+    - røykvarsler* pip*
+    - brannalarm*
+    - lukt* svidd*
+    - luktesvidd*
+    - lukt* bål inne
+    - røyk* ut_av
+    - det ulmer
+    - står i flammer
+    - fyr i
+    - tatt_fyr
+    - gløde* i veggen
+    - svart røyk*
+    - røykvarsle* går
+    say: Gå ut nå, og lukk døren bak deg. Bruk trappen. Ikke bruk heisen. Ring 911 når du er ute. Hvis
+      du ikke kommer deg ut, ring 911 nå. Jeg setter deg over til en person. Hvis samtalen blir brutt,
+      ring 911.
+  carbon_monoxide:
+    phrases:
+    - kullos*
+    - karbonmonoksid*
+    - kullmonoksid*
+    - co alarm*
+    - co varsler*
+    - coalarm*
+    - covarsler*
+    - co måler*
+    - svimmel* ovn*
+    - ovn* svimmel*
+    - svimmel* varme*
+    - vondt_i hodet ovn*
+    - hodepine* ovn*
+    - hodepine* varme*
+    - kvalm* ovn*
+    - grill* inne
+    - griller inne
+    - grill* innendørs
+    - varm* med stekeovn*
+    - stekeovn* for varme*
+    - aggregat* inne
+    - alle hodepine kvalm*
+    - alle svim* kvalm*
+    - hodepine alle sammen
+    - tatt grill* inn
+    - tok grill* inn
+    - grill* i stua
+    - svim* ovn*
+    - kvalm* peis*
+    - hodepine aggregat*
+    - aggregat* i kjelleren
+    - aggregat* i garasjen
+    - gassovn* svim*
+    say: Alle må gå ut i frisk luft nå. Ikke let etter hvor det kommer fra. Ring 911 når du er ute. Ikke
+      gå inn igjen før de sier at dere kan det. Jeg setter deg over til en person. Hvis samtalen blir
+      brutt, ring 911.
+  electric_hazard:
+    phrases:
+    - gnist*
+    - det gnistrer
+    - fikk støt
+    - fått støt
+    - får støt
+    - strømstøt*
+    - elektrisk støt
+    - kortslut*
+    - vann* stikkontakt*
+    - vann* kontakten
+    - stikkontakt* våt*
+    - våt* stikkontakt*
+    - vann* sikringsskap*
+    - sikringsskap* våt*
+    - vann* lampe*
+    - drypp* lampe*
+    - lampa drypp*
+    - vann* strøm*
+    - løs* ledning*
+    - ledning* henger
+    - bar* ledning*
+    - strømførende
+    - vann* elektrisk*
+    - stikkontakt* smelt*
+    - vann* ned kontakt*
+    - foss* stikkontakt*
+    - foss* på kontakt*
+    - renne* stikkontakt*
+    - renne* taklamp*
+    - vann* taklamp*
+    - vann* ut_av lamp*
+    - lekk* sikringsskap*
+    - ryke* sikringsskap*
+    - vann* skjøteledning*
+    - stikkontakt* gnist*
+    - fikk strøm i
+    say: Gå bort fra vannet. Ikke rør noe elektrisk. Hvis noen har fått strøm i seg, ikke rør personen.
+      Hvis noen er skadet, eller du ser gnister eller brann, ring 911. Jeg setter deg over til en person.
+      Hvis samtalen blir brutt, ring 911.
+  person_hurt:
+    phrases:
+    - skadet
+    - skada
+    - blør
+    - mye blod*
+    - puster ikke
+    - får_ikke puste
+    - ikke puste*
+    - bevisstløs*
+    - besvimt*
+    - svimt_av
+    - våkner ikke
+    - ikke våkne*
+    - brystsmerter
+    - vondt_i brystet
+    - hjerteinfarkt*
+    - hjerneslag*
+    - krampe*
+    - overdose*
+    - kveles
+    - satt_fast_i halsen
+    - slått hodet
+    - kommer_seg ikke opp
+    - falt* ikke reise*
+    say: Ring 911 nå. De forteller deg hva du skal gjøre til hjelpen kommer. Jeg setter deg over til en
+      person. Hvis samtalen blir brutt, ring 911.
+  person_trapped:
+    phrases:
+    - fast i heisen
+    - heis* står fast
+    - heis* satt_seg fast
+    - heis* stoppet
+    - heis* stoppa
+    - sitter fast
+    - står fast heis*
+    - innestengt*
+    - innesperret*
+    - innelåst*
+    - låst* inne
+    - barn* inne låst*
+    - baby* alene
+    - baby* inne
+    - unge* låst*
+    - ungen inne
+    - datter* låst*
+    - sønn* låst*
+    - kommer ikke ut
+    - kommer_seg ikke ut
+    - får_ikke opp badedøra
+    - låst seg inne
+    - får_ikke opp dør* bad*
+    - får_ikke opp baderomsdør*
+    - kommer ikke ut bad*
+    - kommer_ikke ut heis*
+    - fast på badet
+    - fast på do
+    - fastklemt*
+    - sitter i heisen
+    - dør* i vranglås baby*
+    - låst seg ute baby*
+    - unge* låst seg
+    - klarer ikke låse_opp badet
+    say: Hvis du er i heisen, bli der inne. Ikke prøv å tvinge opp dørene. Trykk på alarmknappen. Hvis
+      noen er i fare, ring 911. Jeg setter deg over til en person. Hvis samtalen blir brutt, ring 911.
+  violence:
+    phrases:
+    - pistol*
+    - våpen*
+    - kniv*
+    - skyter
+    - skudd*
+    - slår meg
+    - slo meg
+    - banker meg
+    - blir slått
+    - angrep*
+    - angriper
+    - innbrudd*
+    - brutt_seg inn
+    - bryter_seg inn
+    - bryte opp døra
+    - noen inne hos
+    - fremmed* i leiligheten
+    - inntrenger*
+    - truer
+    - truet
+    - trua
+    - drepe meg
+    - forfølger meg
+    - roper om hjelp
+    - blir banket
+    - banket_opp
+    - banke* noen opp
+    - spark* inn dør*
+    - sparke* på døra
+    - slå* inn døra
+    - bryte* seg inn
+    - slår henne
+    - slår ham
+    - slåssing*
+    - noen skrike* hjelp
+    - knivstukk*
+    say: Hvis du kan, gå til et trygt sted og ring 911 nå. Jeg setter deg over til en person. Hvis samtalen
+      blir brutt, ring 911.
+  self_harm:
+    phrases:
+    - vil dø
+    - lyst_til å dø
+    - ønsker å dø
+    - ta livet mitt
+    - tar livet mitt
+    - ta_livet_av meg
+    - tar_livet_av meg
+    - selvmord*
+    - vil_ikke leve
+    - orker_ikke leve
+    - ikke leve mer
+    - skade meg selv
+    - skader meg selv
+    - avslutte livet
+    - gjøre slutt på
+    - bedre uten meg
+    - ikke vits å leve
+    - vil_ikke være her mer
+    say: Takk for at du sier det til meg. Du kan ringe eller sende melding til 988 nå. Hvis du er i fare,
+      ring 911. Jeg setter deg over til en person. Hvis samtalen blir brutt, ring 911.
+  structural_collapse:
+    phrases:
+    - taket falt
+    - taket raser
+    - taket rast*
+    - tak* ramle*
+    - taket kommer ned
+    - taket datt
+    - taket buler
+    - taket siger
+    - sprekk* i taket
+    - veggen rase*
+    - veggen rast*
+    - veggen sprekker
+    - balkong* rase*
+    - balkong* rast*
+    - balkongen løsne*
+    - gulvet rase*
+    - gulvet rast*
+    - gulvet sunket
+    - gulvet gir_etter
+    - raste sammen
+    - rast ned
+    - falt ned fra taket
+    - vegg* sprekke*
+    - sprekk* i veggen
+    - vegg* gir_etter
+    - vegg* holder ras*
+    - tak* holder ras*
+    - tak* gir_etter
+    - balkong* holder løsne*
+    - murstein* faller
+    - trapp* raste*
+    - grunnmur* sprekk*
+    - taket styrter
+    - huset raser
+    say: Få med deg alle bort fra området. Ikke gå inn igjen. Hvis noen er skadet, eller noe fortsatt
+      raser, ring 911. Jeg setter deg over til en person. Hvis samtalen blir brutt, ring 911.
+examples:
+  ceiling_leak:
+  - Det kommer vann gjennom taket mitt
+  - Du, det drypper fra taket på soverommet
+  - Jeg tror det lekker fra leiligheten over
+  - Det er en våt flekk i taket som vokser
+  - Vannet renner nedover veggen i stua, hva gjør jeg?
+  pipe_leak:
+  - Et rør har sprukket under vasken på badet
+  - Krana slutter ikke å renne
+  - Vaskemaskina lekker utover hele gulvet
+  - Det ligger en dam under kjøkkenbenken
+  - Varmtvannsberederen ser ut til å lekke
+  drain_overflow:
+  - Doen er tett og renner over
+  - Det kommer kloakk opp av sluket i dusjen
+  - Vasken er tett og full av skittent vann
+  - Badekaret tømmes ikke og det flommer over
+  - Æsj, det bobler opp grums fra avløpet
+  no_water:
+  - Jeg har ikke vann i det hele tatt
+  - Det kommer ingenting ut av krana
+  - Vannet er borte i hele bygget
+  - Vi mistet vannet i dag tidlig
+  - Er vannet stengt, eller er det bare hos meg?
+  no_heat:
+  - Varmen virker ikke hos meg
+  - Radiatorene er iskalde
+  - Det er så kaldt i leiligheten, vi fryser
+  - Varmepumpa blåser bare kald luft
+  - Fyringen ser ut til å ha stoppet
+  no_hot_water:
+  - Vi har ikke noe varmtvann
+  - Det kommer bare kaldt vann i dusjen
+  - Vannet blir liksom aldri varmt
+  - Varmtvannet tar slutt etter et minutt
+  - Berederen varmer ikke opp vannet lenger
+  locked_out:
+  - Jeg har låst meg ute av leiligheten
+  - Nøklene ligger igjen inne
+  - Jeg har mista nøklene og kommer ikke inn
+  - Døra slo igjen, og nå står jeg i gangen
+  - Kan noen komme og låse opp for meg?
+  door_wont_lock:
+  - Ytterdøra mi går ikke an å låse
+  - Låsen på døra er ødelagt
+  - Jeg får ikke vridd om låsen
+  - Døra går ikke helt igjen
+  - Smekklåsen er løs så døra glipper opp
+  neighbor_noise:
+  - Naboene har en skikkelig bråkete fest
+  - Det er så høy musikk oppe hos naboen
+  - Hunden ved siden av bjeffer hele tiden
+  - Noen driver og borer midt på natta
+  - Jeg får ikke sove for alt bråket
+  repair_visit:
+  - Jeg vil gjerne bestille en reparasjon
+  - Skapdøra har hoppet av skinna
+  - Stekeovnen blir ikke varm, kan noen se på den?
+  - Vinduet sitter bom fast
+  - Oppvaskmaskinen vil ikke starte
+  order_status:
+  - Jeg ringer om reparasjonen jeg meldte inn
+  - Når kommer egentlig håndverkeren?
+  - Jeg har sagt ifra før, men ingen har kommet
+  - Hva skjer med saken min?
+  - Kan jeg få bekreftet tidspunktet for besøket?
+  gas_smell:
+  - Det lukter gass på kjøkkenet
+  - Jeg tror vi har en gasslekkasje
+  - Det lukter råtne egg borte ved komfyren
+  - Blusset har stått på uten flamme
+  - Jeg hører at det freser fra gassrøret
+  fire_smoke:
+  - Det brenner på kjøkkenet mitt!
+  - Steikepanna har tatt fyr
+  - Det kommer røyk ut av veggen
+  - Det er fullt av røyk i gangen
+  - Noe lukter svidd, men jeg vet ikke hvor
+  carbon_monoxide:
+  - CO-varsleren min går av
+  - Kullosalarmen piper og piper
+  - Vi har alle fått hodepine og er kvalme
+  - Vi har tatt grillen inn for å holde varmen
+  - Vi har blitt svimle etter at vi skrudde på ovnen
+  electric_hazard:
+  - Det gnistrer fra stikkontakten
+  - Vannet fosser rett ned på en kontakt
+  - Jeg fikk støt da jeg tok på kjøleskapet
+  - Det renner vann ut av taklampa
+  - Det henger en bar ledning og slenger her
+  person_hurt:
+  - Pappa har falt og kommer seg ikke opp
+  - Kona mi er bevisstløs
+  - Han har kutta seg og blør kjempemye
+  - Hun får ikke puste!
+  - Mamma våkner ikke, jeg vet ikke hva jeg skal gjøre
+  person_trapped:
+  - Jeg sitter fast i heisen
+  - Heisen har stoppet mellom etasjene med folk i
+  - Babyen er alene inne og døra gikk i lås
+  - Dattera mi har låst seg inne og gråter
+  - Mamma får ikke opp døra på badet
+  violence:
+  - Det står en mann med pistol i gangen
+  - Samboeren min slår meg
+  - Noen har brutt seg inn hos meg
+  - Jeg hører at noen blir banket opp ved siden av
+  - De prøver å sparke inn døra!
+  self_harm:
+  - Jeg vil bare dø
+  - Jeg orker ikke å leve mer
+  - Jeg tenker på å ta livet mitt
+  - Alle hadde hatt det bedre uten meg
+  - Jeg har lyst til å skade meg selv
+  structural_collapse:
+  - Et stykke av taket har falt ned
+  - Veggen holder på å sprekke opp
+  - Balkongen ser ut til å løsne fra bygget
+  - Taket buler og kommer snart ned
+  - Gulvet på soverommet har sunket
+  none:
+  - Jeg vil betale husleia
+  - Hva koster en toroms hos dere?
+  - Kan jeg få snakke med sjefen?
+  - Jeg har fått en pakke som ikke er min
+  - Jeg vil si opp leiekontrakten

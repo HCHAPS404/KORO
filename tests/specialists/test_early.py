@@ -21,6 +21,7 @@ from test_specialists import (
 from koro.contracts import ToolOutcome, ToolResult, TurnInput, Utterance
 from koro.specialists import EarlyTurn, Failed, Finished, Header, Sentence, TurnEvent, Waiting
 from koro.specialists.fixed import fixed_phrases
+from koro.specialists.prompt import NAMES
 
 pytestmark = pytest.mark.anyio
 
@@ -210,4 +211,4 @@ async def test_fixed_phrases_exist_in_every_language() -> None:
         found |= fixed_phrases(text)
         assert text.count("Frase fija:") == len(fixed_phrases(text))
     assert found.keys() == {"greet", "verify", "introduce"}
-    assert all(phrases.keys() == set(PACK.manifest.languages) for phrases in found.values())
+    assert all(phrases.keys() == set(NAMES) for phrases in found.values())

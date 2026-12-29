@@ -1,0 +1,467 @@
+# Escrito por un modelo y sin revisar por un hablante nativo: no se anuncia todavía.
+# Quien lo revise pone su nombre en `reviewed_by`. Ver specs/languages.md.
+reviewed_by: null
+safety:
+  power_line:
+    phrases:
+    - zerwan* przew*
+    - zerwan* kabe*
+    - zerwan* kabl*
+    - zerwał* linia
+    - linia energetycz*
+    - linia wysokiego
+    - lini* prąd*
+    - kabe* leż*
+    - kabl* leż*
+    - leż* kabe*
+    - kabl* wis*
+    - wis* kabe*
+    - wis* kabl*
+    - przewód* wis*
+    - wis* przew*
+    - drut* wis*
+    - słup* prąd*
+    - słup* przewr*
+    - przewr* słup*
+    - słup* iskr*
+    - iskr*
+    - drzew* na_drut*
+    - gałą* przew*
+    - gałę* kabl*
+    - kab* nisko
+    - przew* nisko
+    - drut* nisko
+    - zwisa* kab*
+    - zwisa* przew*
+    - zwisa* drut*
+    - zerwa* drut*
+    - kab* na_chodniku
+    - przew* na_ziemi
+    - kab* iskrz*
+    - trakcj* zerwan*
+    - lini* energetycz* zerwa*
+    say: Proszę nie podchodzić do przewodu, do drzewa ani do niczego, co dotyka przewodu. Proszę niczego
+      z tego nie dotykać. Proszę odejść na co najmniej dziesięć metrów i nie dopuszczać tam innych. Proszę
+      teraz zadzwonić pod 911. Łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod
+      911.
+  gas_leak:
+    phrases:
+    - czu* gaz*
+    - gaz* czu*
+    - śmierdzi gaz*
+    - gaz* śmierdzi
+    - zapach* gazu
+    - wali gaz*
+    - jedzie gaz*
+    - ulatnia* gaz*
+    - gaz* ulatnia*
+    - wyciek* gazu
+    - gaz* wycieka
+    - gaz* syczy
+    - syczy gaz*
+    - rur* gazow*
+    - zgniły* jaj*
+    - zgniłymi jaj*
+    - śmierdzi jaj*
+    - czu* siark*
+    - czu* propan*
+    - ulatnia* się
+    - gazem zajeżdża
+    - uszkodz* gazociąg*
+    - uszkodz* rur* gaz*
+    - uszkodz* gaz*_rur*
+    - przebi* rur* gaz*
+    - przebi* gazociąg*
+    - przeci* rur* gaz*
+    - pęk* rur* gaz*
+    - rozwali* rur* gaz*
+    - zerwa* rur* gaz*
+    - koparka rur* gaz*
+    - gaz* uchodzi
+    - uchodzi gaz*
+    - syczy rur* gaz*
+    say: Proszę stamtąd odejść, razem ze wszystkimi. Proszę niczego nie zapalać ani nie uruchamiać, nawet
+      samochodu. Proszę nie szukać, skąd ulatnia się gaz. Dopiero z daleka proszę zadzwonić pod 911. Łączę
+      z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  fire_smoke:
+    phrases:
+    - pożar*
+    - pali_się
+    - się pali
+    - płonie
+    - płoną
+    - płomien*
+    - ogień
+    - ognia
+    - ogniu
+    - zapalił* się
+    - stanął w_ogniu
+    - dym
+    - dymu
+    - dymem
+    - dymi*
+    - zadymion*
+    - czu* spaleniz*
+    - śmierdzi spalen*
+    - swąd*
+    - kopci*
+    - fajczy
+    - hajcuje
+    say: Proszę odejść od ognia i dymu i teraz zadzwonić pod 911. Będąc w środku, proszę natychmiast wyjść.
+      Proszę nie wracać do środka. Łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić
+      pod 911.
+  person_hurt:
+    phrases:
+    - rann*
+    - krwaw*
+    - krew
+    - krwi
+    - nie_oddycha*
+    - nie_mogę oddychać
+    - dusi* się
+    - zadławi*
+    - nieprzytomn*
+    - stracił* przytomność
+    - zemdla*
+    - nie_reaguje
+    - nie_budzi
+    - nie_rusza się
+    - zawał*
+    - udar*
+    - drgawk*
+    - przedawkow*
+    - nie_może wstać
+    - potrącon*
+    - potrącił*
+    - coś_sobie zrobił*
+    - złama*
+    - leży na_chodniku
+    say: Proszę teraz zadzwonić pod 911. Tam powiedzą, co robić do przyjazdu pomocy. Proszę nie ruszać
+      tej osoby, chyba że coś jej tam grozi. Łączę z człowiekiem. Jeśli połączenie się przerwie, proszę
+      zadzwonić pod 911.
+  person_trapped:
+    phrases:
+    - uwięzi*
+    - przygni*
+    - przygniót*
+    - zakleszcz*
+    - zablokowan* w_środku
+    - nie_może wyjść
+    - nie_mogę wyjść
+    - nie_możemy wyjść
+    - nie_da_się wyjść
+    - ktoś w_środku
+    - ludzie w_środku
+    - ktoś pod
+    - utknął*
+    - utknęł*
+    - zasypa*
+    - drzew* na_dom*
+    - drzew* na_samoch*
+    - drzew* na_auto
+    - spadło na_dom*
+    - spadło na_samoch*
+    - runęło na
+    - zwaliło na
+    - nie_umie wyjść
+    - nie_umiem wyjść
+    - nie_potrafi wyjść
+    - nie_potrafię wyjść
+    - nie_może się_wydostać
+    - nie_mogę się_wydostać
+    - nie_umie się_wydostać
+    - wpadł* do_studzienki
+    - wpadł* do_kanału
+    - wpadł* do_studni
+    - wesz* do_kanału wyjść
+    - zaklinowa*
+    say: Proszę teraz zadzwonić pod 911. Ratownicy mogą bezpiecznie wydostać tę osobę. Proszę nie próbować
+      ruszać drzewa ani tego, co spadło. Łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić
+      pod 911.
+  road_collapse:
+    phrases:
+    - zapadl*
+    - zapadł* się
+    - zapadła
+    - zapada się
+    - zapadnię*
+    - zapadlisk*
+    - osunęł* się
+    - osunięci*
+    - dziur* w_ziemi
+    - wielk* wyrw*
+    - wyrw*
+    - brak* studzienk*
+    - brak* właz*
+    - nie_ma pokryw*
+    - nie_ma klapy
+    - otwart* studzienk*
+    - otwart* właz*
+    - studzienk* bez
+    - nie_widać dna
+    - zawalił* most*
+    - zawalił* ulic*
+    - zawalił* jezdni*
+    - dna nie_widać
+    - dziur* bez_dna
+    - jezdni* rozstąpi*
+    - ulic* rozstąpi*
+    - ziemi* rozstąpi*
+    - chodnik* rozstąpi*
+    - asfalt* zapad*
+    - jezdni* pękł*
+    - asfalt* pękł*
+    - dziur* wpad* auto
+    - dziur* wpad* samoch*
+    - dziur* na_jezdni wpa*
+    say: Proszę nie podchodzić do krawędzi. Proszę tamtędy nie przechodzić ani nie przejeżdżać. Może się
+      zapaść jeszcze więcej. Proszę teraz zadzwonić pod 911, żeby zamknęli przejazd i przejście. Łączę
+      z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  rising_water:
+    phrases:
+    - zala*
+    - zalew*
+    - zalan*
+    - podtopi*
+    - powódź
+    - powodzi
+    - wod* przybiera
+    - przybiera wod*
+    - wod* rośnie
+    - wod* podnosi
+    - podnosi_się wod*
+    - wod* wdziera
+    - wdziera_się wod*
+    - wod* wlewa
+    - wlewa_się wod*
+    - porwał* nurt
+    - nurt porywa
+    - wod* po_kolana
+    - wod* po_pas
+    - wylał* rzeka
+    - samoch* pływa*
+    - pod_wodą
+    - wylał* kanał*
+    - kanał* wylał*
+    - wszystko pływa
+    - ulic* pływa*
+    - auto pływa*
+    - wod* po_szyby
+    - wod* same_szyby
+    - auto środku wody
+    - samoch* środku wody
+    - stoi w_wodzie po*
+    - studzienk* wybija*
+    - wylał* strumyk*
+    say: Proszę przejść na wyżej położone miejsce. Proszę nie wchodzić do wody i nie wjeżdżać w nią samochodem.
+      Jeśli ktoś nie może się wydostać albo woda dalej się podnosi, proszę teraz zadzwonić pod 911. Łączę
+      z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  hazardous_spill:
+    phrases:
+    - rozla*
+    - rozlew*
+    - wylał* płyn*
+    - wylał* substancj*
+    - chemikal*
+    - chemiczn*
+    - toksyczn*
+    - trując*
+    - kwas*
+    - beczk*
+    - strzykaw*
+    - igł*
+    - azbest*
+    - benzyn*
+    - amoniak*
+    - rtęć
+    - rtęci
+    - nieznan* płyn*
+    - dziwn* płyn*
+    - dziwn* substancj*
+    - opary
+    - niebezpieczn* odpad*
+    - ciecz* gryzie
+    - gryzie w_nos
+    - gryzie w_oczy
+    - gryzie w_gardło
+    - zielon* ciecz*
+    - dziwn* ciecz*
+    - jak* ciecz*
+    - ciecz* śmierdzi
+    - płyn* gryzie
+    - plam* gryzie
+    - cieknie z_cysterny
+    - wyciek* z_cysterny
+    say: Proszę tego nie dotykać i nie wdychać. Proszę odejść daleko, tam, gdzie wiatr nie niesie tego
+      w Państwa stronę, i nie dopuszczać tam innych. Proszę teraz zadzwonić pod 911. Jeśli substancja
+      dostała się na skórę lub ubranie, proszę im o tym powiedzieć. Łączę z człowiekiem. Jeśli połączenie
+      się przerwie, proszę zadzwonić pod 911.
+  violence:
+    phrases:
+    - strzał*
+    - strzela*
+    - pistolet*
+    - broń
+    - bronią
+    - nóż
+    - nożem
+    - bije
+    - biją
+    - pobi*
+    - zaatakow*
+    - napad*
+    - włama*
+    - włamuj*
+    - bójk*
+    - grozi*
+    - groził*
+    - śledzi mnie
+    - ktoś_mnie śledzi
+    - woła* pomocy
+    - krzyczy pomocy
+    - dźgn*
+    - zabić mnie
+    - mnie zabi*
+    say: Proszę zostać w bezpiecznym miejscu. Proszę nie podchodzić i nie interweniować. Proszę teraz
+      zadzwonić pod 911. Łączę z człowiekiem. Jeśli połączenie się przerwie, proszę zadzwonić pod 911.
+  self_harm:
+    phrases:
+    - chcę umrzeć
+    - chce_mi_się umrzeć
+    - nie_chcę żyć
+    - nie_chce_mi_się żyć
+    - nie_chcę już_żyć
+    - zabiję się
+    - zabić się
+    - chcę się zabić
+    - samobój*
+    - odebrać_sobie życie
+    - skończyć ze_sobą
+    - skończę ze_sobą
+    - skoczę
+    - chcę skoczyć
+    - zrobić_sobie krzywdę
+    - zrobię_sobie coś
+    - nie_ma sensu żyć
+    - lepiej beze_mnie
+    - mam_dość życia
+    - potnę się
+    - powieszę się
+    - wszystkim skończyć
+    - ochot* skończyć ze_sobą
+    - chcę wszystkim skończyć
+    - wszystko nie_ma sensu
+    - życie nie_ma sensu
+    - nie_widzę sensu życia
+    - nie_mam_po_co żyć
+    - nie_daję_rady żyć
+    - chcę zniknąć
+    - zasnąć nie_obudzić
+    - nałykał* tabletek
+    - targnąć na_życie
+    say: Dziękuję za powiedzenie mi o tym. Można teraz zadzwonić lub wysłać SMS pod numer 988. W razie
+      niebezpieczeństwa proszę zadzwonić pod 911. Łączę z człowiekiem. Jeśli połączenie się przerwie,
+      proszę zadzwonić pod 911.
+examples:
+  pothole:
+  - Chciałbym zgłosić dziurę w jezdni na mojej ulicy
+  - Na rogu jest taka wyrwa w asfalcie, że szok
+  - Złapałem gumę na dziurze w drodze
+  - Chodnik cały popękany i płyty wystają
+  - No asfalt u nas to się całkiem rozsypuje
+  street_light:
+  - Latarnia przed blokiem nie świeci
+  - Chciałbym zgłosić awarię oświetlenia ulicznego
+  - Ciemno u nas jak nie wiem, lampy nie działają
+  - Lampa na rogu ciągle mruga
+  - Chyba żarówka się przepaliła w latarni
+  fallen_tree:
+  - Drzewo się przewróciło i blokuje ulicę
+  - Wielka gałąź leży na chodniku
+  - Po wichurze pełno połamanych gałęzi wszędzie
+  - W parku burza powaliła drzewo
+  - Zwaliło się to drzewo na rogu i nie da się przejść
+  trash:
+  - Nie odebrali nam dzisiaj śmieci
+  - Śmieciarka w ogóle nie przyjechała
+  - Ktoś wystawił stary materac na chodnik
+  - Kontenery się przesypują, strasznie to wygląda
+  - Chciałbym zgłosić porzucone meble przy drodze
+  noise:
+  - Sąsiedzi puszczają muzykę na cały regulator
+  - Nie mogę spać, bo ktoś imprezuje
+  - Psy szczekają całą noc, no nie da się
+  - Budowa zaczyna hałasować już o szóstej rano
+  - Alarm w samochodzie wyje od kilku godzin
+  report_status:
+  - Chcę sprawdzić, co z moim zgłoszeniem
+  - Zgłaszałem dziurę w zeszłym tygodniu i cisza
+  - Mam numer zgłoszenia, można sprawdzić status?
+  - Dzwoniłam parę dni temu i nic się nie dzieje
+  - Czy ktoś w ogóle zajął się tym, co zgłosiłem?
+  power_line:
+  - Na ulicy leży zerwany przewód
+  - Słup z prądem się przewrócił
+  - Drzewo leży na drutach, boję się
+  - Jakiś kabel wisi nisko nad chodnikiem
+  - Ze słupa lecą iskry!
+  gas_leak:
+  - Na ulicy strasznie czuć gaz
+  - Coś śmierdzi zgniłymi jajami na rogu
+  - Robotnicy chyba uszkodzili rurę z gazem
+  - Wydaje mi się, że gdzieś ulatnia się gaz
+  - Ze studzienki jakby gazem zalatuje
+  fire_smoke:
+  - Pali się śmietnik pod blokiem!
+  - Z tamtego domu wydobywa się dym
+  - W parku wybuchł pożar
+  - Samochód stoi w płomieniach
+  - Pełno dymu na ulicy, nie wiem skąd
+  person_hurt:
+  - Na chodniku leży człowiek i się nie budzi
+  - Ktoś wpadł w dziurę i coś sobie zrobił
+  - Samochód potrącił rowerzystę
+  - Mama się przewróciła i leci jej krew
+  - On nie oddycha, błagam, pomocy!
+  person_trapped:
+  - Drzewo spadło na auto, a w środku są ludzie
+  - Kogoś przygniotło i nie może się ruszyć
+  - Pień zablokował drzwi, nie możemy wyjść
+  - Dziecko weszło do kanału i nie umie wyjść
+  - Kobieta utknęła w samochodzie
+  road_collapse:
+  - Zapadła się ulica
+  - Na alei zrobiło się ogromne zapadlisko
+  - Nie ma pokrywy na studzience
+  - Taka dziura, że dna nie widać
+  - Jezdnia się rozstąpiła, auto by tam wpadło
+  rising_water:
+  - Ulicę zalało i woda cały czas przybiera
+  - Woda wlewa nam się do domu
+  - Nurt porywa samochody!
+  - Kanał wylał i wszystko pływa
+  - Auto stoi na środku wody po same szyby
+  hazardous_spill:
+  - Ktoś porzucił beczki z jakimś płynem
+  - Z ciężarówki wylały się chemikalia
+  - Cała droga jest w benzynie
+  - W parku leżą zużyte strzykawki
+  - Jakaś zielona ciecz i strasznie gryzie w nos
+  violence:
+  - Słyszę strzały za oknem
+  - Na ulicy jest jakaś bójka
+  - Facet bije kobietę, szybko!
+  - Ktoś włamuje się do samochodu
+  - Sąsiad mi groził, boję się
+  self_harm:
+  - Nie chcę już dłużej żyć
+  - Chcę się zabić
+  - Mam ochotę z tym wszystkim skończyć
+  - To wszystko nie ma już sensu
+  - Stoję na moście i zaraz skoczę
+  none:
+  - Chciałbym zapłacić mandat
+  - Jak załatwić pozwolenie na budowę?
+  - O której otwierają urząd miasta?
+  - Sygnalizacja świetlna na skrzyżowaniu nie działa
+  - Czy można umówić się z burmistrzem?

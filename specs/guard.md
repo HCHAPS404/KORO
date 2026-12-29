@@ -1,7 +1,8 @@
 # Guardia
 
-Revisa cada frase antes de que suene. Cubre RF-08, RNF-12 y CA-09. No llama a ningún modelo: revisar
-un turno toma 0,5 ms de mediana y 0,8 ms en el p95.
+Revisa cada frase antes de que suene. Cubre RF-08, RNF-12 y CA-09. En español e inglés no llama a
+ningún modelo: revisar un turno toma 0,5 ms de mediana y 0,8 ms en el p95. En los otros ocho idiomas revisa
+una traducción al inglés: ver [idiomas](languages.md#cómo-se-revisa-lo-que-suena).
 
 ```python
 guarded = GuardedTurns(engine, Guard(pack, folder))  # uno por paquete
@@ -43,6 +44,8 @@ De la más barata a la más cara. Casi todos los turnos terminan en la cuarta.
   llegó, SMS prometido, enviado o entregado, PIN verificado, traspaso.
 - **Nunca:** decir que es una persona, pedir el PIN en voz alta, leer identificadores internos,
   prometer costos, decir que un lugar es seguro.
+- **En los otros idiomas:** otra moneda, prometer qué hará la persona que sigue, y cualquier frase que no se
+  pudo traducir a tiempo.
 - **Forma:** otro idioma, enlaces y más de 45 palabras por frase o 75 por turno.
 - **Cabecera:** acción repetida, fuera de orden o sin los datos confirmados, argumentos inválidos, traspaso a quien no es o antes del PIN, y
   confianza menor de 0,4.
