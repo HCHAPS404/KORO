@@ -223,17 +223,18 @@ cost per call will be published here once they exist.
 | --- | --- |
 | Five contracts in Pydantic v2 and their JSON schemas | Draft; frozen on December 28, 2026 |
 | Contract tests, static analysis and secret scanning in CI | Working |
-| Local Conversation Relay simulator | Pending |
-| Server, engine and dashboard | Pending |
+| Local Conversation Relay simulator | Working, by text |
+| Server and director | Working in the simulator; a real Twilio call is pending |
+| Dashboard | Pending |
 | Rental buildings pack: tree, manuals, safety rules and 25 scenarios | Draft; listening test pending |
 | Roadside assistance pack: tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
 | Municipal line pack: tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
 | Utilities pack (water, power and gas): tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
 | Understanding: local classifier and a second reading with Claude | Tested on sentences written by models; real calls still missing |
-| Specialists with Claude | Tested with real Claude on 79 situations; not yet connected to the director |
-| Quality guard | Working with tests, in Spanish and English; other languages only partly checked |
+| Specialists with Claude | Tested with real Claude on 79 situations; connected to the director |
+| Quality guard | Connected to the director and working with tests, in Spanish and English; other languages only partly checked |
 | Call and caller memory | Working with tests; not yet connected to the engine |
-| Tool gateway and simulated servers | Working with tests; not yet connected to the engine or Twilio |
+| Tool gateway and simulated servers | Working with tests; connected to the director; Twilio still missing |
 | Text bench | 39 simulated building calls: 26 with no fault at all and 11 of 11 emergencies. 30 roadside calls: 21 and 8 of 8. 30 municipal calls: 26 and 8 of 8. 30 utility calls: 21 and 8 of 8. [Results](specs/bench.md) |
 | Other seven packs | Pending |
 | Everything missing or improvable | [Register](specs/pending.md), in Spanish |
@@ -265,6 +266,15 @@ uv run mypy
 uv run pytest
 uv run python -m koro.contracts.export --check
 ```
+
+To watch a full call by text, with no account or key:
+
+```sh
+uv run python -m koro.relay_sim --demo
+```
+
+The replies in that call are scripted; [`specs/runtime.md`](specs/runtime.md) explains how to talk to
+Claude.
 
 ## Contracts
 
@@ -315,11 +325,15 @@ packs/municipal/      non-emergency municipal line pack
 packs/utilities/      water, power and gas pack
 specs/                design per component, and owners
 src/koro/contracts/   the five contracts
+src/koro/director/    who speaks and what runs
 src/koro/guard/       quality guard
 src/koro/memory/      call and caller memory
 src/koro/mcp_mocks/   simulated MCP servers
 src/koro/packs.py     pack loader and safety phrase matching
+src/koro/relay_sim/   call simulator
+src/koro/runtime/     server for Twilio
 src/koro/specialists/ specialists with Claude
+src/koro/telephony/   Conversation Relay protocol
 src/koro/tools/       tool gateway
 tests/                tests
 CLAUDE.md             repository rules

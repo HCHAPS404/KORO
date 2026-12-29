@@ -13,6 +13,9 @@ __pycache__/
 dist/
 *.egg-info/
 
+# Modelos descargados
+/models/
+
 # Node (panel)
 node_modules/
 .next/
