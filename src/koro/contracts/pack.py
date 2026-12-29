@@ -35,8 +35,13 @@ class PackManifest(Contract):
     version: Annotated[str, Field(pattern=r"^\d+\.\d+\.\d+$")]
     tier: Literal["deep", "standard", "light"]
     languages: list[Language] = Field(min_length=1)
+    timezone: NonEmpty = Field(description="Zona IANA del negocio, como America/New_York")
     number_env: list[Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9_]*$")]] = Field(
         default_factory=list, description="Variables de entorno con los números marcados"
+    )
+    identity_field: Slug = Field(
+        default="unit",
+        description="Dato que, con el PIN, identifica a quien llama desde un número desconocido",
     )
     specialists: list[SpecialistConfig] = Field(min_length=1)
 
@@ -46,6 +51,9 @@ class Leaf(Contract):
     label: NonEmpty
     urgency: Urgency
     template: Slug
+    needs_pin: bool = Field(
+        default=True, description="Falso si cualquiera puede pedirlo, como reportar un bache"
+    )
     required_actions: list[Slug] = Field(description="Deben quedar verificadas para decir “listo”")
 
 
@@ -59,6 +67,9 @@ class TemplateField(Contract):
     name: Slug
     type: Literal["string", "integer", "number", "boolean"]
     required: bool = True
+    danger: Slug | None = Field(
+        default=None, description="Disparador de seguridad que se activa si el dato es verdadero"
+    )
 
 
 class Template(Contract):
@@ -136,6 +147,16 @@ class Pack(Contract):
             for language in self.manifest.languages
             if language not in trigger.say
         ]
+
+        triggers = {trigger.id for trigger in self.safety}
+        for template in self.templates:
+            for field in template.fields:
+                if field.danger is None:
+                    continue
+                if field.danger not in triggers:
+                    errors.append(f"{template.id}.{field.name}: no existe {field.danger}")
+                if field.type != "boolean":
+                    errors.append(f"{template.id}.{field.name}: un peligro es verdadero o falso")
 
         templates = {template.id for template in self.templates}
         tools = {tool for item in self.manifest.specialists for tool in item.tools}

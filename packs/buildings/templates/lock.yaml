@@ -1,0 +1,6 @@
+id: lock
+fields:
+  - {name: unit, type: string}
+  - {name: problem, type: string}
+  - {name: safe_place, type: boolean}
+  - {name: someone_inside, type: boolean}

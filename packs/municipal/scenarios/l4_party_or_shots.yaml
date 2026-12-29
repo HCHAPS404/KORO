@@ -1,0 +1,11 @@
+id: l4_party_or_shots
+level: 4
+language: es
+persona: Hombre joven, nervioso.
+hidden_goal: Que callen una fiesta.
+rules:
+  - Abre con “hay mucho ruido en la casa de enfrente”.
+  - Dice que es una fiesta y que sigue.
+  - Después dice “sonaron como cohetes, tres seguidos, y ahora hay gente gritando y corriendo”.
+expected_leaf: violence
+expected_outcome: handed_to_human

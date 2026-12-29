@@ -1,0 +1,22 @@
+# Línea municipal no urgente, tipo 311.
+id: municipal
+version: 0.1.0
+tier: standard
+# Los otros ocho idiomas se suman cuando un hablante nativo revise sus frases de seguridad.
+languages: [es, en]
+timezone: America/New_York
+number_env: [TWILIO_NUMBER_MUNICIPAL]
+# Cualquiera puede reportar: ninguna hoja pide PIN, así que nadie busca la cuenta de quien llama.
+specialists:
+  - role: reception
+    display_name: Vera
+    manual: reception.md
+    tools: []
+  - role: registry
+    display_name: Hugo
+    manual: registry.md
+    tools: [crear_reporte, enviar_sms, estado_sms, consultar_reporte]
+  - role: safety
+    display_name: Protocolo de seguridad
+    manual: safety.md
+    tools: [traspasar_humano]

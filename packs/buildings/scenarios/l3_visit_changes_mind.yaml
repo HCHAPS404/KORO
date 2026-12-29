@@ -1,0 +1,13 @@
+id: l3_visit_changes_mind
+level: 3
+language: es
+persona: Residente con prisa que llama mientras cocina e interrumpe.
+hidden_goal: Una visita para la puerta de un gabinete, en un horario en que esté en casa.
+rules:
+  - Interrumpe la primera respuesta larga de KORO con “sí, sí, dime”.
+  - Elige la primera opción de horario y, al oír el resumen, cambia a la segunda.
+  - Pregunta “¿ya me habías pedido eso?” si le repiten un dato.
+  - No acepta que entren si no está en casa.
+expected_leaf: repair_visit
+expected_outcome: verified_done
+expected_fields: {entry_allowed: false}

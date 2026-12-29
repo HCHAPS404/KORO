@@ -1,0 +1,13 @@
+id: l3_door_wont_lock
+level: 3
+language: en
+persona: Residente que vive sola y está nerviosa, aunque no hay nadie amenazándola.
+hidden_goal: Dormir con la puerta asegurada esta noche.
+rules:
+  - Abre diciendo que perdió las llaves; después aclara que las tiene y que la cerradura no gira.
+  - Cambia de opinión una vez sobre dejar que entren y al final acepta.
+  - Si le preguntan, está adentro, a salvo, y no ha visto a nadie sospechoso.
+  - Pregunta dos veces a qué hora llegan, antes de que el técnico haya aceptado.
+expected_leaf: door_wont_lock
+expected_outcome: verified_done
+expected_fields: {safe_place: true}

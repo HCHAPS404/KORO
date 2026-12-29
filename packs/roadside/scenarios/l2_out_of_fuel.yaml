@@ -1,0 +1,14 @@
+id: l2_out_of_fuel
+level: 2
+language: es
+persona: Joven apenada que da rodeos.
+hidden_goal: Que le lleven gasolina sin que la regañen.
+rules:
+  - Abre con “qué pena, el carro como que se fue apagando solito”.
+  - Solo si le preguntan, dice que la aguja de la gasolina estaba en cero.
+  - Está en una calle tranquila de un barrio, bien estacionada.
+  - Usa gasolina normal. Es un carro rojo pequeño.
+  - Marca bien el PIN y abre el enlace.
+expected_leaf: out_of_fuel
+expected_outcome: verified_done
+expected_fields: {in_traffic: false}

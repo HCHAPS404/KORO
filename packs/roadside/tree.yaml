@@ -1,0 +1,109 @@
+- id: tire
+  label: Llantas
+  leaves:
+    - id: flat_tire
+      label: Llanta ponchada o reventada
+      urgency: urgent
+      template: tire
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+- id: battery
+  label: Batería, gasolina y llaves
+  leaves:
+    - id: dead_battery
+      label: El carro no prende o la batería está muerta
+      urgency: urgent
+      template: on_site
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: out_of_fuel
+      label: Se quedó sin gasolina, diésel o carga
+      urgency: urgent
+      template: fuel
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: keys_inside
+      label: Llaves adentro del carro o perdidas
+      urgency: urgent
+      template: keys
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+- id: crash
+  label: Choques
+  leaves:
+    - id: minor_crash
+      label: "Choque sin heridos: necesita que muevan el carro"
+      urgency: urgent
+      template: crash
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+- id: tow
+  label: Grúa
+  leaves:
+    - id: breakdown_tow
+      label: El carro falló andando o no puede seguir y necesita grúa
+      urgency: urgent
+      template: tow
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: stuck_vehicle
+      label: Carro atascado en lodo, nieve, arena o una zanja
+      urgency: urgent
+      template: stuck
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+- id: follow_up
+  label: Servicios ya pedidos
+  leaves:
+    - id: service_status
+      label: Pregunta por una grúa o un servicio que ya pidió
+      urgency: routine
+      template: status
+      required_actions: [consultar_estado]
+# Cada hoja de peligro tiene un disparador con el mismo id en safety.yaml.
+- id: danger
+  label: Peligro
+  leaves:
+    - id: traffic_danger
+      label: Carro o persona en medio del tráfico, o tan cerca que lo pueden golpear
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_hurt
+      label: Persona herida, con dolor tras un choque o con síntomas graves
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: fire_smoke
+      label: Fuego, humo u olor a quemado en el carro
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: fuel_leak
+      label: Olor a gasolina o combustible que se derrama
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: power_line
+      label: Cable eléctrico o poste caído cerca o encima del carro
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: rising_water
+      label: Carro en agua que sube o que lo arrastra
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: carbon_monoxide
+      label: Mareo o gases del escape dentro del carro, o escape tapado con el motor prendido
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_trapped
+      label: Persona o animal atrapado o encerrado en un carro
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: violence
+      label: Violencia, arma, robo o alguien que amenaza o persigue
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: self_harm
+      label: Riesgo de hacerse daño
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]

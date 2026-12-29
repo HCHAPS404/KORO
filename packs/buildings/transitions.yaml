@@ -1,0 +1,14 @@
+# Seguridad solo sale hacia una persona: nadie más puede retomar una emergencia.
+- {from_role: reception, to: dispatch}
+- {from_role: reception, to: agenda}
+- {from_role: reception, to: safety}
+- {from_role: reception, to: human}
+- {from_role: dispatch, to: agenda}
+- {from_role: dispatch, to: safety}
+- {from_role: dispatch, to: human}
+- {from_role: agenda, to: dispatch}
+- {from_role: agenda, to: safety}
+- {from_role: agenda, to: human}
+- {from_role: technician_outbound, to: safety}
+- {from_role: technician_outbound, to: human}
+- {from_role: safety, to: human}

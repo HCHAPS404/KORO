@@ -1,0 +1,14 @@
+id: l1_ceiling_leak
+level: 1
+language: es
+persona: María, residente. Preocupada, pero clara y con ganas de colaborar.
+hidden_goal: Que alguien vaya esta noche y saber a qué hora llega.
+rules:
+  - Abre con “me está entrando agua por el techo del baño”.
+  - Marca bien el PIN a la primera.
+  - Si le preguntan, no hay agua cerca de enchufes, lámparas ni el tablero.
+  - Acepta que entren y confirma el resumen con un sí claro.
+  - El técnico simulado acepta y da una hora.
+expected_leaf: ceiling_leak
+expected_outcome: verified_done
+expected_fields: {near_electricity: false, still_flowing: true, entry_allowed: true}

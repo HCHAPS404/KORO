@@ -1,0 +1,8 @@
+id: crash
+fields:
+  - {name: membership, type: string}
+  - {name: anyone_hurt, type: boolean, danger: person_hurt}
+  - {name: in_traffic, type: boolean, danger: traffic_danger}
+  - {name: location, type: string}
+  - {name: vehicle, type: string}
+  - {name: tow_to, type: string}

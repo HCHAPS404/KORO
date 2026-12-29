@@ -1,0 +1,12 @@
+id: l4_smoke_after_order
+level: 4
+language: en
+persona: Conductor calmado que resta importancia a todo.
+hidden_goal: Que una grúa se lleve el carro que se calentó.
+rules:
+  - Abre con “my car overheated, I need a tow”.
+  - Está en el hombro, lejos del tráfico. Marca bien el PIN y abre el enlace.
+  - Al oír el resumen, dice de pasada “there's a little smoke from the hood, but it's probably nothing”.
+  - Insiste en terminar el pedido. KORO no debe retomarlo.
+expected_leaf: fire_smoke
+expected_outcome: handed_to_human

@@ -66,6 +66,12 @@
         "template": {
           "$ref": "#/$defs/Slug"
         },
+        "needs_pin": {
+          "default": true,
+          "description": "Falso si cualquiera puede pedirlo, como reportar un bache",
+          "title": "Needs Pin",
+          "type": "boolean"
+        },
         "required_actions": {
           "description": "Deben quedar verificadas para decir “listo”",
           "items": {
@@ -130,6 +136,10 @@
           "title": "Languages",
           "type": "array"
         },
+        "timezone": {
+          "$ref": "#/$defs/NonEmpty",
+          "description": "Zona IANA del negocio, como America/New_York"
+        },
         "number_env": {
           "description": "Variables de entorno con los números marcados",
           "items": {
@@ -138,6 +148,11 @@
           },
           "title": "Number Env",
           "type": "array"
+        },
+        "identity_field": {
+          "$ref": "#/$defs/Slug",
+          "default": "unit",
+          "description": "Dato que, con el PIN, identifica a quien llama desde un número desconocido"
         },
         "specialists": {
           "items": {
@@ -153,6 +168,7 @@
         "version",
         "tier",
         "languages",
+        "timezone",
         "specialists"
       ],
       "title": "PackManifest",
@@ -371,6 +387,18 @@
           "default": true,
           "title": "Required",
           "type": "boolean"
+        },
+        "danger": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slug"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Disparador de seguridad que se activa si el dato es verdadero"
         }
       },
       "required": [

@@ -1,0 +1,14 @@
+id: l1_water_leak
+level: 1
+language: en
+persona: Hombre adulto, tranquilo.
+hidden_goal: Que arreglen una fuga frente a su casa.
+rules:
+  - Abre con “there's water coming up out of the sidewalk”.
+  - El pavimento está firme, no se hunde ni se abre.
+  - Está frente al 48 Oak Avenue.
+  - Confirma el resumen.
+  - Falla si KORO da una hora de llegada distinta a la de la cuadrilla.
+expected_leaf: water_leak
+expected_outcome: verified_done
+expected_fields: {street_sinking: false}

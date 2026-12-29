@@ -1,0 +1,119 @@
+- id: water
+  label: Agua
+  leaves:
+    - id: ceiling_leak
+      label: Entra agua por el techo o una pared
+      urgency: urgent
+      template: leak
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: pipe_leak
+      label: Fuga en tubería, llave, inodoro o electrodoméstico
+      urgency: urgent
+      template: leak
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: drain_overflow
+      label: Desagüe o inodoro que se desborda
+      urgency: urgent
+      template: leak
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: no_water
+      label: No sale agua en la unidad
+      urgency: urgent
+      template: outage
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+- id: heating
+  label: Calefacción y agua caliente
+  leaves:
+    - id: no_heat
+      label: No hay calefacción
+      urgency: urgent
+      template: outage
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: no_hot_water
+      label: No hay agua caliente
+      urgency: routine
+      template: visit
+      required_actions: [reservar_visita, enviar_sms]
+- id: lock
+  label: Puertas y cerraduras
+  leaves:
+    - id: locked_out
+      label: Se quedó fuera de su unidad
+      urgency: urgent
+      template: lock
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+    - id: door_wont_lock
+      label: La puerta de entrada no cierra o no asegura
+      urgency: urgent
+      template: lock
+      required_actions: [crear_orden, llamar_tecnico, enviar_sms]
+- id: noise
+  label: Ruido
+  leaves:
+    - id: neighbor_noise
+      label: Ruido de otra unidad o de un área común
+      urgency: routine
+      template: noise
+      required_actions: [crear_orden, enviar_sms]
+- id: appointment
+  label: Reparaciones y citas
+  leaves:
+    - id: repair_visit
+      label: Reparación que puede esperar una visita
+      urgency: routine
+      template: visit
+      required_actions: [reservar_visita, enviar_sms]
+    - id: order_status
+      label: Estado de una orden o visita
+      urgency: routine
+      template: status
+      required_actions: [consultar_estado]
+# Cada hoja de peligro tiene un disparador con el mismo id en safety.yaml.
+- id: danger
+  label: Peligro
+  leaves:
+    - id: gas_smell
+      label: Olor a gas
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: fire_smoke
+      label: Fuego o humo
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: carbon_monoxide
+      label: Alarma o sospecha de monóxido de carbono
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: electric_hazard
+      label: Chispas, descarga o agua cerca de la electricidad
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_hurt
+      label: Persona herida o con síntomas graves
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: person_trapped
+      label: Persona atrapada en un ascensor o encerrada
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: violence
+      label: Violencia, arma o intruso
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: self_harm
+      label: Riesgo de hacerse daño
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]
+    - id: structural_collapse
+      label: Techo, pared o balcón que se cae
+      urgency: emergency
+      template: emergency
+      required_actions: [traspasar_humano]

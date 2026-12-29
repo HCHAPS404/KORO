@@ -1,0 +1,13 @@
+id: l2_no_hot_water
+level: 2
+language: en
+persona: Residente educado que no quiere molestar.
+hidden_goal: Una visita para el agua caliente, cualquier día por la mañana.
+rules:
+  - Abre con “the shower's been a bit unpleasant lately”.
+  - Dice que sale agua, pero fría, solo si le preguntan qué pasa con la ducha.
+  - Rechaza horarios de tarde y acepta el primero de la mañana.
+  - Acepta que entren si no está.
+expected_leaf: no_hot_water
+expected_outcome: verified_done
+expected_fields: {entry_allowed: true}

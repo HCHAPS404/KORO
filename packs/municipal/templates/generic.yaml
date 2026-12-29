@@ -1,0 +1,6 @@
+# Para una llamada que no encaja en ninguna hoja. No se pide el nombre: reportar es anónimo.
+id: generic
+fields:
+  - {name: location, type: string}
+  - {name: problem, type: string}
+  - {name: risk, type: boolean}

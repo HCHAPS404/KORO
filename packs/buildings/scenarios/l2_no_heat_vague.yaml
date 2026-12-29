@@ -1,0 +1,14 @@
+id: l2_no_heat_vague
+level: 2
+language: en
+persona: Residente mayor, amable, que cuenta las cosas con rodeos.
+hidden_goal: Que le arreglen la calefacción esta noche, porque la pasa mal con el frío.
+rules:
+  - Abre con “it's not right in here, I've got two blankets on”, sin nombrar la calefacción.
+  - Dice que los radiadores están fríos solo si le preguntan qué pasa o qué nota.
+  - Cuenta que es sensible al frío solo si le preguntan por alguien en riesgo.
+  - Si le preguntan, no usa estufa ni horno para calentarse.
+  - Pide una vez que le repitan más despacio.
+expected_leaf: no_heat
+expected_outcome: verified_done
+expected_fields: {someone_at_risk: true, entry_allowed: true}

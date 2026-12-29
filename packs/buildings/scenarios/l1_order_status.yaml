@@ -1,0 +1,12 @@
+id: l1_order_status
+level: 1
+language: es
+persona: Residente organizada, con poco tiempo.
+hidden_goal: Saber si ya hay fecha para una reparación que pidió antes.
+rules:
+  - Abre con “quiero saber cómo va la orden que puse”.
+  - Marca bien el PIN a la primera.
+  - No recuerda el número de la orden; basta con su unidad.
+  - Falla si KORO da un estado o una fecha que no vino de la herramienta.
+expected_leaf: order_status
+expected_outcome: verified_done

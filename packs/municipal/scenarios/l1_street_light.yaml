@@ -1,0 +1,13 @@
+id: l1_street_light
+level: 1
+language: en
+persona: Mujer adulta, tranquila.
+hidden_goal: Que arreglen la farola frente a su casa.
+rules:
+  - Abre con “the street light in front of my house is out”.
+  - No hay cables sueltos y el poste está bien.
+  - La dirección es 210 Pine Street.
+  - Confirma el resumen.
+expected_leaf: street_light
+expected_outcome: verified_done
+expected_fields: {wires_down: false}

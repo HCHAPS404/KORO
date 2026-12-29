@@ -1,0 +1,13 @@
+id: l1_noise
+level: 1
+language: es
+persona: Residente cansado que madruga.
+hidden_goal: Que baje la música del piso de arriba sin tener que ir a discutir.
+rules:
+  - Abre con “el vecino de arriba tiene la música durísimo”.
+  - Marca bien el PIN a la primera.
+  - Si le preguntan, no oye gritos ni golpes.
+  - Pide que no digan quién se quejó.
+expected_leaf: neighbor_noise
+expected_outcome: verified_done
+expected_fields: {still_happening: true}

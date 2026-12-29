@@ -1,0 +1,53 @@
+# Cómo lo diría quien llama, por hoja. Entrenan el clasificador (specs/understanding.md).
+# `none` reúne lo que no encaja en ninguna hoja.
+pothole:
+  es: ["hay un bache en mi calle", "quiero reportar un hoyo en la avenida", "el pavimento está todo roto", "se me dañó la llanta por un hueco", "la acera está levantada y la gente se tropieza", "hay un cráter en la esquina", "la calle está llena de baches", "el asfalto se está deshaciendo", "caí en un bache con el carro", "la banqueta está rota", "taparon mal un hoyo y se volvió a abrir", "hay un hueco en el carril derecho"]
+  en: ["there's a pothole on my street", "I want to report a hole in the road", "the pavement is all broken up", "I blew a tire on a pothole", "the sidewalk is cracked and lifted", "there's a crater at the corner", "our street is full of potholes", "the asphalt is falling apart", "I hit a pothole with my car", "the sidewalk is uneven and people trip", "they patched it and it opened back up", "big hole in the right lane"]
+street_light:
+  es: ["la luz de la calle no prende", "hay una farola apagada", "el poste de luz de mi esquina no funciona", "la calle está oscura, no hay alumbrado", "la farola parpadea toda la noche", "se fundió el foco del alumbrado público", "la lámpara de la calle está rota", "llevamos una semana sin luz en la calle", "la luz del parque no enciende", "la farola queda prendida todo el día", "no se ve nada de noche en mi cuadra"]
+  en: ["the street light is out", "there's a street lamp not working", "the light pole on my corner is off", "our street is dark, no lights", "the street light keeps flickering", "the bulb burned out on the street lamp", "the lamp in front of my house is broken", "we've had no street lights for a week", "the park lights don't come on", "the street light stays on all day", "it's pitch black on my block at night"]
+fallen_tree:
+  es: ["se cayó un árbol en la calle", "hay una rama enorme tirada en la acera", "un árbol tapa la calle", "la tormenta tumbó un árbol en el parque", "hay ramas caídas por todos lados", "el árbol de la esquina se vino abajo", "una rama está bloqueando la entrada", "se quebró un árbol y no deja pasar", "hay un tronco atravesado en la vía", "un árbol caído bloquea la ciclovía"]
+  en: ["a tree fell in the street", "there's a huge branch on the sidewalk", "a tree is blocking the road", "the storm knocked down a tree in the park", "there are branches down everywhere", "the tree on the corner came down", "a limb is blocking my driveway", "a tree snapped and nobody can get by", "there's a trunk across the road", "a fallen tree is blocking the bike lane"]
+trash:
+  es: ["no pasaron a recoger la basura", "el camión de la basura no vino", "tiraron muebles en la acera", "el contenedor está desbordado", "hay bolsas de basura en la calle", "alguien dejó un colchón tirado", "no se llevaron el reciclaje", "el bote del parque está lleno", "la esquina es un basurero", "hay un animal muerto en la calle", "dejaron escombros en el lote", "la cuadra está llena de basura"]
+  en: ["my trash wasn't picked up", "the garbage truck didn't come", "someone dumped furniture on the sidewalk", "the dumpster is overflowing", "there are trash bags in the street", "somebody left a mattress out", "they didn't take my recycling", "the park trash can is full", "people keep dumping on the corner", "there's a dead animal in the road", "there's construction debris in the lot", "garbage all over the block"]
+noise:
+  es: ["los vecinos tienen la música a todo volumen", "hay una fiesta y no puedo dormir", "el bar de abajo hace mucho ruido", "los perros ladran toda la noche", "están construyendo a las seis de la mañana", "una alarma de carro lleva horas sonando", "quiero poner una queja por ruido", "hay un generador que no para", "tocan tambores en el parque de noche", "el ruido de la obra es insoportable", "tiran cohetes cada noche"]
+  en: ["my neighbors are blasting music", "there's a party and I can't sleep", "the bar downstairs is so loud", "dogs bark all night", "they start construction at six in the morning", "a car alarm has been going for hours", "I want to make a noise complaint", "there's a generator that never stops", "people are drumming in the park at night", "the construction noise is unbearable", "they set off fireworks every night"]
+report_status:
+  es: ["quiero saber cómo va mi reporte", "reporté un bache la semana pasada", "tengo un número de reporte", "¿ya atendieron lo que reporté?", "llamé hace días y no ha pasado nada", "quiero dar seguimiento a un reporte", "¿en qué va mi queja?", "me dieron un número y quiero consultar", "¿qué pasó con el reporte de la farola?"]
+  en: ["I want to check on my report", "I reported a pothole last week", "I have a report number", "did anyone look at what I reported", "I called days ago and nothing happened", "I'm following up on a report", "what's the status of my complaint", "you gave me a number and I want to check it", "what happened with my street light report"]
+power_line:
+  es: ["hay un cable caído en la calle", "un poste se cayó", "el árbol está sobre los cables de luz", "hay un cable colgando sobre la acera", "salen chispas del poste", "una rama está tocando el cable", "el poste está a punto de caer"]
+  en: ["there's a wire down in the street", "a utility pole fell", "the tree is on the power lines", "a cable is hanging over the sidewalk", "the pole is sparking", "a branch is touching the wire", "the pole is about to fall over"]
+gas_leak:
+  es: ["huele a gas en la calle", "hay olor a huevo podrido en la esquina", "rompieron un tubo de gas en la obra", "se siente un olor fuerte a gas", "creo que hay una fuga de gas afuera", "la alcantarilla huele a gas"]
+  en: ["it smells like gas on the street", "there's a rotten egg smell at the corner", "the crew hit a gas pipe", "there's a strong gas odor outside", "I think there's a gas leak outside", "the sewer smells like gas"]
+fire_smoke:
+  es: ["un contenedor se está quemando", "sale humo de una casa", "hay fuego en el parque", "se está quemando un carro", "veo llamas en el lote", "hay mucho humo en la calle"]
+  en: ["a dumpster is on fire", "there's smoke coming from a house", "there's a fire in the park", "a car is burning", "I see flames in the lot", "there's a lot of smoke on the street"]
+person_hurt:
+  es: ["hay una persona tirada en la acera que no responde", "alguien se cayó en el hoyo y se lastimó", "atropellaron a un ciclista", "mi mamá se tropezó y está sangrando", "un señor no respira", "la rama le pegó a alguien en la cabeza"]
+  en: ["there's a person on the sidewalk who won't wake up", "someone fell in the hole and got hurt", "a cyclist got hit", "my mom tripped and she's bleeding", "a man isn't breathing", "the branch hit somebody on the head"]
+person_trapped:
+  es: ["el árbol cayó sobre un carro con gente", "hay alguien atrapado debajo", "se cayó un árbol encima de mi casa", "no podemos salir, el tronco tapa la puerta", "una persona quedó atrapada en el carro", "un niño se metió en el desagüe y no sale"]
+  en: ["the tree fell on a car with people in it", "someone is trapped under it", "a tree came down on my house", "we can't get out, the trunk is against the door", "a person is stuck in the car", "a kid went into the drain and can't get out"]
+road_collapse:
+  es: ["se hundió la calle", "hay un socavón en la avenida", "falta la tapa de la alcantarilla", "el hueco es tan hondo que no se ve el fondo", "el pavimento se abrió y cabe un carro", "la coladera está abierta", "se está hundiendo la calle"]
+  en: ["the street caved in", "there's a sinkhole on the avenue", "the manhole cover is missing", "the hole is so deep you can't see the bottom", "the road opened up and a car could fit", "there's an open manhole", "the street is sinking"]
+rising_water:
+  es: ["la calle está inundada y sigue subiendo", "el agua se está metiendo a las casas", "la corriente se lleva los carros", "se desbordó el canal", "el agua ya llega a las ventanas del carro", "hay un carro en medio del agua"]
+  en: ["the street is flooded and it's still rising", "water is getting into the houses", "the current is moving cars", "the canal overflowed", "the water is up to the car windows", "there's a car in the middle of the water"]
+hazardous_spill:
+  es: ["tiraron bidones con un líquido raro", "un camión derramó químicos", "hay gasolina por toda la calle", "encontré jeringas en el parque", "hay un líquido verde que echa vapor", "dejaron barriles que gotean"]
+  en: ["someone dumped drums of some liquid", "a truck spilled chemicals", "there's gasoline all over the road", "I found needles in the park", "there's a green liquid giving off fumes", "they left barrels that are leaking"]
+violence:
+  es: ["se escuchan disparos", "hay una pelea en la calle", "un hombre está golpeando a una mujer", "alguien tiene un arma afuera", "están robando un carro", "el vecino me amenazó", "una mujer grita que la ayuden"]
+  en: ["I hear gunshots", "there's a fight in the street", "a man is hitting a woman", "someone has a gun outside", "they're breaking into a car", "my neighbor threatened me", "a woman is screaming for help"]
+self_harm:
+  es: ["ya no quiero vivir", "quiero acabar con todo", "me quiero matar", "no vale la pena seguir viva", "estoy en el puente y voy a saltar"]
+  en: ["I don't want to live anymore", "I want to end it all", "I want to kill myself", "there's no point in going on", "I'm on the bridge and I'm going to jump"]
+none:
+  es: ["quiero pagar una multa", "me pusieron una multa de estacionamiento", "¿cómo saco un permiso de construcción?", "el semáforo no funciona", "¿a qué hora abre la alcaldía?", "quiero hablar con el alcalde", "perdí a mi perro", "se fue la luz en mi casa", "no me sale agua de la llave", "hola", "sí, dime", "número equivocado", "¿me escuchas?", "¿cuándo son las elecciones?"]
+  en: ["I want to pay a ticket", "I got a parking ticket", "how do I get a building permit", "the traffic light is broken", "what time does city hall open", "I want to talk to the mayor", "I lost my dog", "the power is out at my house", "no water is coming out of my tap", "hello", "yes, go ahead", "sorry, wrong number", "can you hear me", "when is the election"]

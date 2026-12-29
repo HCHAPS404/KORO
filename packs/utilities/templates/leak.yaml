@@ -1,0 +1,5 @@
+id: leak
+fields:
+  - {name: street_sinking, type: boolean, danger: road_collapse}
+  - {name: location, type: string}
+  - {name: problem, type: string}

@@ -1,0 +1,8 @@
+id: outage
+fields:
+  - {name: unit, type: string}
+  - {name: problem, type: string}
+  - {name: started_at, type: string}
+  - {name: whole_building, type: boolean, required: false}
+  - {name: someone_at_risk, type: boolean, required: false}
+  - {name: entry_allowed, type: boolean}

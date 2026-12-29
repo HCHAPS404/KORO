@@ -1,0 +1,7 @@
+# Seguridad solo sale hacia una persona: nadie más puede retomar una emergencia.
+- {from_role: reception, to: registry}
+- {from_role: reception, to: safety}
+- {from_role: reception, to: human}
+- {from_role: registry, to: safety}
+- {from_role: registry, to: human}
+- {from_role: safety, to: human}

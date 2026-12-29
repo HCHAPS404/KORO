@@ -16,14 +16,20 @@ deben aprobarlos antes de congelar.
 | C4 | El nombre del personaje es del paquete, no del rol | “Marco” tenía voz masculina en edificios y femenina en carretera (RF-29) |
 | C4 | Cada hoja declara `required_actions` | Define qué hay que comprobar para decir “listo” |
 | C4 | `SafetyTrigger` incluye `say`: la respuesta aprobada en cada idioma del paquete | El protocolo dice una frase fija; el motor no debe sacarla de un manual |
+| C2 | `tool_results` trae lo que devolvió la puerta | El especialista no tenía cómo ver los horarios que debe ofrecer ni la hora del técnico |
+| C4 | `timezone` del negocio | Sin ella no se puede decir “mañana” ni fijar una hora |
+| C4 | `TemplateField.danger`: qué peligro es si la respuesta es sí | Un “sí” a “¿hay agua cerca de un enchufe?” es una emergencia que ninguna frase de peligro nombra |
+| C4 | `identity_field`: con qué dato, además del PIN, se identifica quien llama | Era siempre `unit`, y en carretera es el número de socio |
+| C4 | `Leaf.needs_pin`: si el caso exige PIN. Verdadero si se omite | Reportar un bache no lo pide, y la puerta lo exigía para crear algo |
 | C5 | Estado `pending` y mensaje `ToolCompletion` | Llamar al técnico tarda más que los 4 s de plazo (RF-12) |
 
 ## Por decidir o comprobar
 
-- **Orden de la salida.** Falta confirmar con una llamada real que el modelo respeta el
-  orden de `TurnOutput`, y cuánto retrasa la cabecera el primer audio (RNF-02).
+- **Orden de la salida.** Comprobado con Claude real el 23 de diciembre: la cabecera llega antes que
+  `say`. Resultados en `specs/specialists.md`.
 - **Llamar al técnico.** ¿Qué hace KORO mientras espera: acompaña en la línea o cuelga y
   confirma por SMS? Cuenta contra el tope de 6 minutos por llamada.
 - **`required_actions`.** El director debe exigirlas al cerrar; el expediente solo no conoce
   el paquete.
-- **Carretera.** Falta una herramienta que envíe el enlace y reciba la ubicación.
+- **Carretera.** `pedir_ubicacion` manda el enlace y recibe la ubicación. Falta la real en telefonía:
+  una página que pida el permiso de ubicación y la devuelva al servidor.

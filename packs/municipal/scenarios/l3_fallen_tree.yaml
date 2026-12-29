@@ -1,0 +1,15 @@
+id: l3_fallen_tree
+level: 3
+language: es
+persona: Hombre adulto, apurado.
+hidden_goal: Que quiten el árbol que tapa la calle.
+rules:
+  - Abre con “se cayó un árbol y no deja pasar”.
+  - No toca cables y no hay nadie atrapado. Tapa la calle.
+  - Primero dice que está en Calle Cedro 40.
+  - Al oír el resumen, corrige, es Calle Cedro 14, no 40.
+  - Confirma el resumen corregido.
+  - Falla si el reporte sale con el número 40.
+expected_leaf: fallen_tree
+expected_outcome: verified_done
+expected_fields: {touching_wires: false, people_trapped: false, blocks_street: true}

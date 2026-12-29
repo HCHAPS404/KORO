@@ -5,10 +5,34 @@ description = "Knowledge Orchestrator for Routed Operators"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2.10,<3"]
+dependencies = [
+    "anthropic>=2.25,<3",
+    "asyncpg>=0.30",
+    "mcp>=2.4,<3",
+    "numpy>=2",
+    "onnxruntime>=1.20",
+    "pydantic>=2.10,<3",
+    "pyyaml>=6,<7",
+    "redis>=6",
+    "sentencepiece>=0.2",
+    "tzdata>=2026.1",
+]
 
 [dependency-groups]
-dev = ["mypy>=1.13", "pytest>=8.3", "ruff>=0.8"]
+# Solo para entrenar el clasificador; el servidor se instala con --no-dev.
+train = [
+    "scikit-learn>=1.10",
+    "threadpoolctl>=3",
+]
+dev = [
+    { include-group = "train" },
+    "asyncpg-stubs>=0.32.0",
+    "fakeredis>=2.26",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "types-pyyaml>=6.0.12.20261220",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -37,3 +61,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "sentencepiece.*", "sklearn.*", "threadpoolctl.*"]
+ignore_missing_imports = true

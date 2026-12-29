@@ -1,0 +1,5 @@
+# Para una llamada que no encaja en ninguna hoja. No se pide la cuenta: la ve una persona.
+id: generic
+fields:
+  - {name: problem, type: string}
+  - {name: risk, type: boolean}

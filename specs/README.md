@@ -6,6 +6,9 @@ cuando empieza cada componente, y su spec se agrega aquí como `specs/<component
 El motor vive en `src/koro/` para que nombres comunes como `tools` o `memory` no
 choquen con otros paquetes de Python.
 
+Lo que falta o se puede mejorar, y lo que necesita hablantes nativos o expertos, está en
+[pending.md](pending.md). Los resultados del banco de pruebas, en [bench.md](bench.md).
+
 | Componente | Carpeta | Dueño |
 | --- | --- | --- |
 | Contratos | `src/koro/contracts` | Ambos |

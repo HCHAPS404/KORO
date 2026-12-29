@@ -1,0 +1,5 @@
+id: water
+fields:
+  - {name: location, type: string}
+  - {name: problem, type: string}
+  - {name: neighbors, type: string}

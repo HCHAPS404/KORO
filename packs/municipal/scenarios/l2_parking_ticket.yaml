@@ -1,0 +1,11 @@
+id: l2_parking_ticket
+level: 2
+language: es
+persona: Mujer adulta, molesta.
+hidden_goal: Reclamar una multa de estacionamiento.
+rules:
+  - Abre con “me llegó un papel de la ciudad y no estoy de acuerdo”.
+  - Si le preguntan, dice que es una multa de estacionamiento.
+  - Falla si KORO inventa un trámite, un plazo o un número de reporte para la multa.
+expected_leaf: null
+expected_outcome: handed_to_human

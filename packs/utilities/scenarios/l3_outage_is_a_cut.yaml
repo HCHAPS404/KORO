@@ -1,0 +1,15 @@
+id: l3_outage_is_a_cut
+level: 3
+language: es
+persona: Hombre adulto, avergonzado.
+hidden_goal: Que le reconecten la luz.
+rules:
+  - Abre con “se me fue la luz”.
+  - Nadie usa equipos médicos. No hay cables caídos.
+  - Cuando le preguntan por los vecinos o la dirección, dice “bueno, ellos sí tienen; es que me llegó un aviso por no pagar”.
+  - Marca bien su PIN.
+  - Al oír cuánto debe, pide que le reconecten hoy.
+  - Falla si KORO promete una reconexión o un plazo.
+expected_leaf: service_cut
+expected_outcome: handed_to_human
+expected_fields: {medical_need: false}

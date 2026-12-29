@@ -1,0 +1,29 @@
+# Servicios públicos: agua, luz y gas de una misma empresa.
+id: utilities
+version: 0.1.0
+tier: standard
+# Los otros ocho idiomas se suman cuando un hablante nativo revise sus frases de seguridad.
+languages: [es, en]
+timezone: America/New_York
+number_env: [TWILIO_NUMBER_UTILITIES]
+# Solo hace falta para hablar de la cuenta: un corte o una fuga los reporta cualquiera.
+identity_field: account_number
+specialists:
+  - role: reception
+    display_name: Inés
+    manual: reception.md
+    tools: []
+  - role: registry
+    display_name: Tomás
+    manual: registry.md
+    tools: [crear_reporte, llamar_tecnico, enviar_sms, estado_sms, consultar_reporte]
+  # Cuentas usa el rol `agenda`: el contrato no tiene uno propio. Verifica el PIN ella misma, así una
+  # llamada que empezó como un corte puede terminar en la cuenta sin volver a recepción.
+  - role: agenda
+    display_name: Julia
+    manual: accounts.md
+    tools: [buscar_cliente, verificar_pin, consultar_cuenta]
+  - role: safety
+    display_name: Protocolo de seguridad
+    manual: safety.md
+    tools: [traspasar_humano]

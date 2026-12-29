@@ -1,0 +1,4 @@
+id: pothole
+fields:
+  - {name: location, type: string}
+  - {name: problem, type: string}

@@ -1,0 +1,59 @@
+# Cómo lo diría quien llama, por hoja. Entrenan el clasificador (specs/understanding.md).
+# `none` reúne lo que no encaja en ninguna hoja.
+flat_tire:
+  es: ["se me ponchó una llanta", "tengo una llanta desinflada", "se me reventó la llanta en la autopista", "pinché y no tengo repuesto", "la rueda de atrás está en el piso", "se me fue el aire de una llanta", "tengo la goma vacía", "la llanta explotó y no traigo gato", "pisé un clavo y se bajó la llanta", "necesito que me cambien una rueda"]
+  en: ["I have a flat tire", "my tire blew out on the highway", "I got a flat and there's no spare", "my back tire is completely flat", "I ran over a nail and the tire's going down", "can someone come change my tire", "I've got a flat and no jack", "my tire popped", "the wheel is on the rim", "my tire lost all its air"]
+dead_battery:
+  es: ["el carro no prende", "se me murió la batería", "dejé las luces prendidas y ahora no arranca", "le doy a la llave y no hace nada", "necesito que me pasen corriente", "solo hace clic cuando trato de arrancar", "el auto no enciende", "me quedé sin batería", "la camioneta no quiere arrancar", "no prende ni el tablero"]
+  en: ["my car won't start", "my battery is dead", "I left my lights on and now it won't start", "I need a jump", "it just clicks when I turn the key", "the engine won't turn over", "nothing happens when I push start", "I need a jump start", "the car is completely dead in the parking lot", "my truck won't crank"]
+out_of_fuel:
+  es: ["me quedé sin gasolina", "se me acabó el diésel", "el tanque está vacío", "necesito que me traigan gasolina", "la aguja está en cero y se apagó", "se me terminó la gasolina en la carretera", "mi carro eléctrico se quedó sin carga", "no llegué a la gasolinera", "se fue apagando porque ya no tenía gasolina", "me quedé varado sin combustible"]
+  en: ["I ran out of gas", "I'm out of fuel", "my tank is empty", "can someone bring me some gas", "the gauge says empty and it died", "I ran out of diesel", "my electric car ran out of charge", "I didn't make it to the gas station", "it sputtered out, I think I'm out of gas", "I need a fuel delivery"]
+keys_inside:
+  es: ["dejé las llaves adentro del carro", "se me cerró el carro con las llaves puestas", "perdí las llaves del carro", "no puedo abrir mi carro", "las llaves quedaron en el asiento y está cerrado", "necesito que me abran el auto", "se me quedaron las llaves en la cajuela", "la llave se partió en la puerta", "cerré el carro y las llaves están adentro", "necesito un cerrajero para el carro"]
+  en: ["I locked my keys in the car", "I'm locked out of my car", "I lost my car keys", "my keys are on the seat and the doors are locked", "can someone unlock my car", "I shut the trunk with the keys in it", "my key broke off in the door", "I need a locksmith for my car", "the car locked itself with the keys inside", "I can't get into my car"]
+minor_crash:
+  es: ["choqué y necesito una grúa", "me pegaron por detrás pero estamos bien", "tuve un accidente, no hay heridos", "le di a otro carro en el estacionamiento", "me chocaron y el carro no se mueve", "golpeé un muro y se dañó el frente", "fue un choque leve, nadie se lastimó", "un carro me pegó y se me cayó la defensa", "tuve un choquecito", "me di contra la barrera, estoy bien"]
+  en: ["I was in an accident, nobody's hurt", "somebody rear-ended me", "I had a fender bender", "I hit another car and need a tow", "my bumper is hanging off after a crash", "I backed into a pole, I'm fine", "we had a small collision, everyone's okay", "a car hit me and mine won't drive", "I slid into the guardrail but I'm okay", "I crashed and the front end is smashed"]
+breakdown_tow:
+  es: ["necesito una grúa", "el carro se apagó andando y no avanza", "se me calentó el motor", "la transmisión no entra", "se me quedó el carro botado", "el carro hace un ruido feo y no camina", "se prendió la luz del motor y perdió fuerza", "se me rompió algo abajo y no puedo seguir", "los frenos no responden, ya estoy parado", "quiero que lleven mi carro al taller"]
+  en: ["I need a tow", "my car broke down", "my engine overheated", "it won't go into gear", "the car made a clunk and won't move", "my transmission went out", "the check engine light came on and it lost power", "something snapped underneath and I can't drive it", "my brakes went out, I'm parked now", "I need my car towed to a shop"]
+stuck_vehicle:
+  es: ["estoy atascado en el lodo", "el carro se fue a la zanja", "me quedé atorado en la nieve", "las ruedas patinan en la arena", "se me enterró la camioneta", "caí en una cuneta y no puedo salir con el carro", "el carro quedó colgado en un borde", "patiné y quedé fuera del camino", "no puedo sacar el carro del barro", "necesito que me jalen, estoy atascado"]
+  en: ["I'm stuck in the mud", "my car slid into a ditch", "I'm stuck in the snow", "my wheels are just spinning in the sand", "I need someone to pull me out", "I went off the road and can't get back on", "my truck is buried in mud", "the car is hung up on a curb", "I got stuck in a snowbank", "I need a winch out"]
+service_status:
+  es: ["¿ya viene la grúa?", "pedí ayuda hace una hora y no llega", "quiero saber cuánto falta", "¿dónde viene el conductor?", "llamo por un servicio que ya pedí", "¿a qué hora llega la grúa que pedí?", "nadie ha venido todavía", "quiero saber el estado de mi orden", "me dijeron cuarenta minutos y nada", "quiero cancelar la grúa que pedí"]
+  en: ["where's my tow truck", "I called an hour ago and nobody's here", "how much longer until the driver gets here", "I'm checking on a service I already requested", "what's the status of my order", "is the truck still coming", "they told me forty minutes and nothing", "when will the driver arrive", "I want to cancel the tow I requested", "nobody has shown up yet"]
+traffic_danger:
+  es: ["estoy parado en medio de la autopista", "el carro se quedó en el carril izquierdo", "los camiones me pasan rozando", "no pude orillarme y me están pitando", "estoy en una curva sin hombro", "casi me pegan, estoy en el carril", "quedé atravesado en la carretera", "estoy varado en un puente sin acotamiento"]
+  en: ["I'm stopped in the middle of the highway", "my car died in the left lane", "trucks are flying past inches from me", "I couldn't pull over and I'm blocking traffic", "I'm on a curve with no shoulder", "I almost got hit, I'm still in the lane", "I'm sideways across the road", "I'm stuck on a bridge with no shoulder"]
+person_hurt:
+  es: ["chocamos y mi esposo está sangrando", "me duele el cuello después del golpe", "hay una persona herida", "mi mamá se golpeó la cabeza en el choque", "el otro conductor no despierta", "me cuesta respirar desde el accidente", "atropellaron a alguien", "creo que se rompió la pierna"]
+  en: ["we crashed and my husband is bleeding", "my neck hurts since the crash", "someone is injured", "my mom hit her head in the accident", "the other driver won't wake up", "I'm having trouble breathing after the wreck", "somebody got run over", "I think his leg is broken"]
+fire_smoke:
+  es: ["sale humo del motor", "el carro se está incendiando", "huele a quemado adentro", "hay llamas debajo del capó", "veo humo negro saliendo", "algo se está quemando en el carro", "la rueda está echando humo", "sale un humito del tablero"]
+  en: ["there's smoke coming from the engine", "my car is on fire", "it smells like something's burning", "there are flames under the hood", "black smoke is pouring out", "something's burning in the car", "my wheel is smoking", "there's a little smoke from the dash"]
+fuel_leak:
+  es: ["huele mucho a gasolina", "está goteando gasolina debajo del carro", "se rompió el tanque y se sale el combustible", "hay un charco de gasolina", "el carro está botando diésel", "después del golpe huele a gasolina", "se está derramando gasolina en el piso"]
+  en: ["it smells strongly of gas", "gas is dripping under my car", "the tank is punctured and fuel's coming out", "there's a puddle of gasoline", "my truck is leaking diesel", "it smells like gas after the crash", "fuel is spilling onto the road"]
+power_line:
+  es: ["se cayó un cable de luz encima del carro", "choqué contra un poste y hay cables colgando", "hay un cable tirado al lado del carro", "tumbé un poste de luz", "un cable está tocando el capó", "el poste se cayó sobre mi carro", "hay cables echando chispas frente a mí"]
+  en: ["a power line fell on my car", "I hit a pole and there are wires hanging", "there's a wire down next to my car", "I knocked down a utility pole", "a cable is touching my hood", "the pole fell on my truck", "there are wires sparking in front of me"]
+rising_water:
+  es: ["el agua está entrando al carro", "me metí en una calle inundada y sube el agua", "la corriente está moviendo el carro", "el carro se está hundiendo", "tengo el agua hasta la puerta", "caí en un canal", "el carro está flotando"]
+  en: ["water is coming into my car", "I drove into a flooded street and it's rising", "the current is moving my car", "my car is sinking", "the water is up to the door", "I went into a canal", "the car is floating"]
+carbon_monoxide:
+  es: ["estoy mareado con el motor prendido", "la nieve tapó el escape y tengo la calefacción puesta", "me duele la cabeza desde que prendí el carro", "huele a escape adentro del carro", "nos sentimos mal los dos con el motor encendido", "entran gases del escape"]
+  en: ["I feel dizzy with the engine running", "snow is covering the tailpipe and I've got the heat on", "I've had a headache since I started the car", "it smells like exhaust inside the car", "we both feel sick with the engine on", "exhaust fumes are getting in"]
+person_trapped:
+  es: ["mi bebé quedó encerrado en el carro", "no podemos salir del carro", "mi perro está adentro y hace calor", "hay alguien atrapado en el otro carro", "las puertas no abren y estoy adentro", "se cerró el carro con mi hija adentro", "tengo la pierna atrapada"]
+  en: ["my baby is locked in the car", "we can't get out of the car", "my dog is inside and it's hot", "someone is trapped in the other car", "the doors won't open and I'm inside", "the car locked with my daughter in it", "my leg is pinned"]
+violence:
+  es: ["un tipo me está golpeando la ventana", "me vienen siguiendo", "el otro conductor tiene un arma", "me quieren robar el carro", "el hombre del otro carro me amenaza", "no me deja ir y está gritando", "me asaltaron y se llevaron las llaves"]
+  en: ["a guy is banging on my window", "someone is following me", "the other driver has a gun", "they're trying to steal my car with me in it", "the man from the other car is threatening me", "he won't let me leave and he's screaming", "I got robbed and they took my keys"]
+self_harm:
+  es: ["ya no quiero vivir", "estoy pensando en tirarme del puente", "quiero acabar con todo", "me quiero matar", "no vale la pena seguir viva", "voy a estrellar el carro a propósito"]
+  en: ["I don't want to live anymore", "I'm thinking about jumping off the bridge", "I want to end it all", "I want to kill myself", "there's no point in going on", "I'm going to crash the car on purpose"]
+none:
+  es: ["quiero renovar mi membresía", "¿cuánto cuesta el plan anual?", "me cobraron dos veces", "quiero una cotización de seguro", "¿tienen trabajo de conductor?", "quiero poner una queja del servicio de ayer", "hola", "sí, dime", "número equivocado", "¿me escuchas?"]
+  en: ["I want to renew my membership", "how much is the yearly plan", "you charged me twice", "I'd like an insurance quote", "are you hiring drivers", "I want to complain about yesterday's driver", "hello", "yes, go ahead", "sorry, wrong number", "can you hear me"]

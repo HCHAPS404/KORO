@@ -1,0 +1,7 @@
+id: keys
+fields:
+  - {name: membership, type: string}
+  - {name: someone_inside, type: boolean, danger: person_trapped}
+  - {name: location, type: string}
+  - {name: vehicle, type: string}
+  - {name: keys_visible, type: boolean, required: false}

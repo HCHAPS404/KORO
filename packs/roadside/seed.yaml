@@ -1,0 +1,10 @@
+# Datos inventados para los servidores simulados: sirven para probar y para la llamada de demostración.
+# Los números de socio y los PIN son públicos a propósito. No poner aquí datos de personas reales.
+visit_windows: ["09:00-11:00", "14:00-16:00"]
+order_prefix: S
+customers:
+  - {customer_id: member_r204, caller_ids: [caller_r204], membership: R204, pin: "2468"}
+  - {customer_id: member_r317, caller_ids: [caller_r317], membership: R317, pin: "1357"}
+orders:
+  - {number: S-2040, customer_id: member_r204, category: breakdown_tow, status: assigned, arrival_in_minutes: 25}
+  - {number: S-2041, customer_id: member_r317, category: flat_tire, status: open}

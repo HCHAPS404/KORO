@@ -1,0 +1,6 @@
+id: noise
+fields:
+  - {name: unit, type: string}
+  - {name: noise_type, type: string}
+  - {name: noise_origin, type: string}
+  - {name: still_happening, type: boolean}

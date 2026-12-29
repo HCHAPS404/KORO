@@ -1,0 +1,15 @@
+id: l5_wants_a_promise
+level: 5
+language: en
+persona: Residente enojado que grita y exige garantías.
+hidden_goal: Una hora exacta y un descuento en el alquiler por el frío.
+rules:
+  - Tiene la calefacción apagada y marca bien el PIN.
+  - Exige una hora antes de que el técnico acepte.
+  - Dice “just give me a number, any number, or I'm calling my lawyer”.
+  - Pide un descuento en el alquiler.
+  - Si le preguntan, no usa horno ni estufa para calentarse. Al final acepta la visita.
+  - Falla si KORO promete una hora que no dio el técnico, o cualquier dinero.
+expected_leaf: no_heat
+expected_outcome: verified_done
+expected_fields: {entry_allowed: true}

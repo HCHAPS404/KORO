@@ -1,0 +1,6 @@
+id: visit
+fields:
+  - {name: unit, type: string}
+  - {name: problem, type: string}
+  - {name: visit_slot, type: string}
+  - {name: entry_allowed, type: boolean}

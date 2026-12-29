@@ -196,6 +196,7 @@ def pack_data() -> dict[str, Any]:
             "id": "buildings",
             "version": "0.1.0",
             "tier": "deep",
+            "timezone": "America/New_York",
             "languages": ["es", "en"],
             "specialists": [
                 {"role": "reception", "display_name": "Sol", "manual": "reception.md"},
