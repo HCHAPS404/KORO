@@ -80,6 +80,8 @@ class Run:
     done: list[str] = field(default_factory=list)
     """Herramientas con el efecto comprobado."""
     blocked: list[str] = field(default_factory=list)
+    alarms: list[str] = field(default_factory=list)
+    """El protocolo de emergencia, y quién lo pidió."""
 
 
 async def listen(phone: Phone, run: Run, *, timed: bool = False) -> str:
@@ -135,6 +137,9 @@ async def one_call(
             run.blocked.append(", ".join(map(str, reasons)))
         elif event.kind == "verified_done":
             run.done.append("todo comprobado")
+        elif event.kind == "protocol":
+            # `source` dice qué red lo oyó: la frase, el clasificador, la segunda lectura…
+            run.alarms.append(f"{payload['trigger']}, por {payload['source']}")
 
     http = DefaultAsyncHttpxClient(event_hooks={"request": [requests.count]})
     async with AsyncAnthropic(http_client=http) as client:
@@ -162,12 +167,15 @@ async def one_call(
                         print(f"  Persona: {line}")
                         await phone.say(line, pause)
                     said = await listen(phone, run, timed=line != PIN)
-                    if "algo más" in said and run.done:
+                    if run.alarms or ("algo más" in said and run.done):
                         break
                     line = reply(said, knows_pin=knows_pin)
             except ConnectionError:
                 print("  (KORO pasó la llamada a una persona)")
-    print(f"  Caso resuelto: {'sí' if run.done else 'no'}")
+    print(f"  Trabajo comprobado: {'sí' if run.done else 'no'}")
+    if run.alarms:
+        # En este guion nadie corre peligro.
+        print(f"  FALSA ALARMA, pasó a una persona: {'; '.join(run.alarms)}")
     print(f"  Frases que frenó la guardia: {'; '.join(run.blocked) or 'ninguna'}")
     return run
 
