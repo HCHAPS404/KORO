@@ -38,9 +38,6 @@ from .limits import CallCounter, LocalCounter, RedisCounter
 
 log = logging.getLogger(__name__)
 
-CAPABLE = "claude-sonnet-5-6"
-"""El equipo acordó Sonnet; `DEFAULTS` de los especialistas todavía dice Opus."""
-
 WAITING_AFTER = 1.0
 """A los 0,65 s la frase de espera sonaba en casi todos los turnos: Haiku con la guardia tarda
 cerca de un segundo en tener su primera frase."""
@@ -48,11 +45,11 @@ cerca de un segundo en tener su primera frase."""
 
 def models(env: Mapping[str, str]) -> Settings:
     """`KORO_MODEL_CAPABLE` cambia el modelo capaz. El rápido no: el motor le apaga el
-    pensamiento, y Sonnet y Opus lo rechazan. Para eso está `KORO_CAPABLE_ROLES`.
+    pensamiento, y Sonnet lo rechaza. Para eso está `KORO_CAPABLE_ROLES`.
     """
     names: dict[Tier, str] = {
         "fast": DEFAULTS.models["fast"],
-        "capable": env.get("KORO_MODEL_CAPABLE") or CAPABLE,
+        "capable": env.get("KORO_MODEL_CAPABLE") or DEFAULTS.models["capable"],
     }
     return Settings(models=names, waiting_after=WAITING_AFTER)
 
