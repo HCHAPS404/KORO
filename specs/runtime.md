@@ -8,6 +8,7 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | `POST /voice` | Entra una llamada: responde el TwiML que abre Conversation Relay |
 | `WS /relay` | La conversación |
 | `POST /voice/after` | Terminó la sesión: marca a `KORO_HUMAN_NUMBER` si hubo traspaso, reabre la sesión si falló (2 veces, y luego una persona), o cuelga |
+| `GET /panel/calls` | Las llamadas en vivo, para el [panel](dashboard.md) |
 | `GET /health` | Para Render |
 
 - **Firma:** con `TWILIO_AUTH_TOKEN`, todo exige la firma de Twilio. Sin él, solo escucha en la propia
@@ -32,6 +33,7 @@ El servidor vive en `src/koro/runtime`, la parte de Twilio en `src/koro/telephon
 | `REDIS_URL` | La llamada en curso y los resultados de herramientas, 24 h. Sin ella, en memoria: un reinicio los pierde |
 | `KORO_EMBEDDER` | Carpeta de MiniLM. Sin ella se entrena la base, unos 7 s y solo en desarrollo |
 | `KORO_MODEL_CAPABLE` | Cambiar Sonnet 5.6 por otro modelo |
+| `KORO_PANEL_KEY` | Abre en el panel lo que se dijo. Sin ella, solo la vista pública |
 | `KORO_EARLY` | Con `0`, KORO espera a que la persona termine antes de pensar |
 | `KORO_CAPABLE_ROLES` | Especialistas que hablan con el modelo capaz: `reception,dispatch` |
 

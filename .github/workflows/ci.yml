@@ -32,6 +32,18 @@ jobs:
       - name: Los esquemas publicados están al día
         run: uv run python -m koro.contracts.export --check
 
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/dashboard
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: npm ci
+      # Compilar también revisa los tipos.
+      - run: npm run build
+      - run: npm test
+
   secrets:
     runs-on: ubuntu-latest
     steps:

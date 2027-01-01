@@ -225,7 +225,7 @@ cost per call will be published here once they exist.
 | Contract tests, static analysis and secret scanning in CI | Working |
 | Local Conversation Relay simulator | Working, by text |
 | Server and director | Working in the simulator; a real Twilio call is pending |
-| Dashboard | Pending |
+| Dashboard | Working with simulated calls; a real Twilio call is pending. [Design](specs/dashboard.md), in Spanish |
 | Rental buildings pack: tree, manuals, safety rules and 25 scenarios | Draft; listening test pending |
 | Roadside assistance pack: tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
 | Municipal line pack: tree, manuals, safety rules and 15 scenarios | Draft; listening test and expert review of the safety phrases pending |
@@ -317,6 +317,7 @@ questions are in [`specs/contracts.md`](specs/contracts.md) (in Spanish).
 
 ```text
 .github/workflows/    continuous integration
+apps/dashboard/       live dashboard
 bench/text/           danger phrases and specialist situations
 contracts/schema/     contracts as JSON Schema, generated
 packs/buildings/      rental buildings pack

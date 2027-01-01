@@ -19,6 +19,9 @@ dist/
 # Node (panel)
 node_modules/
 .next/
+next-env.d.ts
+*.tsbuildinfo
+/apps/dashboard/out/
 
 # Audio: KORO no guarda llamadas
 *.wav
